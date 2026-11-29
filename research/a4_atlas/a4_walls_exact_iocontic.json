@@ -1,6 +1,6 @@
 {
- "pieces": 94,
- "wall pieces (off the mirrors)": 4,
+ "pieces": 134,
+ "wall pieces (off the mirrors)": 12,
  "wall pieces read at a point under 1e-3 from their edges": 0,
  "wall pieces whose edges do not close": 0,
  "edge segments with no wall on their other surface": 0,
@@ -11,19 +11,32 @@
  "pieces off the mirrors reading a line or point shape": 0,
  "mirror pieces not reading a wall shape": 0,
  "wall pieces by shape (mirrors too)": {
+  "bipyosbic": 8,
   "catosbic": 2,
   "gabiparc": 2,
   "gobcotic": 2,
   "mabiparc": 2,
   "mobcotic": 2,
   "petosbic": 2,
-  "sabiparc": 2,
-  "sobcotic": 2
+  "sabiparc": 4,
+  "sobcotic": 4
  },
  "the group's walls with no piece": [],
  "not closing": [],
  "swap": [],
  "walls inserted from their seeds": [
+  [
+   "bipyosbic",
+   13,
+   666,
+   "read 19ba4c2a499e"
+  ],
+  [
+   "bipyosbic",
+   8,
+   443,
+   "read 19ba4c2a499e"
+  ],
   [
    "mabiparc",
    18,

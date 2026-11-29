@@ -22,7 +22,8 @@ import pickle
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+import multiprocessing as mp
+import subprocess
 
 import numpy as np
 import sympy as sp
@@ -55,7 +56,10 @@ def level_points(cur, levels, digits=30):
             f'if(dim(J)==0 && vdim(J)>0){{ R = solve(J, {digits}, 0, "nodisplay"); setring R; '
             f'for(i=1;i<=size(SOL);i++){{ string t="P"; for(k=1;k<={AC.NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
             f'print(t); }} kill R; setring r; def R; }}')
-    out = AC.sing("\n".join(body))
+    try:
+        out = AC.sing("\n".join(body), timeout=float(os.environ.get("A4_ARCS_SING_S", "90")))
+    except subprocess.TimeoutExpired:
+        return None
     pts = []
     for line in out.splitlines():
         if line.startswith("P "):
@@ -71,7 +75,8 @@ class Curve:
         gens = [sp.sympify(g.replace("^", "**"), locals={"s": sp.sqrt(2)}) for g in ideal.split(",")]
         gens = [g for g in gens if g.free_symbols]          # (s^2 - 2: nothing once s is sqrt2)
         self.f = sp.lambdify([B], gens, "numpy")
-        self.J = sp.lambdify([B], [[sp.diff(g, b) for b in B] for g in gens], "numpy")
+        # (differentiated as polynomials: on the largest ideals, minutes faster than differentiating expressions)
+        self.J = sp.lambdify([B], [[sp.Poly(g, *B).diff(b).as_expr() for b in B] for g in gens], "numpy")
 
     def F(self, x):
         return np.array(self.f(x), float)
@@ -96,6 +101,41 @@ class Curve:
                 break
         ok = np.abs(self.F(y)).max() < 1e-12 * max(1.0, np.abs(self.Jac(y)).max()) and abs(y.sum() - 1) < 1e-13
         return y, ok
+
+
+def level_points_numeric(C, levels, n=400):
+    """The curve's points on each level found numerically, where Singular takes too long on the curve's ideal:
+    local minima of the residual on a grid of the level's plane, put onto the curve by Newton's method. (Only
+    seeds of the traces: every arc still runs between the curve's exact points.)"""
+    pts = []
+    for c in levels:
+        c = float(c)
+        tn = LV - c                                         # (the level: tn . b = 0, with b1+b2+b3+b4 = 1)
+        M = np.vstack([np.ones(4), tn])
+        p0 = np.linalg.lstsq(M, np.array([1.0, 0.0]), rcond=None)[0]
+        u, v = np.linalg.svd(M)[2][2:]
+        g = np.linspace(-1.2, 1.2, n)
+        U, V = np.meshgrid(g, g, indexing="ij")
+        Y = p0[:, None, None] + u[:, None, None] * U + v[:, None, None] * V
+        inside = Y.min(axis=0) >= -1e-3
+        with np.errstate(all="ignore"):
+            Fv = [np.broadcast_to(np.asarray(f, float), U.shape) for f in C.f(Y)]
+        R = sum(np.abs(f) / (np.abs(f).max() + 1e-300) for f in Fv)
+        R = np.where(inside & np.isfinite(R), R, np.inf)
+        loc = np.ones(U.shape, bool)
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                if di or dj:
+                    loc &= R <= np.roll(np.roll(R, di, 0), dj, 1)
+        loc[[0, -1], :] = loc[:, [0, -1]] = False
+        found = []
+        for i, j in zip(*np.nonzero(loc & np.isfinite(R))):
+            y, ok = C.correct(Y[:, i, j].copy(), tn, p0)
+            z = [complex(w) for w in y] + ([complex(np.sqrt(2))] if AC.NVAR == 5 else [])
+            if ok and AC.keep(z) and all(np.linalg.norm(y - q) > 1e-9 for q in found):
+                found.append(y)
+        pts += found
+    return pts
 
 
 def follow(C, x, d, known, max_steps=200000):
@@ -174,7 +214,11 @@ def arcs_of(c, cur, known_ids, Pts):
         return out, [], 0
     C = Curve(cur["ideal"])
     known = np.array([Pts[i] for i in known_ids])
-    seeds = level_points(cur, levels_of(cur))
+    lv = levels_of(cur)
+    seeds = level_points(cur, lv)
+    if seeds is None:
+        seeds = level_points_numeric(C, lv)
+        print(f"  curve {c}: Singular too slow; {len(seeds)} level points found numerically", flush=True)
     out, bad = [], []
     for s in seeds:
         ends = []
@@ -193,6 +237,17 @@ def arcs_of(c, cur, known_ids, Pts):
         # (a curve with points in the domain and no arc through them: never left out silently)
         bad.append((c, "no arc found between its points", None, None))
     return out, bad, len(seeds)
+
+
+_JOBS, _PTS = [], []
+
+
+def _job(i):
+    c, cur, kid = _JOBS[i]
+    try:
+        return i, arcs_of(c, cur, kid, _PTS)
+    except Exception as e:  # noqa: BLE001
+        return i, ([], [(c, f"error {e}", None, None)], 0)
 
 
 def main(group):
@@ -246,21 +301,20 @@ def main(group):
     if only:
         jobs = [j for j in jobs if j[0] in {int(x) for x in only.split(",")}]
 
-    def job(a):
-        c, cur, kid = a
-        try:
-            return arcs_of(c, cur, kid, Pts)
-        except Exception as e:  # noqa: BLE001
-            return [], [(c, f"error {e}", None)], 0
-    segs, bad, nseeds = [], [], 0
-    with ThreadPoolExecutor(4) as ex:
-        for n, (o, b, k) in enumerate(ex.map(job, jobs)):
-            segs += o
-            bad += b
-            nseeds += k
+    global _JOBS, _PTS
+    _JOBS, _PTS = jobs, Pts
+    res = [None] * len(jobs)
+    # (worker processes, forked with the curves in hand; the results put back in the curves' order)
+    with mp.get_context("fork").Pool(int(os.environ.get("A4_ARCS_PROCS", "3"))) as pool:
+        for n, (i, r) in enumerate(pool.imap_unordered(_job, range(len(jobs)))):
+            res[i] = r
             if n % 25 == 0:
-                print(f"  curve {n}/{len(jobs)}: {len(segs)} arcs, {len(bad)} failures ({time.time() - t0:.0f}s)",
-                      flush=True)
+                print(f"  curve {n}/{len(jobs)} done ({time.time() - t0:.0f}s)", flush=True)
+    segs, bad, nseeds = [], [], 0
+    for o, b, k in res:
+        segs += o
+        bad += b
+        nseeds += k
     # (an arc found from two levels: kept once)
     keep, seen = [], []
     for s in segs:

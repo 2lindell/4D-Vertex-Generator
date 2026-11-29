@@ -102,6 +102,13 @@ def build(group):
             else:
                 y = np.clip(x + (1 if side == 0 else -1) * 1e-4 * P.normal(surfs[k], x), 0, None)
             rep[r] = y / y.sum()
+    # (a point shape is no wall piece, region or arc of the map: it is read at its atlas seed)
+    seeds = defaultdict(list)
+    for nm_, kind, x in exactspec.f4_shapes(group):
+        seeds[nm_].append(np.asarray(x, float) / np.sum(x))
+    for k, d in dim.items():
+        if d == "point" and k not in rep and seeds.get(name.get(k, "")):
+            rep[k] = seeds[name[k]][0]
     rank = {"point": 0, "line": 1, "wall": 2, "region": 3}
     # (a key the atlas does not list is a shape only where it fills a wall piece or a region; an arc reading such a
     #  key is an edge of the map, where walls meet)
@@ -109,10 +116,7 @@ def build(group):
     for k in keys:
         if k not in dim:
             dim[k] = max(kind_seen[k], key=lambda d: rank[d])
-    # (the atlas's example seeds of each named shape, in b; read again here: kept where they read the shape)
-    seeds = defaultdict(list)
-    for nm_, kind, x in exactspec.f4_shapes(group):
-        seeds[nm_].append(np.asarray(x, float) / np.sum(x))
+    # (the atlas's example seeds of each named shape, in b, above; read again below: kept where they read the shape)
     print(f"  {group}: {len(keys)} keys; reading their signatures", flush=True)
     lab = F4M.classify([beta(rep[k]) for k in keys], sub, 1e-7)
     sig = {}
