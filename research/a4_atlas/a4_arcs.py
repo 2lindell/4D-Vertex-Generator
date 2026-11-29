@@ -27,6 +27,7 @@ import subprocess
 
 import numpy as np
 import sympy as sp
+from scipy import sparse
 from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -72,17 +73,50 @@ def level_points(cur, levels, digits=30):
 
 class Curve:
     def __init__(self, ideal):
-        gens = [sp.sympify(g.replace("^", "**"), locals={"s": sp.sqrt(2)}) for g in ideal.split(",")]
-        gens = [g for g in gens if g.free_symbols]          # (s^2 - 2: nothing once s is sqrt2)
-        self.f = sp.lambdify([B], gens, "numpy")
-        # (differentiated as polynomials: on the largest ideals, minutes faster than differentiating expressions)
-        self.J = sp.lambdify([B], [[sp.Poly(g, *B).diff(b).as_expr() for b in B] for g in gens], "numpy")
+        # (each generator as its terms: every monomial evaluated once from the powers of b, then the generators and
+        #  their derivatives one sparse product each; on the largest ideals far faster than lambdified expressions)
+        s_ = sp.Symbol("s")
+        r2 = np.sqrt(2.0)
+        mons, F, J = {}, [], []
+        ng = 0
+        for g in ideal.split(","):
+            P = sp.Poly(sp.sympify(g.replace("^", "**"), locals={"s": s_}), *B, s_)
+            if all(e[:4] == (0, 0, 0, 0) for e in P.monoms()):
+                continue                                    # (s^2 - 2: nothing once s is sqrt2)
+            for e, c in P.terms():
+                c = float(c) * r2 ** e[4]
+                F.append((ng, mons.setdefault(e[:4], len(mons)), c))
+                for k in range(4):
+                    if e[k]:
+                        d = list(e[:4]); d[k] -= 1
+                        J.append((4 * ng + k, mons.setdefault(tuple(d), len(mons)), c * e[k]))
+            ng += 1
+        self.ng = ng
+        self.E = np.array(list(mons), int).reshape(-1, 4)
+        self.deg = int(self.E.max()) if len(self.E) else 0
+        nm = len(self.E)
+        mk = lambda T, n: sparse.csr_matrix(([t[2] for t in T], ([t[0] for t in T], [t[1] for t in T])), shape=(n, nm))
+        self.A, self.D = mk(F, ng), mk(J, 4 * ng)
+
+    def _mon(self, x):
+        x = np.asarray(x, float)
+        pw = x[None, ...] ** np.arange(self.deg + 1).reshape((-1,) + (1,) * x.ndim)   # (power, coordinate, ...)
+        v = pw[self.E[:, 0], 0]
+        for k in range(1, 4):
+            v = v * pw[self.E[:, k], k]
+        return v
+
+    def f(self, x):
+        """The generators at x (4,) or at points x (4, ...): one row each."""
+        x = np.asarray(x, float)
+        v = self._mon(x).reshape(len(self.E), -1)
+        return (self.A @ v).reshape((self.ng,) + x.shape[1:])
 
     def F(self, x):
-        return np.array(self.f(x), float)
+        return self.A @ self._mon(x)
 
     def Jac(self, x):
-        return np.array(self.J(x), float)
+        return (self.D @ self._mon(x)).reshape(self.ng, 4)
 
     def tangent(self, x):
         M = np.vstack([self.Jac(x), np.ones(4)])
