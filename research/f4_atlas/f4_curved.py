@@ -219,7 +219,8 @@ def build(group):
         examples.append({"id": t["id"], "q": r5(chart(y)), "beta": F4M.beta_text(b), "seed": F4M.seed_text(b)})
         if not got[t["id"]]:
             t["seed"], t["beta"], t["example"] = F4M.seed_text(b), F4M.beta_text(b), (
-                "central seed (the deepest point of the region)" if t["dim"] == "region" else "the atlas's seed")
+                exactspec.SEED_HOW.get(group, {}).get(t["id"].split("_")[0]) or (
+                "central seed (the deepest point of the region)" if t["dim"] == "region" else "the atlas's seed"))
         got[t["id"]] += 1
     for t in types:
         if t["id"] not in got:          # (no atlas seed: the point the map read it at)

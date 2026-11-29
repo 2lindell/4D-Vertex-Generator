@@ -240,6 +240,9 @@ NEW_NAMES = {
 }
 
 
+SEED_HOW = {}     # (group -> shape -> which seed f4_shapes gives it, in words)
+
+
 def f4_shapes(group):
     """The group's shapes from the contic / toxitic atlases: (name, kind, point in the domain's coordinates). A wall,
     line or point at the atlas's own seed (found on it), a region at its deepest point; a shape of the mirror sheet
@@ -252,10 +255,17 @@ def f4_shapes(group):
         C = {r["name"]: r for r in json.load(open(os.path.join(CON, f"central_seeds_{sub}.json")))["shapes"]}
         # (as on the decaic and contic pages: a region at its central seed, a wall or line at its most even seed,
         #  or at its central seed where the most even one is on its edge)
+        ren = NEW_NAMES.get(group, {})
+
         def pick(r, C):
             central = r["kind"] == "region" or (r["kind"] != "point" and r["status"].startswith("infimum"))
+            how = SEED_HOW.setdefault(group, {})
+            nm = ren.get(r["name"], r["name"])
             if central and r["name"] in C:
+                how[nm] = ("central seed (the deepest point of the region)" if r["kind"] == "region" else
+                           "central seed (its most even seed is on its edge)")
                 return C[r["name"]]["centre"]
+            how[nm] = "the point" if r["kind"] == "point" else "most even seed (least longest / shortest edge)"
             return r["start"] if r["kind"] in ("region", "point") else r.get("off_seed", r["start"])
         for r in O:
             out.append((r["name"], r["kind"], np.asarray(_v(pick(r, C)), float)))
@@ -265,6 +275,8 @@ def f4_shapes(group):
             if os.path.exists(path):
                 for r in json.load(open(path))["shapes"]:
                     b = _v(r["central"]) if r.get("central") else _v(r["seed"])
+                    SEED_HOW.setdefault(group, {})[ren.get(r["name"], r["name"])] = (
+                        "central seed (the deepest point of the shape)" if r.get("central") else "the atlas's seed")
                     out.append((r["name"], r["kind"], np.asarray(b, float)))
         # (the contic shapes the group shares, as the names list gives them: on a mirror a seed's rotations give its
         #  reflection too, so contic's walls, lines and points there are this group's own)
@@ -275,7 +287,6 @@ def f4_shapes(group):
             also = contic_names.CONTIC.get(r["name"], ("", ""))[1]
             if r["kind"] != "region" and group.capitalize() in also.split(", "):
                 out.append((r["name"], r["kind"], np.asarray(_v(pick(r, Cc)), float)))
-        ren = NEW_NAMES.get(group, {})
         return [(ren.get(n, n), k, b) for n, k, b in out]
     Bm = np.array([[0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]], float)
     W1 = np.array(W[0].evalf(), float)
