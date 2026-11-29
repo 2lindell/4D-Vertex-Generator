@@ -42,7 +42,7 @@ CONTIC = {
     "pitbotic": ("Prismatic Transitional Biomnitruncato48", ""),
 }
 KICONTIC = {
-    # (the list of 2026-11-29: the names follow the kidecaic ones, -sid -> -sc)
+    # (the names follow the current kidecaic ones, -sid -> -sc; exactspec.NEW_NAMES)
     "snoc": ("Snub Tetracontoctachoron", "Kiicoic, Oxitic"),
     "abosc": ("Alpha Biomnisnub 48", ""), "bebosc": ("Beta Biomnisnub 48", ""), "gabosc": ("Gamma Biomnisnub 48", ""),
     "apbosc": ("Antipodial Biomnisnub 48", ""), "debosc": ("Delta Biomnisnub 48", ""),
@@ -58,8 +58,7 @@ KICONTIC = {
     "epybosc": ("Epsilon Pyramidic Biomnisnub 48", ""), "zepybosc": ("Zeta Pyramidic Biomnisnub 48", ""),
     "hepybosc": ("Eta Pyramidic Biomnisnub 48", ""), "bebybosc": ("Beta Bipyramidic Biomnisnub 48", ""),
     "gabybosc": ("Gamma Bipyramidic Biomnisnub 48", ""), "thepybosc": ("Theta Pyramidic Biomnisnub 48", ""),
-    "ipybosc": ("Iota Pyramidic Biomnisnub 48", ""), "debybosc": ("Delta Bipyramidic Biomnisnub 48", ""),
-    "ebybosc": ("Epsilon Bipyramidic Biomnisnub 48", ""),
+    "debybosc": ("Delta Bipyramidic Biomnisnub 48", ""),
     "sawbosc": ("Small Antiwedged Biomnisnub 48", ""), "gawbosc": ("Great Antiwedged Biomnisnub 48", ""),
 }
 IOCONTIC = {

@@ -219,9 +219,10 @@ def _v(x):
     return json.loads(x) if isinstance(x, str) else x
 
 
-# (the kicontic and iocontic names of the list of 2026-11-29, which follow their kidecaic / iodecaic counterparts with
-#  -sid -> -sc and -bid -> -bic: each atlas shape by its edges at a vertex (the list's first profile column); where several
-#  share those, by the nearest kidecaic counterpart on the map (contic_atlas/given_names.py NOTES))
+# (the kicontic and iocontic names: their kidecaic / iodecaic counterparts' current names (after the pybosid shift of
+#  2026-11-16) with -sid -> -sc and -bid -> -bic. The 55 kicontic shapes pair one to one with the 55 kidecaic ones by kind
+#  and edges at a vertex; where two share those, by the nearest counterpart on the map. The list of 2026-11-29 has the
+#  regions, the iocontic names and the shared shapes so; its -pybosc / -bybosc letters are those from before the shift)
 NEW_NAMES = {
     "kicontic": {
         "sabosc": "abosc", "mabosc_or_gabosc_1": "bebosc", "mabosc_or_gabosc_2": "gabosc",
@@ -229,10 +230,10 @@ NEW_NAMES = {
         "region_08_1152v_5280c": "hebosc", "region_09_1152v_6432c": "bedwebosc", "region_10_1152v_6432c": "zedwebosc",
         "region_11_1152v_6432c": "adwebosc", "region_12_1152v_6432c": "gadwebosc", "region_13_1152v_6432c": "edwebosc",
         "region_14_1152v_6432c": "dedwebosc",
-        "wall_03_1152v_3552c": "apybosc", "wall_07_1152v_3552c": "epybosc",
-        "wall_02_1152v_3552c": "bepybosc", "wall_08_1152v_3552c": "hepybosc",
-        "wall_27": "abybosc", "wall_30": "bebybosc", "wall_28": "gapybosc", "wall_23": "thepybosc",
-        "wall_29": "depybosc", "wall_31": "ipybosc", "wall_32": "debybosc", "wall_24": "ebybosc",
+        "wall_02_1152v_3552c": "apybosc", "wall_08_1152v_3552c": "zepybosc",
+        "wall_28": "bepybosc", "wall_23": "hepybosc", "wall_29": "gapybosc", "wall_31": "thepybosc",
+        "wall_03_1152v_3552c": "depybosc", "wall_07_1152v_3552c": "epybosc",
+        "wall_27": "abybosc", "wall_30": "bebybosc", "wall_32": "debybosc", "wall_24": "gabybosc",
         "line_25": "sawbosc", "line_26": "gawbosc",
     },
     "iocontic": {"gosbic": "mosbic", "region_03_1152v_4704c": "gosbic", "wall_06": "bipyosbic"},
