@@ -250,24 +250,31 @@ def f4_shapes(group):
         sub = F4_GROUPS[group]
         O = json.load(open(os.path.join(CON, f"optimized_seeds_{sub}.json")))["shapes"]
         C = {r["name"]: r for r in json.load(open(os.path.join(CON, f"central_seeds_{sub}.json")))["shapes"]}
+        # (as on the decaic and contic pages: a region at its central seed, a wall or line at its most even seed,
+        #  or at its central seed where the most even one is on its edge)
+        def pick(r, C):
+            central = r["kind"] == "region" or (r["kind"] != "point" and r["status"].startswith("infimum"))
+            if central and r["name"] in C:
+                return C[r["name"]]["centre"]
+            return r["start"] if r["kind"] in ("region", "point") else r.get("off_seed", r["start"])
         for r in O:
-            b = _v(C[r["name"]]["centre"]) if r["kind"] == "region" and r["name"] in C else _v(r["start"])
-            out.append((r["name"], r["kind"], np.asarray(b, float)))
+            out.append((r["name"], r["kind"], np.asarray(_v(pick(r, C)), float)))
         # (the shapes found later: by the crossing search and the region closure check, at their seeds)
         for extra in (f"crossings_{sub}.json", f"closure_walls_{sub}.json"):
             path = os.path.join(CON, extra)
             if os.path.exists(path):
                 for r in json.load(open(path))["shapes"]:
-                    b = _v(r["central"]) if r["kind"] == "region" and r.get("central") else _v(r["seed"])
+                    b = _v(r["central"]) if r.get("central") else _v(r["seed"])
                     out.append((r["name"], r["kind"], np.asarray(b, float)))
         # (the contic shapes the group shares, as the names list gives them: on a mirror a seed's rotations give its
         #  reflection too, so contic's walls, lines and points there are this group's own)
         sys.path.insert(0, os.path.join(ROOT, "pages"))
         import contic_names
+        Cc = {r["name"]: r for r in json.load(open(os.path.join(CON, "central_seeds.json")))["shapes"]}
         for r in json.load(open(os.path.join(CON, "optimized_seeds.json")))["shapes"]:
             also = contic_names.CONTIC.get(r["name"], ("", ""))[1]
             if r["kind"] != "region" and group.capitalize() in also.split(", "):
-                out.append((r["name"], r["kind"], np.asarray(_v(r["start"]), float)))
+                out.append((r["name"], r["kind"], np.asarray(_v(pick(r, Cc)), float)))
         ren = NEW_NAMES.get(group, {})
         return [(ren.get(n, n), k, b) for n, k, b in out]
     Bm = np.array([[0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]], float)

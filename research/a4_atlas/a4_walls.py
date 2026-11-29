@@ -379,6 +379,7 @@ if __name__ == "__main__":
         piece_of = {fi: p for p in pieces for fi in p["faces"]}
         for wname, key, y in SEEDS:
             for z in ((y, SP_.swap(y)) if SP_.perm is not None else (y,)):
+                held = []
                 for k, S in enumerate(surfs):
                     if REL(S, z) > 1e-9:
                         continue
@@ -386,10 +387,14 @@ if __name__ == "__main__":
                     if fi is None:
                         inserted.append((wname, k, "no face holds the seed"))
                         continue
-                    p = piece_of[fi]
-                    if p["key"] != key:
-                        forced[fi] = key
-                        inserted.append((wname, k, fi, f"read {p['key']}"))
+                    held.append((k, fi, piece_of[fi]))
+                # (a seed where surfaces cross is on every one of them: a piece already reading the wall there is
+                #  the wall's, and the others' pieces are left as they read)
+                if any(p["key"] == key for _, _, p in held):
+                    continue
+                for k, fi, p in held:
+                    forced[fi] = key
+                    inserted.append((wname, k, fi, f"read {p['key']}"))
         if forced:
             pieces, report = solve(X, surfs, g, forced=forced)
         report["walls inserted from their seeds"] = inserted

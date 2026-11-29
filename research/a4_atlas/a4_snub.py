@@ -45,6 +45,12 @@ N = int(os.environ.get("A4_GRID", "36"))
 NUDGE = 1e-5 * np.array([0.41421356, -0.26794919, 0.17157288, -0.31783725])
 
 
+# (regions whose deepest point lies off in a corner of the chamber, seeded instead at the point of the map farthest
+#  from the other shapes and the chamber's faces: of 6000 random seeds, the sosbid one 0.148 from them in the
+#  chart, against 0.053 for its deepest point)
+MAP_CENTRAL = {("iodecaic", "sosbid"): [0.1617, 0.1626, 0.3436, 0.3321]}
+
+
 def classify_many(points, sub, workers=4, tol=1e-9):
     """(signature, key) of each beta, in a few processes at once."""
     points = [list(map(float, p)) for p in points]
@@ -396,7 +402,11 @@ def build(group):
         edge = not r["status"].startswith("minimum inside") and r["kind"] != "point"
         use_c = r["kind"] == "region" or edge or r["name"] in M.CENTRAL
         b = C[r["name"]]["centre"] if use_c and r["name"] in C else r["off_seed"]
-        ex_of[k] = (b, "central seed (the deepest point of the region)" if r["kind"] == "region" else
+        if (group, r["name"]) in MAP_CENTRAL:
+            b = MAP_CENTRAL[(group, r["name"])]
+        ex_of[k] = (b, "central seed (the point of the map farthest from the other shapes)"
+                    if (group, r["name"]) in MAP_CENTRAL else
+                    "central seed (the deepest point of the region)" if r["kind"] == "region" else
                     "central seed (its most even seed is on its edge)" if edge else
                     "central seed (the deepest point of the shape)" if use_c else "most even seed (least longest / shortest edge)")
     own = [t for t in types if t["key"] in by_key and "mirrors" not in t.get("where", "")]

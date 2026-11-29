@@ -103,7 +103,7 @@ class Curve:
         return y, ok
 
 
-def level_points_numeric(C, levels, n=400):
+def level_points_numeric(C, levels, n=300):
     """The curve's points on each level found numerically, where Singular takes too long on the curve's ideal:
     local minima of the residual on a grid of the level's plane, put onto the curve by Newton's method. (Only
     seeds of the traces: every arc still runs between the curve's exact points.)"""
@@ -118,10 +118,13 @@ def level_points_numeric(C, levels, n=400):
         U, V = np.meshgrid(g, g, indexing="ij")
         Y = p0[:, None, None] + u[:, None, None] * U + v[:, None, None] * V
         inside = Y.min(axis=0) >= -1e-3
+        # (the polynomials evaluated only inside the simplex: most of the plane's grid lies outside it)
+        Yi = Y[:, inside]
         with np.errstate(all="ignore"):
-            Fv = [np.broadcast_to(np.asarray(f, float), U.shape) for f in C.f(Y)]
-        R = sum(np.abs(f) / (np.abs(f).max() + 1e-300) for f in Fv)
-        R = np.where(inside & np.isfinite(R), R, np.inf)
+            Fv = [np.broadcast_to(np.asarray(f, float), Yi.shape[1:]) for f in C.f(Yi)]
+        Ri = sum(np.abs(f) / (np.abs(f).max() + 1e-300) for f in Fv)
+        R = np.full(U.shape, np.inf)
+        R[inside] = np.where(np.isfinite(Ri), Ri, np.inf)
         loc = np.ones(U.shape, bool)
         for di in (-1, 0, 1):
             for dj in (-1, 0, 1):
