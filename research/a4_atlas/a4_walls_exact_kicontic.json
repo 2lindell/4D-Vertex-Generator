@@ -1,35 +1,84 @@
 {
- "pieces": 281,
- "wall pieces (off the mirrors)": 24,
+ "pieces": 345,
+ "wall pieces (off the mirrors)": 40,
  "wall pieces read at a point under 1e-3 from their edges": 0,
  "wall pieces whose edges do not close": 0,
  "edge segments with no wall on their other surface": 0,
- "wall pieces whose swap image reads another shape": 0,
+ "wall pieces whose swap image reads another shape": 4,
  "edge segments off their surfaces by more than 1e-7": 0,
  "map points with no swap image within 1e-6": 0,
  "segments with no swap image": 4,
  "pieces off the mirrors reading a line or point shape": 0,
  "mirror pieces not reading a wall shape": 0,
  "wall pieces by shape (mirrors too)": {
+  "abybosc": 2,
+  "apybosc": 2,
+  "bebybosc": 2,
+  "bepybosc": 2,
   "catbosc": 4,
+  "debybosc": 2,
+  "depybosc": 2,
+  "epybosc": 2,
   "gabiparc": 2,
+  "gabybosc": 2,
+  "gapybosc": 2,
   "gigawbosc": 4,
   "gobcotic": 2,
+  "hepybosc": 2,
   "mabiparc": 2,
   "mobcotic": 2,
   "petbosc": 4,
   "sabiparc": 4,
   "sigawbosc": 4,
   "sobcotic": 4,
-  "wall_02_1152v_3552c": 2,
-  "wall_03_1152v_3552c": 2,
-  "wall_07_1152v_3552c": 2,
-  "wall_08_1152v_3552c": 2
+  "thepybosc": 2,
+  "zepybosc": 2
  },
  "the group's walls with no piece": [],
  "not closing": [],
- "swap": [],
+ "swap": [
+  [
+   31,
+   "bebybosc",
+   13,
+   [],
+   13
+  ],
+  [
+   31,
+   "abybosc",
+   4,
+   [],
+   4
+  ],
+  [
+   53,
+   "bebybosc",
+   13,
+   [],
+   13
+  ],
+  [
+   53,
+   "abybosc",
+   4,
+   [],
+   4
+  ]
+ ],
  "walls inserted from their seeds": [
+  [
+   "debybosc",
+   32,
+   4783,
+   "read bacf5469687f"
+  ],
+  [
+   "debybosc",
+   54,
+   9239,
+   "read bacf5469687f"
+  ],
   [
    "mabiparc",
    18,
