@@ -219,6 +219,26 @@ def _v(x):
     return json.loads(x) if isinstance(x, str) else x
 
 
+# (the kicontic and iocontic names of the list of 2026-11-29, which follow their kidecaic / iodecaic counterparts with
+#  -sid -> -sc and -bid -> -bic: each atlas shape by its edges at a vertex (the list's first profile column); where several
+#  share those, by the nearest kidecaic counterpart on the map (contic_atlas/given_names.py NOTES))
+NEW_NAMES = {
+    "kicontic": {
+        "sabosc": "abosc", "mabosc_or_gabosc_1": "bebosc", "mabosc_or_gabosc_2": "gabosc",
+        "region_02_1152v_5280c": "debosc", "region_03_1152v_5280c": "ebosc", "region_07_1152v_5280c": "zebosc",
+        "region_08_1152v_5280c": "hebosc", "region_09_1152v_6432c": "bedwebosc", "region_10_1152v_6432c": "zedwebosc",
+        "region_11_1152v_6432c": "adwebosc", "region_12_1152v_6432c": "gadwebosc", "region_13_1152v_6432c": "edwebosc",
+        "region_14_1152v_6432c": "dedwebosc",
+        "wall_03_1152v_3552c": "apybosc", "wall_07_1152v_3552c": "epybosc",
+        "wall_02_1152v_3552c": "bepybosc", "wall_08_1152v_3552c": "hepybosc",
+        "wall_27": "abybosc", "wall_30": "bebybosc", "wall_28": "gapybosc", "wall_23": "thepybosc",
+        "wall_29": "depybosc", "wall_31": "ipybosc", "wall_32": "debybosc", "wall_24": "ebybosc",
+        "line_25": "sawbosc", "line_26": "gawbosc",
+    },
+    "iocontic": {"gosbic": "mosbic", "region_03_1152v_4704c": "gosbic", "wall_06": "bipyosbic"},
+}
+
+
 def f4_shapes(group):
     """The group's shapes from the contic / toxitic atlases: (name, kind, point in the domain's coordinates). A wall,
     line or point at the atlas's own seed (found on it), a region at its deepest point; a shape of the mirror sheet
@@ -232,7 +252,23 @@ def f4_shapes(group):
         for r in O:
             b = _v(C[r["name"]]["centre"]) if r["kind"] == "region" and r["name"] in C else _v(r["start"])
             out.append((r["name"], r["kind"], np.asarray(b, float)))
-        return out
+        # (the shapes found later: by the crossing search and the region closure check, at their seeds)
+        for extra in (f"crossings_{sub}.json", f"closure_walls_{sub}.json"):
+            path = os.path.join(CON, extra)
+            if os.path.exists(path):
+                for r in json.load(open(path))["shapes"]:
+                    b = _v(r["central"]) if r["kind"] == "region" and r.get("central") else _v(r["seed"])
+                    out.append((r["name"], r["kind"], np.asarray(b, float)))
+        # (the contic shapes the group shares, as the names list gives them: on a mirror a seed's rotations give its
+        #  reflection too, so contic's walls, lines and points there are this group's own)
+        sys.path.insert(0, os.path.join(ROOT, "pages"))
+        import contic_names
+        for r in json.load(open(os.path.join(CON, "optimized_seeds.json")))["shapes"]:
+            also = contic_names.CONTIC.get(r["name"], ("", ""))[1]
+            if r["kind"] != "region" and group.capitalize() in also.split(", "):
+                out.append((r["name"], r["kind"], np.asarray(_v(r["start"]), float)))
+        ren = NEW_NAMES.get(group, {})
+        return [(ren.get(n, n), k, b) for n, k, b in out]
     Bm = np.array([[0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]], float)
     W1 = np.array(W[0].evalf(), float)
     for sheet in ("ox", "oxb"):

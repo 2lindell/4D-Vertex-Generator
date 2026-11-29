@@ -42,15 +42,30 @@ CONTIC = {
     "pitbotic": ("Prismatic Transitional Biomnitruncato48", ""),
 }
 KICONTIC = {
+    # (the list of 2026-11-29: the names follow the kidecaic ones, -sid -> -sc)
     "snoc": ("Snub Tetracontoctachoron", "Kiicoic, Oxitic"),
-    "sabosc": ("Small Biomnisnub 48", ""), "mabosc": ("Medial Biomnisnub 48", ""), "gabosc": ("Great Biomnisnub 48", ""),
-    "apbosc": ("Antipodial Biomnisnub 48", ""), "sigawbosc": ("Small Gyrowedged Biomnisnub 48", ""),
-    "gigawbosc": ("Great Gyrowedged Biomnisnub 48", ""), "catbosc": ("Cubic Transitional Biomnisnub 48", ""),
-    "petbosc": ("Prismatic Transitional Biomnisnub 48", ""),
+    "abosc": ("Alpha Biomnisnub 48", ""), "bebosc": ("Beta Biomnisnub 48", ""), "gabosc": ("Gamma Biomnisnub 48", ""),
+    "apbosc": ("Antipodial Biomnisnub 48", ""), "debosc": ("Delta Biomnisnub 48", ""),
+    "adwebosc": ("Alpha Disphenoidal Biomnisnub 48", ""), "bedwebosc": ("Beta Disphenoidal Biomnisnub 48", ""),
+    "ebosc": ("Epsilon Biomnisnub 48", ""), "zebosc": ("Zeta Biomnisnub 48", ""), "hebosc": ("Eta Biomnisnub 48", ""),
+    "gadwebosc": ("Gamma Disphenoidal Biomnisnub 48", ""), "dedwebosc": ("Delta Disphenoidal Biomnisnub 48", ""),
+    "edwebosc": ("Epsilon Disphenoidal Biomnisnub 48", ""), "zedwebosc": ("Zeta Disphenoidal Biomnisnub 48", ""),
+    "apybosc": ("Alpha Pyramidic Biomnisnub 48", ""),
+    "sigawbosc": ("Small Gyrowedged Biomnisnub 48", ""), "gigawbosc": ("Great Gyrowedged Biomnisnub 48", ""),
+    "catbosc": ("Cubic Transitional Biomnisnub 48", ""), "petbosc": ("Prismatic Transitional Biomnisnub 48", ""),
+    "bepybosc": ("Beta Pyramidic Biomnisnub 48", ""), "abybosc": ("Alpha Bipyramidic Biomnisnub 48", ""),
+    "gapybosc": ("Gamma Pyramidic Biomnisnub 48", ""), "depybosc": ("Delta Pyramidic Biomnisnub 48", ""),
+    "epybosc": ("Epsilon Pyramidic Biomnisnub 48", ""), "zepybosc": ("Zeta Pyramidic Biomnisnub 48", ""),
+    "hepybosc": ("Eta Pyramidic Biomnisnub 48", ""), "bebybosc": ("Beta Bipyramidic Biomnisnub 48", ""),
+    "gabybosc": ("Gamma Bipyramidic Biomnisnub 48", ""), "thepybosc": ("Theta Pyramidic Biomnisnub 48", ""),
+    "ipybosc": ("Iota Pyramidic Biomnisnub 48", ""), "debybosc": ("Delta Bipyramidic Biomnisnub 48", ""),
+    "ebybosc": ("Epsilon Bipyramidic Biomnisnub 48", ""),
+    "sawbosc": ("Small Antiwedged Biomnisnub 48", ""), "gawbosc": ("Great Antiwedged Biomnisnub 48", ""),
 }
 IOCONTIC = {
-    "sosbic": ("Small Omnisnub Bi48", ""), "gosbic": ("Great Omnisnub Bi48", ""),
+    "sosbic": ("Small Omnisnub Bi48", ""), "mosbic": ("Medial Omnisnub Bi48", ""), "gosbic": ("Great Omnisnub Bi48", ""),
     "catosbic": ("Cubic Transitional Omnisnub Bi48", ""), "petosbic": ("Prismatic Transitional Omnisnub Bi48", ""),
+    "bipyosbic": ("Bipyramidic Omnisnub Bi48", ""),
     "gippic": ("Great Prismatotetracontoctachoron", "Icoic, Contic"),
 }
 ICOPYRITIC = {
