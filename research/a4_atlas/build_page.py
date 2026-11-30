@@ -399,7 +399,15 @@ def outlines(d, tol=2.5e-3):
     for wid, meshes in by_wall.items():
         out[wid] = chain(edges_of(meshes, True))
     for rid, sh in (d.get("shells") or {}).items():
-        meshes = [(d["walls"][wi]["verts"], d["walls"][wi]["faces"]) for wi in sh.get("walls", [])]
+        # (a wall's faces in the shell joined into one mesh: the seams between them are no edges of the region)
+        joined = defaultdict(lambda: ([], []))
+        for wi in sh.get("walls", []):
+            w = d["walls"][wi]
+            V, F = joined[w["id"]]
+            o = len(V)
+            V += w["verts"]
+            F += [[a + o, b + o, c + o] for a, b, c in w["faces"]]
+        meshes = list(joined.values())
         if sh.get("verts"):
             meshes.append((sh["verts"], sh["faces"]))
         out[rid] = chain(edges_of(meshes, False))
