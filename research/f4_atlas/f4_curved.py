@@ -106,8 +106,9 @@ def build(group):
     seeds = defaultdict(list)
     for nm_, kind, x in exactspec.f4_shapes(group):
         seeds[nm_].append(np.asarray(x, float) / np.sum(x))
+    # (every named shape's signature read at its atlas seed, not at a point of the map)
     for k, d in dim.items():
-        if d == "point" and k not in rep and seeds.get(name.get(k, "")):
+        if seeds.get(name.get(k, "")):
             rep[k] = seeds[name[k]][0]
     rank = {"point": 0, "line": 1, "wall": 2, "region": 3}
     # (a key the atlas does not list is a shape only where it fills a wall piece or a region; an arc reading such a
@@ -205,14 +206,20 @@ def build(group):
     # points: the map's points reading a point shape
     live = sorted({e for sg in X["segments"] for e in sg["ends"]})
     print(f"  {group}: reading {len(live)} map points", flush=True)
-    plab = SP.classify([X["points"][v] for v in live])
+    # (from the seed solve, where there is one: the map point at each point shape's seed; else each point read)
+    ssp = os.path.join(A4, f"a4_seedsolve_{group}.pkl")
+    if os.path.exists(ssp):
+        pk = pickle.load(open(ssp, "rb"))["pt_key"]
+        plab = [pk.get(v) for v in live]
+    else:
+        plab = SP.classify([X["points"][v] for v in live])
     points, unl = [], Counter()
     for v, kk in zip(live, plab):
         if kk in T and T[kk]["dim"] == "point":
             b = beta(X["points"][v])
             points.append({"id": T[kk]["id"], "q": r5(chart(X["points"][v])), "beta": F4M.beta_text(b),
                            "seed": F4M.seed_text(b)})
-        elif kk not in T:
+        elif kk is not None and kk not in T:
             unl[kk] += 1
     # examples: the atlas's seeds (and their images under the domain's symmetries) where they read their shape
     imgs = [lambda b: b] + [(lambda p: (lambda b: np.asarray(b)[p]))(perm) for perm in (SP.syms or [])]

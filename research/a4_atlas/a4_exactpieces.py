@@ -253,7 +253,11 @@ def cusps_cut(S, F):
 def main(group):
     global X, SURFS
     X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
-    pieces = pickle.load(open(os.path.join(HERE, f"a4_walls_exact_{group}.pkl"), "rb"))
+    # (the shapes from the seed solve, where there is one: walls, the regions beside every face, the lines' arcs, all
+    #  grown from the atlas's seeds over the exact curves, no point read; else a4_walls' pieces, read by probes)
+    sp_path = os.path.join(HERE, f"a4_seedsolve_{group}.pkl")
+    SS = pickle.load(open(sp_path, "rb")) if os.path.exists(sp_path) else None
+    pieces = SS["pieces"] if SS else pickle.load(open(os.path.join(HERE, f"a4_walls_exact_{group}.pkl"), "rb"))
     import a4_exact as E
     import exactspec
     SP = exactspec.get(group)
@@ -309,10 +313,16 @@ def main(group):
                 y = np.clip(x + s_ * 1e-4 * n, 0, None)
                 probes.append(y / y.sum())
                 owner.append((("f", fi), side))
-    labs = classify_many(probes)
     sides = {}
-    for (pi, side), (_, kk) in zip(owner, labs):
-        sides.setdefault(pi, [None, None])[side] = kk
+    if SS:
+        for pi, p in enumerate(want):
+            for fi in p["faces"]:
+                sides[("f", fi)] = list(SS["side_key"][fi])
+            sides[pi] = list(SS["side_key"][p["faces"][0]])
+    else:
+        labs = classify_many(probes)
+        for (pi, side), (_, kk) in zip(owner, labs):
+            sides.setdefault(pi, [None, None])[side] = kk
     faces = []
     for pi, p in enumerate(want):
         V, T, off = [], [], 0
@@ -337,7 +347,8 @@ def main(group):
     # (every arc's shape, at its middle)
     segs = X["segments"]
     mids = [np.asarray(s["pts"], float)[len(s["pts"]) // 2] for s in segs]
-    for s, (_, kk) in zip(segs, classify_many(mids)):
+    for i, (s, (_, kk)) in enumerate(zip(segs, [(None, SS["seg_key"].get(i)) for i in range(len(segs))] if SS
+                                             else classify_many(mids))):
         s["key"] = kk
         s["pts"] = [np.asarray(q, float) for q in s["pts"]]
     # (the edges drawn: where walls hit each other, the edges of the wall pieces off the mirrors, and on the mirrors
