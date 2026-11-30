@@ -391,7 +391,7 @@ def main(group):
                 out.append((key, comp))
         return out
 
-    # (walls grown from their seeds; then the pieces a wall would make across a wall passing right through it tried
+    # (walls grown from their seeds; then the pieces a wall would make across each wall it stops at tried
     #  one at a time: a piece is kept where it parts a region's cells into two holding different region seeds, else
     #  not; then all grown again from the seeds and the kept pieces, until no more is kept)
     starts = {k: set(v) for k, v in wall_seed_faces.items()}
@@ -403,9 +403,8 @@ def main(group):
         for f, key in wall.items():
             k = faces[f]["surface"]
             for i, _ in faces[f]["cycle"]:
-                hs = [m for m in segs[i]["on"] if m != k and any(fj in wall for fj, _ in beside.get((m, i), ()))]
-                if not hs or not all(len(beside.get((m, i), ())) == 2 and all(fj in wall for fj, _ in beside[(m, i)])
-                                     for m in hs):
+                # (every arc where the wall stops at another wall: whether it goes on there, the regions decide)
+                if not hit(wall, k, i):
                     continue
                 for g, _ in beside[(k, i)]:
                     if g in wall:
