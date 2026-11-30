@@ -1,32 +1,33 @@
 {
  "wall faces": 1046,
- "wall pieces": 38,
- "wall pieces off the mirrors": 26,
+ "wall pieces": 58,
+ "wall pieces off the mirrors": 46,
  "wall pieces by shape": {
   "abybosc": 2,
-  "apybosc": 2,
+  "apybosc": 4,
   "bebybosc": 2,
   "bepybosc": 2,
-  "catbosc": 1,
+  "catbosc": 4,
   "debybosc": 2,
-  "depybosc": 1,
-  "epybosc": 1,
+  "depybosc": 2,
+  "epybosc": 4,
   "gabiparc": 2,
   "gabybosc": 2,
   "gapybosc": 2,
-  "gigawbosc": 1,
+  "gigawbosc": 4,
   "gobcotic": 2,
   "hepybosc": 2,
   "mabiparc": 2,
   "mobcotic": 2,
-  "petbosc": 1,
+  "petbosc": 4,
   "sabiparc": 2,
-  "sigawbosc": 1,
+  "sigawbosc": 4,
   "sobcotic": 2,
   "thepybosc": 2,
-  "zepybosc": 2
+  "zepybosc": 4
  },
  "regions placed": [
+  "abosc",
   "adwebosc",
   "apbosc",
   "bebosc",
@@ -80,20 +81,270 @@
  "arcs whose faces' order changes nearer the arc (count)": 6,
  "region seeds placed with a doubt": [
   [
-   "abosc",
-   "no ray found a face"
+   "apbosc",
+   "rays disagree: 2 cells"
+  ],
+  [
+   "apbosc",
+   "rays disagree: 2 cells"
   ],
   [
    "abosc",
-   "no ray found a face"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "abosc",
+   "rays disagree: 2 cells"
   ],
   [
    "zedwebosc",
    "rays disagree: 2 cells"
   ]
  ],
+ "mirror faces whose region makes no wall, or two, on that mirror where seeded": [
+  [
+   0,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   1,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   2,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   3,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   28,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   47,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   48,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   50,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   51,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   53,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   55,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   75,
+   0,
+   "gabosc",
+   []
+  ],
+  [
+   86,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   87,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   88,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   89,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   136,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   137,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   138,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   139,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   141,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   152,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   153,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   154,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   155,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   164,
+   1,
+   "bebosc",
+   []
+  ],
+  [
+   187,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   236,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   237,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   238,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   239,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   240,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   241,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   243,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   245,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   246,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   250,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   257,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   258,
+   2,
+   "bebosc",
+   []
+  ],
+  [
+   259,
+   2,
+   "bebosc",
+   []
+  ]
+ ],
  "faces claimed by two walls": [],
  "regions joined to another region's seed (a wall missing between them)": [],
- "region cells no seed reaches (count)": 8,
- "mirror faces no wall seed reaches": 66
+ "region cells no seed reaches (count)": 6,
+ "mirror faces no wall seed reaches (after the regions)": 66
 }
