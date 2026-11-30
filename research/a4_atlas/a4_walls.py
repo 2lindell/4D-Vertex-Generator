@@ -174,6 +174,22 @@ def seg_dist(x, Q):
 SPEC = None
 
 
+def swap_of_surfaces(n):
+    """The swap on the surfaces, exactly: k to the surface whose polynomial is k's swapped one, up to a factor. (Read
+    from points it is ambiguous where several surfaces share a curve and a surface's sampled points all lie on it.)"""
+    import exactspec
+    B = exactspec.B
+    out = {}
+    if SPEC.perm is None:
+        return out
+    for k in range(n):
+        g = SPEC.exprs[k].subs({B[j]: B[SPEC.perm[j]] for j in range(4)}, simultaneous=True)
+        m = next((m for m in range(n) if exactspec.same_surface(g, SPEC.exprs[m])), None)
+        if m is not None:
+            out[k] = m
+    return out
+
+
 def solve(X, surfs, group, log=print, rounds=12, forced=None):
     global SPEC
     import exactspec
@@ -308,13 +324,7 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
                  for j in by_ends.get(frozenset((pt_sw[a], pt_sw[b])), ())]
         if cands and min(cands)[0] < 1e-6:
             seg_sw[i] = min(cands)[1]
-    surf_sw = {}
-    for k in range(len(surfs)):
-        xs = [np.asarray(t["pts"], float)[len(t["pts"]) // 3] for t in segs if k in t["on"]][:12]
-        for m in range(len(surfs)):
-            if xs and all(REL(surfs[m], SPEC.swap(x)) < 1e-8 for x in xs):
-                surf_sw[k] = m
-                break
+    surf_sw = swap_of_surfaces(len(surfs))
     face_at = {(F["surface"], frozenset(i for i, _ in F["cycle"])): fi for fi, F in enumerate(faces)}
     piece_of = {fi: pi for pi, p in enumerate(pieces) for fi in p["faces"]}
     bad_swap = []
