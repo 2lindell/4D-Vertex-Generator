@@ -1,0 +1,474 @@
+"""The map's shapes from their seeds alone, on the exact curve graph (a4_seedsolve_<group>.pkl / .json).
+
+No point of the map is read to name it. The atlas's seeds (exactspec's shapes: each read once, at the seed, to name its
+shape's key) are placed on the exact map, and every shape is grown from them over the exact curves:
+
+  * walls: a wall is the face of its surface holding its seed (and its swap image), and every face it joins across a
+    curve where it hits no other wall; all walls grown together until nothing changes. An edge of a wall is a curve
+    where it hits another wall.
+  * regions: the cells of the arrangement come from the order of the faces round every arc (read from exact points
+    of each face a little way off the arc, in the plane across it); a region is the cell holding its seed and every
+    cell it joins across a face that is no wall.
+  * lines: the arc holding the line's seed, and the arcs it runs on into along its own curve through points where no
+    other wall comes in.
+  * points: the map point at the seed.
+
+What no seed reaches, and what two seeds claim, is reported, not guessed.
+
+    python a4_seedsolve.py kicontic
+"""
+from __future__ import annotations
+
+import json
+import os
+import pickle
+import sys
+from collections import defaultdict
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import a4_exact as E  # noqa: E402
+import a4_pieces as P  # noqa: E402
+import a4_walls as W  # noqa: E402
+
+BZ = P.BZ
+REL = W.REL
+
+
+class _Plane:
+    """(x - c) . a = 0, as a surface for Newton's method."""
+
+    def __init__(self, c, a):
+        self.c, self.a = np.asarray(c, float), np.asarray(a, float)
+
+    def f(self, x):
+        return float((x - self.c) @ self.a)
+
+    def g(self, x):
+        return self.a
+
+
+class _Ball:
+    def __init__(self, c, r):
+        self.c, self.r = np.asarray(c, float), r
+
+    def f(self, x):
+        return float((x - self.c) @ (x - self.c) - self.r ** 2)
+
+    def g(self, x):
+        return 2 * (x - self.c)
+
+
+def to3(v):
+    return np.asarray(v, float) @ BZ.T
+
+
+def shape_seeds(group, SP, surfs):
+    """Every atlas seed (and its swap image): (name, kind, key, point, the surfaces it lies on). Wall, line and point
+    seeds are put exactly on their sets first (W.dims_of_f4's rule); each seed is read once there for its key."""
+    codim = {"wall": 1, "line": 2, "point": 3}
+    rows, pts = [], []
+    for nm_, kind, x in W.exactspec_shapes(group):
+        x = np.asarray(x, float)
+        x = x / x.sum()
+        if kind in codim:
+            on = [k for k in range(4) if abs(x[k]) < 1e-12]
+            rest = sorted((REL(S, x), k) for k, S in enumerate(surfs) if k >= 4)
+            on += [k for r, k in rest if r < 1e-3][:max(0, codim[kind] - len(on))]
+            y, ok = E.newton(x, [surfs[k] for k in on]) if on else (x, True)
+            if not (ok and np.linalg.norm(y - x) < 1e-3 and y.min() > -1e-12):
+                print(f"  seed of {nm_} ({kind}) not put on its set; left out", flush=True)
+                continue
+            x = np.clip(y, 0, None)
+        rows.append((nm_, kind))
+        pts.append(x)
+    # (the mirrors carry contic's own walls, as in a4_walls)
+    if group in ("kicontic", "iocontic"):
+        cm = json.load(open(os.path.join(os.path.dirname(HERE), "f4_atlas", "f4_map_contic.json")))
+        for t in cm["types"]:
+            if t["dim"] == "wall" and t.get("mirrors"):
+                x = np.array([float(v) for v in t["beta"].strip("()").split(",")])
+                rows.append((t["id"], "wall"))
+                pts.append(x / x.sum())
+    keys = SP.classify(pts)
+    out = []
+    for (nm_, kind), x, k in zip(rows, pts, keys):
+        if k is None:
+            print(f"  seed of {nm_} reads no shape; left out", flush=True)
+            continue
+        for y in ([x, SP.swap(x)] if SP.perm is not None else [x]):
+            y = np.asarray(y, float)
+            on = [m for m in range(len(surfs)) if (m < 4 and abs(y[m]) < 1e-12) or (m >= 4 and REL(surfs[m], y) < 1e-9)]
+            out.append({"name": nm_, "kind": kind, "key": k, "x": y, "on": on})
+    return out
+
+
+def main(group):
+    import exactspec
+    SP = exactspec.get(group)
+    surfs = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
+    X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
+    segs, faces, Pts = X["segments"], X["faces"], X["points"]
+    nS = len(surfs)
+    report = defaultdict(list)
+
+    # ---------------------------------------------------------------- the faces beside every arc, on each surface
+    beside = defaultdict(list)            # (surface, segment) -> [(face, forward)]
+    for fi, F in enumerate(faces):
+        for i, fw in F["cycle"]:
+            beside[(F["surface"], i)].append((fi, fw))
+    at_point = defaultdict(set)           # point -> faces with it on their loop
+    for fi, F in enumerate(faces):
+        for i, _ in F["cycle"]:
+            for v in segs[i]["ends"]:
+                at_point[v].add(fi)
+
+    seeds = shape_seeds(group, SP, surfs)
+    print(f"  {len(seeds)} seeds placed (swap images included)", flush=True)
+    name_of = {s["key"]: s["name"] for s in seeds}
+    kind_of = {s["key"]: s["kind"] for s in seeds}
+
+    # ---------------------------------------------------------------- walls
+    wall_seed_faces = defaultdict(set)    # key -> faces
+    for s in seeds:
+        if s["kind"] != "wall":
+            continue
+        got = []
+        for m in s["on"]:
+            fi = W.face_of(X, surfs, m, s["x"])
+            if fi is not None:
+                got.append(fi)
+        if not got:
+            report["wall seeds in no face"].append((s["name"], [int(m) for m in s["on"]]))
+        if len(got) > 1:
+            report["wall seeds on more than one surface (on a curve): all its faces taken"].append(
+                (s["name"], [int(faces[f]["surface"]) for f in got]))
+        wall_seed_faces[s["key"]] |= set(got)
+
+    def grow(wall):
+        """Every wall's faces: its seed faces and those joined across arcs where it hits no other wall (the walls of
+        the last round)."""
+        def hit(k, i):
+            return any(m != k and any(fj in wall for fj, _ in beside.get((m, i), ())) for m in segs[i]["on"])
+        new, clash = {}, []
+        for key, start in sorted(wall_seed_faces.items()):
+            todo = list(start)
+            mine = set(start)
+            while todo:
+                fi = todo.pop()
+                k = faces[fi]["surface"]
+                for i, _ in faces[fi]["cycle"]:
+                    if hit(k, i):
+                        continue
+                    for fj, _ in beside[(k, i)]:
+                        if fj not in mine:
+                            mine.add(fj)
+                            todo.append(fj)
+            for fi in mine:
+                if fi in new and new[fi] != key:
+                    clash.append((fi, new[fi], key))
+                else:
+                    new[fi] = key
+        return new, clash
+
+    wall, seen = {f: k for k, fs in wall_seed_faces.items() for f in fs}, []
+    for rnd in range(30):
+        new, clash = grow(wall)
+        print(f"  walls, round {rnd}: {len(new)} faces, {len(clash)} faces claimed by two walls", flush=True)
+        if new == wall:
+            break
+        state = frozenset(new.items())
+        if state in seen:
+            report["walls: no settled state (the rounds repeat)"].append(rnd)
+            break
+        seen.append(state)
+        wall = new
+    report["faces claimed by two walls"] = [(int(f), name_of.get(a), name_of.get(b)) for f, a, b in clash][:40]
+
+    # ---------------------------------------------------------------- cells: the faces' order round every arc
+    par = {}
+
+    def root(a):
+        par.setdefault(a, a)
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+
+    def join(a, b):
+        a, b = root(a), root(b)
+        if a != b:
+            par[max(a, b, key=str)] = min(a, b, key=str)
+    OUT = ("outside",)
+    for fi, F in enumerate(faces):
+        root((fi, 0))
+        root((fi, 1))
+        if F["surface"] < 4:
+            join((fi, 1), OUT)                # (a mirror's normal points into the chamber: side 1 is outside)
+    bad_order = []
+    for i, s in enumerate(segs):
+        ent = [(m, fi, fw) for m in s["on"] for fi, fw in beside.get((m, i), ())]
+        if len(ent) < 2:
+            continue
+        Q = np.asarray(s["pts"], float)
+        if len(Q) < 3:
+            continue
+        j = len(Q) // 2
+        x = Q[j]
+        t = Q[j + 1] - Q[j - 1]
+        t = t - t.mean()
+        t /= np.linalg.norm(t)
+        ends = [np.asarray(Pts[v], float) for v in s["ends"]]
+        r = min(1e-3, 0.3 * min(np.linalg.norm(x - e) for e in ends))
+        t3 = to3(t)
+        t3 /= np.linalg.norm(t3)
+        e1 = np.cross(t3, [1.0, 0, 0])
+        if np.linalg.norm(e1) < 0.3:
+            e1 = np.cross(t3, [0, 1.0, 0])
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(t3, e1)
+
+        def angles(rr):
+            out = []
+            for m, fi, fw in ent:
+                n = P.normal(surfs[m], x)
+                if np.linalg.norm(n) < 1e-12:
+                    return None
+                n3 = to3(n)
+                d3 = np.cross(n3, t3 if fw else -t3)          # (the face lies left of its walk, seen down the normal)
+                d = d3 @ BZ
+                d /= np.linalg.norm(d) + 1e-300
+                p, ok = E.newton(x + rr * d, [surfs[m], _Plane(x, t), _Ball(x, rr)])
+                if not ok or np.linalg.norm(p - x - rr * d) > rr * 0.7:
+                    p = x + rr * d
+                q3 = to3(p - x)
+                out.append((float(np.arctan2(q3 @ e2, q3 @ e1)), m, fi, n3))
+            return sorted(out, key=lambda a: a[0])
+        A1 = angles(r)
+        if A1 is None:
+            report["arcs where a surface is singular (cells not joined there)"].append(i)
+            continue
+        A2 = angles(r / 4)
+        if A2 is not None and [a[2] for a in A1] != [a[2] for a in A2]:
+            # (the order the same a quarter of the way in: else the faces leave too close together to order there)
+            bad_order.append(i)
+        n_ = len(A1)
+        for a in range(n_):
+            ang_a, ma, fa, na = A1[a]
+            ang_b, mb, fb, nb = A1[(a + 1) % n_]
+            # (the cell turning from face a to face b, anticlockwise round the arc: on a's side towards b, on b's
+            #  side towards a)
+            da = np.cross(t3, np.array([np.cos(ang_a), np.sin(ang_a), 0]) @ np.array([e1, e2, t3]))
+            db = -np.cross(t3, np.array([np.cos(ang_b), np.sin(ang_b), 0]) @ np.array([e1, e2, t3]))
+            sa = 0 if na @ da > 0 else 1
+            sb = 0 if nb @ db > 0 else 1
+            join((fa, sa), (fb, sb))
+    report["arcs whose faces' order changes nearer the arc"] = bad_order[:60]
+    report["arcs whose faces' order changes nearer the arc (count)"] = len(bad_order)
+    cells = defaultdict(list)
+    for fi in range(len(faces)):
+        for sd in (0, 1):
+            cells[root((fi, sd))].append((fi, sd))
+    print(f"  {len(cells)} cells (the outside one included)", flush=True)
+
+    # ---------------------------------------------------------------- regions
+    reg = {}
+
+    def rroot(a):
+        reg.setdefault(a, a)
+        while reg[a] != a:
+            reg[a] = reg[reg[a]]
+            a = reg[a]
+        return a
+    for c in cells:
+        rroot(c)
+    for fi, F in enumerate(faces):
+        if F["surface"] >= 4 and fi not in wall:
+            a, b = rroot(root((fi, 0))), rroot(root((fi, 1)))
+            if a != b:
+                reg[max(a, b, key=str)] = min(a, b, key=str)
+
+    def cell_of(y):
+        """The cell holding the point y: along rays from y, the first surface crossed, the face of it crossed and its
+        side towards y; three rays must agree."""
+        got = []
+        rng = np.random.default_rng(7)
+        for _ in range(12):
+            d = rng.normal(size=4)
+            d -= d.mean()
+            d /= np.linalg.norm(d)
+            # (up to the chamber's faces)
+            tmax = min([-y[k] / d[k] for k in range(4) if d[k] < -1e-12] + [1.0])
+            ts = np.linspace(0, tmax, 4001)[1:]
+            best = None
+            for k in range(nS):
+                fv = np.array([surfs[k].f(y + tt * d) for tt in ts])
+                f0 = surfs[k].f(y)
+                sg = np.sign(np.concatenate([[f0], fv]))
+                ch = np.nonzero(sg[1:] * sg[:-1] <= 0)[0]
+                if not len(ch):
+                    continue
+                j = ch[0]
+                lo, hi = (0.0 if j == 0 else ts[j - 1]), ts[j]
+                flo = f0 if j == 0 else fv[j - 1]
+                for _ in range(80):
+                    mid = (lo + hi) / 2
+                    fm = surfs[k].f(y + mid * d)
+                    if np.sign(fm) == np.sign(flo):
+                        lo, flo = mid, fm
+                    else:
+                        hi = mid
+                if best is None or hi < best[0]:
+                    best = (hi, k)
+            if best is None:
+                continue
+            tt, k = best
+            h = y + tt * d
+            if tt < 1e-9:
+                continue
+            fi = W.face_of(X, surfs, k, h)
+            if fi is None:
+                continue
+            n = P.normal(surfs[k], h)
+            sd = 0 if n @ (y - h) > 0 else 1
+            got.append(rroot(root((fi, sd))))
+            if len(got) == 3:
+                break
+        if not got:
+            return None, "no ray found a face"
+        if len(set(got)) > 1:
+            return max(set(got), key=got.count), f"rays disagree: {len(set(got))} cells"
+        return got[0], ""
+
+    region_of = {}                         # region component -> key
+    for s in seeds:
+        if s["kind"] != "region":
+            continue
+        c, why = cell_of(s["x"])
+        if why:
+            report["region seeds placed with a doubt"].append((s["name"], why))
+        if c is None:
+            continue
+        if c == rroot(root(OUT)):
+            report["region seeds in the outside cell"].append(s["name"])
+            continue
+        if c in region_of and region_of[c] != s["key"]:
+            report["regions joined to another region's seed (a wall missing between them)"].append(
+                (s["name"], name_of.get(region_of[c])))
+            continue
+        region_of[c] = s["key"]
+    comps = {rroot(c) for c in cells} - {rroot(root(OUT))}
+    unseeded = [c for c in comps if c not in region_of]
+    report["region cells no seed reaches (count)"] = len(unseeded)
+    side_key = {}
+    for fi in range(len(faces)):
+        side_key[fi] = [region_of.get(rroot(root((fi, sd)))) for sd in (0, 1)]
+    for fi in wall:
+        a, b = side_key[fi]
+        if a is not None and a == b and faces[fi]["surface"] >= 4:
+            report["wall faces with the same region on both sides"].append((int(fi), name_of.get(wall[fi]), name_of.get(a)))
+
+    # ---------------------------------------------------------------- lines
+    seg_key = {}
+    segs_at = defaultdict(list)
+    for j, sg in enumerate(segs):
+        for v in sg["ends"]:
+            segs_at[v].append(j)
+    for s in seeds:
+        if s["kind"] != "line":
+            continue
+        cand = [(W.seg_dist(s["x"], sg["pts"]), i) for i, sg in enumerate(segs) if set(s["on"]) <= set(sg["on"])]
+        if not cand or min(cand)[0] > 1e-7:
+            report["line seeds on no arc"].append((s["name"], float(min(cand)[0]) if cand else None))
+            continue
+        i0 = min(cand)[1]
+        on0 = set(segs[i0]["on"])
+        todo, mine = [i0], {i0}
+        while todo:
+            i = todo.pop()
+            for v in segs[i]["ends"]:
+                # (another wall coming in at v: one of its faces there on a surface the line is not on)
+                if any(faces[fj]["surface"] not in on0 for fj in at_point[v] if fj in wall):
+                    continue
+                for j in segs_at[v]:
+                    sg = segs[j]
+                    if j not in mine and set(sg["on"]) == on0:
+                        mine.add(j)
+                        todo.append(j)
+        for i in mine:
+            if i in seg_key and seg_key[i] != s["key"]:
+                report["arcs claimed by two lines"].append((i, name_of.get(seg_key[i]), s["name"]))
+            seg_key.setdefault(i, s["key"])
+
+    # ---------------------------------------------------------------- points
+    pt_key = {}
+    live = sorted({e for sg in segs for e in sg["ends"]})
+    LP = np.array([Pts[v] for v in live])
+    for s in seeds:
+        if s["kind"] != "point":
+            continue
+        d = np.linalg.norm(LP - s["x"], axis=1)
+        j = int(np.argmin(d))
+        if d[j] > 1e-7:
+            report["point seeds on no map point"].append((s["name"], float(d[j])))
+            continue
+        pt_key[live[j]] = s["key"]
+
+    # ---------------------------------------------------------------- pieces, in a4_walls' form
+    pieces = []
+    for key in sorted(set(wall.values())):
+        fs = {f for f, k in wall.items() if k == key}
+        # (its pieces: faces joined across arcs inside it)
+        left = set(fs)
+        while left:
+            f0 = left.pop()
+            comp, todo = {f0}, [f0]
+            k = faces[f0]["surface"]
+            while todo:
+                fi = todo.pop()
+                for i, _ in faces[fi]["cycle"]:
+                    for fj, _ in beside[(k, i)]:
+                        if fj in left:
+                            left.discard(fj)
+                            comp.add(fj)
+                            todo.append(fj)
+            cnt = defaultdict(int)
+            for fi in comp:
+                for i, _ in faces[fi]["cycle"]:
+                    cnt[i] += 1
+            edges = [(i, fw) for fi in comp for i, fw in faces[fi]["cycle"] if cnt[i] == 1]
+            E_ = [np.asarray(segs[i]["pts"], float) for i, _ in edges]
+            cand = [np.asarray(x, float) for fi in comp for x in list(faces[fi].get("inner pts", [])) +
+                    list(faces[fi]["probes"])]
+            best, bd = None, -1.0
+            for xx in cand:
+                dd = min(W.seg_dist(xx, Q) for Q in E_) if E_ else 1.0
+                if dd > bd:
+                    best, bd = xx, dd
+            pieces.append({"surface": k, "faces": sorted(comp), "edges": edges, "deep": best, "depth": bd,
+                           "key": key, "inserted": False, "wall": True})
+    # (the mirrors' faces no wall seed reaches: still the chamber's boundary, kept with the region inside)
+    mirror_left = [fi for fi, F in enumerate(faces) if F["surface"] < 4 and fi not in wall]
+    report["mirror faces no wall seed reaches"] = len(mirror_left)
+
+    out = {"wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
+           "names": name_of, "kinds": kind_of}
+    pickle.dump(out, open(os.path.join(HERE, f"a4_seedsolve_{group}.pkl"), "wb"))
+    by = defaultdict(int)
+    for p in pieces:
+        by[name_of.get(p["key"], p["key"])] += 1
+    summary = {"wall faces": len(wall), "wall pieces": len(pieces),
+               "wall pieces off the mirrors": sum(p["surface"] >= 4 for p in pieces),
+               "wall pieces by shape": dict(sorted(by.items())),
+               "regions placed": sorted(name_of.get(k) for k in set(region_of.values())),
+               "line arcs": len(seg_key), "lines placed": sorted({name_of.get(k) for k in seg_key.values()}),
+               "points placed": sorted(name_of.get(k) for k in pt_key.values()), **report}
+    json.dump(summary, open(os.path.join(HERE, f"a4_seedsolve_{group}.json"), "w"), indent=1, default=str)
+    print(json.dumps(summary, indent=1, default=str)[:6000])
+
+
+if __name__ == "__main__":
+    for g in sys.argv[1:]:
+        main(g)
