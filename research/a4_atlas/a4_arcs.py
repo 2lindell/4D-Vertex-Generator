@@ -383,3 +383,80 @@ def main(group):
 if __name__ == "__main__":
     for g in sys.argv[1:]:
         main(g)
+
+
+# ------------------------------------------------------------------------------------------------ arcs from the points
+def branches_at(P2, p, r, n=400, rng=None):
+    """The curve's points at distance r from its point p: where it crosses the small sphere round p (every branch
+    leaving p, at a singular point too), each solved by Newton's method on the curve's two surfaces and the sphere from
+    starts spread over the sphere; distinct ones kept."""
+    import a4_exact as E
+    rng = rng or np.random.default_rng(0)
+
+    class Ball:
+        def f(self, x):
+            return float((x - p) @ (x - p) - r * r)
+
+        def g(self, x):
+            return 2 * (x - p)
+    S = [P2[0], P2[1], Ball()]
+    out = []
+    for _ in range(n):
+        d = rng.normal(size=4)
+        d -= d.mean()
+        d /= np.linalg.norm(d)
+        y, ok = E.newton(p + r * d, S)
+        if ok and abs(np.linalg.norm(y - p) - r) < r * 1e-6 and all(np.linalg.norm(y - q) > r * 1e-3 for q in out):
+            out.append(y)
+    return out
+
+
+def arcs_from_points(c, cur, known_ids, Pts, surfs):
+    """A curve's arcs traced out of its own exact points, with no level: round every one of its points the branches
+    leaving it (branches_at), each followed on the curve's two surfaces (a complete intersection, well conditioned
+    where the curve's whole ideal is not) to the next of its points; an arc kept where its points lie on the curve's
+    whole ideal (the pair of surfaces can hold other curves too)."""
+    import a4_exact as E
+    a, b = sorted(cur["on"])[:2]
+    P2 = [surfs[a], surfs[b]]
+    Cw = Curve(cur["ideal"])
+
+    class Pair:
+        def F(self, x):
+            return np.array([P2[0].f(x), P2[1].f(x)])
+
+        def Jac(self, x):
+            return np.vstack([P2[0].g(x), P2[1].g(x)])
+
+        def tangent(self, x):
+            return Curve.tangent(self, x)
+
+        def correct(self, y, t, x0):
+            return Curve.correct(self, y, t, x0)
+    C2 = Pair()
+    known = np.array([Pts[i] for i in known_ids])
+    if len(known) < 2:
+        return [], [], 0
+    dd, _ = cKDTree(known).query(known, k=2)
+    out, bad, seen = [], [], []
+    for j, p in enumerate(known):
+        r = min(1e-3, 0.3 * dd[j, 1])
+        for q in branches_at(P2, p, r):
+            t = q - p
+            t /= np.linalg.norm(t)
+            res = follow(C2, q, t, known)
+            if res[0] is None:
+                bad.append((c, res[2], q.tolist(), res[1][-1].tolist()))
+                continue
+            k, Q = res
+            Q = np.vstack([p, Q])
+            m = Q[len(Q) // 2]
+            on_whole = np.abs(Cw.F(m)).max() <= 1e-9 * max(1.0, np.abs(Cw.Jac(m)).max())
+            if not on_whole:
+                continue
+            # (each arc is found from both its ends: kept once)
+            if any(lo == min(j, k) and hi == max(j, k) and A.poly_dist(m, R) < 1e-6 for lo, hi, R in seen):
+                continue
+            seen.append((min(j, k), max(j, k), Q))
+            out.append({"curve": c, "ends": (known_ids[j], known_ids[k]), "pts": Q, "on": set(cur["on"])})
+    return out, bad, len(known)
