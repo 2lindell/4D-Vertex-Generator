@@ -65,11 +65,20 @@ def to3(v):
     return np.asarray(v, float) @ BZ.T
 
 
+def surface_swap(SP):
+    """The swap on the surfaces, exactly (a4_walls.swap_of_surfaces)."""
+    W.SPEC = SP
+    sw = W.swap_of_surfaces(len(SP.exprs))
+    return [sw.get(k) for k in range(len(SP.exprs))]
+
+
 def shape_seeds(group, SP, surfs):
     """Every atlas seed (and its swap image): (name, kind, key, point, the surfaces it lies on). Wall, line and point
     seeds are put exactly on their sets first (W.dims_of_f4's rule); each seed is read once there for its key."""
     codim = {"wall": 1, "line": 2, "point": 3}
-    rows, pts = [], []
+    import exactspec
+    exactspec.CENTRAL = True
+    rows, pts, sets = [], [], []
     for nm_, kind, x in W.exactspec_shapes(group):
         x = np.asarray(x, float)
         x = x / x.sum()
@@ -82,6 +91,9 @@ def shape_seeds(group, SP, surfs):
                 print(f"  seed of {nm_} ({kind}) not put on its set; left out", flush=True)
                 continue
             x = np.clip(y, 0, None)
+            sets.append(on)
+        else:
+            sets.append([])
         rows.append((nm_, kind))
         pts.append(x)
     # (the mirrors carry contic's own walls, as in a4_walls)
@@ -92,16 +104,20 @@ def shape_seeds(group, SP, surfs):
                 x = np.array([float(v) for v in t["beta"].strip("()").split(",")])
                 rows.append((t["id"], "wall"))
                 pts.append(x / x.sum())
+                sets.append([])
     keys = SP.classify(pts)
+    SW = surface_swap(SP) if SP.perm is not None else None
     out = []
-    for (nm_, kind), x, k in zip(rows, pts, keys):
+    for (nm_, kind), x, k, st in zip(rows, pts, keys, sets):
         if k is None:
             print(f"  seed of {nm_} reads no shape; left out", flush=True)
             continue
         for y in ([x, SP.swap(x)] if SP.perm is not None else [x]):
             y = np.asarray(y, float)
             on = [m for m in range(len(surfs)) if (m < 4 and abs(y[m]) < 1e-12) or (m >= 4 and REL(surfs[m], y) < 1e-9)]
-            out.append({"name": nm_, "kind": kind, "key": k, "x": y, "on": on})
+            # (the surfaces defining the shape: those the seed was put on, carried by the swap with it)
+            dset = st if y is x else ([SW[m] for m in st] if SW else [])
+            out.append({"name": nm_, "kind": kind, "key": k, "x": y, "on": on, "set": [m for m in dset if m is not None]})
     return out
 
 
@@ -546,12 +562,15 @@ def main(group):
         if s["kind"] != "line":
             continue
         # (the arc it lies on: within the arcs' sampling (their chords sag up to about 1e-6), on two of its surfaces)
-        cand = [(W.seg_dist(s["x"], sg["pts"]), i) for i, sg in enumerate(segs) if len(set(s["on"]) & set(sg["on"])) >= 2]
+        own = set(s["set"]) if len(s["set"]) >= 2 else None
+        cand = [(W.seg_dist(s["x"], sg["pts"]), i) for i, sg in enumerate(segs)
+                if (own <= set(sg["on"]) if own else len(set(s["on"]) & set(sg["on"])) >= 2)]
         if not cand or min(cand)[0] > 1e-5:
             report["line seeds on no arc"].append((s["name"], float(min(cand)[0]) if cand else None))
             continue
         i0 = min(cand)[1]
         on0 = set(segs[i0]["on"])
+        need = own or on0
         todo, mine = [i0], {i0}
         while todo:
             i = todo.pop()
@@ -561,7 +580,7 @@ def main(group):
                     continue
                 for j in segs_at[v]:
                     sg = segs[j]
-                    if j not in mine and set(sg["on"]) == on0:
+                    if j not in mine and (need <= set(sg["on"]) if own else set(sg["on"]) == on0):
                         mine.add(j)
                         todo.append(j)
         for i in mine:

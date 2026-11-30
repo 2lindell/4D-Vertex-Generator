@@ -447,7 +447,8 @@ def main(fam="a4"):
             d["fold"] = {"axis": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 1, 0]))],
                          "axisName": "the swap's axis β1 = β4, β2 = β3 (seeds here are fixed by the swap)",
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
-        d["outlines"] = outlines(d)
+        if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
+            d["outlines"] = outlines(d)
         maps[g] = d
     ids = {g: {t["id"] for t in d["types"]} for g, d in maps.items()}
     names = {s["key"]: s["name"] for s in syms}

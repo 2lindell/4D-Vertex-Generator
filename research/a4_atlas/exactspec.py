@@ -243,6 +243,11 @@ NEW_NAMES = {
 SEED_HOW = {}     # (group -> shape -> which seed f4_shapes gives it, in words)
 
 
+# (the seed solve places every wall and line at its central seed, the deepest point of the shape, where the atlas has
+#  one: a most even seed can lie where many surfaces cross, a point of the map, where it names no one arc or face)
+CENTRAL = False
+
+
 def f4_shapes(group):
     """The group's shapes from the contic / toxitic atlases: (name, kind, point in the domain's coordinates). A wall,
     line or point at the atlas's own seed (found on it), a region at its deepest point; a shape of the mirror sheet
@@ -258,7 +263,7 @@ def f4_shapes(group):
         ren = NEW_NAMES.get(group, {})
 
         def pick(r, C):
-            central = r["kind"] == "region" or (r["kind"] != "point" and r["status"].startswith("infimum"))
+            central = r["kind"] == "region" or (r["kind"] != "point" and (r["status"].startswith("infimum") or CENTRAL))
             how = SEED_HOW.setdefault(group, {})
             nm = ren.get(r["name"], r["name"])
             if central and r["name"] in C:
@@ -294,7 +299,8 @@ def f4_shapes(group):
         o = json.load(open(os.path.join(ROOT, "toxitic_atlas", f"opt_central_{sheet}.json")))
         o = o["shapes"] if isinstance(o, dict) and "shapes" in o else o
         for r in o:
-            b = np.asarray(_v(r["central"] if r["kind"] == "region" and r.get("central") else r["seed"]), float)
+            b = np.asarray(_v(r["central"] if (r["kind"] == "region" or (CENTRAL and r["kind"] != "point"))
+                              and r.get("central") else r["seed"]), float)
             if sheet == "oxb":
                 b = W1 @ b
             out.append((r["name"], r["kind"], Bm @ b))

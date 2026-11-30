@@ -262,6 +262,63 @@ def build(group):
     out = {"group": group, "order": order, "domain": dom, "types": types, "walls": walls, "lines": lines,
            "edges": edges, "points": points, "examples": examples, "shells": shells, "exact": True,
            "unlisted": sum(unl.values())}
+    # the outlines of the walls and regions, from the exact arcs (the seed solve's pieces and cells): a wall's, the
+    # arcs bounding its pieces (one shared by two of its own pieces, where another wall crosses it, is inside it); a
+    # region's, the arcs where its shell turns from one surface, or one wall, to another. Each arc named by the line
+    # the seed solve grew along it, else drawn as walls meeting. The chamber's own edges are left to the frame.
+    ssp = os.path.join(A4, f"a4_seedsolve_{group}.pkl")
+    if os.path.exists(ssp):
+        SS = pickle.load(open(ssp, "rb"))
+        EX = pickle.load(open(os.path.join(A4, f"a4_exactmap_{group}.pkl"), "rb"))
+        sg4, fc4 = EX["segments"], EX["faces"]
+
+        def lab(i):
+            t_ = T.get(SS["seg_key"].get(i))
+            return t_["id"] if t_ and t_["dim"] == "line" else ""
+
+        def apts(i):
+            Q = [np.asarray(q, float) for q in sg4[i]["pts"]]
+            return chartv(Q[:: max(1, len(Q) // 40)] + [Q[-1]])
+        frame_arc = lambda i: sum(m < 4 for m in sg4[i]["on"]) >= 2   # noqa: E731
+        ol = {}
+        by_id = defaultdict(Counter)
+        for p in SS["pieces"]:
+            t_ = T.get(p["key"])
+            if t_ and t_["dim"] == "wall":
+                for i, _ in p["edges"]:
+                    by_id[t_["id"]][i] += 1
+        for wid, cnt in by_id.items():
+            ol[wid] = [{"line": lab(i), "pts": apts(i)} for i, c in cnt.items() if c == 1 and not frame_arc(i)]
+        beside4 = defaultdict(list)
+        for fi, FF in enumerate(fc4):
+            for i, _ in FF["cycle"]:
+                beside4[i].append(fi)
+        shell = defaultdict(set)
+        for fi, FF in enumerate(fc4):
+            sk = SS["side_key"][fi]
+            if FF["surface"] < 4:
+                if sk[0]:
+                    shell[sk[0]].add(fi)
+            elif fi in SS["wall"]:
+                for r in sk:
+                    if r:
+                        shell[r].add(fi)
+        for r, fs in shell.items():
+            t_ = T.get(r)
+            if not t_ or t_["dim"] != "region":
+                continue
+            arcs = {i for fi in fs for i, _ in fc4[fi]["cycle"]}
+            keep = []
+            for i in sorted(arcs):
+                if frame_arc(i):
+                    continue
+                mine = [fj for fj in beside4[i] if fj in fs]
+                surf = {fc4[fj]["surface"] for fj in mine}
+                wk = {SS["wall"].get(fj, ("m", fc4[fj]["surface"])) for fj in mine}
+                if len(surf) > 1 or len(wk) > 1:
+                    keep.append({"line": lab(i), "pts": apts(i)})
+            ol[t_["id"]] = keep
+        out["outlines"] = ol
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({dict(Counter(t['dim'] for t in types))}), {len(walls)} wall pieces, "
