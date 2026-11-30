@@ -270,6 +270,13 @@ def arcs_of(c, cur, known_ids, Pts):
         (ja, Qa), (jb, Qb) = ends
         Q = np.vstack([Qa[::-1], Qb[1:]])
         out.append({"curve": c, "ends": (known_ids[ja], known_ids[jb]), "pts": Q, "on": set(cur["on"])})
+    if (bad or not out) and len(known_ids) >= 2 and SURFS is not None:
+        # (level points not found, or a trace from one failing: the curve traced out of its own exact points
+        #  instead, every branch at each followed to the next)
+        out2, bad2, _ = arcs_from_points(c, cur, known_ids, Pts, SURFS)
+        print(f"  curve {c}: traced from its {len(known_ids)} points ({len(bad)} level traces had failed): "
+              f"{len(out2)} arcs, {len(bad2)} traces failed", flush=True)
+        out, bad = out2, [b for b in bad2 if b[1] != "left the chamber"]
     if not out and not bad and len(known_ids) >= 2:
         # (a curve with points in the domain and no arc through them: never left out silently)
         bad.append((c, "no arc found between its points", None, None))
@@ -277,6 +284,7 @@ def arcs_of(c, cur, known_ids, Pts):
 
 
 _JOBS, _PTS = [], []
+SURFS = None
 
 
 def _job(i):
@@ -293,6 +301,9 @@ def main(group):
     SP = exactspec.get(group)
     AC.set_spec(SP)
     LV = SP.LV
+    global SURFS
+    import a4_exact as E
+    SURFS = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
     D = exactspec.load_curves(group)
     curves = D["curves"]
     # (every exact point once)
@@ -442,6 +453,8 @@ def arcs_from_points(c, cur, known_ids, Pts, surfs):
     for j, p in enumerate(known):
         r = min(1e-3, 0.3 * dd[j, 1])
         for q in branches_at(P2, p, r):
+            if q.min() < -1e-12:
+                continue                            # (a branch leaving the chamber)
             t = q - p
             t /= np.linalg.norm(t)
             res = follow(C2, q, t, known)
@@ -455,7 +468,11 @@ def arcs_from_points(c, cur, known_ids, Pts, surfs):
             if not on_whole:
                 continue
             # (each arc is found from both its ends: kept once)
-            if any(lo == min(j, k) and hi == max(j, k) and A.poly_dist(m, R) < 1e-6 for lo, hi, R in seen):
+            # (two traces of one arc differ by their chords' sag, under 1e-5; distinct arcs between the same two
+            #  points lie further apart than that at a quarter, half and three quarters of the way)
+            if any(lo == min(j, k) and hi == max(j, k) and
+                   max(A.poly_dist(Q[int(f * (len(Q) - 1))], R) for f in (0.25, 0.5, 0.75)) < 5e-5
+                   for lo, hi, R in seen):
                 continue
             seen.append((min(j, k), max(j, k), Q))
             out.append({"curve": c, "ends": (known_ids[j], known_ids[k]), "pts": Q, "on": set(cur["on"])})
