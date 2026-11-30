@@ -136,7 +136,8 @@ def main(group):
         if s["kind"] != "wall":
             continue
         got = []
-        for m in s["on"]:
+        on = [m for m in s["on"] if m < 4] or s["on"]       # (a wall seed on a mirror: the mirror's wall)
+        for m in on:
             fi = W.face_of(X, surfs, m, s["x"])
             if fi is not None:
                 got.append(fi)
@@ -146,46 +147,6 @@ def main(group):
             report["wall seeds on more than one surface (on a curve): all its faces taken"].append(
                 (s["name"], [int(faces[f]["surface"]) for f in got]))
         wall_seed_faces[s["key"]] |= set(got)
-
-    def grow(wall):
-        """Every wall's faces: its seed faces and those joined across arcs where it hits no other wall (the walls of
-        the last round)."""
-        def hit(k, i):
-            return any(m != k and any(fj in wall for fj, _ in beside.get((m, i), ())) for m in segs[i]["on"])
-        new, clash = {}, []
-        for key, start in sorted(wall_seed_faces.items()):
-            todo = list(start)
-            mine = set(start)
-            while todo:
-                fi = todo.pop()
-                k = faces[fi]["surface"]
-                for i, _ in faces[fi]["cycle"]:
-                    if hit(k, i):
-                        continue
-                    for fj, _ in beside[(k, i)]:
-                        if fj not in mine:
-                            mine.add(fj)
-                            todo.append(fj)
-            for fi in mine:
-                if fi in new and new[fi] != key:
-                    clash.append((fi, new[fi], key))
-                else:
-                    new[fi] = key
-        return new, clash
-
-    wall, seen = {f: k for k, fs in wall_seed_faces.items() for f in fs}, []
-    for rnd in range(30):
-        new, clash = grow(wall)
-        print(f"  walls, round {rnd}: {len(new)} faces, {len(clash)} faces claimed by two walls", flush=True)
-        if new == wall:
-            break
-        state = frozenset(new.items())
-        if state in seen:
-            report["walls: no settled state (the rounds repeat)"].append(rnd)
-            break
-        seen.append(state)
-        wall = new
-    report["faces claimed by two walls"] = [(int(f), name_of.get(a), name_of.get(b)) for f, a, b in clash][:40]
 
     # ---------------------------------------------------------------- cells: the faces' order round every arc
     par = {}
@@ -273,23 +234,6 @@ def main(group):
             cells[root((fi, sd))].append((fi, sd))
     print(f"  {len(cells)} cells (the outside one included)", flush=True)
 
-    # ---------------------------------------------------------------- regions
-    reg = {}
-
-    def rroot(a):
-        reg.setdefault(a, a)
-        while reg[a] != a:
-            reg[a] = reg[reg[a]]
-            a = reg[a]
-        return a
-    for c in cells:
-        rroot(c)
-    for fi, F in enumerate(faces):
-        if F["surface"] >= 4 and fi not in wall:
-            a, b = rroot(root((fi, 0))), rroot(root((fi, 1)))
-            if a != b:
-                reg[max(a, b, key=str)] = min(a, b, key=str)
-
     def cell_of(y):
         """The cell holding the point y: along rays from y, the first surface crossed, the face of it crossed and its
         side towards y; three rays must agree."""
@@ -333,7 +277,7 @@ def main(group):
                 continue
             n = P.normal(surfs[k], h)
             sd = 0 if n @ (y - h) > 0 else 1
-            got.append(rroot(root((fi, sd))))
+            got.append(root((fi, sd)))
             if len(got) == 3:
                 break
         if not got:
@@ -342,7 +286,8 @@ def main(group):
             return max(set(got), key=got.count), f"rays disagree: {len(set(got))} cells"
         return got[0], ""
 
-    region_of = {}                         # region component -> key
+
+    seed_cell = []                         # (region key, name, its cell)
     for s in seeds:
         if s["kind"] != "region":
             continue
@@ -351,24 +296,125 @@ def main(group):
             report["region seeds placed with a doubt"].append((s["name"], why))
         if c is None:
             continue
-        if c == rroot(root(OUT)):
+        if c == root(OUT):
             report["region seeds in the outside cell"].append(s["name"])
             continue
-        if c in region_of and region_of[c] != s["key"]:
-            report["regions joined to another region's seed (a wall missing between them)"].append(
-                (s["name"], name_of.get(region_of[c])))
-            continue
-        region_of[c] = s["key"]
-    comps = {rroot(c) for c in cells} - {rroot(root(OUT))}
-    unseeded = [c for c in comps if c not in region_of]
+        seed_cell.append((s["key"], s["name"], c))
+
+    def grow(wall, banned):
+        """Every wall's faces: its seed faces and those joined across arcs where it hits no other wall, or where the
+        walls it hits there pass right through (a crossing: both their faces there walls); never into a face banned."""
+        def blocked(k, i):
+            for m in segs[i]["on"]:
+                if m == k:
+                    continue
+                bs = [fj for fj, _ in beside.get((m, i), ())]
+                if any(fj in wall for fj in bs) and not (len(bs) == 2 and all(fj in wall for fj in bs)):
+                    return True
+            return False
+        new, clash = {}, []
+        for key, start in sorted(wall_seed_faces.items()):
+            todo = list(start)
+            mine = set(start)
+            while todo:
+                fi = todo.pop()
+                k = faces[fi]["surface"]
+                for i, _ in faces[fi]["cycle"]:
+                    if blocked(k, i):
+                        continue
+                    for fj, _ in beside[(k, i)]:
+                        if fj not in mine and fj not in banned:
+                            mine.add(fj)
+                            todo.append(fj)
+            for fi in mine:
+                if fi in new and new[fi] != key:
+                    clash.append((fi, new[fi], key))
+                else:
+                    new[fi] = key
+        return new, clash
+
+    def regions(wall):
+        reg = {}
+
+        def rroot(a):
+            reg.setdefault(a, a)
+            while reg[a] != a:
+                reg[a] = reg[reg[a]]
+                a = reg[a]
+            return a
+        for c in cells:
+            rroot(c)
+        for fi, F in enumerate(faces):
+            if F["surface"] >= 4 and fi not in wall:
+                a, b = rroot(root((fi, 0))), rroot(root((fi, 1)))
+                if a != b:
+                    reg[max(a, b, key=str)] = min(a, b, key=str)
+        region_of, joined = {}, []
+        for key, nm_, c in seed_cell:
+            r = rroot(c)
+            if r in region_of and region_of[r] != key:
+                joined.append((nm_, name_of.get(region_of[r])))
+                continue
+            region_of[r] = key
+        side = {fi: [region_of.get(rroot(root((fi, sd)))) for sd in (0, 1)] for fi in range(len(faces))}
+        comps = {rroot(c) for c in cells} - {rroot(root(OUT))}
+        return side, joined, [c for c in comps if c not in region_of]
+
+    def hit_free_pieces(wall):
+        """Each wall's pieces joined across arcs where no other wall is: (key, faces)."""
+        out = []
+        for key in set(wall.values()):
+            left = {f for f, k_ in wall.items() if k_ == key}
+            while left:
+                f0 = left.pop()
+                comp, todo = {f0}, [f0]
+                while todo:
+                    fi = todo.pop()
+                    k = faces[fi]["surface"]
+                    for i, _ in faces[fi]["cycle"]:
+                        if any(m != k and any(fj in wall for fj, _ in beside.get((m, i), ())) for m in segs[i]["on"]):
+                            continue
+                        for fj, _ in beside[(k, i)]:
+                            if fj in left:
+                                left.discard(fj)
+                                comp.add(fj)
+                                todo.append(fj)
+                out.append((key, comp))
+        return out
+
+    # (walls grown and regions laid out together: a piece a wall reached only across another wall stays where it
+    #  parts two regions of different seeds, and is dropped where it has one region on both sides, or a side no
+    #  seed reaches; then all again, until nothing changes)
+    seeded = set().union(*wall_seed_faces.values()) if wall_seed_faces else set()
+    banned, wall = set(), {}
+    for rnd in range(40):
+        wall, clash = grow(wall, banned)
+        for _ in range(30):
+            w2, clash = grow(wall, banned)
+            if w2 == wall:
+                break
+            wall = w2
+        side_key, joined, unseeded = regions(wall)
+        drop = set()
+        for key, comp in hit_free_pieces(wall):
+            if comp & seeded or faces[next(iter(comp))]["surface"] < 4:
+                continue
+            if any(side_key[fi][0] is None or side_key[fi][1] is None or side_key[fi][0] == side_key[fi][1]
+                   for fi in comp):
+                drop |= comp
+        print(f"  round {rnd}: {len(wall)} wall faces, {len(clash)} claimed twice; {len(joined)} regions joined to "
+              f"another's seed, {len(unseeded)} region cells unseeded; {len(drop)} faces dropped", flush=True)
+        if not drop:
+            break
+        banned |= drop
+    report["faces claimed by two walls"] = [(int(f), name_of.get(a), name_of.get(b)) for f, a, b in clash][:40]
+    report["regions joined to another region's seed (a wall missing between them)"] = joined
     report["region cells no seed reaches (count)"] = len(unseeded)
-    side_key = {}
-    for fi in range(len(faces)):
-        side_key[fi] = [region_of.get(rroot(root((fi, sd)))) for sd in (0, 1)]
     for fi in wall:
         a, b = side_key[fi]
         if a is not None and a == b and faces[fi]["surface"] >= 4:
             report["wall faces with the same region on both sides"].append((int(fi), name_of.get(wall[fi]), name_of.get(a)))
+    region_placed = {k for k, _, _ in seed_cell}
 
     # ---------------------------------------------------------------- lines
     seg_key = {}
@@ -379,8 +425,9 @@ def main(group):
     for s in seeds:
         if s["kind"] != "line":
             continue
-        cand = [(W.seg_dist(s["x"], sg["pts"]), i) for i, sg in enumerate(segs) if set(s["on"]) <= set(sg["on"])]
-        if not cand or min(cand)[0] > 1e-7:
+        # (the arc it lies on: within the arcs' sampling (their chords sag up to about 1e-6), on two of its surfaces)
+        cand = [(W.seg_dist(s["x"], sg["pts"]), i) for i, sg in enumerate(segs) if len(set(s["on"]) & set(sg["on"])) >= 2]
+        if not cand or min(cand)[0] > 1e-5:
             report["line seeds on no arc"].append((s["name"], float(min(cand)[0]) if cand else None))
             continue
         i0 = min(cand)[1]
@@ -462,7 +509,7 @@ def main(group):
     summary = {"wall faces": len(wall), "wall pieces": len(pieces),
                "wall pieces off the mirrors": sum(p["surface"] >= 4 for p in pieces),
                "wall pieces by shape": dict(sorted(by.items())),
-               "regions placed": sorted(name_of.get(k) for k in set(region_of.values())),
+               "regions placed": sorted({name_of.get(v) for vv in side_key.values() for v in vv if v}),
                "line arcs": len(seg_key), "lines placed": sorted({name_of.get(k) for k in seg_key.values()}),
                "points placed": sorted(name_of.get(k) for k in pt_key.values()), **report}
     json.dump(summary, open(os.path.join(HERE, f"a4_seedsolve_{group}.json"), "w"), indent=1, default=str)
