@@ -1,10 +1,10 @@
 {
- "pieces": 326,
+ "pieces": 329,
  "wall pieces (off the mirrors)": 40,
  "wall pieces read at a point under 1e-3 from their edges": 0,
  "wall pieces whose edges do not close": 0,
- "edge segments with no wall on their other surface": 10,
- "wall pieces whose swap image reads another shape": 2,
+ "edge segments with no wall on their other surface": 8,
+ "wall pieces whose swap image reads another shape": 0,
  "edge segments off their surfaces by more than 1e-7": 0,
  "map points with no swap image within 1e-6": 0,
  "segments with no swap image": 0,
@@ -36,39 +36,7 @@
  },
  "the group's walls with no piece": [],
  "not closing": [],
- "swap": [
-  [
-   32,
-   "debybosc",
-   1,
-   [
-    [
-     54,
-     "debybosc",
-     2
-    ]
-   ],
-   0
-  ],
-  [
-   54,
-   "debybosc",
-   2,
-   [
-    [
-     32,
-     "debybosc",
-     1
-    ],
-    [
-     32,
-     "debosc",
-     6
-    ]
-   ],
-   0
-  ]
- ],
+ "swap": [],
  "walls inserted from their seeds": [
   [
    "mabiparc",
