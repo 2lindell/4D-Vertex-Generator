@@ -418,16 +418,19 @@ def main(group):
                     if (key, comp) not in tried:
                         tried.add((key, comp))
                         cands.append((key, comp))
-        kept = []
+        # (one at a time, each against the walls with those kept before it: two pieces that would each part the same
+        #  two regions are not both kept)
+        kept, cur, cur_joined = [], dict(wall), len(joined)
         for key, comp in cands:
-            if any(comp & c for _, c in kept):
+            if any(fi in cur for fi in comp):
                 continue
-            w2 = dict(wall)
+            w2 = dict(cur)
             for fi in comp:
                 w2[fi] = key
             sk, j2, u2 = regions(w2)
-            if len(j2) < len(joined) and all(sk[fi][0] and sk[fi][1] and sk[fi][0] != sk[fi][1] for fi in comp):
+            if len(j2) < cur_joined and all(sk[fi][0] and sk[fi][1] and sk[fi][0] != sk[fi][1] for fi in comp):
                 kept.append((key, comp))
+                cur, cur_joined = w2, len(j2)
         print(f"  round {rnd}: {len(wall)} wall faces, {len(clash)} claimed twice; {len(joined)} regions joined to "
               f"another's seed, {len(unseeded)} region cells unseeded; {len(cands)} pieces across crossings tried, "
               f"{len(kept)} kept", flush=True)
@@ -435,6 +438,41 @@ def main(group):
             break
         for key, comp in kept:
             starts.setdefault(key, set()).update(comp)
+    # (kicontic, iocontic: the mirrors carry contic's own walls, laid out by contic's exact plane arrangement; each
+    #  mirror face takes the wall of the contic face holding its deepest point, found by the planes' signs there)
+    if group in ("kicontic", "iocontic"):
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "f4_atlas"))
+        import f4_map as F4M
+        cfaces, Pl = F4M.faces_contic()
+        Pl = Pl / np.linalg.norm(Pl, axis=1, keepdims=True)
+        on_m = [f for f in cfaces if f["dim"] == 2 and any(f["signs"][k] == 0 for k in range(4))]
+        ckeys = [k_ for _, k_ in F4M.classify([f["point"] for f in on_m], "full")]
+        cm = json.load(open(os.path.join(os.path.dirname(HERE), "f4_atlas", "f4_map_contic.json")))
+        cname = {t["key"]: t["id"] for t in cm["types"]}
+        by_signs = {tuple(f["signs"]): cname.get(k_) for f, k_ in zip(on_m, ckeys)}
+        key_by_name = {s_["name"]: s_["key"] for s_ in seeds if s_["kind"] == "wall"}
+        mism, miss = [], []
+        for f, F in enumerate(faces):
+            if F["surface"] >= 4:
+                continue
+            L = np.asarray(F["loop"], float)
+            cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F["probes"])]
+            if not cand:
+                continue
+            x = max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))
+            y = x if x[0] >= x[3] else x[::-1]
+            v = Pl @ y
+            sg = tuple(int(np.sign(a)) if abs(a) > 1e-10 else 0 for a in v)
+            nm2 = by_signs.get(sg)
+            k2 = key_by_name.get(nm2)
+            if k2 is None:
+                miss.append((int(f), int(F["surface"]), nm2))
+                continue
+            if f in wall and wall[f] != k2:
+                mism.append((int(f), name_of.get(wall[f]), nm2))
+            wall[f] = k2
+        report["mirror faces in no named contic face"] = miss[:40]
+        report["mirror faces seeded otherwise than contic's arrangement (contic's kept)"] = mism[:40]
     # (a mirror's faces no seed reaches: the shape on a mirror is the region inside it, laid on the mirror, so a face
     #  takes the wall the same region makes on the same mirror where a seed reached it; else reported)
     by_reg = defaultdict(set)
