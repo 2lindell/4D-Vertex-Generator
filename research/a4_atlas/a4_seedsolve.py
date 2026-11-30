@@ -239,6 +239,9 @@ def main(group):
         side towards y; three rays must agree."""
         got = []
         rng = np.random.default_rng(7)
+        # (a surface through y itself, as where a region's central seed lies on a surface crossing it: not a wall
+        #  there, since the seed is the region's; the rays go on to the first other surface)
+        through = {k for k in range(nS) if REL(surfs[k], y) < 1e-12}
         for _ in range(12):
             d = rng.normal(size=4)
             d -= d.mean()
@@ -248,6 +251,8 @@ def main(group):
             ts = np.linspace(0, tmax, 4001)[1:]
             best = None
             for k in range(nS):
+                if k in through:
+                    continue
                 fv = np.array([surfs[k].f(y + tt * d) for tt in ts])
                 f0 = surfs[k].f(y)
                 sg = np.sign(np.concatenate([[f0], fv]))
@@ -430,6 +435,21 @@ def main(group):
             break
         for key, comp in kept:
             starts.setdefault(key, set()).update(comp)
+    # (a mirror's faces no seed reaches: the shape on a mirror is the region inside it, laid on the mirror, so a face
+    #  takes the wall the same region makes on the same mirror where a seed reached it; else reported)
+    by_reg = defaultdict(set)
+    for f, key in wall.items():
+        if faces[f]["surface"] < 4 and side_key[f][0]:
+            by_reg[(faces[f]["surface"], side_key[f][0])].add(key)
+    mirror_amb = []
+    for f, F in enumerate(faces):
+        if F["surface"] < 4 and f not in wall and side_key[f][0]:
+            ks = by_reg.get((F["surface"], side_key[f][0]), set())
+            if len(ks) == 1:
+                wall[f] = next(iter(ks))
+            else:
+                mirror_amb.append((int(f), int(F["surface"]), name_of.get(side_key[f][0]), sorted(name_of.get(k) for k in ks)))
+    report["mirror faces whose region makes no wall, or two, on that mirror where seeded"] = mirror_amb[:40]
     report["faces claimed by two walls"] = [(int(f), name_of.get(a), name_of.get(b)) for f, a, b in clash][:40]
     report["regions joined to another region's seed (a wall missing between them)"] = joined
     report["region cells no seed reaches (count)"] = len(unseeded)
@@ -499,6 +519,8 @@ def main(group):
             while todo:
                 fi = todo.pop()
                 for i, _ in faces[fi]["cycle"]:
+                    if hit(wall, k, i):
+                        continue
                     for fj, _ in beside[(k, i)]:
                         if fj in left:
                             left.discard(fj)
@@ -521,7 +543,7 @@ def main(group):
                            "key": key, "inserted": False, "wall": True})
     # (the mirrors' faces no wall seed reaches: still the chamber's boundary, kept with the region inside)
     mirror_left = [fi for fi, F in enumerate(faces) if F["surface"] < 4 and fi not in wall]
-    report["mirror faces no wall seed reaches"] = len(mirror_left)
+    report["mirror faces no wall seed reaches (after the regions)"] = len(mirror_left)
 
     out = {"wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
            "names": name_of, "kinds": kind_of}

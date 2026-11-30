@@ -1,5 +1,5 @@
 {
- "wall faces": 896,
+ "wall faces": 1046,
  "wall pieces": 38,
  "wall pieces off the mirrors": 26,
  "wall pieces by shape": {
@@ -28,6 +28,7 @@
  },
  "regions placed": [
   "adwebosc",
+  "apbosc",
   "bebosc",
   "bedwebosc",
   "debosc",
@@ -36,6 +37,8 @@
   "edwebosc",
   "gabosc",
   "gadwebosc",
+  "hebosc",
+  "zebosc",
   "zedwebosc"
  ],
  "line arcs": 110,
@@ -90,32 +93,7 @@
   ]
  ],
  "faces claimed by two walls": [],
- "regions joined to another region's seed (a wall missing between them)": [
-  [
-   "apbosc",
-   "ebosc"
-  ],
-  [
-   "apbosc",
-   "ebosc"
-  ],
-  [
-   "zebosc",
-   "ebosc"
-  ],
-  [
-   "zebosc",
-   "ebosc"
-  ],
-  [
-   "hebosc",
-   "debosc"
-  ],
-  [
-   "hebosc",
-   "debosc"
-  ]
- ],
- "region cells no seed reaches (count)": 0,
- "mirror faces no wall seed reaches": 52
+ "regions joined to another region's seed (a wall missing between them)": [],
+ "region cells no seed reaches (count)": 8,
+ "mirror faces no wall seed reaches": 66
 }
