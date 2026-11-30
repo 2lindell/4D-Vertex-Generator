@@ -97,28 +97,31 @@ def link_groups(S, v, hs, r=2e-3, pair_of=None):
         else:
             p, ok = E.newton(p, [S, ball])
         at[(i, fw)] = p
+    # (every sheet's round traced first, from the curves' points not yet on one; then each curve put on the round it
+    #  lies nearest: where two sheets all but touch, a curve's point can lie within the tolerance of both rounds, and
+    #  the first round traced is not always its own)
     left = dict(at)
-    comps = []
+    rounds = []
     while left:
         he, p = next(iter(left.items()))
         pts, closed = E.trace(p, S, ball, mirrors, h=r / 200)
         C = np.array(pts) if len(pts) >= 2 else np.array([p, p])
-        mine = []
-        A_, D_ = C[:-1], C[1:] - C[:-1]
+        rounds.append(C)
+        del left[he]
         for he2, q in list(left.items()):
-            # (its place along the round to a fraction of a step: curves leaving the point all but tangent come
-            #  within a step of each other there)
-            u = np.clip(np.einsum("ij,ij->i", q - A_, D_) / (np.einsum("ij,ij->i", D_, D_) + 1e-300), 0, 1)
-            dd = np.linalg.norm(A_ + u[:, None] * D_ - q, axis=1)
-            j = int(np.argmin(dd))
-            if dd[j] < r / 10:
-                mine.append((j + float(u[j]), he2))
+            if _place(C, q)[1] < r / 10:
                 del left[he2]
-        if he in left:
-            del left[he]
-            mine.append((0, he))
-        mine.sort()
-        order = [h for _, h in mine]
+    mine = [[] for _ in rounds]
+    for he2, q in at.items():
+        pl = [_place(C, q) for C in rounds]
+        n = min(range(len(rounds)), key=lambda c: pl[c][1])
+        mine[n].append((pl[n][0], he2))
+    comps = []
+    for C, mn in zip(rounds, mine):
+        if not mn:
+            continue
+        mn.sort()
+        order = [h for _, h in mn]
         # (turning with the normal: going along the round, the point moves anticlockwise seen down S's normal)
         if len(C) >= 3:
             m = len(C) // 2
@@ -128,6 +131,16 @@ def link_groups(S, v, hs, r=2e-3, pair_of=None):
                 order = order[::-1]
         comps.append(order)
     return comps
+
+
+def _place(C, q):
+    """q's place along the polyline C (segment index plus fraction) and its distance from it. (Its place to a fraction
+    of a step: curves leaving the point all but tangent come within a step of each other there.)"""
+    A_, D_ = C[:-1], C[1:] - C[:-1]
+    u = np.clip(np.einsum("ij,ij->i", q - A_, D_) / (np.einsum("ij,ij->i", D_, D_) + 1e-300), 0, 1)
+    dd = np.linalg.norm(A_ + u[:, None] * D_ - q, axis=1)
+    j = int(np.argmin(dd))
+    return j + float(u[j]), float(dd[j])
 
 
 def leave_dir(Q, d=0.02):
