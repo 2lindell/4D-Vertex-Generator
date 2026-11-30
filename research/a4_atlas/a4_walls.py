@@ -226,6 +226,7 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
                 return True                         # (the chamber's boundary)
             return any(m != k and any(wall[fj] for fj in beside.get((m, i), ())) for m in on)
         par = list(range(len(faces)))
+        gkey = dict(alone)
 
         def root(a):
             while par[a] != a:
@@ -237,12 +238,17 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
                 # (two faces read as different shapes, one of them a wall, stay apart: a wall can end on a line of
                 #  the map where no other wall crosses (kicontic's debybosc on curve 718), and merged with its
                 #  neighbours it would be read, or forced, as one piece with them)
-                ka, kb = alone.get(fs[0]), alone.get(fs[1])
+                #  (each group of faces carries the reading of its faces read on their own: two groups read
+                #  differently are not joined through a face whose own reading was too near its edges to count)
+                a, b = root(fs[0]), root(fs[1])
+                if a == b:
+                    continue
+                ka, kb = gkey.get(a), gkey.get(b)
                 if ka and kb and ka != kb and "wall" in (dim.get(ka), dim.get(kb)):
                     continue
-                a, b = root(fs[0]), root(fs[1])
-                if a != b:
-                    par[max(a, b)] = min(a, b)
+                lo_, hi_ = min(a, b), max(a, b)
+                par[hi_] = lo_
+                gkey[lo_] = ka or kb
         groups = defaultdict(list)
         for fi in range(len(faces)):
             groups[root(fi)].append(fi)
