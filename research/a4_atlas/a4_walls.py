@@ -217,6 +217,7 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
     # (start: every face of every surface counted as wall, so every curve is an edge and the pieces are the faces)
     wall = [True] * len(faces)
     forced = forced or {}
+    alone = {}
     prev = None
     for rnd in range(rounds):
         def is_edge(k, i):
@@ -233,6 +234,12 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
             return a
         for (k, i), fs in beside.items():
             if len(fs) == 2 and not is_edge(k, i):
+                # (two faces read as different shapes, one of them a wall, stay apart: a wall can end on a line of
+                #  the map where no other wall crosses (kicontic's debybosc on curve 718), and merged with its
+                #  neighbours it would be read, or forced, as one piece with them)
+                ka, kb = alone.get(fs[0]), alone.get(fs[1])
+                if ka and kb and ka != kb and "wall" in (dim.get(ka), dim.get(kb)):
+                    continue
                 a, b = root(fs[0]), root(fs[1])
                 if a != b:
                     par[max(a, b)] = min(a, b)
@@ -255,6 +262,11 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
                     best, bd = x, d
             pieces.append({"surface": k, "faces": members, "edges": edges, "deep": best, "depth": bd})
         keys = read([p["deep"] for p in pieces])
+        if rnd == 0:
+            # (every face its own piece in the first round: each face's own reading, the forced key where held)
+            for p, kk in zip(pieces, keys):
+                if len(p["faces"]) == 1:
+                    alone[p["faces"][0]] = forced.get(p["faces"][0], kk)
         for p, kk in zip(pieces, keys):
             fk = [forced[fi] for fi in p["faces"] if fi in forced]
             p["key"] = fk[0] if fk else kk
