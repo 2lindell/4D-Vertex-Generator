@@ -301,37 +301,46 @@ def main(group):
             continue
         seed_cell.append((s["key"], s["name"], c))
 
-    def grow(wall, banned):
-        """Every wall's faces: its seed faces and those joined across arcs where it hits no other wall, or where the
-        walls it hits there pass right through (a crossing: both their faces there walls); never into a face banned."""
-        def blocked(k, i):
-            for m in segs[i]["on"]:
-                if m == k:
+    def hit(wall, k, i):
+        return any(m != k and any(fj in wall for fj, _ in beside.get((m, i), ())) for m in segs[i]["on"])
+
+    def flood(wall, start, key_of_start=None):
+        """The faces reached from start across arcs where no wall of `wall` is hit (on start's surface)."""
+        mine, todo = set(start), list(start)
+        while todo:
+            fi = todo.pop()
+            k = faces[fi]["surface"]
+            for i, _ in faces[fi]["cycle"]:
+                if hit(wall, k, i):
                     continue
-                bs = [fj for fj, _ in beside.get((m, i), ())]
-                if any(fj in wall for fj in bs) and not (len(bs) == 2 and all(fj in wall for fj in bs)):
-                    return True
-            return False
-        new, clash = {}, []
-        for key, start in sorted(wall_seed_faces.items()):
-            todo = list(start)
-            mine = set(start)
-            while todo:
-                fi = todo.pop()
-                k = faces[fi]["surface"]
-                for i, _ in faces[fi]["cycle"]:
-                    if blocked(k, i):
-                        continue
-                    for fj, _ in beside[(k, i)]:
-                        if fj not in mine and fj not in banned:
-                            mine.add(fj)
-                            todo.append(fj)
-            for fi in mine:
-                if fi in new and new[fi] != key:
-                    clash.append((fi, new[fi], key))
-                else:
-                    new[fi] = key
-        return new, clash
+                for fj, _ in beside[(k, i)]:
+                    if fj not in mine and fj not in wall:
+                        mine.add(fj)
+                        todo.append(fj)
+        return mine
+
+    def grow(starts):
+        """Every wall from its starting faces (seeds, and pieces accepted across crossings), across arcs where it hits
+        no other wall, the walls of the last round; until nothing changes."""
+        wall, seen_ = {f: k for k, fs in starts.items() for f in fs}, []
+        clash = []
+        for _ in range(30):
+            new, clash = {}, []
+            for key, st in sorted(starts.items()):
+                for fi in flood({f: k for f, k in wall.items() if k != key}, st):
+                    if fi in new and new[fi] != key:
+                        clash.append((fi, new[fi], key))
+                    else:
+                        new[fi] = key
+            if new == wall:
+                break
+            st_ = frozenset(new.items())
+            if st_ in seen_:
+                report["walls: no settled state (the rounds repeat)"].append(len(seen_))
+                break
+            seen_.append(st_)
+            wall = new
+        return wall, clash
 
     def regions(wall):
         reg = {}
@@ -382,31 +391,46 @@ def main(group):
                 out.append((key, comp))
         return out
 
-    # (walls grown and regions laid out together: a piece a wall reached only across another wall stays where it
-    #  parts two regions of different seeds, and is dropped where it has one region on both sides, or a side no
-    #  seed reaches; then all again, until nothing changes)
-    seeded = set().union(*wall_seed_faces.values()) if wall_seed_faces else set()
-    banned, wall = set(), {}
-    for rnd in range(40):
-        wall, clash = grow(wall, banned)
-        for _ in range(30):
-            w2, clash = grow(wall, banned)
-            if w2 == wall:
-                break
-            wall = w2
+    # (walls grown from their seeds; then the pieces a wall would make across a wall passing right through it tried
+    #  one at a time: a piece is kept where it parts a region's cells into two holding different region seeds, else
+    #  not; then all grown again from the seeds and the kept pieces, until no more is kept)
+    starts = {k: set(v) for k, v in wall_seed_faces.items()}
+    tried = set()
+    for rnd in range(60):
+        wall, clash = grow(starts)
         side_key, joined, unseeded = regions(wall)
-        drop = set()
-        for key, comp in hit_free_pieces(wall):
-            if comp & seeded or faces[next(iter(comp))]["surface"] < 4:
+        cands = []
+        for f, key in wall.items():
+            k = faces[f]["surface"]
+            for i, _ in faces[f]["cycle"]:
+                hs = [m for m in segs[i]["on"] if m != k and any(fj in wall for fj, _ in beside.get((m, i), ()))]
+                if not hs or not all(len(beside.get((m, i), ())) == 2 and all(fj in wall for fj, _ in beside[(m, i)])
+                                     for m in hs):
+                    continue
+                for g, _ in beside[(k, i)]:
+                    if g in wall:
+                        continue
+                    comp = frozenset(flood(wall, {g}))
+                    if (key, comp) not in tried:
+                        tried.add((key, comp))
+                        cands.append((key, comp))
+        kept = []
+        for key, comp in cands:
+            if any(comp & c for _, c in kept):
                 continue
-            if any(side_key[fi][0] is None or side_key[fi][1] is None or side_key[fi][0] == side_key[fi][1]
-                   for fi in comp):
-                drop |= comp
+            w2 = dict(wall)
+            for fi in comp:
+                w2[fi] = key
+            sk, j2, u2 = regions(w2)
+            if len(j2) < len(joined) and all(sk[fi][0] and sk[fi][1] and sk[fi][0] != sk[fi][1] for fi in comp):
+                kept.append((key, comp))
         print(f"  round {rnd}: {len(wall)} wall faces, {len(clash)} claimed twice; {len(joined)} regions joined to "
-              f"another's seed, {len(unseeded)} region cells unseeded; {len(drop)} faces dropped", flush=True)
-        if not drop:
+              f"another's seed, {len(unseeded)} region cells unseeded; {len(cands)} pieces across crossings tried, "
+              f"{len(kept)} kept", flush=True)
+        if not kept:
             break
-        banned |= drop
+        for key, comp in kept:
+            starts.setdefault(key, set()).update(comp)
     report["faces claimed by two walls"] = [(int(f), name_of.get(a), name_of.get(b)) for f, a, b in clash][:40]
     report["regions joined to another region's seed (a wall missing between them)"] = joined
     report["region cells no seed reaches (count)"] = len(unseeded)

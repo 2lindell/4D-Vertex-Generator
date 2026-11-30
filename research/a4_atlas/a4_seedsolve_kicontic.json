@@ -1,7 +1,7 @@
 {
- "wall faces": 906,
- "wall pieces": 40,
- "wall pieces off the mirrors": 28,
+ "wall faces": 896,
+ "wall pieces": 38,
+ "wall pieces off the mirrors": 26,
  "wall pieces by shape": {
   "abybosc": 2,
   "apybosc": 2,
@@ -17,7 +17,7 @@
   "gigawbosc": 1,
   "gobcotic": 2,
   "hepybosc": 2,
-  "mabiparc": 4,
+  "mabiparc": 2,
   "mobcotic": 2,
   "petbosc": 1,
   "sabiparc": 2,
@@ -34,15 +34,20 @@
   "dedwebosc",
   "ebosc",
   "edwebosc",
+  "gabosc",
   "gadwebosc",
   "zedwebosc"
  ],
- "line arcs": 68,
+ "line arcs": 110,
  "lines placed": [
+  "bimtec",
   "bipec",
   "bitec",
   "gabric",
+  "gawbosc",
   "mabric",
+  "sabric",
+  "sawbosc",
   "snoc",
   "tabcatic",
   "tabiparc",
@@ -61,23 +66,6 @@
   "respic",
   "spic"
  ],
- "wall seeds on more than one surface (on a curve): all its faces taken": [
-  [
-   "mabiparc",
-   [
-    1,
-    18
-   ]
-  ],
-  [
-   "mabiparc",
-   [
-    2,
-    47
-   ]
-  ]
- ],
- "faces claimed by two walls": [],
  "arcs whose faces' order changes nearer the arc": [
   109,
   270,
@@ -87,40 +75,6 @@
   2403
  ],
  "arcs whose faces' order changes nearer the arc (count)": 6,
- "regions joined to another region's seed (a wall missing between them)": [
-  [
-   "apbosc",
-   "ebosc"
-  ],
-  [
-   "apbosc",
-   "ebosc"
-  ],
-  [
-   "gabosc",
-   "ebosc"
-  ],
-  [
-   "gabosc",
-   "ebosc"
-  ],
-  [
-   "zebosc",
-   "bebosc"
-  ],
-  [
-   "zebosc",
-   "bebosc"
-  ],
-  [
-   "hebosc",
-   "debosc"
-  ],
-  [
-   "hebosc",
-   "debosc"
-  ]
- ],
  "region seeds placed with a doubt": [
   [
    "abosc",
@@ -135,40 +89,33 @@
    "rays disagree: 2 cells"
   ]
  ],
- "region cells no seed reaches (count)": 0,
- "line seeds on no arc": [
+ "faces claimed by two walls": [],
+ "regions joined to another region's seed (a wall missing between them)": [
   [
-   "sawbosc",
-   2.708988082484951e-07
+   "apbosc",
+   "ebosc"
   ],
   [
-   "sawbosc",
-   2.708988083248695e-07
+   "apbosc",
+   "ebosc"
   ],
   [
-   "gawbosc",
-   1.968489291599072e-07
+   "zebosc",
+   "ebosc"
   ],
   [
-   "gawbosc",
-   1.9684892913794233e-07
+   "zebosc",
+   "ebosc"
   ],
   [
-   "sabric",
-   null
+   "hebosc",
+   "debosc"
   ],
   [
-   "sabric",
-   null
-  ],
-  [
-   "bimtec",
-   null
-  ],
-  [
-   "bimtec",
-   null
+   "hebosc",
+   "debosc"
   ]
  ],
- "mirror faces no wall seed reaches": 46
+ "region cells no seed reaches (count)": 0,
+ "mirror faces no wall seed reaches": 52
 }
