@@ -1,0 +1,89 @@
+{
+ "wall faces": 362,
+ "wall pieces": 20,
+ "wall pieces off the mirrors": 8,
+ "wall pieces by shape": {
+  "bipyosbic": 4,
+  "catosbic": 2,
+  "gabiparc": 2,
+  "gobcotic": 2,
+  "mabiparc": 2,
+  "mobcotic": 2,
+  "petosbic": 2,
+  "sabiparc": 2,
+  "sobcotic": 2
+ },
+ "regions placed": [
+  "gosbic",
+  "mosbic",
+  "sosbic"
+ ],
+ "line arcs": 67,
+ "lines placed": [
+  "bimtec",
+  "bipec",
+  "bitec",
+  "gabric",
+  "gippic",
+  "mabric",
+  "sabric",
+  "tabcatic",
+  "tabiparc",
+  "ticont",
+  "tispic"
+ ],
+ "points placed": [
+  "bamic",
+  "bamic",
+  "bicont",
+  "bicont",
+  "cont",
+  "recont",
+  "recont",
+  "respic",
+  "respic",
+  "spic"
+ ],
+ "arcs whose faces' order changes nearer the arc": [
+  1950,
+  1951
+ ],
+ "arcs whose faces' order changes nearer the arc (count)": 2,
+ "region seeds placed with a doubt": [
+  [
+   "mosbic",
+   "rays disagree: 2 cells"
+  ],
+  [
+   "mosbic",
+   "rays disagree: 2 cells"
+  ]
+ ],
+ "pieces placed by the regions alone (no seed, no seeded neighbour)": [
+  [
+   "bipyosbic",
+   30,
+   [
+    1748,
+    1749,
+    1750
+   ]
+  ],
+  [
+   "bipyosbic",
+   30,
+   [
+    1751,
+    1752,
+    1753
+   ]
+  ]
+ ],
+ "mirror faces in no named contic face": [],
+ "mirror faces seeded otherwise than contic's arrangement (contic's kept)": [],
+ "mirror faces whose region makes no wall, or two, on that mirror where seeded": [],
+ "faces claimed by two walls": [],
+ "regions joined to another region's seed (a wall missing between them)": [],
+ "region cells no seed reaches (count)": 2,
+ "mirror faces no wall seed reaches (after the regions)": 0
+}

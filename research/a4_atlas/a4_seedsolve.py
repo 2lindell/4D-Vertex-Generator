@@ -125,6 +125,20 @@ def main(group):
             for v in segs[i]["ends"]:
                 at_point[v].add(fi)
 
+    # (oxitic's tetrahedron holds four chambers, C, r1 r4 C = Q, r1 C = R1 and r4 C = R4, and each surface bounds
+    #  walls only in the chambers its sheet lies in (exactspec's tags): a wall's faces are those in such a chamber)
+    def chamber_of(fi):
+        F = faces[fi]
+        cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F["probes"])] or [np.asarray(F["loop"][0])]
+        L = np.asarray(F["loop"], float)
+        x = max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))
+        b1, b4 = x[1] - x[0], x[3] - x[2]          # (beta1, beta4: b = (beta2, beta1 + beta2, beta3, beta3 + beta4))
+        return {(True, True): "C", (False, True): "R1", (True, False): "R4", (False, False): "Q"}[(b1 > 0, b4 > 0)]
+    if SP.tags is not None:
+        allowed = {fi: chamber_of(fi) in SP.tags[F["surface"]] for fi, F in enumerate(faces)}
+    else:
+        allowed = defaultdict(lambda: True)
+
     seeds = shape_seeds(group, SP, surfs)
     print(f"  {len(seeds)} seeds placed (swap images included)", flush=True)
     name_of = {s["key"]: s["name"] for s in seeds}
@@ -319,7 +333,7 @@ def main(group):
                 if hit(wall, k, i):
                     continue
                 for fj, _ in beside[(k, i)]:
-                    if fj not in mine and fj not in wall:
+                    if fj not in mine and fj not in wall and allowed[fj]:
                         mine.add(fj)
                         todo.append(fj)
         return mine
@@ -418,6 +432,28 @@ def main(group):
                     if (key, comp) not in tried:
                         tried.add((key, comp))
                         cands.append((key, comp))
+        # (where regions stay joined across two seeds and no piece across a crossing parts them: the groups of faces
+        #  (joined across arcs where no wall is hit) of a surface that carries a wall, each tried as that wall; one
+        #  kept so is reported, having no seed and no seeded neighbour)
+        if joined and not cands:
+            on_surf = defaultdict(set)
+            for f, key in wall.items():
+                if faces[f]["surface"] >= 4:
+                    on_surf[faces[f]["surface"]].add(key)
+            seen_f = set()
+            for g in range(len(faces)):
+                k = faces[g]["surface"]
+                if g in wall or g in seen_f or k not in on_surf:
+                    continue
+                comp = frozenset(flood(wall, {g}))
+                seen_f |= comp
+                for key in sorted(on_surf[k]):
+                    if (key, comp) not in tried:
+                        tried.add((key, comp))
+                        cands.append((key, comp))
+            lone = True
+        else:
+            lone = False
         # (one at a time, each against the walls with those kept before it: two pieces that would each part the same
         #  two regions are not both kept)
         kept, cur, cur_joined = [], dict(wall), len(joined)
@@ -431,6 +467,9 @@ def main(group):
             if len(j2) < cur_joined and all(sk[fi][0] and sk[fi][1] and sk[fi][0] != sk[fi][1] for fi in comp):
                 kept.append((key, comp))
                 cur, cur_joined = w2, len(j2)
+                if lone:
+                    report["pieces placed by the regions alone (no seed, no seeded neighbour)"].append(
+                        (name_of.get(key), int(faces[next(iter(comp))]["surface"]), sorted(int(f) for f in comp)))
         print(f"  round {rnd}: {len(wall)} wall faces, {len(clash)} claimed twice; {len(joined)} regions joined to "
               f"another's seed, {len(unseeded)} region cells unseeded; {len(cands)} pieces across crossings tried, "
               f"{len(kept)} kept", flush=True)
