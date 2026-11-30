@@ -270,11 +270,27 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
         keys = read([p["deep"] for p in pieces])
         if rnd == 0:
             # (every face its own piece in the first round: each face's own reading, the forced key where held)
+            thin = []
             for p, kk in zip(pieces, keys):
-                # (only a reading 1e-3 or more from the face's edges: a sliver's is not to be trusted apart from its
-                #  neighbours)
-                if len(p["faces"]) == 1 and (p["depth"] >= 1e-3 or p["faces"][0] in forced):
-                    alone[p["faces"][0]] = forced.get(p["faces"][0], kk)
+                # (only a reading 1e-3 or more from the face's edges, or a thin face's read as a wall at every one of
+                #  its own points: a sliver read once near its edges is not to be trusted apart from its neighbours)
+                if len(p["faces"]) != 1:
+                    continue
+                f0 = p["faces"][0]
+                if p["depth"] >= 1e-3 or f0 in forced:
+                    alone[f0] = forced.get(f0, kk)
+                elif dim.get(kk) == "wall":
+                    thin.append((f0, kk))
+            if thin:
+                own = {f0: [np.asarray(x, float) for x in list(faces[f0]["probes"]) + list(faces[f0].get("cut probes", []))
+                            + list(faces[f0].get("inner pts", []))][:12] for f0, _ in thin}
+                got = read([x for f0, _ in thin for x in own[f0]])
+                n0 = 0
+                for f0, kk in thin:
+                    ks = got[n0:n0 + len(own[f0])]
+                    n0 += len(own[f0])
+                    if ks and all(x == kk for x in ks):
+                        alone[f0] = kk
         for p, kk in zip(pieces, keys):
             fk = [forced[fi] for fi in p["faces"] if fi in forced]
             p["key"] = fk[0] if fk else kk
