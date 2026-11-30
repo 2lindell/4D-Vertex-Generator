@@ -265,7 +265,9 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
         if rnd == 0:
             # (every face its own piece in the first round: each face's own reading, the forced key where held)
             for p, kk in zip(pieces, keys):
-                if len(p["faces"]) == 1:
+                # (only a reading 1e-3 or more from the face's edges: a sliver's is not to be trusted apart from its
+                #  neighbours)
+                if len(p["faces"]) == 1 and (p["depth"] >= 1e-3 or p["faces"][0] in forced):
                     alone[p["faces"][0]] = forced.get(p["faces"][0], kk)
         for p, kk in zip(pieces, keys):
             fk = [forced[fi] for fi in p["faces"] if fi in forced]
