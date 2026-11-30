@@ -146,15 +146,23 @@ def build(group):
         t = T[F_["key"]]
         on_face = F_["surface"] < 4
         if t["dim"] == "wall":
-            walls.append({"id": t["id"], **mesh})
             t["pieces"] += 1
             if on_face:
                 mirrors[t["key"]].add(F_["surface"])
-            for r in F_["sides"]:
-                if r in T and T[r]["dim"] == "region":
-                    sep[t["key"]].add(T[r]["id"])
-                    if not on_face:
-                        shells_tri[r].append(len(walls) - 1)
+            # (a piece off the mirrors drawn face by face, each face in the shells of the regions it lies beside: a
+            #  piece runs on across a wall crossing it, and the regions beside it change there)
+            parts = F_.get("parts") if not on_face else None
+            if not parts:
+                parts = [{"sides": F_["sides"], "mesh": F_["mesh"]}]
+            for pt in parts:
+                pm = mesh if len(parts) == 1 and pt["mesh"] is F_["mesh"] else {
+                    "verts": chartv(pt["mesh"]["verts"]), "faces": [list(map(int, t_)) for t_ in pt["mesh"]["faces"]]}
+                walls.append({"id": t["id"], **pm})
+                for r in pt["sides"]:
+                    if r in T and T[r]["dim"] == "region":
+                        sep[t["key"]].add(T[r]["id"])
+                        if not on_face:
+                            shells_tri[r].append(len(walls) - 1)
         if on_face and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
             shells_tri[F_["sides"][0]].append(mesh)
     shells = {}

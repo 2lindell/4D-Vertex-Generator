@@ -290,6 +290,25 @@ def main(group):
             y = np.clip(x + s_ * 1e-4 * n, 0, None)
             probes.append(y / y.sum())
             owner.append((pi, side))
+    # (and each face's own: a piece runs on across a wall crossing it, and the regions beside it change there, so a
+    #  region's shell takes only the faces it lies beside. Each face read a step either side of its point farthest
+    #  from its own loop)
+    for pi, p in enumerate(want):
+        k = p["surface"]
+        if k < 4:
+            continue
+        for fi in p["faces"]:
+            F = X["faces"][fi]
+            cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F.get("probes", []))]
+            if not cand:
+                continue
+            L = np.asarray(F["loop"], float)
+            x = max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))
+            n = P.normal(SURFS[k], x)
+            for s_, side in ((1, 0), (-1, 1)):
+                y = np.clip(x + s_ * 1e-4 * n, 0, None)
+                probes.append(y / y.sum())
+                owner.append((("f", fi), side))
     labs = classify_many(probes)
     sides = {}
     for (pi, side), (_, kk) in zip(owner, labs):
@@ -306,10 +325,15 @@ def main(group):
             off += len(m["verts"])
         if not V:
             continue
+        parts = [{"sides": sides.get(("f", fi), sides.get(pi, [None, None])),
+                  "mesh": {"verts": [list(map(float, v)) for v in meshes[fi]["verts"]],
+                           "faces": np.asarray(meshes[fi]["faces"]).tolist()}}
+                 for fi in p["faces"] if meshes.get(fi) is not None]
         faces.append({"surface": p["surface"], "key": p["key"], "sides": sides.get(pi, [None, None]),
                       "inner": np.asarray(p["deep"], float), "exact_loop": True,
                       "mesh": {"verts": [list(map(float, v)) for v in np.vstack(V)],
-                               "faces": np.vstack(T).tolist()}})
+                               "faces": np.vstack(T).tolist()},
+                      "parts": parts})
     # (every arc's shape, at its middle)
     segs = X["segments"]
     mids = [np.asarray(s["pts"], float)[len(s["pts"]) // 2] for s in segs]
