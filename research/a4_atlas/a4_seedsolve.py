@@ -112,7 +112,8 @@ def shape_seeds(group, SP, surfs):
         if k is None:
             print(f"  seed of {nm_} reads no shape; left out", flush=True)
             continue
-        for y in ([x, SP.swap(x)] if SP.perm is not None else [x]):
+        # (oxitic: the images come with the seeds, each in its own chamber of the map's tetrahedron C u r4 C)
+        for y in ([x, SP.swap(x)] if SP.perm is not None and group != "oxitic" else [x]):
             y = np.asarray(y, float)
             on = [m for m in range(len(surfs)) if (m < 4 and abs(y[m]) < 1e-12) or (m >= 4 and REL(surfs[m], y) < 1e-9)]
             # (the surfaces defining the shape: those the seed was put on, carried by the swap with it)
@@ -130,19 +131,10 @@ def main(group):
     nS = len(surfs)
     report = defaultdict(list)
 
-    # ---------------------------------------------------------------- the faces beside every arc, on each surface
-    beside = defaultdict(list)            # (surface, segment) -> [(face, forward)]
-    for fi, F in enumerate(faces):
-        for i, fw in F["cycle"]:
-            beside[(F["surface"], i)].append((fi, fw))
-    at_point = defaultdict(set)           # point -> faces with it on their loop
-    for fi, F in enumerate(faces):
-        for i, _ in F["cycle"]:
-            for v in segs[i]["ends"]:
-                at_point[v].add(fi)
-
-    # (oxitic's tetrahedron holds four chambers, C, r1 r4 C = Q, r1 C = R1 and r4 C = R4, and each surface bounds
-    #  walls only in the chambers its sheet lies in (exactspec's tags): a wall's faces are those in such a chamber)
+    # (oxitic's map is the tetrahedron C u r4 C (sheet ox in C, sheet oxb in r4 C, across the mirror beta4 = 0), cut
+    #  from the arrangement made over four chambers: a face is the map's where it lies in C or r4 C and its surface is
+    #  one of that chamber's (exactspec's tags: elsewhere the surface is met by no curve of the chamber's other
+    #  surfaces, so its faces there cut nothing). The plane beta1 = 0 (surface 4) bounds the map, as the mirrors do)
     def chamber_of(fi):
         F = faces[fi]
         cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F["probes"])] or [np.asarray(F["loop"][0])]
@@ -150,10 +142,39 @@ def main(group):
         x = max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))
         b1, b4 = x[1] - x[0], x[3] - x[2]          # (beta1, beta4: b = (beta2, beta1 + beta2, beta3, beta3 + beta4))
         return {(True, True): "C", (False, True): "R1", (True, False): "R4", (False, False): "Q"}[(b1 > 0, b4 > 0)]
-    if SP.tags is not None:
-        allowed = {fi: chamber_of(fi) in SP.tags[F["surface"]] for fi, F in enumerate(faces)}
+    BND = set(range(4))
+    if group == "oxitic":
+        BND.add(4)
+        live = set()
+        for fi, F in enumerate(faces):
+            k = F["surface"]
+            if k == 4:
+                live.add(fi)
+                continue
+            ch = chamber_of(fi)
+            if ch in ("C", "R4") and ch in SP.tags[k]:
+                live.add(fi)
+    elif SP.tags is not None:
+        live = {fi for fi, F in enumerate(faces) if chamber_of(fi) in SP.tags[F["surface"]]}
     else:
-        allowed = defaultdict(lambda: True)
+        live = set(range(len(faces)))
+    allowed = defaultdict(bool, {fi: True for fi in live})
+    report["faces of the map"] = f"{len(live)} of the arrangement's {len(faces)}"
+
+    # ---------------------------------------------------------------- the faces beside every arc, on each surface
+    beside = defaultdict(list)            # (surface, segment) -> [(face, forward)]
+    for fi, F in enumerate(faces):
+        if fi not in live:
+            continue
+        for i, fw in F["cycle"]:
+            beside[(F["surface"], i)].append((fi, fw))
+    at_point = defaultdict(set)           # point -> faces with it on their loop
+    for fi, F in enumerate(faces):
+        if fi not in live:
+            continue
+        for i, _ in F["cycle"]:
+            for v in segs[i]["ends"]:
+                at_point[v].add(fi)
 
     seeds = shape_seeds(group, SP, surfs)
     print(f"  {len(seeds)} seeds placed (swap images included)", flush=True)
@@ -169,7 +190,7 @@ def main(group):
         on = [m for m in s["on"] if m < 4] or s["on"]       # (a wall seed on a mirror: the mirror's wall)
         for m in on:
             fi = W.face_of(X, surfs, m, s["x"])
-            if fi is not None:
+            if fi is not None and fi in live:
                 got.append(fi)
         if not got:
             report["wall seeds in no face"].append((s["name"], [int(m) for m in s["on"]]))
@@ -196,7 +217,7 @@ def main(group):
     for fi, F in enumerate(faces):
         root((fi, 0))
         root((fi, 1))
-        if F["surface"] < 4:
+        if F["surface"] in BND and fi in live:
             join((fi, 1), OUT)                # (a mirror's normal points into the chamber: side 1 is outside)
     bad_order, pending = [], []
     for i, s in enumerate(segs):
@@ -285,7 +306,7 @@ def main(group):
     report["arcs whose faces' order changes nearer the arc"] = bad_order[:60]
     report["arcs whose faces' order changes nearer the arc (count)"] = len(bad_order)
     cells = defaultdict(list)
-    for fi in range(len(faces)):
+    for fi in sorted(live):
         for sd in (0, 1):
             cells[root((fi, sd))].append((fi, sd))
     print(f"  {len(cells)} cells (the outside one included)", flush=True)
@@ -305,35 +326,34 @@ def main(group):
             # (up to the chamber's faces)
             tmax = min([-y[k] / d[k] for k in range(4) if d[k] < -1e-12] + [1.0])
             ts = np.linspace(0, tmax, 4001)[1:]
-            best = None
+            hits = []
             for k in range(nS):
                 if k in through:
                     continue
                 fv = np.array([surfs[k].f(y + tt * d) for tt in ts])
                 f0 = surfs[k].f(y)
                 sg = np.sign(np.concatenate([[f0], fv]))
-                ch = np.nonzero(sg[1:] * sg[:-1] <= 0)[0]
-                if not len(ch):
+                for j in np.nonzero(sg[1:] * sg[:-1] <= 0)[0][:6]:
+                    lo, hi = (0.0 if j == 0 else ts[j - 1]), ts[j]
+                    flo = f0 if j == 0 else fv[j - 1]
+                    for _ in range(80):
+                        mid = (lo + hi) / 2
+                        fm = surfs[k].f(y + mid * d)
+                        if np.sign(fm) == np.sign(flo):
+                            lo, flo = mid, fm
+                        else:
+                            hi = mid
+                    hits.append((hi, k))
+            # (the first crossing of a face of the map: a surface's faces outside its own chambers are none)
+            fi = None
+            for tt, k in sorted(hits):
+                if tt < 1e-9:
                     continue
-                j = ch[0]
-                lo, hi = (0.0 if j == 0 else ts[j - 1]), ts[j]
-                flo = f0 if j == 0 else fv[j - 1]
-                for _ in range(80):
-                    mid = (lo + hi) / 2
-                    fm = surfs[k].f(y + mid * d)
-                    if np.sign(fm) == np.sign(flo):
-                        lo, flo = mid, fm
-                    else:
-                        hi = mid
-                if best is None or hi < best[0]:
-                    best = (hi, k)
-            if best is None:
-                continue
-            tt, k = best
-            h = y + tt * d
-            if tt < 1e-9:
-                continue
-            fi = W.face_of(X, surfs, k, h)
+                h = y + tt * d
+                f_ = W.face_of(X, surfs, k, h)
+                if f_ is not None and f_ in live:
+                    fi = f_
+                    break
             if fi is None:
                 continue
             n = P.normal(surfs[k], h)
@@ -424,7 +444,7 @@ def main(group):
         for c in cells:
             rroot(c)
         for fi, F in enumerate(faces):
-            if F["surface"] >= 4 and fi not in wall:
+            if F["surface"] not in BND and fi in live and fi not in wall:
                 a, b = rroot(root((fi, 0))), rroot(root((fi, 1)))
                 if a != b:
                     reg[max(a, b, key=str)] = min(a, b, key=str)
@@ -496,7 +516,7 @@ def main(group):
             from collections import deque
             adj_c = defaultdict(list)
             for fi, F in enumerate(faces):
-                if F["surface"] >= 4 and fi not in wall:
+                if F["surface"] not in BND and fi in live and fi not in wall:
                     a, b = root((fi, 0)), root((fi, 1))
                     if a != b:
                         adj_c[a].append((b, fi))
@@ -598,11 +618,11 @@ def main(group):
     #  takes the wall the same region makes on the same mirror where a seed reached it; else reported)
     by_reg = defaultdict(set)
     for f, key in wall.items():
-        if faces[f]["surface"] < 4 and side_key[f][0]:
+        if faces[f]["surface"] in BND and side_key[f][0]:
             by_reg[(faces[f]["surface"], side_key[f][0])].add(key)
     mirror_amb = []
     for f, F in enumerate(faces):
-        if F["surface"] < 4 and f not in wall and side_key[f][0]:
+        if F["surface"] in BND and f in live and f not in wall and side_key[f][0]:
             ks = by_reg.get((F["surface"], side_key[f][0]), set())
             if len(ks) == 1:
                 wall[f] = next(iter(ks))
@@ -704,7 +724,7 @@ def main(group):
             pieces.append({"surface": k, "faces": sorted(comp), "edges": edges, "deep": best, "depth": bd,
                            "key": key, "inserted": False, "wall": True})
     # (the mirrors' faces no wall seed reaches: still the chamber's boundary, kept with the region inside)
-    mirror_left = [fi for fi, F in enumerate(faces) if F["surface"] < 4 and fi not in wall]
+    mirror_left = [fi for fi, F in enumerate(faces) if F["surface"] in BND and fi in live and fi not in wall]
     report["mirror faces no wall seed reaches (after the regions)"] = len(mirror_left)
 
     out = {"cells": {fs: root(fs) for fs in ((fi, sd) for fi in range(len(faces)) for sd in (0, 1))},

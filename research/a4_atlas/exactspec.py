@@ -293,17 +293,76 @@ def f4_shapes(group):
             if r["kind"] != "region" and group.capitalize() in also.split(", "):
                 out.append((r["name"], r["kind"], np.asarray(_v(pick(r, Cc)), float)))
         return [(ren.get(n, n), k, b) for n, k, b in out]
+    return oxitic_shapes(W)
+
+
+def oxitic_shapes(W):
+    """Oxitic's shapes in its map, the tetrahedron C u r4 C: sheet ox (oxitic orbits) in C, sheet oxb (their mirror
+    images) in r4 C, glued across the mirror beta4 = 0 (toxitic_atlas/toxitic_shapes.md). Every shape at its seed (a
+    region, and a wall or line where CENTRAL, at its central seed, which can lie across a mirror, in the other sheet),
+    each also at its image under the swap of its own chamber (C's swap; in r4 C, r4 swap r4); a seed in r1 C or r1 r4 C
+    carried by r4 r1 (which maps oxitic orbits to congruent ones) into r4 C or C. The 4 points and the lines on the
+    chamber's edges and fold line from the shape list; a shape the list puts on both sheets also in the other sheet: at
+    its seed reflected where it lies on a mirror, else at the oxb map's example of its type."""
     Bm = np.array([[0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]], float)
     W1 = np.array(W[0].evalf(), float)
+    W4 = np.array(W[3].evalf(), float)
+    T = os.path.join(ROOT, "toxitic_atlas")
+    L = json.load(open(os.path.join(T, "toxitic_shapes.json")))["oxitic"]
+    L = L if isinstance(L, list) else L["shapes"]
+    by_key = {s_["key"]: s_ for s_ in L}
+    oxb_map = json.load(open(os.path.join(ROOT, "contic_atlas", "snub_map_oxb.json")))
+    oxb_ex = {t["signature"]: np.asarray(t["example"], float) for t in oxb_map["types"]}
+
+    Ws = [np.array(w.evalf(), float) for w in W]
+
+    def images(beta, odd=False):
+        """beta into C u r4 C: reflected back across the mirrors it lies beyond until in C, counting the reflections
+        (and one more for a seed of sheet oxb, given in its own half-chamber); an even count is an oxitic orbit, in C,
+        an odd one a mirror image, at its point of C reflected into r4 C. With its swap image there."""
+        c = np.asarray(beta, float).copy()
+        for _ in range(64):
+            j = int(np.argmin(c))
+            if c[j] >= -1e-12:
+                break
+            c = Ws[j] @ c
+            odd = not odd
+        c = np.clip(c, 0, None)
+        pts = [c, c[::-1].copy()]
+        return [W4 @ p_ for p_ in pts] if odd else pts
+    out, seen = [], set()
+
+    def add(name, kind, beta, odd=False):
+        for b_ in images(beta, odd):
+            k = (name, tuple(np.round(b_, 9)))
+            if k not in seen:
+                seen.add(k)
+                out.append((name, kind, Bm @ b_))
+    named = set()
     for sheet in ("ox", "oxb"):
-        o = json.load(open(os.path.join(ROOT, "toxitic_atlas", f"opt_central_{sheet}.json")))
+        o = json.load(open(os.path.join(T, f"opt_central_{sheet}.json")))
         o = o["shapes"] if isinstance(o, dict) and "shapes" in o else o
         for r in o:
             b = np.asarray(_v(r["central"] if (r["kind"] == "region" or (CENTRAL and r["kind"] != "point"))
                               and r.get("central") else r["seed"]), float)
-            if sheet == "oxb":
-                b = W1 @ b
-            out.append((r["name"], r["kind"], Bm @ b))
+            add(r["name"], r["kind"], b, odd=(sheet == "oxb"))
+            named.add(r["key"])
+            sh = by_key.get(r["key"], {})
+            if sheet == "ox" and "oxb" in sh.get("sheets", []):
+                seed = np.asarray(_v(r["seed"]), float)
+                if abs(seed[1]) < 1e-12 or abs(seed[2]) < 1e-12 or abs(seed[3]) < 1e-12 or abs(seed[0]) < 1e-12:
+                    add(r["name"], r["kind"], seed, odd=True)   # (on a mirror: the same polychoron, mirrored)
+                elif sh.get("signature") in oxb_ex:
+                    add(r["name"], r["kind"], oxb_ex[sh["signature"]], odd=True)
+    # (the shape list's points, and lines of the chamber's edges and fold line, not in the seed files)
+    for sh in L:
+        if sh["key"] in named:
+            continue
+        nm = sh.get("name") or f"oxitic_{sh['kind']}_{sh['key'][:6]}"
+        seed = np.asarray(sh["seed"], float)
+        add(nm, sh["kind"], seed, odd=(sh.get("sheet") == "oxb"))
+        if "oxb" in sh.get("sheets", []) and sh.get("sheet") != "oxb":
+            add(nm, sh["kind"], seed, odd=True)
     return out
 
 
