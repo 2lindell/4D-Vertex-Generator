@@ -492,8 +492,37 @@ def main(group):
             for f, key in wall.items():
                 if faces[f]["surface"] >= 4:
                     on_surf[faces[f]["surface"]].add(key)
+            # (only the faces on the shortest ways between two seeds the regions join: the faces a wall must be on)
+            from collections import deque
+            adj_c = defaultdict(list)
+            for fi, F in enumerate(faces):
+                if F["surface"] >= 4 and fi not in wall:
+                    a, b = root((fi, 0)), root((fi, 1))
+                    if a != b:
+                        adj_c[a].append((b, fi))
+                        adj_c[b].append((a, fi))
+            cell_by_name = {}
+            for _, nm_, c in seed_cell:
+                cell_by_name.setdefault(nm_, c)
+            on_path = set()
+            for na, nb in joined:
+                s_, t_ = cell_by_name.get(na), cell_by_name.get(nb)
+                if s_ is None or t_ is None or s_ == t_:
+                    continue
+                prev = {s_: None}
+                dq = deque([s_])
+                while dq and t_ not in prev:
+                    u = dq.popleft()
+                    for v, fi in adj_c[u]:
+                        if v not in prev:
+                            prev[v] = (u, fi)
+                            dq.append(v)
+                u = t_
+                while u in prev and prev[u]:
+                    u, fi = prev[u]
+                    on_path.add(fi)
             seen_f = set()
-            for g in range(len(faces)):
+            for g in sorted(on_path):
                 k = faces[g]["surface"]
                 if g in wall or g in seen_f or k not in on_surf:
                     continue
