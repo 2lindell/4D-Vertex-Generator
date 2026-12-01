@@ -240,8 +240,10 @@ def cusps_cut(S, F):
         if not xs:
             continue
         r = 1.5 * max(np.linalg.norm(x - v) for x in xs)
-        chains[j] = cin[np.linalg.norm(cin - v, axis=1) >= r]
-        chains[(j + 1) % k] = cout[np.linalg.norm(cout - v, axis=1) >= r]
+        ci, co = cin[np.linalg.norm(cin - v, axis=1) >= r], cout[np.linalg.norm(cout - v, axis=1) >= r]
+        if len(ci) < 2 or len(co) < 2:
+            continue                       # (a short arc the cut would take whole: left as it is)
+        chains[j], chains[(j + 1) % k] = ci, co
     L = []
     for Q in chains:
         for q in Q:
