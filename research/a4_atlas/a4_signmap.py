@@ -50,13 +50,21 @@ def main(group):
     faces = X["faces"]
     SS = pickle.load(open(os.path.join(HERE, f"a4_seedsolve_{group}.pkl"), "rb"))
     reads = pickle.load(open(os.path.join(HERE, f"a4_facereads_{group}.pkl"), "rb"))
-    kind_of, name_of, wall = SS["kinds"], SS["names"], SS["wall"]
+    kind_of, name_of, wall = SS["kinds"], SS["names"], dict(SS["wall"])
+    # (a face reading a shape the atlas does not list, no region: a wall the atlas misses. Kept as a wall, named by its
+    #  key and reported, so the regions it parts stay apart)
+    unlisted = Counter(k for fi, k in reads.items() if k is not None and k not in kind_of)
+    for fi, k in reads.items():
+        if k is not None and k not in kind_of:
+            wall[fi] = k
+    name_of = {**name_of, **{k: f"unlisted wall {k}" for k in unlisted}}
     nS = len(SP.exprs)
     fns = [sp.lambdify([B], e, "numpy") for e in SP.exprs]
     BND = {0, 1, 2, 3, 4}                   # (the map's boundary: the chamber's mirrors and beta1 = 0)
     MID = 5                                 # (beta4 = 0: between the map's two chambers C and r4 C)
     active = {ch: [k for k in range(nS) if ch in SP.tags[k]] for ch in ("C", "R4")}
     report = defaultdict(list)
+    report["walls the atlas does not list (faces read as them)"] = {f"unlisted wall {k}": n for k, n in unlisted.items()}
 
     # (the map's faces: as a4_seedsolve's live faces)
     live = sorted(fi for fi in reads)
@@ -183,7 +191,7 @@ def main(group):
     report["regions against the atlas"] = {"atlas": len(want), "placed": len(placed & want),
                                            "missing": sorted(want - placed)}
     pickle.dump({"pieces": piece_rows, "side_piece": side_piece, "region": region, "volume": [root(p) for p in range(nP)],
-                 "side_key": side_key, "points": pts},
+                 "side_key": side_key, "points": pts, "wall": wall, "names": name_of},
                 open(os.path.join(HERE, f"a4_signmap_{group}.pkl"), "wb"))
     json.dump(report, open(os.path.join(HERE, f"a4_signmap_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in report.items() if k != "region pairs of each wall (faces)"}, indent=1,

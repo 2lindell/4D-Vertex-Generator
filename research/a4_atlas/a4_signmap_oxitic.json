@@ -1,4 +1,7 @@
 {
+ "walls the atlas does not list (faces read as them)": {
+  "unlisted wall ad5cf8734ce2": 22
+ },
  "faces whose deepest point lies on another surface too (count of surfaces: faces)": {
   "1": 70,
   "2": 25,
@@ -6,17 +9,8 @@
  },
  "pieces": 9418,
  "pieces with no face that is no wall (region not read)": 0,
- "volumes (pieces joined across faces that are no wall)": 40,
- "volumes whose pieces read two regions": [
-  {
-   "oxitic_region_18": 26,
-   "oxitic_region_19": 36
-  },
-  {
-   "oxitic_region_18": 26,
-   "oxitic_region_19": 36
-  }
- ],
+ "volumes (pieces joined across faces that are no wall)": 42,
+ "volumes whose pieces read two regions": [],
  "pieces whose region is still unknown": 0,
  "wall faces with a side of unknown region": 0,
  "wall faces with the same region on both sides (wall, region, surface)": [
@@ -264,6 +258,9 @@
   "stitosbetic": {
    "oxitic_region_06 | sosbitic": 300,
    "sidwosbitac | sosbitic": 74
+  },
+  "unlisted wall ad5cf8734ce2": {
+   "oxitic_region_18 | oxitic_region_19": 22
   }
  },
  "regions against the atlas": {

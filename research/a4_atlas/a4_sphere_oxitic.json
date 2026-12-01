@@ -1,0 +1,170 @@
+{
+ "group order": 1152,
+ "boundary faces glued": 1503,
+ "mirror walls' region pairs (faces)": {
+  "gabertetic": {
+   "oxitic_region_08 | oxitic_region_11": 24
+  },
+  "gabtutic": {
+   "oxitic_region_08 | oxitic_region_11": 298
+  },
+  "gosbitic": {
+   "oxitic_region_06 | sidwosbitac": 240
+  },
+  "mabertetic": {
+   "oxitic_region_06 | sidwosbitac": 24,
+   "medwosbitac | oxitic_region_06": 81
+  },
+  "sabertetic": {
+   "gitatosbitac_or_mosbitic_1 | sosbitic": 38,
+   "sosbitic | sosbitic": 91
+  },
+  "sabtutic": {
+   "gitatosbitac_or_mosbitic_3 | sosbitic": 344,
+   "gitatosbitac_or_mosbitic_2 | sosbitic": 74
+  }
+ },
+ "pieces with a point found in them": "9414 of 9418",
+ "swap images (closure: each in a piece of the same region)": "all agree",
+ "volumes carried onto themselves by their swap": 0,
+ "regions on S^3 (orbits of components)": {
+  "gadwosbitac": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "gidwosbitac": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "gitatosbitac_or_mosbitic_1": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "gitatosbitac_or_mosbitic_2": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "gitatosbitac_or_mosbitic_3": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "medwosbitac": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_06": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_07": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_08": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_10": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_11": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_13": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_14": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_15": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_17": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_18": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   },
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "oxitic_region_19": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "sidwosbitac": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 2
+   }
+  ],
+  "sosbitic": [
+   {
+    "stabiliser": 1,
+    "components": 1152,
+    "volumes of D per component": 4
+   }
+  ]
+ }
+}
