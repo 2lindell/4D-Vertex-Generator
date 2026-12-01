@@ -354,6 +354,15 @@ def main(group):
                         todo.append(fj)
         return mine
 
+    if os.environ.get("SEEDSOLVE_CELLS_ONLY"):
+        # (the cells and the seeds' cells, for looking into a leak between regions)
+        pickle.dump({"cells": {(fi, sd): root((fi, sd)) for fi in range(len(faces)) for sd in (0, 1)},
+                     "seed_cells": seed_cell, "wall_seed_faces": dict(wall_seed_faces), "out": root(OUT),
+                     "beside": dict(beside), "allowed": dict(allowed) if SP.tags is not None else None},
+                    open(os.path.join(HERE, f"a4_seedsolve_cells_{group}.pkl"), "wb"))
+        print("  cells saved", flush=True)
+        return
+
     def grow(starts):
         """Every wall from its starting faces (seeds, and pieces accepted across crossings), across arcs where it hits
         no other wall, the walls of the last round; until nothing changes."""
