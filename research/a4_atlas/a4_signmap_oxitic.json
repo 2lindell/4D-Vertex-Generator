@@ -1,0 +1,274 @@
+{
+ "faces whose deepest point lies on another surface too (count of surfaces: faces)": {
+  "1": 70,
+  "2": 25,
+  "3": 28
+ },
+ "pieces": 9418,
+ "pieces with no face that is no wall (region not read)": 0,
+ "volumes (pieces joined across faces that are no wall)": 40,
+ "volumes whose pieces read two regions": [
+  {
+   "oxitic_region_18": 26,
+   "oxitic_region_19": 36
+  },
+  {
+   "oxitic_region_18": 26,
+   "oxitic_region_19": 36
+  }
+ ],
+ "pieces whose region is still unknown": 0,
+ "wall faces with a side of unknown region": 0,
+ "wall faces with the same region on both sides (wall, region, surface)": [
+  [
+   "snoc_oxitic",
+   "sosbitic",
+   29,
+   195
+  ],
+  [
+   "sabertetic",
+   "sosbitic",
+   5,
+   45
+  ],
+  [
+   "gosbitic",
+   "oxitic_region_06",
+   13,
+   1
+  ],
+  [
+   "gosbitic",
+   "oxitic_region_06",
+   56,
+   1
+  ]
+ ],
+ "wall face sides that differ from the neighbour reading (was, now)": [
+  [
+   "oxitic_region_08",
+   "gitatosbitac_or_mosbitic_3",
+   25
+  ],
+  [
+   "oxitic_region_06",
+   "oxitic_region_11",
+   21
+  ],
+  [
+   "sosbitic",
+   "oxitic_region_06",
+   17
+  ],
+  [
+   "oxitic_region_17",
+   "medwosbitac",
+   13
+  ],
+  [
+   "gitatosbitac_or_mosbitic_3",
+   "oxitic_region_08",
+   11
+  ],
+  [
+   "oxitic_region_14",
+   "gitatosbitac_or_mosbitic_2",
+   10
+  ],
+  [
+   "oxitic_region_11",
+   "oxitic_region_06",
+   10
+  ],
+  [
+   "gitatosbitac_or_mosbitic_1",
+   "medwosbitac",
+   9
+  ],
+  [
+   "medwosbitac",
+   "gitatosbitac_or_mosbitic_2",
+   8
+  ],
+  [
+   "oxitic_region_19",
+   "gidwosbitac",
+   7
+  ],
+  [
+   "oxitic_region_06",
+   "sosbitic",
+   6
+  ],
+  [
+   "sosbitic",
+   "oxitic_region_11",
+   4
+  ],
+  [
+   "oxitic_region_08",
+   "oxitic_region_15",
+   4
+  ],
+  [
+   "gitatosbitac_or_mosbitic_1",
+   "sosbitic",
+   3
+  ],
+  [
+   "medwosbitac",
+   "sidwosbitac",
+   2
+  ],
+  [
+   "sidwosbitac",
+   "oxitic_region_18",
+   2
+  ],
+  [
+   "sidwosbitac",
+   "gidwosbitac",
+   2
+  ],
+  [
+   "gidwosbitac",
+   "oxitic_region_19",
+   2
+  ],
+  [
+   "gitatosbitac_or_mosbitic_2",
+   "oxitic_region_08",
+   1
+  ],
+  [
+   "medwosbitac",
+   "gitatosbitac_or_mosbitic_1",
+   1
+  ],
+  [
+   "oxitic_region_15",
+   "oxitic_region_08",
+   1
+  ],
+  [
+   "oxitic_region_11",
+   "sosbitic",
+   1
+  ]
+ ],
+ "region pairs of each wall (faces)": {
+  "awosbitac": {
+   "gidwosbitac | medwosbitac": 311
+  },
+  "gabertetic": {
+   "None | oxitic_region_11": 12,
+   "None | oxitic_region_08": 12,
+   "oxitic_region_08 | oxitic_region_11": 12
+  },
+  "gabtutic": {
+   "None | oxitic_region_08": 166,
+   "None | oxitic_region_11": 132
+  },
+  "gosbitic": {
+   "None | sidwosbitac": 152,
+   "None | oxitic_region_06": 88,
+   "oxitic_region_06 | oxitic_region_06": 2
+  },
+  "gywosbitic": {
+   "medwosbitac | sidwosbitac": 126,
+   "oxitic_region_10 | sidwosbitac": 46
+  },
+  "mabertetic": {
+   "None | oxitic_region_06": 52,
+   "medwosbitac | oxitic_region_06": 43,
+   "None | medwosbitac": 41,
+   "None | sidwosbitac": 12,
+   "oxitic_region_06 | sidwosbitac": 12
+  },
+  "mitatosbitac": {
+   "gitatosbitac_or_mosbitic_1 | medwosbitac": 200
+  },
+  "otosbitac": {
+   "gadwosbitac | gidwosbitac": 176,
+   "gidwosbitac | oxitic_region_15": 152
+  },
+  "oxitic_wall_06": {
+   "gitatosbitac_or_mosbitic_1 | sosbitic": 86
+  },
+  "oxitic_wall_11": {
+   "gitatosbitac_or_mosbitic_2 | gitatosbitac_or_mosbitic_3": 120
+  },
+  "oxitic_wall_12": {
+   "gitatosbitac_or_mosbitic_3 | oxitic_region_07": 108
+  },
+  "oxitic_wall_15": {
+   "gitatosbitac_or_mosbitic_2 | oxitic_region_14": 62
+  },
+  "oxitic_wall_17": {
+   "gadwosbitac | gitatosbitac_or_mosbitic_3": 210
+  },
+  "oxitic_wall_20": {
+   "oxitic_region_06 | oxitic_region_11": 162
+  },
+  "oxitic_wall_21": {
+   "gidwosbitac | oxitic_region_07": 88
+  },
+  "oxitic_wall_22": {
+   "medwosbitac | oxitic_region_10": 148
+  },
+  "oxitic_wall_23": {
+   "oxitic_region_08 | oxitic_region_13": 46
+  },
+  "oxitic_wall_24": {
+   "oxitic_region_08 | oxitic_region_15": 205
+  },
+  "oxitic_wall_25": {
+   "oxitic_region_08 | oxitic_region_18": 84,
+   "oxitic_region_08 | oxitic_region_19": 72
+  },
+  "oxitic_wall_27": {
+   "gadwosbitac | oxitic_region_14": 56
+  },
+  "oxitic_wall_28": {
+   "oxitic_region_13 | oxitic_region_14": 46
+  },
+  "oxitic_wall_29": {
+   "gadwosbitac | oxitic_region_15": 158
+  },
+  "oxitic_wall_30": {
+   "gidwosbitac | oxitic_region_18": 88
+  },
+  "oxitic_wall_31": {
+   "oxitic_region_10 | oxitic_region_17": 124
+  },
+  "oxitic_wall_32": {
+   "oxitic_region_17 | oxitic_region_19": 71
+  },
+  "sabertetic": {
+   "None | sosbitic": 110,
+   "sosbitic | sosbitic": 45,
+   "None | gitatosbitac_or_mosbitic_1": 19,
+   "gitatosbitac_or_mosbitic_1 | sosbitic": 17
+  },
+  "sabtutic": {
+   "None | gitatosbitac_or_mosbitic_3": 242,
+   "None | sosbitic": 133,
+   "None | gitatosbitac_or_mosbitic_2": 43
+  },
+  "snoc_oxitic": {
+   "sosbitic | sosbitic": 195,
+   "gitatosbitac_or_mosbitic_2 | sosbitic": 147,
+   "gitatosbitac_or_mosbitic_3 | sosbitic": 12
+  },
+  "stitosbetic": {
+   "oxitic_region_06 | sosbitic": 300,
+   "sidwosbitac | sosbitic": 74
+  }
+ },
+ "regions against the atlas": {
+  "atlas": 19,
+  "placed": 19,
+  "missing": []
+ }
+}
