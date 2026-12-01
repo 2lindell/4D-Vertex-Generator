@@ -391,10 +391,6 @@ def main(group):
         print("   ", b[0], b[1])
 
 
-if __name__ == "__main__":
-    for g in sys.argv[1:]:
-        main(g)
-
 
 # ------------------------------------------------------------------------------------------------ arcs from the points
 def branches_at(P2, p, r, n=400, rng=None):
@@ -477,3 +473,8 @@ def arcs_from_points(c, cur, known_ids, Pts, surfs):
             seen.append((min(j, k), max(j, k), Q))
             out.append({"curve": c, "ends": (known_ids[j], known_ids[k]), "pts": Q, "on": set(cur["on"])})
     return out, bad, len(known)
+
+
+if __name__ == "__main__":
+    for g in sys.argv[1:]:
+        main(g)
