@@ -295,10 +295,10 @@ def build(group):
                 beside4[i].append(fi)
         shell = defaultdict(set)
         for fi, FF in enumerate(fc4):
-            sk = SS["side_key"][fi]
-            if FF["surface"] < 4:
-                if sk[0]:
-                    shell[sk[0]].add(fi)
+            sk = SS["side_key"].get(fi, [None, None])
+            # (a face of the map's boundary (a mirror's, or oxitic's beta1 = 0) has no region on its side 1)
+            if fi not in SS["wall"] and sk[0] and sk[1] is None:
+                shell[sk[0]].add(fi)
             elif fi in SS["wall"]:
                 for r in sk:
                     if r:

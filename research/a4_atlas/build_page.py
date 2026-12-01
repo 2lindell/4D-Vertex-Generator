@@ -414,10 +414,46 @@ def outlines(d, tol=2.5e-3):
     return out
 
 
+def compact(d, nd):
+    """The map's drawing to nd decimals (the chart spans about 1, so 4 places is far below a pixel), each polyline
+    thinned to points at least a pixel's tenth apart (its ends kept)."""
+    gap = 3 * 10.0 ** -nd
+
+    def rnd(v):
+        return [round(x, nd) for x in v]
+
+    def thin(P):
+        if len(P) < 3:
+            return [rnd(q) for q in P]
+        out = [P[0]]
+        for q in P[1:-1]:
+            if max(abs(a - b) for a, b in zip(q, out[-1])) >= gap:
+                out.append(q)
+        out.append(P[-1])
+        return [rnd(q) for q in out]
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == "pts" and isinstance(v, list) and v and isinstance(v[0], list):
+                    o[k] = thin(v)
+                elif k == "verts" and isinstance(v, list) and v and isinstance(v[0], list):
+                    o[k] = [rnd(q) for q in v]
+                else:
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for k in ("walls", "shells", "outlines", "lines", "edges"):
+        walk(d.get(k))
+
+
 def main(fam="a4"):
     FAM = FAMILIES[fam]
     syms = FAM["symmetries"]
     maps, light, dark = {}, [], []
+    if os.environ.get("PAGE_ONLY"):
+        syms = [s for s in syms if s["key"] in os.environ["PAGE_ONLY"].split(",")]
     for s in syms:
         path = os.environ.get(f"MAP_{s['key'].upper()}") or os.path.join(FAM["dir"], f"{FAM['prefix']}_{s['key']}.json")
         if not os.path.exists(path):
@@ -449,6 +485,8 @@ def main(fam="a4"):
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
         if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
             d["outlines"] = outlines(d)
+        if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
+            compact(d, int(os.environ["PAGE_DIGITS"]))
         maps[g] = d
     ids = {g: {t["id"] for t in d["types"]} for g, d in maps.items()}
     names = {s["key"]: s["name"] for s in syms}
