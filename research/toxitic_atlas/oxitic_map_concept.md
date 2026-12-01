@@ -16,6 +16,17 @@ different polychora: the shape space is **two half-chambers** (b1 ≥ b4), sheet
 
 Total 63 shapes.
 
+**Correction from the exact equations (2026-12-01):** three of the atlas's walls are curves in a mirror, so the map has
+**29 walls and 11 lines**. Each lies on a mirror and on one more equation, with a mirror wall on each side:
+
+| shape | mirror | its equations restricted to the mirror | between |
+|---|---|---|---|
+| tetabertetic | b4 = 0 | all 12 share the line b1 + (1 − √2/2)(b2 − b3) = 0 | gabertetic, sabertetic |
+| totabertetic | b4 = 0 | its one quadric is stitosbetic's: stitosbetic's surface meeting the mirror | mabertetic, sabertetic |
+| tatbitutic | b2 = 0 | all 5 share one conic | gabtutic, sabtutic |
+
+The atlas found them in its survey of the mirror faces and counted them as walls there.
+
 ## 1. Points: the chamber's corners (the base F4 points, where the symmetry fixes more)
 
 The half-chamber's corners: (1,0,0,0), (0,1,0,0) and (0,0,1,0) (one shape, bamic), (1,0,0,1) on the fold, (0,1,1,0) on
@@ -105,8 +116,8 @@ the fold. All lie on mirrors, so both sheets share them.
 ## What the calculation must reproduce
 
 - The domain: the two half-chambers, not four chambers. Every shape above once per sheet it lies on (and its pieces).
-- Exactly these 4 points at the corners, 8 lines (4 along the chamber's edges and the fold line, 4 where walls cross),
-  32 walls and 19 regions; nothing more. A shape the calculation finds that is not here, or one here it does not find,
+- Exactly these 4 points at the corners, 11 lines (4 along the chamber's edges and the fold line, 4 where walls cross,
+  3 in the mirrors), 29 walls and 19 regions; nothing more. A shape the calculation finds that is not here, or one here it does not find,
   is reported, not patched.
 - Which lines bound which walls, and which walls bound which regions, is not recorded by the atlas reliably (its map's
   wall sides are read on a grid); it comes out of the calculation, checked against the counts above.

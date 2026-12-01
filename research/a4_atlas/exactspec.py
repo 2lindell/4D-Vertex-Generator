@@ -296,6 +296,13 @@ def f4_shapes(group):
     return oxitic_shapes(W)
 
 
+# (three of the atlas's oxitic "walls" are curves in a mirror, each where two of the mirror's walls meet: their seeds lie
+#  on the mirror and on a second surface (totabertetic: beta4 = 0 and the quadric of stitosbetic), and every point
+#  beside them in the mirror reads one of the two walls (tetabertetic: gabertetic | sabertetic; totabertetic:
+#  mabertetic | sabertetic; tatbitutic: gabtutic | sabtutic). In the map they are lines)
+MIRROR_CURVES = {"tetabertetic", "totabertetic", "tatbitutic"}
+
+
 def oxitic_shapes(W):
     """Oxitic's shapes in its map, the tetrahedron C u r4 C: sheet ox (oxitic orbits) in C, sheet oxb (their mirror
     images) in r4 C, glued across the mirror beta4 = 0 (toxitic_atlas/toxitic_shapes.md). Every shape at its seed (a
@@ -333,6 +340,7 @@ def oxitic_shapes(W):
     out, seen = [], set()
 
     def add(name, kind, beta, odd=False):
+        kind = "line" if name in MIRROR_CURVES else kind
         for b_ in images(beta, odd):
             k = (name, tuple(np.round(b_, 9)))
             if k not in seen:

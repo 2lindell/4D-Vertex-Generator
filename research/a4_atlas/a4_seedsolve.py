@@ -511,6 +511,50 @@ def main(group):
         wall = {fi: k for fi, k in reads.items() if fi in live and kind_of.get(k) == "wall"}
         clash = []
         side_key, joined, unseeded = regions(wall)
+        # (each side of a wall face: the region read on the faces next to it round its arcs. A face that is no wall
+        #  has one region on both its sides, so the face next to a wall face round an arc, on the side it turns to,
+        #  gives that side's region; where the next face is a wall too, the side takes the region of that wall's
+        #  side facing it (the same sector), carried on until every side reachable so is filled)
+        reg_read = {fi: k for fi, k in reads.items() if fi in live and kind_of.get(k) == "region"}
+        votes = defaultdict(lambda: defaultdict(float))
+        nbr = defaultdict(list)
+        for gap, a_, b_ in pending:
+            for p_, q_ in ((a_, b_), (b_, a_)):
+                if p_[0] not in wall:
+                    continue
+                if q_[0] in reg_read:
+                    votes[p_][reg_read[q_[0]]] += gap
+                elif q_[0] in wall:
+                    nbr[p_].append((q_, gap))
+        got_side = {p_: max(v.items(), key=lambda z: z[1])[0] for p_, v in votes.items()}
+        report["wall face sides read from a neighbour"] = len(got_side)
+        report["wall face sides whose neighbours read two regions"] = sum(
+            1 for v in votes.values() if len(v) > 1 and sorted(v.values())[-2] > 0.25 * max(v.values()))
+        for _ in range(200):
+            new_ = {}
+            for p_, nn in nbr.items():
+                if p_ in got_side:
+                    continue
+                v = defaultdict(float)
+                for q_, gap in nn:
+                    if q_ in got_side:
+                        v[got_side[q_]] += gap + 1e-9
+                if v:
+                    new_[p_] = max(v.items(), key=lambda z: z[1])[0]
+            if not new_:
+                break
+            got_side.update(new_)
+        side_key = {}
+        for fi in live:
+            if fi in wall:
+                side_key[fi] = [got_side.get((fi, sd)) for sd in (0, 1)]
+            elif fi in reg_read:
+                side_key[fi] = [reg_read[fi], reg_read[fi]]
+            if faces[fi]["surface"] in BND and fi in side_key:
+                side_key[fi][1] = None                       # (a mirror's side 1 is outside)
+        report["wall face sides with no region (no neighbour read)"] = sum(
+            1 for fi in wall for sd in (0, 1) if side_key[fi][sd] is None and not (faces[fi]["surface"] in BND and sd == 1))
+        joined, unseeded = [], []
         from collections import Counter as _C
         report["faces read as a shape the atlas does not list"] = _C(k for fi, k in reads.items()
                                                                        if fi in live and k not in kind_of).most_common(20)
@@ -654,10 +698,12 @@ def main(group):
     #  takes the wall the same region makes on the same mirror where a seed reached it; else reported)
     by_reg = defaultdict(set)
     for f, key in wall.items():
-        if faces[f]["surface"] in BND and side_key[f][0]:
+        if faces[f]["surface"] in BND and side_key.get(f, [None])[0]:
             by_reg[(faces[f]["surface"], side_key[f][0])].add(key)
     mirror_amb = []
     for f, F in enumerate(faces):
+        if READ:
+            break                                      # (read: a mirror face reading a region is no wall)
         if F["surface"] in BND and f in live and f not in wall and side_key[f][0]:
             ks = by_reg.get((F["surface"], side_key[f][0]), set())
             if len(ks) == 1:
