@@ -107,6 +107,7 @@
    ]
   ]
  ],
+ "joins of cells refused (they would put both sides of a face in one cell)": 25143,
  "arcs whose faces' order changes nearer the arc": [
   552,
   973,
@@ -177,6 +178,10 @@
   ],
   [
    "gitatosbitac_or_mosbitic_1",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "gitatosbitac_or_mosbitic_1",
    "rays disagree: 2 cells"
   ],
   [
@@ -206,6 +211,10 @@
   [
    "oxitic_region_08",
    "no ray found a face"
+  ],
+  [
+   "medwosbitac",
+   "rays disagree: 2 cells"
   ],
   [
    "oxitic_region_10",
@@ -248,6 +257,14 @@
    "rays disagree: 2 cells"
   ],
   [
+   "oxitic_region_18",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_18",
+   "rays disagree: 3 cells"
+  ],
+  [
    "oxitic_region_19",
    "rays disagree: 2 cells"
   ],
@@ -269,6 +286,7 @@
   ]
  ],
  "walls: no settled state (the rounds repeat)": [
+  15,
   15
  ],
  "mirror faces whose region makes no wall, or two, on that mirror where seeded": [
@@ -808,7 +826,7 @@
    "sosbitic"
   ]
  ],
- "region cells no seed reaches (count)": 30,
+ "region cells no seed reaches (count)": 38,
  "wall faces with the same region on both sides": [
   [
    19471,
@@ -7296,11 +7314,6 @@
    "sosbitic"
   ],
   [
-   41625,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
    41626,
    "tetabertetic",
    "sosbitic"
@@ -9147,11 +9160,6 @@
   ],
   [
    44503,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
-   44504,
    "tetabertetic",
    "sosbitic"
   ],
@@ -12862,11 +12870,6 @@
   ],
   [
    80516,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
-   80517,
    "tetabertetic",
    "sosbitic"
   ],
@@ -27066,11 +27069,6 @@
    "sosbitic"
   ],
   [
-   53814,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
    53815,
    "tetabertetic",
    "sosbitic"
@@ -27657,11 +27655,6 @@
   ],
   [
    21656,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
-   21657,
    "tetabertetic",
    "sosbitic"
   ],
@@ -29417,11 +29410,6 @@
   ],
   [
    22806,
-   "tetabertetic",
-   "sosbitic"
-  ],
-  [
-   22807,
    "tetabertetic",
    "sosbitic"
   ],
@@ -35386,11 +35374,6 @@
    "sosbitic"
   ],
   [
-   31913,
-   "gywosbitic",
-   "sosbitic"
-  ],
-  [
    31914,
    "gywosbitic",
    "sosbitic"
@@ -35422,11 +35405,6 @@
   ],
   [
    31926,
-   "gywosbitic",
-   "sosbitic"
-  ],
-  [
-   31927,
    "gywosbitic",
    "sosbitic"
   ],
