@@ -198,7 +198,7 @@ def main(group):
         root((fi, 1))
         if F["surface"] < 4:
             join((fi, 1), OUT)                # (a mirror's normal points into the chamber: side 1 is outside)
-    bad_order = []
+    bad_order, pending = [], []
     for i, s in enumerate(segs):
         ent = [(m, fi, fw) for m in s["on"] for fi, fw in beside.get((m, i), ())]
         if len(ent) < 2:
@@ -255,7 +255,33 @@ def main(group):
             db = -np.cross(t3, np.array([np.cos(ang_b), np.sin(ang_b), 0]) @ np.array([e1, e2, t3]))
             sa = 0 if na @ da > 0 else 1
             sb = 0 if nb @ db > 0 else 1
-            join((fa, sa), (fb, sb))
+            # (how clearly the two faces stand apart round the arc: the angle between them, much less trusted where
+            #  the faces' order changes nearer the arc)
+            gap = (ang_b - ang_a) % (2 * np.pi) if n_ > 1 else 0.0
+            pending.append((gap * (0.01 if i in bad_order else 1.0), (fa, sa), (fb, sb)))
+    # (the joins applied from the clearest down; one that would put both sides of a face in one cell is refused: a
+    #  face always parts two cells, so such a join comes from a wrong order round some arc)
+    members = defaultdict(dict)
+    for fi in range(len(faces)):
+        for sd in (0, 1):
+            members[root((fi, sd))].setdefault(fi, set()).add(sd)
+    refused = 0
+    for _, a_, b_ in sorted(pending, key=lambda z: -z[0]):
+        ra, rb = root(a_), root(b_)
+        if ra == rb:
+            continue
+        small, big = (ra, rb) if len(members[ra]) < len(members[rb]) else (rb, ra)
+        mb = members[big]
+        if any(f in mb and (mb[f] | sd_) == {0, 1} for f, sd_ in members[small].items()):
+            refused += 1
+            continue
+        join(ra, rb)
+        r = root(ra)
+        keep, other = (big, small) if r == big else (small, big)
+        for f, sd_ in members[other].items():
+            members[keep].setdefault(f, set()).update(sd_)
+        members.pop(other, None)
+    report["joins of cells refused (they would put both sides of a face in one cell)"] = refused
     report["arcs whose faces' order changes nearer the arc"] = bad_order[:60]
     report["arcs whose faces' order changes nearer the arc (count)"] = len(bad_order)
     cells = defaultdict(list)
