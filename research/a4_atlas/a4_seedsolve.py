@@ -431,6 +431,7 @@ def main(group):
     #  not; then all grown again from the seeds and the kept pieces, until no more is kept)
     starts = {k: set(v) for k, v in wall_seed_faces.items()}
     tried = set()
+    last_kept = True
     for rnd in range(60):
         wall, clash = grow(starts)
         side_key, joined, unseeded = regions(wall)
@@ -451,7 +452,7 @@ def main(group):
         # (where regions stay joined across two seeds and no piece across a crossing parts them: the groups of faces
         #  (joined across arcs where no wall is hit) of a surface that carries a wall, each tried as that wall; one
         #  kept so is reported, having no seed and no seeded neighbour)
-        if joined and not cands:
+        if joined and (not cands or rnd > 0 and not last_kept):
             on_surf = defaultdict(set)
             for f, key in wall.items():
                 if faces[f]["surface"] >= 4:
@@ -489,8 +490,9 @@ def main(group):
         print(f"  round {rnd}: {len(wall)} wall faces, {len(clash)} claimed twice; {len(joined)} regions joined to "
               f"another's seed, {len(unseeded)} region cells unseeded; {len(cands)} pieces across crossings tried, "
               f"{len(kept)} kept", flush=True)
-        if not kept:
+        if not kept and not (joined and last_kept):
             break
+        last_kept = bool(kept)
         for key, comp in kept:
             starts.setdefault(key, set()).update(comp)
     # (kicontic, iocontic: the mirrors carry contic's own walls, laid out by contic's exact plane arrangement; each
@@ -641,7 +643,8 @@ def main(group):
     mirror_left = [fi for fi, F in enumerate(faces) if F["surface"] < 4 and fi not in wall]
     report["mirror faces no wall seed reaches (after the regions)"] = len(mirror_left)
 
-    out = {"wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
+    out = {"cells": {fs: root(fs) for fs in ((fi, sd) for fi in range(len(faces)) for sd in (0, 1))},
+           "seed_cells": seed_cell, "wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
            "names": name_of, "kinds": kind_of}
     pickle.dump(out, open(os.path.join(HERE, f"a4_seedsolve_{group}.pkl"), "wb"))
     by = defaultdict(int)
