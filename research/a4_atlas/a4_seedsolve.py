@@ -484,10 +484,46 @@ def main(group):
     # (walls grown from their seeds; then the pieces a wall would make across each wall it stops at tried
     #  one at a time: a piece is kept where it parts a region's cells into two holding different region seeds, else
     #  not; then all grown again from the seeds and the kept pieces, until no more is kept)
+    # (SEEDSOLVE_READ=1: each face of the map read once, at its deepest point (of its points on the surface, the one
+    #  farthest from its own loop): a wall where it reads a wall shape. The readings kept in a4_facereads_<group>.pkl,
+    #  so a run stopped part way goes on from there)
+    READ = os.environ.get("SEEDSOLVE_READ") == "1"
+    if READ:
+        rp = os.path.join(HERE, f"a4_facereads_{group}.pkl")
+        reads = pickle.load(open(rp, "rb")) if os.path.exists(rp) else {}
+        todo = []
+        for fi in sorted(live):
+            if fi in reads:
+                continue
+            F = faces[fi]
+            cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F["probes"])]
+            if not cand:
+                continue
+            L = np.asarray(F["loop"], float)
+            todo.append((fi, max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))))
+        print(f"  reading {len(todo)} faces ({len(reads)} read before)", flush=True)
+        for n0 in range(0, len(todo), 2000):
+            part = todo[n0:n0 + 2000]
+            for (fi, _), k in zip(part, SP.classify([x for _, x in part], tol=1e-9)):
+                reads[fi] = k
+            pickle.dump(reads, open(rp, "wb"))
+            print(f"  {min(n0 + 2000, len(todo))} of {len(todo)} read", flush=True)
+        wall = {fi: k for fi, k in reads.items() if fi in live and kind_of.get(k) == "wall"}
+        clash = []
+        side_key, joined, unseeded = regions(wall)
+        from collections import Counter as _C
+        report["faces read as a shape the atlas does not list"] = _C(k for fi, k in reads.items()
+                                                                       if fi in live and k not in kind_of).most_common(20)
+        report["faces read as a line or point shape"] = _C(name_of.get(k) for fi, k in reads.items()
+                                                           if fi in live and kind_of.get(k) in ("line", "point")).most_common()
+        report["faces read as each region"] = _C(name_of.get(k) for fi, k in reads.items()
+                                                 if fi in live and kind_of.get(k) == "region").most_common()
+        print(f"  read: {len(wall)} wall faces; {len(joined)} regions joined to another's seed, "
+              f"{len(unseeded)} region cells unseeded", flush=True)
     starts = {k: set(v) for k, v in wall_seed_faces.items()}
     tried = set()
     last_kept = True
-    for rnd in range(60):
+    for rnd in range(0 if READ else 60):
         wall, clash = grow(starts)
         side_key, joined, unseeded = regions(wall)
         cands = []
@@ -740,6 +776,14 @@ def main(group):
                "regions placed": sorted({name_of.get(v) for vv in side_key.values() for v in vv if v}),
                "line arcs": len(seg_key), "lines placed": sorted({name_of.get(k) for k in seg_key.values()}),
                "points placed": sorted(name_of.get(k) for k in pt_key.values()), **report}
+    # (the map against the atlas's list: every shape it names placed, nothing else)
+    want = defaultdict(set)
+    for k_, kd in kind_of.items():
+        want[kd].add(name_of[k_])
+    got = {"wall": set(by), "region": set(summary["regions placed"]), "line": set(summary["lines placed"]),
+           "point": set(summary["points placed"])}
+    summary["against the atlas"] = {kd: {"atlas": len(want[kd]), "placed": len(got[kd] & want[kd]),
+                                         "missing": sorted(want[kd] - got[kd])} for kd in ("point", "line", "wall", "region")}
     json.dump(summary, open(os.path.join(HERE, f"a4_seedsolve_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps(summary, indent=1, default=str)[:6000])
 
