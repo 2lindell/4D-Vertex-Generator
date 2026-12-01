@@ -235,3 +235,4 @@ research/a4_atlas/a4_pieces_*_exact.pkl
 research/a4_atlas/a4_curves_*_pairs.json
 research/a4_atlas/a4_curves_*_points.json
 research/a4_atlas/a4_curves_oxitic.json
+research/a4_atlas/a4_seedsolve_cells_*.pkl
