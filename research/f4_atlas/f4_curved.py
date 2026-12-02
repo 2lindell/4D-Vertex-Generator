@@ -210,7 +210,8 @@ def build(group):
     # (from the seed solve, where there is one: the map point at each point shape's seed; else each point read)
     ssp = DP(f"a4_seedsolve_{group}.pkl")
     if os.path.exists(ssp):
-        pk = pickle.load(open(ssp, "rb"))["pt_key"]
+        from a4_dbview import narrow
+        pk = narrow(group, pickle.load(open(ssp, "rb")), pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb")))["pt_key"]
         plab = [pk.get(v) for v in live]
     else:
         plab = SP.classify([X["points"][v] for v in live])
@@ -273,6 +274,8 @@ def build(group):
         if os.path.exists(DP(f"a4_signmap_{group}.pkl")):   # (exact wall sides, f4_signmap)
             SS["side_key"] = {**SS["side_key"], **pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))["side_key"]}
         EX = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
+        from a4_dbview import narrow
+        SS = narrow(group, SS, EX)           # (the closed database's domain, where there is one: f4_atlasdb)
         sg4, fc4 = EX["segments"], EX["faces"]
 
         def lab(i):

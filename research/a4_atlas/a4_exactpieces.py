@@ -81,7 +81,10 @@ def mesh_face(fi):
     k = F["surface"]
     S = SURFS[k]
     planar = k < 4 or S.expr.as_poly().total_degree() == 1
-    r = A.tri_face(S, [face_loop(F)], planar)
+    if F.get("holes"):                       # (a4_outerloops: the face's holes left open)
+        r = A.tri_face(S, [np.asarray(F["loop"], float)] + [np.asarray(h, float) for h in F["holes"]], planar)
+    else:
+        r = A.tri_face(S, [face_loop(F)], planar)
     if r is None:
         r = graph_mesh(S, cusps_cut(S, F), planar)
     return fi, (None if r is None else {"verts": np.asarray(r[0], float), "faces": np.asarray(r[1], int)})
@@ -263,6 +266,8 @@ def main(group):
     smp = DP(f"a4_signmap_{group}.pkl")
     if SS and os.path.exists(smp):           # (oxitic: each wall face's two regions from its pieces' signs, f4_signmap)
         SS["side_key"] = {**SS["side_key"], **pickle.load(open(smp, "rb"))["side_key"]}
+    from a4_dbview import narrow
+    SS = narrow(group, SS, X)                # (the closed database's domain, where there is one: f4_atlasdb)
     pieces = SS["pieces"] if SS else pickle.load(open(DP(f"a4_walls_exact_{group}.pkl"), "rb"))
     import a4_exact as E
     import exactspec
