@@ -1,23 +1,23 @@
 {
- "wall faces": 3889,
- "wall pieces": 102,
- "wall pieces off the mirrors": 82,
+ "wall faces": 3883,
+ "wall pieces": 91,
+ "wall pieces off the mirrors": 77,
  "wall pieces by shape": {
   "awosbitac": 2,
   "depyosbitac": 2,
   "gabertetic": 3,
-  "gabtutic": 8,
+  "gabtutic": 4,
   "gosbitic": 4,
-  "gywosbitic": 5,
+  "gywosbitic": 4,
   "mabertetic": 5,
   "mitatosbitac": 2,
-  "otosbitac": 6,
+  "otosbitac": 4,
   "oxitic_wall_06": 2,
   "oxitic_wall_11": 2,
   "oxitic_wall_12": 2,
   "oxitic_wall_15": 2,
   "oxitic_wall_17": 2,
-  "oxitic_wall_20": 4,
+  "oxitic_wall_20": 2,
   "oxitic_wall_21": 2,
   "oxitic_wall_22": 2,
   "oxitic_wall_23": 2,
@@ -30,7 +30,7 @@
   "oxitic_wall_31": 2,
   "oxitic_wall_32": 2,
   "sabertetic": 5,
-  "sabtutic": 8,
+  "sabtutic": 6,
   "snoc_oxitic": 5,
   "stitosbetic": 4
  },
@@ -79,9 +79,21 @@
   "spic",
   "spic"
  ],
- "faces of the map": "26284 of the arrangement's 52411",
+ "faces of the map": "26206 of the arrangement's 52411",
  "wall seeds in no face": [
   [
+   "oxitic_wall_06",
+   [
+    55
+   ]
+  ],
+  [
+   "oxitic_wall_06",
+   [
+    55
+   ]
+  ],
+  [
    "stitosbetic",
    [
     34
@@ -115,6 +127,18 @@
    "oxitic_wall_11",
    [
     46
+   ]
+  ],
+  [
+   "oxitic_wall_12",
+   [
+    54
+   ]
+  ],
+  [
+   "oxitic_wall_12",
+   [
+    43
    ]
   ],
   [
@@ -130,6 +154,90 @@
    ]
   ],
   [
+   "gywosbitic",
+   [
+    55
+   ]
+  ],
+  [
+   "gywosbitic",
+   [
+    55
+   ]
+  ],
+  [
+   "oxitic_wall_15",
+   [
+    50
+   ]
+  ],
+  [
+   "oxitic_wall_15",
+   [
+    32
+   ]
+  ],
+  [
+   "oxitic_wall_17",
+   [
+    50
+   ]
+  ],
+  [
+   "oxitic_wall_17",
+   [
+    32
+   ]
+  ],
+  [
+   "oxitic_wall_21",
+   [
+    32
+   ]
+  ],
+  [
+   "oxitic_wall_21",
+   [
+    50
+   ]
+  ],
+  [
+   "oxitic_wall_23",
+   [
+    40
+   ]
+  ],
+  [
+   "oxitic_wall_23",
+   [
+    140
+   ]
+  ],
+  [
+   "oxitic_wall_25",
+   [
+    54
+   ]
+  ],
+  [
+   "oxitic_wall_25",
+   [
+    43
+   ]
+  ],
+  [
+   "otosbitac",
+   [
+    54
+   ]
+  ],
+  [
+   "otosbitac",
+   [
+    43
+   ]
+  ],
+  [
    "oxitic_wall_27",
    [
     46
@@ -139,6 +247,30 @@
    "oxitic_wall_27",
    [
     46
+   ]
+  ],
+  [
+   "oxitic_wall_28",
+   [
+    42
+   ]
+  ],
+  [
+   "oxitic_wall_28",
+   [
+    35
+   ]
+  ],
+  [
+   "oxitic_wall_29",
+   [
+    35
+   ]
+  ],
+  [
+   "oxitic_wall_29",
+   [
+    42
    ]
   ],
   [
@@ -152,9 +284,33 @@
    [
     38
    ]
+  ],
+  [
+   "oxitic_wall_31",
+   [
+    40
+   ]
+  ],
+  [
+   "oxitic_wall_31",
+   [
+    140
+   ]
+  ],
+  [
+   "oxitic_wall_20",
+   [
+    124
+   ]
+  ],
+  [
+   "oxitic_wall_20",
+   [
+    124
+   ]
   ]
  ],
- "joins of cells refused (they would put both sides of a face in one cell)": 2717,
+ "joins of cells refused (they would put both sides of a face in one cell)": 153,
  "arcs whose faces' order changes nearer the arc": [
   552,
   973,
@@ -174,7 +330,6 @@
   67272,
   68753,
   70833,
-  77352,
   78635,
   78640,
   78642,
@@ -199,37 +354,22 @@
   82587,
   84790
  ],
- "arcs whose faces' order changes nearer the arc (count)": 42,
- "region seeds in the outside cell": [
-  "sosbitic",
-  "sosbitic",
-  "sosbitic",
-  "gitatosbitac_or_mosbitic_2",
-  "gitatosbitac_or_mosbitic_2",
-  "gitatosbitac_or_mosbitic_3",
-  "oxitic_region_07",
-  "oxitic_region_07",
-  "oxitic_region_13",
-  "oxitic_region_13",
-  "oxitic_region_14",
-  "oxitic_region_15",
-  "gadwosbitac",
-  "oxitic_region_17",
-  "oxitic_region_17",
-  "oxitic_region_18",
-  "oxitic_region_19"
- ],
+ "arcs whose faces' order changes nearer the arc (count)": 41,
  "region seeds placed with a doubt": [
   [
    "sosbitic",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "sosbitic",
+   "rays disagree: 3 cells"
   ],
   [
    "sosbitic",
    "rays disagree: 2 cells"
   ],
   [
-   "gitatosbitac_or_mosbitic_1",
+   "sosbitic",
    "rays disagree: 3 cells"
   ],
   [
@@ -237,12 +377,24 @@
    "rays disagree: 3 cells"
   ],
   [
-   "gitatosbitac_or_mosbitic_3",
+   "gitatosbitac_or_mosbitic_1",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "gitatosbitac_or_mosbitic_2",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "gitatosbitac_or_mosbitic_2",
    "rays disagree: 2 cells"
   ],
   [
    "gitatosbitac_or_mosbitic_3",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "gitatosbitac_or_mosbitic_3",
+   "rays disagree: 3 cells"
   ],
   [
    "sidwosbitac",
@@ -250,7 +402,15 @@
   ],
   [
    "sidwosbitac",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_07",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_07",
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_08",
@@ -258,7 +418,7 @@
   ],
   [
    "oxitic_region_08",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "medwosbitac",
@@ -282,7 +442,11 @@
   ],
   [
    "gidwosbitac",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_13",
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_13",
@@ -293,8 +457,12 @@
    "rays disagree: 3 cells"
   ],
   [
+   "oxitic_region_14",
+   "rays disagree: 3 cells"
+  ],
+  [
    "oxitic_region_15",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_15",
@@ -302,10 +470,14 @@
   ],
   [
    "gadwosbitac",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "gadwosbitac",
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_17",
    "rays disagree: 3 cells"
   ],
   [
@@ -314,7 +486,11 @@
   ],
   [
    "oxitic_region_18",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_18",
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_19",
@@ -322,7 +498,7 @@
   ],
   [
    "oxitic_region_19",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_06",
@@ -334,47 +510,47 @@
   ],
   [
    "oxitic_region_11",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_11",
    "rays disagree: 3 cells"
   ]
  ],
- "faces read (again) at a point inside them": 26284,
- "wall face sides read from a neighbour": 7766,
- "wall face sides whose neighbours read two regions": 469,
+ "faces read (again) at a point inside them": 0,
+ "wall face sides read from a neighbour": 7207,
+ "wall face sides whose neighbours read two regions": 7,
  "wall face sides with no region (no neighbour read)": 0,
  "faces read as a shape the atlas does not list": [],
  "faces read as a line or point shape": [],
  "faces read as each region": [
   [
    "sosbitic",
-   3923
+   3899
   ],
   [
    "medwosbitac",
-   3452
+   3436
   ],
   [
    "gitatosbitac_or_mosbitic_3",
-   2898
+   2892
   ],
   [
    "gidwosbitac",
-   2293
+   2286
   ],
   [
    "gadwosbitac",
-   1589
+   1588
   ],
   [
    "oxitic_region_08",
-   1314
+   1312
   ],
   [
    "oxitic_region_10",
-   1171
+   1170
   ],
   [
    "gitatosbitac_or_mosbitic_2",
@@ -382,11 +558,11 @@
   ],
   [
    "sidwosbitac",
-   921
+   918
   ],
   [
    "oxitic_region_06",
-   816
+   812
   ],
   [
    "oxitic_region_15",
@@ -394,7 +570,7 @@
   ],
   [
    "gitatosbitac_or_mosbitic_1",
-   528
+   522
   ],
   [
    "oxitic_region_17",
@@ -402,11 +578,11 @@
   ],
   [
    "oxitic_region_14",
-   355
+   354
   ],
   [
    "oxitic_region_07",
-   335
+   334
   ],
   [
    "oxitic_region_11",
@@ -431,58 +607,28 @@
  "region cells no seed reaches (count)": 0,
  "wall faces with the same region on both sides": [
   [
-   1182,
-   "mabertetic",
-   "medwosbitac"
+   1191,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1183,
-   "mabertetic",
-   "medwosbitac"
+   1192,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1184,
-   "mabertetic",
-   "medwosbitac"
+   1193,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1185,
-   "mabertetic",
-   "medwosbitac"
+   1222,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1187,
-   "mabertetic",
-   "medwosbitac"
-  ],
-  [
-   1195,
-   "mabertetic",
-   "sidwosbitac"
-  ],
-  [
-   1196,
-   "mabertetic",
-   "sidwosbitac"
-  ],
-  [
-   1197,
-   "mabertetic",
-   "sidwosbitac"
-  ],
-  [
-   1201,
-   "mabertetic",
-   "medwosbitac"
-  ],
-  [
-   1216,
-   "mabertetic",
-   "medwosbitac"
-  ],
-  [
-   1218,
-   "mabertetic",
+   1223,
+   "sabertetic",
    "sosbitic"
   ],
   [
@@ -516,7 +662,27 @@
    "sosbitic"
   ],
   [
+   1245,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
    1246,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1247,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1248,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1249,
    "sabertetic",
    "sosbitic"
   ],
@@ -526,13 +692,23 @@
    "sosbitic"
   ],
   [
-   1256,
+   1251,
    "sabertetic",
    "sosbitic"
   ],
   [
-   1257,
-   "mabertetic",
+   1252,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1253,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1254,
+   "sabertetic",
    "sosbitic"
   ],
   [
@@ -541,29 +717,24 @@
    "sosbitic"
   ],
   [
-   1328,
-   "mabertetic",
-   "medwosbitac"
+   1350,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1330,
-   "mabertetic",
-   "sidwosbitac"
+   1352,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1332,
-   "mabertetic",
-   "medwosbitac"
+   1353,
+   "sabertetic",
+   "sosbitic"
   ],
   [
-   1334,
-   "mabertetic",
-   "medwosbitac"
-  ],
-  [
-   1336,
-   "mabertetic",
-   "medwosbitac"
+   1354,
+   "sabertetic",
+   "sosbitic"
   ],
   [
    1357,
@@ -612,6 +783,11 @@
   ],
   [
    9573,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   9627,
    "snoc_oxitic",
    "sosbitic"
   ],
@@ -857,11 +1033,6 @@
   ],
   [
    13126,
-   "oxitic_wall_24",
-   "oxitic_region_08"
-  ],
-  [
-   13508,
    "oxitic_wall_24",
    "oxitic_region_08"
   ],
