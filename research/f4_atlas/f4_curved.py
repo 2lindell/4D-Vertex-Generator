@@ -249,9 +249,15 @@ def build(group):
             unl[kk] += 1
     # examples: the atlas's seeds (and their images under the domain's symmetries) where they read their shape
     imgs = [lambda b: b] + [(lambda p: (lambda b: np.asarray(b)[p]))(perm) for perm in (SP.syms or [])]
-    if DOM:                             # (each seed's images in the domain)
-        cand = [(t, tuple(y)) for t in types for x in seeds.get(t["id"].split("_")[0], [])
-                for y in DOM.images(np.asarray(x, float))]
+    if DOM:                             # (a point near the middle of each shape's piece in the domain, read again
+        #                                    below: kept where it reads its shape; the atlas's seeds where none does)
+        from a4_dbview import centres
+        Tk = {t["key"]: t for t in types}
+        cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM)
+                if k in Tk]
+        have = {t["id"] for t, _ in cand}
+        cand += [(t, tuple(y)) for t in types if t["id"] not in have for x in seeds.get(t["id"].split("_")[0], [])
+                 for y in DOM.images(np.asarray(x, float))]
     else:
         cand = [(t, y) for t in types for x in seeds.get(t["id"].split("_")[0], [])
                 for y in {tuple(np.round(im(x), 15)) for im in imgs}]
@@ -265,7 +271,8 @@ def build(group):
         if not got[t["id"]]:
             t["seed"], t["beta"], t["example"] = F4M.seed_text(b), F4M.beta_text(b), (
                 exactspec.SEED_HOW.get(group, {}).get(t["id"].split("_")[0]) or (
-                "central seed (the deepest point of the region)" if t["dim"] == "region" else "the atlas's seed"))
+                ("a point near the middle of its piece in the domain" if DOM else
+                 "central seed (the deepest point of the region)" if t["dim"] == "region" else "the atlas's seed")))
         got[t["id"]] += 1
     for t in types:
         if t["id"] not in got:          # (no atlas seed: the point the map read it at)

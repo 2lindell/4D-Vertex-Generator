@@ -139,3 +139,95 @@ def clip_line(P, h):
     if len(cur) > 1:
         runs.append(cur)
     return runs
+
+
+def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
+    """A point near the middle of each shape's piece in the domain (T coordinates), for its marker: a region volume's
+    point farthest from the other volumes (of many points of the domain, each put in its piece by its signs); a wall
+    piece's mesh point farthest from the piece's edge; a line run's point farthest from the run's ends.
+    -> [(key, point)]."""
+    import sympy as sp
+    from collections import defaultdict
+    from scipy.spatial import cKDTree
+    import exactspec
+    SP = exactspec.get(group)
+    SM = pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))
+    key = {k: i for i, k in enumerate(SM["pieces"])}
+    fns = [sp.lambdify([exactspec.B], e, "numpy") for e in SP.exprs]
+    act = {c: [k for k in range(len(fns)) if c in SP.tags[k]] for c in ("C", "R1", "R4", "Q")}
+    out = []
+    # (regions: points of the domain, by their pieces' volumes)
+    rng = np.random.default_rng(seed)
+    P = rng.dirichlet([1, 1, 1, 1], n) @ dom.CORNERS
+    cols = [P[:, j] for j in range(4)]
+    val = np.array([np.broadcast_to(np.asarray(f(cols), float), (n,)) for f in fns]).T
+    ch = np.where(P[:, 1] > P[:, 0], np.where(P[:, 3] > P[:, 2], 0, 2), np.where(P[:, 3] > P[:, 2], 1, 3))
+    names = ("C", "R1", "R4", "Q")
+    vol = np.full(n, -1)
+    for i in range(n):
+        c = names[ch[i]]
+        p = key.get((c, tuple(int(np.sign(val[i, k])) for k in act[c])))
+        if p is not None:
+            vol[i] = SM["volume"][p]
+    ok = vol >= 0
+    P, vol = P[ok], vol[ok]
+    reg = {}
+    for p, v in enumerate(SM["volume"]):
+        reg.setdefault(v, SM["region"][p])
+    for v in sorted(set(vol)):
+        mine, other = P[vol == v], P[vol != v]
+        if len(mine) == 0 or len(other) == 0:
+            continue
+        d, _ = cKDTree(other).query(mine)
+        out.append((reg[v], mine[int(np.argmax(d))]))
+    # (walls: each piece's mesh point farthest from its edge)
+    for F_ in X["faces"]:
+        m = F_["mesh"]
+        V, Fa = clip_mesh(m["verts"], [list(map(int, t)) for t in m["faces"]], lambda v: float(v[1] - v[3]))
+        if not Fa:
+            continue
+        V = np.asarray(V, float)
+        cnt = defaultdict(int)
+        for a, b, c in Fa:
+            for e in ((a, b), (b, c), (c, a)):
+                cnt[tuple(sorted(e))] += 1
+        rim = sorted({i for e, c in cnt.items() if c == 1 for i in e})
+        inner = sorted({i for f in Fa for i in f} - set(rim))
+        if not inner or not rim:
+            continue
+        d, _ = cKDTree(V[rim]).query(V[inner])
+        out.append((F_["key"], V[inner[int(np.argmax(d))]]))
+    # (lines: each run's point farthest from the run's ends)
+    runs = defaultdict(list)
+    for sg in X["segments"]:
+        if sg.get("key") in keys_of_lines:
+            runs[sg["key"]].append(sg)
+    for k, sgs in runs.items():
+        par = {}
+
+        def root(a):
+            while par.setdefault(a, a) != a:
+                a = par[a]
+            return a
+        for sg in sgs:
+            a, b = sg["ends"]
+            par[root(a)] = root(b)
+        comp = defaultdict(list)
+        for sg in sgs:
+            comp[root(sg["ends"][0])].append(sg)
+        for cs in comp.values():
+            deg = defaultdict(int)
+            for sg in cs:
+                for v in sg["ends"]:
+                    deg[v] += 1
+            Q = np.vstack([np.asarray(sg["pts"], float) for sg in cs])
+            Q = Q[(Q[:, 1] - Q[:, 3] >= 0) & (Q.min(1) >= -1e-12)]
+            if not len(Q):
+                continue
+            ends = [np.asarray(X["points"][v], float) for v, c in deg.items() if c == 1]
+            if ends:
+                d, _ = cKDTree(np.array(ends)).query(Q)
+                out.append((k, Q[int(np.argmax(d))]))
+            else:
+                out.append((k, Q[len(Q) // 2]))
+    return out
