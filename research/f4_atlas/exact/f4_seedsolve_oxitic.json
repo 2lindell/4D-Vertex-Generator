@@ -1,27 +1,27 @@
 {
- "wall faces": 3883,
- "wall pieces": 91,
- "wall pieces off the mirrors": 77,
+ "wall faces": 3682,
+ "wall pieces": 90,
+ "wall pieces off the mirrors": 74,
  "wall pieces by shape": {
   "awosbitac": 2,
   "depyosbitac": 2,
-  "gabertetic": 3,
-  "gabtutic": 4,
+  "gabertetic": 2,
+  "gabtutic": 5,
   "gosbitic": 4,
-  "gywosbitic": 4,
-  "mabertetic": 5,
+  "gywosbitic": 2,
+  "mabertetic": 4,
   "mitatosbitac": 2,
   "otosbitac": 4,
-  "oxitic_wall_06": 2,
+  "oxitic_wall_06": 1,
   "oxitic_wall_11": 2,
   "oxitic_wall_12": 2,
   "oxitic_wall_15": 2,
   "oxitic_wall_17": 2,
-  "oxitic_wall_20": 2,
+  "oxitic_wall_20": 3,
   "oxitic_wall_21": 2,
   "oxitic_wall_22": 2,
   "oxitic_wall_23": 2,
-  "oxitic_wall_24": 3,
+  "oxitic_wall_24": 2,
   "oxitic_wall_25": 6,
   "oxitic_wall_27": 2,
   "oxitic_wall_28": 2,
@@ -30,9 +30,9 @@
   "oxitic_wall_31": 2,
   "oxitic_wall_32": 2,
   "sabertetic": 5,
-  "sabtutic": 6,
-  "snoc_oxitic": 5,
-  "stitosbetic": 4
+  "sabtutic": 7,
+  "snoc_oxitic": 6,
+  "stitosbetic": 5
  },
  "regions placed": [
   "gadwosbitac",
@@ -55,7 +55,7 @@
   "sidwosbitac",
   "sosbitic"
  ],
- "line arcs": 362,
+ "line arcs": 514,
  "lines placed": [
   "bimtec",
   "bipec",
@@ -79,9 +79,21 @@
   "spic",
   "spic"
  ],
- "faces of the map": "26206 of the arrangement's 52411",
+ "faces of the map": "26202 of the arrangement's 52411",
  "wall seeds in no face": [
   [
+   "sabertetic",
+   [
+    4
+   ]
+  ],
+  [
+   "sabertetic",
+   [
+    5
+   ]
+  ],
+  [
    "oxitic_wall_06",
    [
     55
@@ -91,6 +103,30 @@
    "oxitic_wall_06",
    [
     55
+   ]
+  ],
+  [
+   "gabertetic",
+   [
+    5
+   ]
+  ],
+  [
+   "gabertetic",
+   [
+    5
+   ]
+  ],
+  [
+   "sabtutic",
+   [
+    0
+   ]
+  ],
+  [
+   "sabtutic",
+   [
+    0
    ]
   ],
   [
@@ -115,6 +151,18 @@
    "stitosbetic",
    [
     34
+   ]
+  ],
+  [
+   "mabertetic",
+   [
+    4
+   ]
+  ],
+  [
+   "mabertetic",
+   [
+    4
    ]
   ],
   [
@@ -178,6 +226,12 @@
    ]
   ],
   [
+   "awosbitac",
+   [
+    47
+   ]
+  ],
+  [
    "oxitic_wall_17",
    [
     50
@@ -190,6 +244,24 @@
    ]
   ],
   [
+   "gabtutic",
+   [
+    0
+   ]
+  ],
+  [
+   "gabtutic",
+   [
+    0
+   ]
+  ],
+  [
+   "gosbitic",
+   [
+    2
+   ]
+  ],
+  [
    "oxitic_wall_21",
    [
     32
@@ -199,6 +271,12 @@
    "oxitic_wall_21",
    [
     50
+   ]
+  ],
+  [
+   "oxitic_wall_22",
+   [
+    142
    ]
   ],
   [
@@ -211,6 +289,12 @@
    "oxitic_wall_23",
    [
     140
+   ]
+  ],
+  [
+   "oxitic_wall_24",
+   [
+    38
    ]
   ],
   [
@@ -298,6 +382,18 @@
    ]
   ],
   [
+   "oxitic_wall_32",
+   [
+    47
+   ]
+  ],
+  [
+   "depyosbitac",
+   [
+    142
+   ]
+  ],
+  [
    "oxitic_wall_20",
    [
     124
@@ -310,7 +406,7 @@
    ]
   ]
  ],
- "joins of cells refused (they would put both sides of a face in one cell)": 153,
+ "joins of cells refused (they would put both sides of a face in one cell)": 203,
  "arcs whose faces' order changes nearer the arc": [
   552,
   973,
@@ -319,20 +415,31 @@
   36219,
   36221,
   36227,
-  36229,
   36230,
-  36232,
-  36233,
-  36234,
   37538,
   37541,
-  47010,
+  37908,
+  37909,
+  37911,
+  37912,
+  51311,
   67272,
-  68753,
-  70833,
   78635,
   78640,
   78642,
+  78824,
+  78825,
+  78826,
+  78827,
+  78828,
+  78829,
+  78830,
+  78831,
+  78832,
+  78833,
+  78834,
+  78835,
+  78836,
   78837,
   78838,
   78839,
@@ -343,8 +450,6 @@
   78845,
   80771,
   80772,
-  80779,
-  80780,
   81391,
   81392,
   81393,
@@ -352,9 +457,17 @@
   81660,
   81695,
   82587,
-  84790
+  84789,
+  86300,
+  86301,
+  86302,
+  86303,
+  86306,
+  86307,
+  86309,
+  86312
  ],
- "arcs whose faces' order changes nearer the arc (count)": 41,
+ "arcs whose faces' order changes nearer the arc (count)": 58,
  "region seeds placed with a doubt": [
   [
    "sosbitic",
@@ -366,7 +479,7 @@
   ],
   [
    "sosbitic",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "sosbitic",
@@ -417,24 +530,16 @@
    "rays disagree: 3 cells"
   ],
   [
-   "oxitic_region_08",
-   "rays disagree: 3 cells"
-  ],
-  [
    "medwosbitac",
    "rays disagree: 2 cells"
   ],
   [
    "medwosbitac",
-   "rays disagree: 2 cells"
-  ],
-  [
-   "oxitic_region_10",
-   "rays disagree: 2 cells"
-  ],
-  [
-   "oxitic_region_10",
    "rays disagree: 3 cells"
+  ],
+  [
+   "oxitic_region_10",
+   "rays disagree: 2 cells"
   ],
   [
    "gidwosbitac",
@@ -466,7 +571,7 @@
   ],
   [
    "oxitic_region_15",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "gadwosbitac",
@@ -481,10 +586,6 @@
    "rays disagree: 3 cells"
   ],
   [
-   "oxitic_region_17",
-   "rays disagree: 2 cells"
-  ],
-  [
    "oxitic_region_18",
    "rays disagree: 3 cells"
   ],
@@ -495,14 +596,10 @@
   [
    "oxitic_region_19",
    "rays disagree: 2 cells"
-  ],
-  [
-   "oxitic_region_19",
-   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_06",
-   "rays disagree: 2 cells"
+   "rays disagree: 3 cells"
   ],
   [
    "oxitic_region_06",
@@ -510,27 +607,30 @@
   ],
   [
    "oxitic_region_11",
-   "rays disagree: 3 cells"
+   "rays disagree: 2 cells"
   ],
   [
    "oxitic_region_11",
    "rays disagree: 3 cells"
   ]
  ],
- "faces read (again) at a point inside them": 0,
- "wall face sides read from a neighbour": 7207,
- "wall face sides whose neighbours read two regions": 7,
+ "region seeds in the outside cell": [
+  "sidwosbitac"
+ ],
+ "faces read (again) at a point inside them": 12035,
+ "wall face sides read from a neighbour": 6986,
+ "wall face sides whose neighbours read two regions": 17,
  "wall face sides with no region (no neighbour read)": 0,
  "faces read as a shape the atlas does not list": [],
  "faces read as a line or point shape": [],
  "faces read as each region": [
   [
    "sosbitic",
-   3899
+   4065
   ],
   [
    "medwosbitac",
-   3436
+   3438
   ],
   [
    "gitatosbitac_or_mosbitic_3",
@@ -546,7 +646,7 @@
   ],
   [
    "oxitic_region_08",
-   1312
+   1311
   ],
   [
    "oxitic_region_10",
@@ -562,7 +662,7 @@
   ],
   [
    "oxitic_region_06",
-   812
+   833
   ],
   [
    "oxitic_region_15",
@@ -570,7 +670,7 @@
   ],
   [
    "gitatosbitac_or_mosbitic_1",
-   522
+   523
   ],
   [
    "oxitic_region_17",
@@ -578,7 +678,7 @@
   ],
   [
    "oxitic_region_14",
-   354
+   355
   ],
   [
    "oxitic_region_07",
@@ -586,7 +686,7 @@
   ],
   [
    "oxitic_region_11",
-   295
+   302
   ],
   [
    "oxitic_region_18",
@@ -606,6 +706,186 @@
  "regions joined to another region's seed (a wall missing between them)": [],
  "region cells no seed reaches (count)": 0,
  "wall faces with the same region on both sides": [
+  [
+   1090,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1091,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1092,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1093,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1094,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1097,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1098,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1099,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1100,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1101,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1102,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1103,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1104,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1105,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1106,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1107,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1117,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1118,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1121,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1124,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1125,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1134,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1136,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1162,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1163,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1164,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1165,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1166,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1167,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1168,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1169,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1170,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1171,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1175,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1176,
+   "sabertetic",
+   "sosbitic"
+  ],
+  [
+   1181,
+   "sabertetic",
+   "sosbitic"
+  ],
   [
    1191,
    "sabertetic",
@@ -652,22 +932,7 @@
    "sosbitic"
   ],
   [
-   1242,
-   "sabertetic",
-   "sosbitic"
-  ],
-  [
-   1243,
-   "sabertetic",
-   "sosbitic"
-  ],
-  [
    1245,
-   "sabertetic",
-   "sosbitic"
-  ],
-  [
-   1246,
    "sabertetic",
    "sosbitic"
   ],
@@ -712,11 +977,6 @@
    "sosbitic"
   ],
   [
-   1287,
-   "sabertetic",
-   "sosbitic"
-  ],
-  [
    1350,
    "sabertetic",
    "sosbitic"
@@ -737,11 +997,6 @@
    "sosbitic"
   ],
   [
-   1357,
-   "sabertetic",
-   "sosbitic"
-  ],
-  [
    9486,
    "snoc_oxitic",
    "sosbitic"
@@ -757,11 +1012,6 @@
    "sosbitic"
   ],
   [
-   9511,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
    9513,
    "snoc_oxitic",
    "sosbitic"
@@ -772,47 +1022,12 @@
    "sosbitic"
   ],
   [
-   9519,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
    9523,
    "snoc_oxitic",
    "sosbitic"
   ],
   [
    9573,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9627,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9629,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9630,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9631,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9646,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9647,
    "snoc_oxitic",
    "sosbitic"
   ],
@@ -873,16 +1088,6 @@
   ],
   [
    9701,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9702,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9703,
    "snoc_oxitic",
    "sosbitic"
   ],
@@ -992,16 +1197,6 @@
    "sosbitic"
   ],
   [
-   9839,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
-   9840,
-   "snoc_oxitic",
-   "sosbitic"
-  ],
-  [
    9841,
    "snoc_oxitic",
    "sosbitic"
@@ -1022,46 +1217,814 @@
    "sosbitic"
   ],
   [
-   13124,
-   "oxitic_wall_24",
-   "oxitic_region_08"
-  ],
-  [
-   13125,
-   "oxitic_wall_24",
-   "oxitic_region_08"
-  ],
-  [
-   13126,
-   "oxitic_wall_24",
-   "oxitic_region_08"
-  ],
-  [
-   36833,
-   "oxitic_wall_20",
-   "oxitic_region_11"
-  ],
-  [
-   36845,
-   "oxitic_wall_20",
-   "oxitic_region_06"
-  ],
-  [
    36853,
    "oxitic_wall_20",
    "oxitic_region_11"
   ],
   [
-   36872,
+   36873,
    "oxitic_wall_20",
    "oxitic_region_06"
   ],
   [
-   36873,
+   8094,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8122,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8125,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8372,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8373,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8374,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8375,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8376,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8378,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8379,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8433,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8434,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8435,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8481,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8482,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   8507,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   29594,
+   "oxitic_wall_24",
+   "oxitic_region_08"
+  ],
+  [
+   35423,
+   "oxitic_wall_20",
+   "oxitic_region_11"
+  ],
+  [
+   35433,
    "oxitic_wall_20",
    "oxitic_region_06"
   ]
  ],
+ "arcs claimed by two lines": [
+  [
+   74521,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74522,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74523,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74524,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74525,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74526,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74527,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74528,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74529,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74530,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74531,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74532,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74533,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   77346,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77347,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77348,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77349,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77350,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77351,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   77352,
+   "tetabertetic",
+   "oxitic_line_04"
+  ],
+  [
+   74534,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74535,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74536,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74537,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74539,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74540,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74538,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   74541,
+   "tatbitutic",
+   "oxitic_line_04"
+  ],
+  [
+   80425,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80426,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80427,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80428,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80429,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80430,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80431,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80432,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80433,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80434,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80435,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80436,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80437,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80438,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80439,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80440,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80441,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80442,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80443,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80444,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80445,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80446,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80447,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80448,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80449,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80450,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80451,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80452,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80453,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80454,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80455,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80456,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80457,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80458,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80459,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80460,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80461,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80462,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80463,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80464,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80465,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80466,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80467,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80468,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80469,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80470,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80471,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80472,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80473,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80474,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80475,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80476,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80477,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80478,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80479,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80480,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80481,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80482,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80483,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80484,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80485,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80486,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80487,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80488,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80489,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80490,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80491,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80492,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80493,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80494,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80495,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80496,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80497,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80498,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80499,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80500,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80501,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80502,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80503,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80504,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80505,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80506,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80507,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80508,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80509,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80510,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80511,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80512,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80513,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80514,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80515,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80516,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80517,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80518,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80519,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80520,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80521,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80522,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80523,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80524,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80525,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80526,
+   "bitac",
+   "oxitic_line_05"
+  ],
+  [
+   80759,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80760,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80761,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80762,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80763,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80764,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80765,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80766,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   80767,
+   "oxitic_line_05",
+   "bipec"
+  ],
+  [
+   82586,
+   "oxitic_line_05",
+   "bimtec"
+  ]
+ ],
+ "line arcs read on the lines' curves": "337 read, 89 added to the grown lines",
  "mirror faces no wall seed reaches (after the regions)": 582,
  "against the atlas": {
   "point": {
