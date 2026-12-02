@@ -47,6 +47,28 @@ def main(group):
     twin = {v: w for v, (g, w) in SPH["vol_swap"].items()}
     across = SPH["across"]
     report = defaultdict(list)
+    # (one curve traced twice (two arcs with the same ends and surfaces, about 1e-5 apart) splits the faces round it
+    #  between the copies: arcs are counted by their curve, the copies joined)
+    import numpy as np
+    import a4_walls as W
+    canon = list(range(len(segs)))
+    by_ends = defaultdict(list)
+    for i, sg in enumerate(segs):
+        by_ends[(frozenset(sg["ends"]), frozenset(sg["on"]))].append(i)
+    dup = 0
+    for grp in by_ends.values():
+        for a in range(len(grp)):
+            for b in range(a):
+                i, j = grp[a], grp[b]
+                if canon[j] != j:
+                    continue
+                Q = np.asarray(segs[i]["pts"], float)
+                if max(W.seg_dist(q, segs[j]["pts"]) for q in Q[::max(1, len(Q) // 8)]) < 1e-4:
+                    canon[i] = j
+                    dup += 1
+                    break
+    report["arcs that are a second copy of a curve (joined)"] = dup
+    cyc = lambda fi: [canon[i] for i, _ in faces[fi]["cycle"]]  # noqa: E731
     vreg = {}
     vsize = Counter(vol)
     for p, v in enumerate(vol):
@@ -108,7 +130,7 @@ def main(group):
         key_of[fi] = (wall[fi], va, vb if vb is not None else ("beyond", faces[fi]["surface"]))
     by_arc = defaultdict(list)
     for fi in key_of:
-        for i, _ in faces[fi]["cycle"]:
+        for i in cyc(fi):
             by_arc[i].append(fi)
     par = {fi: fi for fi in key_of}
 
@@ -129,8 +151,8 @@ def main(group):
     recs = []
     for fs in comps.values():
         k, va, vb = key_of[fs[0]]
-        cnt = Counter(i for fi in fs for i, _ in faces[fi]["cycle"])
-        outline = [i for i, c in cnt.items() if c == 1]
+        cnt = Counter(i for fi in fs for i in cyc(fi))
+        outline = [i for i, c in cnt.items() if c % 2]
         deg = Counter(v for i in outline for v in segs[i]["ends"])
         closed = all(c % 2 == 0 for c in deg.values())
         ra = vreg[va] if va is not None else None
@@ -188,7 +210,7 @@ def main(group):
                     vol_faces[vol[p]].append(fi)
     open_vols = []
     for v in chosen:
-        cnt = Counter(i for fi in vol_faces[v] for i, _ in faces[fi]["cycle"])
+        cnt = Counter(i for fi in vol_faces[v] for i in cyc(fi))
         odd = sum(1 for c in cnt.values() if c % 2)
         if odd:
             open_vols.append((nm(vreg[v]), odd))

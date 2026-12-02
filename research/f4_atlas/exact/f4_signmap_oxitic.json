@@ -1,9 +1,9 @@
 {
  "walls the atlas's seeds do not reach (faces read as them)": {},
  "faces whose deepest point lies on another surface too (count of surfaces: faces)": {
-  "1": 70,
-  "2": 25,
-  "3": 28
+  "1": 60,
+  "3": 28,
+  "2": 23
  },
  "pieces": 9418,
  "pieces with no face that is no wall (region not read)": 0,
@@ -64,11 +64,6 @@
    11
   ],
   [
-   "oxitic_region_14",
-   "gitatosbitac_or_mosbitic_2",
-   10
-  ],
-  [
    "oxitic_region_11",
    "oxitic_region_06",
    10
@@ -89,19 +84,14 @@
    7
   ],
   [
-   "oxitic_region_06",
-   "sosbitic",
-   6
+   "oxitic_region_08",
+   "oxitic_region_15",
+   4
   ],
   [
    "sosbitic",
    "oxitic_region_11",
-   4
-  ],
-  [
-   "oxitic_region_08",
-   "oxitic_region_15",
-   4
+   3
   ],
   [
    "gitatosbitac_or_mosbitic_1",
@@ -114,19 +104,24 @@
    2
   ],
   [
-   "sidwosbitac",
-   "oxitic_region_18",
+   "oxitic_region_06",
+   "sosbitic",
    2
   ],
   [
-   "sidwosbitac",
-   "gidwosbitac",
+   "gitatosbitac_or_mosbitic_2",
+   "medwosbitac",
    2
   ],
   [
    "gidwosbitac",
    "oxitic_region_19",
    2
+  ],
+  [
+   "oxitic_region_08",
+   "gitatosbitac_or_mosbitic_2",
+   1
   ],
   [
    "gitatosbitac_or_mosbitic_2",
@@ -136,11 +131,6 @@
   [
    "medwosbitac",
    "gitatosbitac_or_mosbitic_1",
-   1
-  ],
-  [
-   "oxitic_region_15",
-   "oxitic_region_08",
    1
   ],
   [
@@ -162,8 +152,8 @@
    "oxitic_region_08 | oxitic_region_11": 12
   },
   "gabtutic": {
-   "None | oxitic_region_08": 166,
-   "None | oxitic_region_11": 132
+   "None | oxitic_region_08": 165,
+   "None | oxitic_region_11": 131
   },
   "gosbitic": {
    "None | sidwosbitac": 152,
@@ -232,7 +222,7 @@
    "gadwosbitac | oxitic_region_15": 158
   },
   "oxitic_wall_30": {
-   "gidwosbitac | oxitic_region_18": 88
+   "gidwosbitac | oxitic_region_18": 86
   },
   "oxitic_wall_31": {
    "oxitic_region_10 | oxitic_region_17": 124
@@ -248,8 +238,8 @@
   },
   "sabtutic": {
    "None | gitatosbitac_or_mosbitic_3": 242,
-   "None | sosbitic": 133,
-   "None | gitatosbitac_or_mosbitic_2": 43
+   "None | sosbitic": 134,
+   "None | gitatosbitac_or_mosbitic_2": 44
   },
   "snoc_oxitic": {
    "sosbitic | sosbitic": 195,

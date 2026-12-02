@@ -1,7 +1,7 @@
 {
- "wall faces": 5040,
- "wall pieces": 115,
- "wall pieces off the mirrors": 93,
+ "wall faces": 5038,
+ "wall pieces": 113,
+ "wall pieces off the mirrors": 91,
  "wall pieces by shape": {
   "awosbitac": 4,
   "depyosbitac": 2,
@@ -26,7 +26,7 @@
   "oxitic_wall_27": 2,
   "oxitic_wall_28": 2,
   "oxitic_wall_29": 2,
-  "oxitic_wall_30": 6,
+  "oxitic_wall_30": 4,
   "oxitic_wall_31": 2,
   "oxitic_wall_32": 5,
   "sabertetic": 5,
@@ -217,19 +217,20 @@
    "rays disagree: 2 cells"
   ]
  ],
- "wall face sides read from a neighbour": 7966,
- "wall face sides whose neighbours read two regions": 73,
+ "faces read (again) at a point inside them": 726,
+ "wall face sides read from a neighbour": 7962,
+ "wall face sides whose neighbours read two regions": 70,
  "wall face sides with no region (no neighbour read)": 12,
  "faces read as a shape the atlas does not list": [],
  "faces read as a line or point shape": [],
  "faces read as each region": [
   [
    "sosbitic",
-   4957
+   4958
   ],
   [
    "medwosbitac",
-   3489
+   3494
   ],
   [
    "gitatosbitac_or_mosbitic_3",
@@ -237,35 +238,35 @@
   ],
   [
    "gidwosbitac",
-   2290
+   2292
   ],
   [
    "gadwosbitac",
-   1614
+   1612
   ],
   [
    "oxitic_region_08",
-   1366
+   1364
   ],
   [
    "oxitic_region_10",
-   1172
+   1170
   ],
   [
    "oxitic_region_06",
-   1130
+   1131
   ],
   [
    "gitatosbitac_or_mosbitic_2",
-   1042
+   1046
   ],
   [
    "sidwosbitac",
-   931
+   933
   ],
   [
    "oxitic_region_15",
-   778
+   777
   ],
   [
    "gitatosbitac_or_mosbitic_1",
@@ -277,11 +278,11 @@
   ],
   [
    "oxitic_region_14",
-   366
+   364
   ],
   [
    "oxitic_region_11",
-   359
+   357
   ],
   [
    "oxitic_region_07",
@@ -289,7 +290,7 @@
   ],
   [
    "oxitic_region_18",
-   136
+   134
   ],
   [
    "oxitic_region_19",
@@ -587,6 +588,11 @@
   ],
   [
    15683,
+   "snoc_oxitic",
+   "sosbitic"
+  ],
+  [
+   15684,
    "snoc_oxitic",
    "sosbitic"
   ],
@@ -1511,9 +1517,9 @@
    "sosbitic"
   ],
   [
-   21875,
-   "oxitic_wall_30",
-   "sidwosbitac"
+   22100,
+   "oxitic_wall_24",
+   "oxitic_region_08"
   ],
   [
    22101,
@@ -1524,11 +1530,6 @@
    22102,
    "oxitic_wall_24",
    "oxitic_region_08"
-  ],
-  [
-   22550,
-   "oxitic_wall_30",
-   "sidwosbitac"
   ],
   [
    22583,
