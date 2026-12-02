@@ -492,22 +492,32 @@ def main(group):
     if READ:
         rp = DP(f"a4_facereads_{group}.pkl")
         reads = pickle.load(open(rp, "rb")) if os.path.exists(rp) else {}
+        # (the reading point: the deepest of the face's sample points that lie inside it, a4_facepoint; a face read
+        #  before at a point off it is read again)
+        from a4_facepoint import face_point
+        pp = os.path.join(os.path.dirname(rp), os.path.basename(rp).replace("facereads", "facepoints"))
+        rpts = pickle.load(open(pp, "rb")) if os.path.exists(pp) else {}
         todo = []
         for fi in sorted(live):
-            if fi in reads:
-                continue
             F = faces[fi]
-            cand = [np.asarray(x, float) for x in list(F.get("inner pts", [])) + list(F["probes"])]
-            if not cand:
+            x = face_point(F, surfs[F["surface"]].g)
+            if x is None:
                 continue
-            L = np.asarray(F["loop"], float)
-            todo.append((fi, max(cand, key=lambda c: float(np.min(np.linalg.norm(L - c, axis=1))))))
+            if fi in reads and (fi in rpts and np.allclose(rpts[fi], x) or fi not in rpts and np.allclose(x, max(
+                    [np.asarray(c, float) for c in list(F.get("inner pts", [])) + list(F["probes"])],
+                    key=lambda c: float(np.min(np.linalg.norm(np.asarray(F["loop"], float) - c, axis=1)))))):
+                rpts[fi] = x
+                continue
+            todo.append((fi, x))
+            rpts[fi] = x
+        report["faces read (again) at a point inside them"] = len(todo)
         print(f"  reading {len(todo)} faces ({len(reads)} read before)", flush=True)
         for n0 in range(0, len(todo), 2000):
             part = todo[n0:n0 + 2000]
             for (fi, _), k in zip(part, SP.classify([x for _, x in part], tol=1e-9)):
                 reads[fi] = k
             pickle.dump(reads, open(rp, "wb"))
+            pickle.dump(rpts, open(pp, "wb"))
             print(f"  {min(n0 + 2000, len(todo))} of {len(todo)} read", flush=True)
         wall = {fi: k for fi, k in reads.items() if fi in live and kind_of.get(k) == "wall"}
         clash = []

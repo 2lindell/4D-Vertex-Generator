@@ -228,7 +228,8 @@ def main(group):
                                                               if comp[c * nV + b_] == K)})
         out[str(nm(r))] = orbits
     report["regions on S^3 (orbits of components)"] = out
-    pickle.dump({"glue": glue, "across": across, "comp": comp, "vols": vols, "elements": G},
+    pickle.dump({"glue": glue, "across": across, "comp": comp, "vols": vols, "elements": G, "vol_swap": vol_s,
+                 "swap_of": s_of, "mult": mult, "inv": inv, "piece_point": rep},
                 open(DP(f"a4_sphere_{group}.pkl"), "wb"))
     json.dump(report, open(DP(f"a4_sphere_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps(report, indent=1, default=str)[:7000])

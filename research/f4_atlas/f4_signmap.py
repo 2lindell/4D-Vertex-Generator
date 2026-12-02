@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "a4_atlas"))   # (the exact-map steps' code)
 from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
+from a4_facepoint import face_point  # noqa: E402
 
 TOL = 1e-9          # (a surface this close to zero at a face's deepest point: the point is on it, reported)
 
@@ -76,7 +77,8 @@ def main(group):
     on_other = Counter()
     for fi in live:
         F = faces[fi]
-        x = deepest(F)
+        x = face_point(F, lambda y, k=F["surface"]: np.array([(fns[k](y + 1e-6 * e) - fns[k](y - 1e-6 * e)) / 2e-6
+                                                             for e in np.eye(4)]))
         if x is None:
             continue
         k = F["surface"]
