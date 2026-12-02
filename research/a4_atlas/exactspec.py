@@ -341,8 +341,15 @@ def oxitic_shapes(W):
         return [W4 @ p_ for p_ in pts] if odd else pts
     out, seen = [], set()
 
+    sys.path.insert(0, CON)
+    from given_names import OXITIC as GIVEN          # (the community's names, by key: pages/oxitic_match.py)
+    key_of = {r_["name"]: r_["key"] for f_ in ("ox", "oxb")
+              for r_ in json.load(open(os.path.join(T, f"opt_central_{f_}.json")))["shapes"]}
+    key_of.update({s_.get("name"): s_["key"] for s_ in L if s_.get("name")})
+
     def add(name, kind, beta, odd=False):
         kind = "line" if name in MIRROR_CURVES else kind
+        name = GIVEN.get(key_of.get(name), name)
         for b_ in images(beta, odd):
             k = (name, tuple(np.round(b_, 9)))
             if k not in seen:

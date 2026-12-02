@@ -56,6 +56,8 @@ except FileNotFoundError:
 GREEK_WORDS = {"Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa", "Lambda", "Mu",
                "Nu", "Xi", "Omicron", "Pi", "Rho", "Sigma", "Tau", "Upsilon", "Phi", "Chi", "Psi", "Omega"}
 
+FORMERLY = {}  # (oxitic: the community's name -> the name the page had before, from the earlier matching or the atlas)
+
 CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
 CLOSURE = set()  # (wall shapes found by the region closure check: closure_add.py)
 
@@ -131,6 +133,15 @@ def entries():
               "pysni (icopyritic), its rings sadi, sidpii and icoi.",
               [(r["name"], r["kind"], r["degrees"], r["seed"], "tox", True) for r in tox if r["name"] == "sebtidi"]))
     ox = [r for f in ("ox", "oxb") for r in json.load(open(os.path.join(TOX, f"opt_central_{f}.json")))["shapes"]]
+    sys.path.insert(0, CON)
+    from given_names import OXITIC as GIVEN_OX, OXITIC_BEFORE   # (the community's agreed list, by key)
+    for r in ox:
+        nm_ = GIVEN_OX.get(r["key"])
+        if nm_ and nm_ != r["name"]:
+            was = OXITIC_BEFORE.get(r["key"], r["name"])
+            if was != nm_:
+                FORMERLY[nm_] = was
+            r["name"] = nm_
     for f in ("ox", "oxb"):
         crossings(os.path.join(TOX, f"crossings_{f}.json"))
     S.append(("Oxitics", "oxitic", N.OXITIC,
@@ -214,7 +225,7 @@ def main():
                 old = label
                 label, full = CONTIC_RENAMED[name]
                 full += f"; formerly {old}"
-            sug = SUG.get(name) if group == "oxitic" else None
+            sug = SUG.get(name) if group == "oxitic" and name not in names else None   # (a listed name wins)
             unnamed = not full
             head = f"{label} - ({full})." if full else f"{label} - not yet named."
             if gv:
@@ -242,6 +253,14 @@ def main():
                          "walls), as a wall between two regions whose shape the map had not recorded.")
             if gv:
                 body += " " + gv[2]
+            if group == "oxitic" and name in FORMERLY:
+                w = FORMERLY[name]
+                listed_now = set(names)
+                body += (f" It was {display(w, group)} on this page before the community's list"
+                         + (" (the atlas's number)." if re.match(r"oxitic_(region|wall|line)_", w) else
+                            ", by an earlier matching on cells alone; the list's edge profile gives that name to another "
+                            "shape." if w in listed_now else
+                            " (a name the page used until the list named it)."))
             if group == "oxitic" and name in N.OXITIC_NOTES:
                 body += " " + N.OXITIC_NOTES[name]
             if "_or_" in name:

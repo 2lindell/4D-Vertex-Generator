@@ -614,9 +614,6 @@
    "rays disagree: 3 cells"
   ]
  ],
- "region seeds in the outside cell": [
-  "sidwosbitac"
- ],
  "faces read (again) at a point inside them": 0,
  "wall face sides read from a neighbour": 6986,
  "wall face sides whose neighbours read two regions": 17,
