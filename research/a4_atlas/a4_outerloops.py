@@ -1,8 +1,11 @@
 """Loops that run against their surface, in a4_exactmap's faces: walking a surface's curve graph, each connected cluster
 of curves also gives its outer loop, which runs the other way round (against the surface's normal) from every true
-face. Such a loop is no face: where it lies inside a true face of the same surface it is that face's hole (its arcs added
-to the face's cycle); else it is the outer edge of the surface's patch, and dropped. Face numbers are kept: a dropped loop
-is marked "outer" (no face of the map), a face given a hole is marked "holes".
+face. Such a loop is no face: one running along the domain's planes (chamber mirrors, beta1 = 0, beta4 = 0) is the
+outer edge of the surface's patch, and dropped; one inside a true face of the same surface is that face's hole (its
+arcs added to the face's cycle); else dropped. Face numbers are kept: a dropped loop
+is marked "outer" (no face of the map), a face given a hole is marked "holes". A loop is taken for one only where it
+runs against the surface and holds another face of the surface inside it (the turning of a strongly curved true face
+can read the wrong way; it holds no other face).
 
     python a4_outerloops.py oxitic        (rewrites the exact map in place; then the seed solve re-reads the faces
                                            whose reading point moved)
@@ -62,10 +65,22 @@ def main(group):
     for k, fs in by.items():
         t = {fi: turn(F[fi]) for fi in fs}
         major = np.sign(sum(np.sign(v) for v in t.values()))
-        for fi in [fi for fi, v in t.items() if np.sign(v) == -major]:
+        pts = {fj: np.asarray(F[fj]["loop"], float).mean(0) for fj in fs}
+
+        def encloses(fi):
+            """Whether the loop holds another face of its surface inside it (its loop's centre)."""
+            L_ = np.asarray(F[fi]["loop"], float)
+            n_ = normal(k, L_[0])
+            P_, e_ = flat(F[fi], n_)
+            return any(_inside(P_, (pts[fj] @ E3.T) @ e_.T) for fj in fs if fj != fi)
+        for fi in [fi for fi, v in t.items() if np.sign(v) == -major and encloses(fi)]:
             L = np.asarray(F[fi]["loop"], float)
-            x = L[0]
-            n = normal(k, x)
+            if k > 5 and any(m <= 5 for i, _ in F[fi]["cycle"] for m in X["segments"][i]["on"]):
+                F[fi]["outer"] = True           # (it runs along the domain's planes: the patch's outer edge)
+                dropped += 1
+                continue
+            x = L.mean(0)                       # (a point of the loop's inside, off its own edge, for the test below)
+            n = normal(k, L[0])
             best = None
             for gj in fs:
                 if gj == fi or np.sign(t[gj]) != major:
