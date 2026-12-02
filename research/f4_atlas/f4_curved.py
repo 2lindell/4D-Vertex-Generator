@@ -72,9 +72,23 @@ def build(group):
 
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
     DOM = None
-    if os.path.exists(DP(f"a4_atlasdb_{group}.pkl")):     # (the closed database's domain: f4_atlasdb, a4_dbview)
-        from a4_dbview import Domain
+    if group == "oxitic":               # (oxitic's domain, the tetrahedron T n {b2 >= b4}: a4_dbview.Domain)
+        from a4_dbview import Domain, clip_mesh, clip_line
         DOM = Domain(group)
+    hcut = lambda v: float(v[1] - v[3])   # noqa: E731     (b2 - b4: A is where it is >= 0)
+
+    def mesh_in(m):
+        """A mesh (T coordinates) cut to the domain, in the chart."""
+        V, Fa = (m["verts"], [list(map(int, t_)) for t_ in m["faces"]])
+        if DOM:
+            V, Fa = clip_mesh(V, Fa, hcut)
+        return {"verts": chartv(V), "faces": Fa}
+
+    def line_in(Q):
+        """A polyline (T coordinates) cut to the domain: its runs, in the chart."""
+        Q = Q[:: max(1, len(Q) // 40)] + [Q[-1]]
+        runs = clip_line(Q, hcut) if DOM else [Q]
+        return [chartv(r) for r in runs if len(r) > 1]
     BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
@@ -149,7 +163,7 @@ def build(group):
     # walls and the regions' shells
     walls, shells_tri, sep, mirrors = [], defaultdict(list), defaultdict(set), defaultdict(set)
     for F_ in X["faces"]:
-        mesh = {"verts": chartv(F_["mesh"]["verts"]), "faces": [list(map(int, t)) for t in F_["mesh"]["faces"]]}
+        mesh = mesh_in(F_["mesh"])
         t = T[F_["key"]]
         on_face = F_["surface"] in BNDF
         if t["dim"] == "wall":
@@ -162,8 +176,9 @@ def build(group):
             if not parts:
                 parts = [{"sides": F_["sides"], "mesh": F_["mesh"]}]
             for pt in parts:
-                pm = mesh if len(parts) == 1 and pt["mesh"] is F_["mesh"] else {
-                    "verts": chartv(pt["mesh"]["verts"]), "faces": [list(map(int, t_)) for t_ in pt["mesh"]["faces"]]}
+                pm = mesh if len(parts) == 1 and pt["mesh"] is F_["mesh"] else mesh_in(pt["mesh"])
+                if not pm["faces"]:
+                    continue
                 walls.append({"id": t["id"], **pm})
                 for r in pt["sides"]:
                     if r in T and T[r]["dim"] == "region":
@@ -192,10 +207,14 @@ def build(group):
         Q = [np.asarray(q, float) for q in sg["pts"]]
         if np.linalg.norm(np.diff(np.array(Q), axis=0), axis=1).sum() < 1e-5:
             continue
-        pts = chartv(Q[:: max(1, len(Q) // 40)] + [Q[-1]])
+        rr = line_in(Q)
+        if not rr:
+            continue
+        pts = rr[0]
         t = T.get(sg["key"])
         if t is not None and t["dim"] == "line":
-            lines.append({"id": t["id"], "pts": pts})
+            for pts_ in rr:
+                lines.append({"id": t["id"], "pts": pts_})
             par = runs[t["key"]]
 
             def root(a):
@@ -230,9 +249,9 @@ def build(group):
             unl[kk] += 1
     # examples: the atlas's seeds (and their images under the domain's symmetries) where they read their shape
     imgs = [lambda b: b] + [(lambda p: (lambda b: np.asarray(b)[p]))(perm) for perm in (SP.syms or [])]
-    if DOM:                             # (each seed's images in the shown volumes, or on their faces)
+    if DOM:                             # (each seed's images in the domain)
         cand = [(t, tuple(y)) for t in types for x in seeds.get(t["id"].split("_")[0], [])
-                for y in DOM.images(np.asarray(x, float), region_point=(t["dim"] == "region"))]
+                for y in DOM.images(np.asarray(x, float))]
     else:
         cand = [(t, y) for t in types for x in seeds.get(t["id"].split("_")[0], [])
                 for y in {tuple(np.round(im(x), 15)) for im in imgs}]
@@ -256,8 +275,7 @@ def build(group):
     rng = np.random.default_rng(3)
     R_ = rng.dirichlet([1, 1, 1, 1], 1000)
     if DOM:                             # (points of the shown volumes only: the domain's corners mixed)
-        R_ = rng.dirichlet([1, 1, 1, 1], 6000) @ DOM.CORNERS
-        R_ = [x for x in R_ if DOM.volume_at(x) in DOM.chosen]
+        R_ = rng.dirichlet([1, 1, 1, 1], 1000) @ DOM.CORNERS
     frac = Counter(SP.classify(list(R_), tol=1e-9))
     for t in types:
         if t["dim"] == "region":
@@ -270,9 +288,9 @@ def build(group):
     bn = BETA_OF_B.get(group, [f"β{k + 1}" for k in range(4)])
     if DOM:                             # (the map's own domain, not the tetrahedron T of four chambers)
         dom = {"verts": [r5(chart(e)) for e in DOM.CORNERS],
-               "labels": ["β (1, 0, 0, 0)", "β (0, 0, ½, −½)", "β (0, 0, 0, 1)", "β (0, 1, 0, 0)"],
+               "labels": ["e1", "e2", "e3", "(e2 + e4) / 2"],
                "edges": [list(e) for e in itertools.combinations(range(4), 2)],
-               "faces": [{"loop": list(lp), "name": f"the mirror {nm_}" if k_ != 4 else f"the plane {nm_}",
+               "faces": [{"loop": list(lp), "name": nm_,
                           "kind": "mirror", "ids": []} for k_, nm_, lp in DOM.FACES]}
     else:
         dom = {"verts": [r5(chart(e)) for e in np.eye(4)], "edges": [list(e) for e in itertools.combinations(range(4), 2)],
@@ -303,7 +321,8 @@ def build(group):
 
         def apts(i):
             Q = [np.asarray(q, float) for q in sg4[i]["pts"]]
-            return chartv(Q[:: max(1, len(Q) // 40)] + [Q[-1]])
+            rr = line_in(Q)
+            return rr[0] if rr else []
         frame_arc = lambda i: sum(m < 4 for m in sg4[i]["on"]) >= 2   # noqa: E731
         ol = {}
         by_id = defaultdict(Counter)

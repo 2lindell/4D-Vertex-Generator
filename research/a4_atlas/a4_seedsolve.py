@@ -145,17 +145,20 @@ def main(group):
         return {(True, True): "C", (False, True): "R1", (True, False): "R4", (False, False): "Q"}[(b1 > 0, b4 > 0)]
     BND = set(range(4))
     if group == "oxitic":
-        BND.add(4)
+        # (oxitic's domain: the tetrahedron A = T n {b2 >= b4}, the half of T the swap (b1 <-> b3, b2 <-> b4) does not
+        #  carry onto itself: corners e1, e2, e3 and (e2 + e4) / 2. Its faces lie on b1 = 0, b3 = 0, b4 = 0 and the cut
+        #  b2 = b4 (no surface: faces crossing it are clipped where drawn); beta1 = 0 and beta4 = 0 run inside it. A
+        #  face is the map's where its surface is one of its chamber's and some of it lies in A)
         live = set()
         for fi, F in enumerate(faces):
             k = F["surface"]
             if F.get("outer"):
                 continue                # (a loop round a cluster of curves, no face: a4_outerloops)
-            if k == 4:
-                live.add(fi)
+            L = np.asarray(F["loop"], float)
+            if (L[:, 1] - L[:, 3]).max() < 1e-9:
                 continue
             ch = chamber_of(fi)
-            if ch in ("C", "R4") and ch in SP.tags[k]:
+            if k in (4, 5) or ch in SP.tags[k]:
                 live.add(fi)
     elif SP.tags is not None:
         live = {fi for fi, F in enumerate(faces) if chamber_of(fi) in SP.tags[F["surface"]]}
@@ -768,6 +771,29 @@ def main(group):
             if i in seg_key and seg_key[i] != s["key"]:
                 report["arcs claimed by two lines"].append((i, name_of.get(seg_key[i]), s["name"]))
             seg_key.setdefault(i, s["key"])
+
+    if READ:
+        # (lines read as the faces are: every arc of the map on a line's curve (its defining surfaces) read once, at
+        #  its middle point; an arc reading a line shape is that line's. A line grown from its seed stops where a wall
+        #  comes in, though the line can run on there)
+        live_arcs = {i for fi in live for i, _ in faces[fi]["cycle"]}
+        sets = [frozenset(s_["set"]) for s_ in seeds if s_["kind"] == "line" and len(s_["set"]) >= 2]
+        cand = sorted(i for i in live_arcs if any(st <= set(segs[i]["on"]) for st in sets))
+        ap = os.path.join(os.path.dirname(rp), os.path.basename(rp).replace("facereads", "arcreads"))
+        areads = pickle.load(open(ap, "rb")) if os.path.exists(ap) else {}
+        todo_a = [i for i in cand if i not in areads]
+        for n0 in range(0, len(todo_a), 2000):
+            part = todo_a[n0:n0 + 2000]
+            mids = [np.asarray(segs[i]["pts"], float)[len(segs[i]["pts"]) // 2] for i in part]
+            for i, k in zip(part, SP.classify(mids, tol=1e-9)):
+                areads[i] = k
+            pickle.dump(areads, open(ap, "wb"))
+        n_before = len(seg_key)
+        for i in cand:
+            k = areads.get(i)
+            if kind_of.get(k) == "line":
+                seg_key[i] = k
+        report["line arcs read on the lines' curves"] = f"{len(cand)} read, {len(seg_key) - n_before} added to the grown lines"
 
     # ---------------------------------------------------------------- points
     pt_key = {}

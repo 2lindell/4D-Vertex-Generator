@@ -53,70 +53,89 @@ def narrow(group, SS, X):
 
 
 class Domain:
-    """The database's domain, for placing points: which chosen volume a point lies in, and a point's images (under oxitic
-    with r1 r4, f4_sphere's elements) that lie in a chosen volume or on its faces."""
+    """Oxitic's domain, the tetrahedron A = T n {b2 >= b4} (the swap b1 <-> b3, b2 <-> b4 carries it onto the other half of
+    T): its corners, faces, and a point's images in it (under f4_sphere's elements: oxitic with r1 r4)."""
 
-    # (the map's domain in T coordinates: the half of T where b2 >= b1, bounded by beta2 = 0 (b1 = 0), beta1 = 0
-    #  (b2 = b1), beta3 = 0 (b3 = 0) and beta3 + beta4 = 0 (b4 = 0); its corners, each opposite one of those planes)
-    CORNERS = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0.5, 0.5, 0, 0]], float)
-    FACES = [(0, "β2 = 0", (1, 2, 3)), (4, "β1 = 0", (0, 1, 2)), (2, "β3 = 0", (0, 2, 3)), (3, "β3 + β4 = 0", (0, 1, 3))]
+    CORNERS = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0.5, 0, 0.5]], float)
+    # (each face: the surface it lies on (None: the cut b2 = b4), its name, its corners)
+    FACES = [(0, "the mirror β2 = 0", (1, 2, 3)), (None, "the swap's cut b2 = b4", (0, 2, 3)),
+             (2, "the mirror β3 = 0", (0, 1, 3)), (3, "the mirror β3 + β4 = 0", (0, 1, 2))]
 
     def __init__(self, group):
-        import sympy as sp
         import exactspec
         self.SP = SP = exactspec.get(group)
         self.Mb = np.asarray(SP.M, float)
         self.Bm = np.linalg.inv(self.Mb)
-        self.DB = pickle.load(open(DP(f"a4_atlasdb_{group}.pkl"), "rb"))
-        SM = pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))
-        SPH = pickle.load(open(DP(f"a4_sphere_{group}.pkl"), "rb"))
-        self.G = np.asarray(SPH["elements"], float)
-        self.vol, self.region = SM["volume"], SM["region"]
-        self.key = {k: i for i, k in enumerate(SM["pieces"])}
-        self.chosen = set(self.DB["chosen"])
-        self.fns = [sp.lambdify([exactspec.B], e, "numpy") for e in SP.exprs]
-        self.act = {c: [k for k in range(len(self.fns)) if c in SP.tags[k]] for c in ("C", "R4")}
+        self.G = np.asarray(pickle.load(open(DP(f"a4_sphere_{group}.pkl"), "rb"))["elements"], float)
 
     @staticmethod
-    def chamber(x):
-        b1, b4 = x[1] - x[0], x[3] - x[2]
-        return {(True, True): "C", (False, True): "R1", (True, False): "R4", (False, False): "Q"}[(b1 > 0, b4 > 0)]
+    def inside(y, tol=1e-9):
+        return y.min() >= -tol and y[1] - y[3] >= -tol
 
-    def volume_at(self, x):
-        x = np.asarray(x, float)
-        if not np.all(np.isfinite(x)):
-            return None
-        c = self.chamber(x)
-        if c not in self.act or x.min() < -1e-12:
-            return None
-        p = self.key.get((c, tuple(int(np.sign(self.fns[k](x))) for k in self.act[c])))
-        return None if p is None else self.vol[p]
-
-    def images(self, x, region_point=True, eps=1e-6, tries=8):
-        """x's images (T coordinates) in the domain: in a chosen volume (a region's point), or, for a point on walls,
-        with a chosen volume beside it (a step off it in some direction lands in one)."""
+    def images(self, x, region_point=True):
+        """x's images (T coordinates) in A."""
         b = self.Mb @ np.asarray(x, float)
         out = []
-        rng = np.random.default_rng(0)
         for g in self.G:
             y = self.Bm @ (g @ b)
             if not np.all(np.isfinite(y)) or y.sum() <= 1e-12:
                 continue
             y = y / y.sum()
-            if y.min() < -1e-9 or y[1] < y[0] - 1e-9 or self.chamber(y + np.array([0, 1e-12, 0, 0])) not in ("C", "R4"):
-                continue
-            if region_point:
-                if self.volume_at(y) in self.chosen:
-                    out.append(y)
-            else:
-                for _ in range(tries):
-                    d = rng.normal(size=4)
-                    d -= d.mean()
-                    if self.volume_at(y + eps * d / np.linalg.norm(d)) in self.chosen:
-                        out.append(y)
-                        break
-        uniq = []
-        for y in out:
-            if all(np.linalg.norm(y - u) > 1e-9 for u in uniq):
-                uniq.append(y)
-        return uniq
+            if self.inside(y) and all(np.linalg.norm(y - u) > 1e-9 for u in out):
+                out.append(y)
+        return out
+
+
+def clip_mesh(V, F, h):
+    """The part of a triangle mesh where h(v) >= 0 (h linear), cut exactly along h = 0."""
+    V = [np.asarray(v, float) for v in V]
+    hv = [h(v) for v in V]
+    NV, NF, memo = list(V), [], {}
+
+    def cut(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in memo:
+            t = hv[a] / (hv[a] - hv[b])
+            NV.append(V[a] + t * (V[b] - V[a]))
+            memo[k] = len(NV) - 1
+        return memo[k]
+    for tri in F:
+        a, b, c = tri
+        ins = [x for x in (a, b, c) if hv[x] >= 0]
+        if len(ins) == 3:
+            NF.append([a, b, c])
+        elif len(ins) == 0:
+            continue
+        else:
+            # (walk the triangle's edges in order, keeping inside corners and the crossings)
+            poly = []
+            for p, q in ((a, b), (b, c), (c, a)):
+                if hv[p] >= 0:
+                    poly.append(p)
+                if (hv[p] >= 0) != (hv[q] >= 0):
+                    poly.append(cut(p, q))
+            for j in range(1, len(poly) - 1):
+                NF.append([poly[0], poly[j], poly[j + 1]])
+    used = sorted({i for f in NF for i in f})
+    re = {o: n for n, o in enumerate(used)}
+    return [NV[o] for o in used], [[re[i] for i in f] for f in NF]
+
+
+def clip_line(P, h):
+    """The runs of a polyline where h >= 0, cut exactly along h = 0."""
+    P = [np.asarray(p, float) for p in P]
+    runs, cur = [], []
+    for i, p in enumerate(P):
+        if h(p) >= 0:
+            if not cur and i and h(P[i - 1]) < 0:
+                a, b = P[i - 1], p
+                cur.append(a + h(a) / (h(a) - h(b)) * (b - a))
+            cur.append(p)
+        elif cur:
+            a, b = P[i - 1], p
+            cur.append(a + h(a) / (h(a) - h(b)) * (b - a))
+            runs.append(cur)
+            cur = []
+    if len(cur) > 1:
+        runs.append(cur)
+    return runs

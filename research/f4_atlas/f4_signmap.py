@@ -65,9 +65,8 @@ def main(group):
     name_of = {**name_of, **{k: GIVEN.get(k, f"unlisted wall {k}") for k in unlisted}}
     nS = len(SP.exprs)
     fns = [sp.lambdify([B], e, "numpy") for e in SP.exprs]
-    BND = {0, 1, 2, 3, 4}                   # (the map's boundary: the chamber's mirrors and beta1 = 0)
-    MID = 5                                 # (beta4 = 0: between the map's two chambers C and r4 C)
-    active = {ch: [k for k in range(nS) if ch in SP.tags[k]] for ch in ("C", "R4")}
+    BND = {0, 1, 2, 3}                      # (the map's boundary: T's faces (the cut b2 = b4 is no surface))
+    active = {ch: [k for k in range(nS) if ch in SP.tags[k]] for ch in ("C", "R1", "R4", "Q")}
     report = defaultdict(list)
     report["walls the atlas's seeds do not reach (faces read as them)"] = {name_of[k]: n for k, n in unlisted.items()}
 
@@ -93,12 +92,12 @@ def main(group):
             if k in BND and sd == 1:
                 side_piece[(fi, sd)] = None                 # (outside the map)
                 continue
-            if k == MID:
-                ch = "C" if s[MID] > 0 else "R4"
-            elif k == 4:                                    # (on beta1 = 0: its inside, beta1 > 0)
-                ch = "C" if x[3] - x[2] > 0 else "R4"
-            else:
-                ch = chamber(x)
+            y = x.copy()                                    # (on beta1 = 0 or beta4 = 0: the side's own chamber)
+            if k == 4:
+                y[1] += 1e-9 if sd == 0 else -1e-9
+            if k == 5:
+                y[3] += 1e-9 if sd == 0 else -1e-9
+            ch = chamber(y)
             if ch not in active:
                 report["face sides in no chamber of the map"].append((int(fi), sd, ch))
                 continue
