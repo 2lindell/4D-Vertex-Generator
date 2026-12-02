@@ -340,23 +340,31 @@
    "vertices": 576,
    "kind": "line",
    "atlas_name": "oxitic_line_06"
+  },
+  "ead1cb7bdff5": {
+   "short": "Sitrictosbitac",
+   "full": "Small Tricapped Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, tricapped transitional as in a word not on the list, approved by the project (2026-12-02): as the list's Cubic and Prismatic Transitional (the kicontic Catbosc, Petbosc) and Triangular Transitional name a series by its special cell, here 192 tricapped triangular prisms (9 vertices, 14 triangles); 3 shapes read this way, Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, irregular tets x4, snits, tricapped prisms.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_15"
+  },
+  "49bf2e589e5d": {
+   "short": "Mitrictosbitac",
+   "full": "Medial Tricapped Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, tricapped transitional as in a word not on the list, approved by the project (2026-12-02): as the list's Cubic and Prismatic Transitional (the kicontic Catbosc, Petbosc) and Triangular Transitional name a series by its special cell, here 192 tricapped triangular prisms (9 vertices, 14 triangles); 3 shapes read this way, Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, irregular tets x4, snits, tricapped prisms.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_17"
+  },
+  "e86435745437": {
+   "short": "Gitrictosbitac",
+   "full": "Great Tricapped Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, tricapped transitional as in a word not on the list, approved by the project (2026-12-02): as the list's Cubic and Prismatic Transitional (the kicontic Catbosc, Petbosc) and Triangular Transitional name a series by its special cell, here 192 tricapped triangular prisms (9 vertices, 14 triangles); 3 shapes read this way, Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, irregular tets x5, snits, tricapped prisms.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_21"
   }
  },
- "not_named": [
-  {
-   "key": "ead1cb7bdff5",
-   "atlas_name": "oxitic_wall_15",
-   "kind": "wall"
-  },
-  {
-   "key": "49bf2e589e5d",
-   "atlas_name": "oxitic_wall_17",
-   "kind": "wall"
-  },
-  {
-   "key": "e86435745437",
-   "atlas_name": "oxitic_wall_21",
-   "kind": "wall"
-  }
- ]
+ "not_named": []
 }

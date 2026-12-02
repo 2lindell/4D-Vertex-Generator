@@ -18,8 +18,8 @@ pyramids; Gosbitic is in the plain series), so new shapes join the list's series
 (Gadwosbitac), follows Great. A listed name lettered anew in a Greek series, or a name suggested earlier, is kept in
 the record (listed as ..., suggested earlier as ...) and shown on the page beside the new one. Lower-symmetry copies
 of contic shapes are named as the list names its own (sabric, Small Birhombato48 -> sabertetic, Small
-Birhombitetratetrahedral 48). Shapes with a cell no list entry has (the 14-faced cells of nine vertices) are left
-unnamed.
+Birhombitetratetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
+word the project approved (2026-12-02), as the list's Cubic, Prismatic and Triangular Transitional.
 
     python oxitic_suggest.py          (python oxitic_suggest.py describe: first describe every oxitic shape)
 """
@@ -44,7 +44,7 @@ PATH = os.path.join(HERE, "oxitic_described.json")
 # (the page's cell words -> the list's)
 RAW = {"6-faced cells (6 vertices: 4 3-gons + 2 4-gons)": "antiwedges",
        "11-faced cells (9 vertices: 8 3-gons + 3 4-gons)": "tricapped trips",
-       "14-faced cells (9 vertices: 14 3-gons)": "14-faced cells (9 vertices)"}
+       "14-faced cells (9 vertices: 14 3-gons)": "tricapped prisms"}
 
 # (48 cell -> stem, its abbreviations without and with a modifier: Sosbitic / Sidwosbitac, Sabertetic, Sabtutic)
 STEM = {"snits": ("Omnisnub Bitetrahedral", "osbitic", "osbitac"),
@@ -56,11 +56,15 @@ MOD = {"Antiwedged": ("aw", "Awosbitac (288 antiwedges)"),
        "Gyrowedged": ("gyw", "Gywosbitic (288 gyrowedges)"),
        "Triangular Transitional": ("tat", "Stitosbetic, Mitatosbitac (192 tricapped trips: 9 vertices, 8 triangles, 3 "
                                           "squares)"),
+       "Tricapped Transitional": ("trict", "a word not on the list, approved by the project (2026-12-02): as the "
+                                          "list's Cubic and Prismatic Transitional (the kicontic Catbosc, Petbosc) "
+                                          "and Triangular Transitional name a series by its special cell, here 192 "
+                                          "tricapped triangular prisms (9 vertices, 14 triangles)"),
        "Octahedral Transitional": ("ot", "Otosbitac (an orbit of 288 gyro-traps beside the 192)"),
        "Disphenoidal": ("dw", "Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the "
                               "other become tets)")}
 EXTRA = {"square pyramids": ("Pyramidic", "py"), "triangular bipyramids": ("Bipyramidic", "by")}
-UNNAMED_CELLS = ("14-faced cells (9 vertices)",)
+UNNAMED_CELLS = ()
 
 GREEK = [("Alpha", "a"), ("Beta", "be"), ("Gamma", "ga"), ("Delta", "de"), ("Epsilon", "e"), ("Zeta", "ze"),
          ("Eta", "he"), ("Theta", "the"), ("Iota", "i"), ("Kappa", "ka"), ("Lambda", "la"), ("Mu", "mu"), ("Nu", "nu"),
@@ -109,6 +113,8 @@ def modifiers(W):
         return "Antiwedged"
     if W["gyrowedges"]:
         return "Gyrowedged"
+    if W["tricapped prisms"]:
+        return "Tricapped Transitional"
     if W["tricapped trips"]:
         return "Triangular Transitional"
     if W["gyro-traps of 288"]:
@@ -127,7 +133,9 @@ def abbr(word, prefix, mod, base, extra=""):
         m = "w"                                 # (Sawbosc, Gawbosc)
     m = (EXTRA[extra][1] if extra else "") + m
     stem = STEM[base][2] if m else STEM[base][1]
-    if word in ("Small", "Great") and m and m[0] in "dg":
+    if word in SIZES[:3] and mod in ("Tricapped Transitional", "Triangular Transitional"):
+        prefix = {"Small": "si", "Medial": "mi", "Great": "gi"}[word]   # (Mitatosbitac, Gitatosbitac)
+    elif word in ("Small", "Great") and m and m[0] in "dg":
         prefix += "i"                           # (Sidwosbitac, Gidwosbitac; Sigawbosc)
     elif word in ("Small", "Great") and m and (m[0] not in "aeiou"):
         prefix += "a"                           # (Sawbosc, Gawbosc; Sabtutic)
@@ -232,7 +240,7 @@ def main():
         mod, base, ex, G = S["mod"], S["base"], S["ex"], S["G"]
         G.sort(key=lambda x: ORD.get(x[0], (9, 0)))
         nl = sum(x[0] in lst for x in G)
-        greek = len(G) > 4 or (len(G) > 3 and not any(k in lst for k, _, _ in G))
+        greek = len(G) > 3                      # (Greek letters only for more than three, as the decaic and hyic names)
         also = [f.split()[0] for _, f in L if norm(f) == name.lower() and f.split()[0] in SIZES]
         pos = [""] if len(G) == 1 else [SIZES[0], SIZES[2]] if len(G) == 2 else list(SIZES)[:len(G)]
         used = set(also) | {lst[x[0]][1].split()[0] for x in G if x[0] in lst}

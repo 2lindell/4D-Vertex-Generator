@@ -17,8 +17,8 @@ pyramids; Gosbitic is in the plain series), so new shapes join the list's series
 (Gadwosbitac), follows Great. A listed name lettered anew in a Greek series, or a name suggested earlier, is kept in
 the record (listed as ..., suggested earlier as ...) and shown on the page beside the new one. Lower-symmetry copies
 of contic shapes are named as the list names its own (sabric, Small Birhombato48 -> sabertetic, Small
-Birhombitetratetrahedral 48). Shapes with a cell no list entry has (the 14-faced cells of nine vertices) are left
-unnamed.
+Birhombitetratetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
+word the project approved (2026-12-02), as the list's Cubic, Prismatic and Triangular Transitional.
 
 | suggested | full name | atlas name | atlas key | kind | vertices | cells (list words, orbits) |
 |---|---|---|---|---|---|---|
@@ -62,5 +62,6 @@ unnamed.
 | Epyosbitac | Epsilon Pyramidic Omnisnub Bitetrahedral 48 | oxitic_wall_29 | 0eb4d05eb752 | wall | 576 | disphenoids, gyro-traps, irregular tets x4, snits, square pyramids |
 | Depyosbitac | Delta Pyramidic Omnisnub Bitetrahedral 48 | depyosbitac | ad5cf8734ce2 | wall | 576 | disphenoids, gyro-traps, irregular tets x5, snits, square pyramids |
 | Pytatosbitac | Pyramidic Triangular Transitional Omnisnub Bitetrahedral 48 | oxitic_line_06 | 9f3d3a62de03 | line | 576 | disphenoids, irregular tets x2, snits, square pyramids, tricapped trips |
-
-Left unnamed (a cell no list entry has): oxitic_wall_15 (wall, ead1cb7bdff5); oxitic_wall_17 (wall, 49bf2e589e5d); oxitic_wall_21 (wall, e86435745437).
+| Sitrictosbitac | Small Tricapped Transitional Omnisnub Bitetrahedral 48 | oxitic_wall_15 | ead1cb7bdff5 | wall | 576 | disphenoids, irregular tets x4, snits, tricapped prisms |
+| Mitrictosbitac | Medial Tricapped Transitional Omnisnub Bitetrahedral 48 | oxitic_wall_17 | 49bf2e589e5d | wall | 576 | disphenoids, irregular tets x4, snits, tricapped prisms |
+| Gitrictosbitac | Great Tricapped Transitional Omnisnub Bitetrahedral 48 | oxitic_wall_21 | e86435745437 | wall | 576 | disphenoids, irregular tets x5, snits, tricapped prisms |
