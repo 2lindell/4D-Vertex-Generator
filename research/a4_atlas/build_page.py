@@ -60,7 +60,7 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "kidemitessic": "D4 chamber = ½ domain",
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
-         "toxitic": "chamber = ¼ domain", "oxitic": "map = C ∪ r4 C"}
+         "toxitic": "chamber = ¼ domain", "oxitic": "map = one of each twin"}
 
 
 def notes(g, d):
@@ -285,13 +285,17 @@ def notes_f4(g, d, syms):
         dom = ["Oxitic symmetry [[3+,4,3+]] (order 576) is toxitic with the swap. The F4 reflections do not normalise "
                "it, so a seed and its mirror image give different polychora. The map is the tetrahedron C ∪ r4 C: "
                "the chamber C (oxitic's own orbits) and its mirror image across β4 = 0 (the orbits of oxitic's mirror "
-               "image), glued along β4 = 0. Each half is folded onto itself by its own swap, so every shape shows "
-               "twice: half of C and half of r4 C hold one of each.",
+               "image), glued along β4 = 0. Each half is folded onto itself by its own swap, so every region volume "
+               "there has a twin; the map shows one of each pair (f4_atlas/f4_atlasdb.py), chosen to keep it in one "
+               "piece: each region volume of the 3-sphere is a copy of exactly one of them, whole, and the map's "
+               "boundary is only walls and mirrors.",
                "Its walls are curved: surfaces over Q(√2), cut exactly into faces (a4_atlas: a4_curves, a4_arcs, "
                "a4_exactmap). Each face is read once at its deepest point; each side of a face is a piece named by "
                "its sign on every surface, so a wall face's two regions are exact (f4_atlas/f4_signmap.py). Glued "
                "copy to copy over the whole 3-sphere (f4_atlas/f4_sphere.py), every boundary face and every swap "
-               "image closes up.",
+               "image closes up, and the closed database's checks all pass: every face of a wall between two "
+               "region volumes has a region on each side and an outline that closes, every line ends on a point, "
+               "another curve or the boundary, and every region volume closes round itself.",
                "<b>Walls that are curves.</b> The atlas lists tetabertetic, totabertetic and tatbitutic as walls, but "
                "each is a curve in a mirror, so they are drawn as lines. Each lies on the mirror and on one more "
                "equation, with a mirror wall on either side: tetabertetic on β4 = 0, where all 12 of its equations "
