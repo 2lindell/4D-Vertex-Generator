@@ -740,8 +740,8 @@
   {
    "group": "oxitic",
    "name": "tetabertetic",
-   "kind": "wall",
-   "degrees": 2,
+   "kind": "line",
+   "degrees": 1,
    "key": "223f1e4ac3a9",
    "locus": [
     "b1 - sqrt(2)*b2/2 + b2 - b3 + sqrt(2)*b3/2",
@@ -791,13 +791,14 @@
    "central_counts": [
     576,
     336
-   ]
+   ],
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "group": "oxitic",
    "name": "totabertetic",
-   "kind": "wall",
-   "degrees": 2,
+   "kind": "line",
+   "degrees": 1,
    "key": "6f4a50387244",
    "locus": [
     "b1**2 - sqrt(2)*b1*b2 + b1*b2 - 2*b1*b3 - b1*b4 + b2**2 - b2*b3 + b2*b4 + sqrt(2)*b2*b4"
@@ -836,13 +837,14 @@
    "central_counts": [
     576,
     384
-   ]
+   ],
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "group": "oxitic",
    "name": "tatbitutic",
-   "kind": "wall",
-   "degrees": 2,
+   "kind": "line",
+   "degrees": 1,
    "key": "6fc49066ae8b",
    "locus": [
     "b1**2*b2*b3 + b1**2*b2*b4/2 + sqrt(2)*b1**2*b3**2/2 - b1**2*b3*b4/2 + sqrt(2)*b1**2*b3*b4/2 - sqrt(2)*b1*b2**2*b3/2 + 2*b1*b2**2*b3 - sqrt(2)*b1*b2**2*b4 + b1*b2**2*b4/2 - 3*b1*b2*b3**2/2 + 3*sqrt(2)*b1*b2*b3**2/2 - 3*b1*b2*b3*b4 + 3*sqrt(2)*b1*b2*b3*b4/2 - b1*b2*b4**2/2 - sqrt(2)*b1*b3**3/2 + b1*b3**3/2 - sqrt(2)*b1*b3**2*b4 + 3*b1*b3**2*b4/2 - sqrt(2)*b1*b3*b4**2/2 + b1*b3*b4**2/2 - sqrt(2)*b2**3*b3/2 + b2**3*b3 - sqrt(2)*b2**3*b4 + b2**3*b4/2 - 3*b2**2*b3**2/2 + sqrt(2)*b2**2*b3**2 - 3*b2**2*b3*b4 + 3*sqrt(2)*b2**2*b3*b4/2 - b2**2*b4**2/2 + sqrt(2)*b2**2*b4**2/2 - sqrt(2)*b2*b3**3/2 + b2*b3**3/2 - sqrt(2)*b2*b3**2*b4 + 3*b2*b3**2*b4/2 - sqrt(2)*b2*b3*b4**2/2 + b2*b3*b4**2/2",
@@ -885,7 +887,8 @@
    "central_counts": [
     576,
     672
-   ]
+   ],
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "group": "oxitic",

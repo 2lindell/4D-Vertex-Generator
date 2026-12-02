@@ -129,7 +129,7 @@ def entries():
               "Oxitic symmetry [[3+,4,3+]] (order 576) adds the swap to toxitic: 48 kitettic and 144 kibrick points, "
               "octagonal, kihexagonal and square rings. The F4 reflections do not preserve it, so a seed and its "
               "mirror image give different oxitic polychora and the domain is two copies of the chamber; the shapes "
-              "below are its regions (three degrees of variation) and walls (two), and bitac and sebtic on its rings. "
+              "below are its regions (three degrees of variation), walls (two) and lines (one), and bitac and sebtic on its rings. "
               "Uniform cont is isogonal under oxitic too (see Contics).",
               [(r["name"], r["kind"], r["degrees"], r["seed"], r["sheet"], True) for r in ox]))
     return S
@@ -217,6 +217,8 @@ def main():
                          "walls), as a wall between two regions whose shape the map had not recorded.")
             if gv:
                 body += " " + gv[2]
+            if group == "oxitic" and name in N.OXITIC_NOTES:
+                body += " " + N.OXITIC_NOTES[name]
             if "_or_" in name:
                 body += (" Two (or three) atlas shapes fit this name's listed counts; which is which is not settled.")
             beta = ", ".join(f"{v:.6f}" for v in seed)

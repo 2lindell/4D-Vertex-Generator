@@ -99,3 +99,18 @@ OXITIC = {
     "gadwosbitac": ("Grand Disphenoidal Omnisnub Bitetrahedral 48", ""),
     "depyosbitac": ("Delta Pyramidic Omnisnub Bitetrahedral 48", ""),   # (proposed 2026-12-02; not on the given list)
 }
+
+# (notes added to an entry's text on the Icoic and Contic Isogonals page)
+OXITIC_NOTES = {
+    "tetabertetic": "The atlas listed it as a wall; it is a curve in the mirror b4 = 0: all 12 of its equations meet the "
+                    "mirror in one straight line, b1 + (1 - sqrt2/2)(b2 - b3) = 0, between the mirror walls gabertetic "
+                    "and sabertetic.",
+    "totabertetic": "The atlas listed it as a wall; it is a curve in the mirror b4 = 0, where stitosbetic's quadric meets "
+                    "the mirror, between the mirror walls mabertetic and sabertetic.",
+    "tatbitutic": "The atlas listed it as a wall; it is a curve in the mirror b2 = 0: all 5 of its equations meet the "
+                  "mirror in one conic, between the mirror walls gabtutic and sabtutic.",
+    "depyosbitac": "It was found on the exact 3-sphere map as the wall between two regions the atlas had joined "
+                   "(oxitic_region_18 and oxitic_region_19), on the quadric of oxitic_wall_22: the flat moment of a "
+                   "diagonal flip, where 288 tetrahedra flatten into squares and 1152 merge in pairs into 576 square "
+                   "pyramids. Its name is proposed by the project.",
+}

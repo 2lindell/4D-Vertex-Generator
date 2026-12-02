@@ -803,7 +803,7 @@
   {
    "key": "223f1e4ac3a9",
    "signature": "576: cells 48x[36v38f]+288x[4v4f] | faces 144x8g+192x3g+576x3g+576x3g | edges 288x3+288x3+576x3+576x3",
-   "kind": "wall",
+   "kind": "line",
    "seed": [
     0.1390292809133281,
     0.1931475305029705,
@@ -825,12 +825,13 @@
    "cells": 336,
    "edges": {
     "3": 1728
-   }
+   },
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "key": "6f4a50387244",
    "signature": "576: cells 48x[12v14f]+144x[8v10f]+192x[9v11f] | faces 192x3g+192x3g+288x4g+288x4g+576x3g+576x3g | edges 288x3+288x3+576x3+576x3+576x3",
-   "kind": "wall",
+   "kind": "line",
    "seed": [
     0.054558389985981004,
     0.5248967221614868,
@@ -852,12 +853,13 @@
    "cells": 384,
    "edges": {
     "3": 2304
-   }
+   },
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "key": "6fc49066ae8b",
    "signature": "576: cells 48x[12v8f]+144x[4v4f]+192x[12v14f]+288x[4v4f] | faces 192x3g+192x6g+288x4g+576x3g+576x3g+576x3g | edges 288x3+288x3+288x4+288x4+576x3+576x4",
-   "kind": "wall",
+   "kind": "line",
    "seed": [
     0.19924120165668613,
     0.0,
@@ -880,7 +882,8 @@
    "edges": {
     "3": 1152,
     "4": 1152
-   }
+   },
+   "kind_note": "a curve in a mirror, not a wall (2026-12-01): its seed lies on the mirror and on one more equation, with a mirror wall on either side; the atlas found it surveying the mirror face (toxitic_atlas/oxitic_map_concept.md)"
   },
   {
    "key": "c41b4cd39c7a",
