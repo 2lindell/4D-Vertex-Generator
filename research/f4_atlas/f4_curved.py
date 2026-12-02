@@ -96,6 +96,9 @@ def build(group):
         return [chartv(r) for r in runs if len(r) > 1]
     BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
+    if DOM:
+        swap_labels(X)
+        grow_labels(X, SP)
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
@@ -398,6 +401,77 @@ def build(group):
           f"{len(lines)} line arcs, {len(edges)} edges, {len(points)} points, {len(examples)} examples; "
           f"unnamed: {[t['id'] for t in types if not t['name']]}; map points of no listed shape: {len(unl)} keys",
           flush=True)
+
+
+def swap_labels(X, step=2e-4, tol=4e-4):
+    """Line arcs the reading left unlabelled, labelled by oxitic's swap (b1 <-> b3, b2 <-> b4, a symmetry of the
+    group, so of every shape): an arc in the domain (b2 >= b4) all of whose points' images lie on the arcs of one line
+    is that line. (The reading missed many arcs of some lines in the domain, which then showed in broken pieces.)"""
+    from scipy.spatial import cKDTree
+    P, K = [], []
+    for sg in X["segments"]:
+        if sg.get("key") is None:
+            continue
+        Q = np.asarray(sg["pts"], float)
+        for a, b in zip(Q[:-1], Q[1:]):
+            n = max(1, int(np.ceil(np.linalg.norm(b - a) / step)))
+            P += [a + (b - a) * t for t in np.arange(n) / n]
+            K += [sg["key"]] * n
+        P.append(Q[-1])
+        K.append(sg["key"])
+    tree = cKDTree(np.array(P))
+    got = Counter()
+    for sg in X["segments"]:
+        if sg.get("key") is not None:
+            continue
+        Q = np.asarray(sg["pts"], float)
+        if (Q[:, 1] - Q[:, 3]).max() < 1e-9:
+            continue
+        d, j = tree.query(Q[:, [2, 3, 0, 1]])
+        ks = {K[i] for i in j}
+        if d.max() < tol and len(ks) == 1:
+            sg["key"] = ks.pop()
+            got[sg["key"]] += 1
+    print(f"  line arcs labelled by the swap: {dict(got)}", flush=True)
+
+
+def grow_labels(X, SP, rounds=60):
+    """Lines carried on from their loose ends in the domain: an unlabelled arc at a line's loose end whose middle reads
+    that line is that line (repeated until none is added)."""
+    inA = lambda sg: (np.asarray(sg["pts"], float)[:, 1] - np.asarray(sg["pts"], float)[:, 3]).max() >= -1e-12  # noqa
+    at = defaultdict(list)
+    for i, sg in enumerate(X["segments"]):
+        for v in sg["ends"]:
+            at[v].append(i)
+    got = Counter()
+    for _ in range(rounds):
+        deg = defaultdict(Counter)
+        for sg in X["segments"]:
+            if sg.get("key") is not None:
+                for v in sg["ends"]:
+                    deg[sg["key"]][v] += 1
+        cand = {}
+        for k, dv in deg.items():
+            for v, c in dv.items():
+                if c == 1:
+                    for i in at[v]:
+                        sg = X["segments"][i]
+                        if sg.get("key") is None and inA(sg):
+                            cand.setdefault(i, set()).add(k)
+        if not cand:
+            break
+        ids = sorted(cand)
+        mids = [np.asarray(X["segments"][i]["pts"], float)[len(X["segments"][i]["pts"]) // 2] for i in ids]
+        r = SP.classify(mids, tol=1e-7)
+        new = 0
+        for i, kk in zip(ids, r):
+            if kk in cand[i]:
+                X["segments"][i]["key"] = kk
+                got[kk] += 1
+                new += 1
+        if not new:
+            break
+    print(f"  line arcs labelled from their lines' loose ends: {dict(got)}", flush=True)
 
 
 if __name__ == "__main__":
