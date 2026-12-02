@@ -53,13 +53,23 @@ def narrow(group, SS, X):
 
 
 class Domain:
-    """Oxitic's domain, the tetrahedron A = T n {b2 >= b4} (the swap b1 <-> b3, b2 <-> b4 carries it onto the other half of
-    T): its corners, faces, and a point's images in it (under f4_sphere's elements: oxitic with r1 r4)."""
+    """Oxitic's shape domain, the tetrahedron D = T n {b4 <= b1, b2, b3} (corners e1, e2, e3 and T's centre). The map has
+    three half-turns through the centre that keep every shape: the swap b1 <-> b3, b2 <-> b4 (about sebtic), r1 r4
+    b1 <-> b2, b3 <-> b4 (about bimtec's line) and their product b1 <-> b4, b2 <-> b3; they carry D onto the other three
+    such cones of T, and each folds one side face of D onto itself, about its axis (from the centre to the middle of
+    the opposite edge). D lies in A = T n {b2 >= b4}, where the map's sign pieces are read."""
 
-    CORNERS = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0.5, 0, 0.5]], float)
-    # (each face: the surface it lies on (None: the cut b2 = b4), its name, its corners)
-    FACES = [(0, "the mirror β2 = 0", (1, 2, 3)), (None, "the swap's cut b2 = b4", (0, 2, 3)),
-             (2, "the mirror β3 = 0", (0, 1, 3)), (3, "the mirror β3 + β4 = 0", (0, 1, 2))]
+    CORNERS = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0.25, 0.25, 0.25, 0.25]], float)
+    LABELS = ["e1", "e2", "e3", "centre"]
+    # (each face: the surface it lies on (None: a fold, not a mirror), its name, its corners)
+    FACES = [(None, "the fold b1 = b4 (half-turn b1 \u2194 b4, b2 \u2194 b3 about the centre \u2013 (e2 + e3) / 2)", (1, 2, 3)),
+             (None, "the fold b2 = b4 (the swap b1 \u2194 b3, b2 \u2194 b4 about sebtic, the centre \u2013 (e1 + e3) / 2)", (0, 2, 3)),
+             (None, "the fold b3 = b4 (half-turn b1 \u2194 b2, b3 \u2194 b4 about bimtec, the centre \u2013 (e1 + e2) / 2)", (0, 1, 3)),
+             (3, "the mirror \u03b23 + \u03b24 = 0", (0, 1, 2))]
+    AXES = [((0, 0.5, 0.5, 0), "the half-turn b1 \u2194 b4, b2 \u2194 b3"), ((0.5, 0, 0.5, 0), "the swap (sebtic)"),
+            ((0.5, 0.5, 0, 0), "the half-turn r1 r4 (bimtec)")]
+    V4 = [[0, 1, 2, 3], [2, 3, 0, 1], [1, 0, 3, 2], [3, 2, 1, 0]]
+    CUTS = [lambda v: float(v[0] - v[3]), lambda v: float(v[1] - v[3]), lambda v: float(v[2] - v[3])]
 
     def __init__(self, group):
         import exactspec
@@ -70,10 +80,35 @@ class Domain:
 
     @staticmethod
     def inside(y, tol=1e-9):
-        return y.min() >= -tol and y[1] - y[3] >= -tol
+        y = np.asarray(y, float)
+        return y.min() >= -tol and min(y[0], y[1], y[2]) - y[3] >= -tol
+
+    @classmethod
+    def inside_rows(cls, Q, tol=1e-12):
+        Q = np.asarray(Q, float)
+        return (Q.min(1) >= -tol) & (Q[:, :3].min(1) - Q[:, 3] >= -tol)
+
+    @classmethod
+    def into(cls, y):
+        """A point of T carried into D by the half-turn that makes b4 its smallest coordinate."""
+        y = np.asarray(y, float)
+        return y[cls.V4[int(np.argmin([y[p[3]] for p in cls.V4]))]]
+
+    def clip_mesh(self, V, F):
+        for h in self.CUTS:
+            if not F:
+                break
+            V, F = clip_mesh(V, F, h)
+        return V, F
+
+    def clip_line(self, P):
+        runs = [list(P)]
+        for h in self.CUTS:
+            runs = [r for q in runs for r in clip_line(q, h) if len(r) > 1]
+        return runs
 
     def images(self, x, region_point=True):
-        """x's images (T coordinates) in A."""
+        """x's images (T coordinates) in D, under f4_sphere's elements (oxitic with r1 r4)."""
         b = self.Mb @ np.asarray(x, float)
         out = []
         for g in self.G:
@@ -183,7 +218,7 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
     # (walls: each piece's mesh point farthest from its edge)
     for F_ in X["faces"]:
         m = F_["mesh"]
-        V, Fa = clip_mesh(m["verts"], [list(map(int, t)) for t in m["faces"]], lambda v: float(v[1] - v[3]))
+        V, Fa = dom.clip_mesh(m["verts"], [list(map(int, t)) for t in m["faces"]])
         if not Fa:
             continue
         V = np.asarray(V, float)
@@ -221,7 +256,7 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
                 for v in sg["ends"]:
                     deg[v] += 1
             Q = np.vstack([np.asarray(sg["pts"], float) for sg in cs])
-            Q = Q[(Q[:, 1] - Q[:, 3] >= 0) & (Q.min(1) >= -1e-12)]
+            Q = Q[dom.inside_rows(Q)]
             if not len(Q):
                 continue
             ends = [np.asarray(X["points"][v], float) for v, c in deg.items() if c == 1]
@@ -259,13 +294,13 @@ def region_lookup(group):
     return look
 
 
-def cut_caps(group, dom, start=16, depth=6):
+def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6):
     """The domain's cut face (b2 = b4: the triangle e1, e3, (e2 + e4) / 2) split among the regions it crosses: small
     triangles, each in the region all its corners and middle read (refined where they differ, down to
     1 / (start * 2^depth) of the face) -> {region key: [triangle (3 points, T coordinates)]}."""
     from collections import defaultdict
     look = region_lookup(group)
-    A, B, C = (np.asarray(dom.CORNERS[i], float) for i in (0, 2, 3))
+    A, B, C = (np.asarray(dom.CORNERS[i], float) for i in corners)
     tris = []
     for i in range(start):
         for j in range(start - i):

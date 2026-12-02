@@ -60,7 +60,7 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "kidemitessic": "D4 chamber = ½ domain",
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
-         "toxitic": "chamber = ¼ domain", "oxitic": "domain = ½ T (b2 ≥ b4)"}
+         "toxitic": "chamber = ¼ domain", "oxitic": "domain = ¼ T (b4 smallest)"}
 
 
 def notes(g, d):
@@ -283,13 +283,16 @@ def notes_f4(g, d, syms):
                "rico.", chart, seeds]
     elif g == "oxitic":
         dom = ["Oxitic symmetry [[3+,4,3+]] (order 576) is toxitic with the swap. Toxitic's domain is the tetrahedron T of "
-               "four F4 chambers (C, r1 C, r4 C, r1 r4 C); on T the swap is a half-turn (b1 ↔ b3, b2 ↔ b4), so oxitic's "
-               "domain is half of it: the tetrahedron T ∩ {b2 ≥ b4}, with corners e1, e2, e3 and (e2 + e4) / 2, cut "
-               "from T by the plane b2 = b4 through the half-turn's axis. Every oxitic seed has exactly one image in "
-               "it. Its faces are the mirrors β2 = 0, β3 = 0, β3 + β4 = 0 and the cut; the planes β1 = 0 and β4 = 0, "
-               "between the chambers, run through it. The F4 reflections do not normalise oxitic, so a seed and its "
-               "mirror image give different polychora: across β1 = 0 and β4 = 0 the map goes on into the chambers "
-               "of oxitic's mirror image.",
+               "four F4 chambers (C, r1 C, r4 C, r1 r4 C). On T the map has three half-turns about axes through T's "
+               "centre, each carrying every shape to itself: the swap b1 ↔ b3, b2 ↔ b4 (about sebtic), r1 r4: "
+               "b1 ↔ b2, b3 ↔ b4 (about bimtec's line, where the four chambers meet), and their product b1 ↔ b4, "
+               "b2 ↔ b3. (r1 r4 normalises oxitic, so a seed and its image under it give the same polychoron.) So the "
+               "map's domain is a quarter of T, one chamber's worth: the tetrahedron with corners e1, e2, e3 and T's "
+               "centre, where b4 is the smallest coordinate. Every seed has an image there. Its base is the mirror "
+               "β3 + β4 = 0; each of its other three faces (b1 = b4, b2 = b4, b3 = b4) is a fold: its half-turn's axis "
+               "runs across it from the centre to the middle of the opposite edge (drawn dashed) and turns one half of "
+               "the face onto the other, so a curve meeting a fold goes on from the turned point of the same face. "
+               "The planes β1 = 0 and β4 = 0 between the chambers run through it; the map crosses them.",
                "Its walls are curved: surfaces over Q(√2), cut exactly into faces (a4_atlas: a4_curves, a4_arcs, "
                "a4_exactmap). Each face is read once at a point inside it, and each arc of a line's curve once at its "
                "middle; each side of a face is a piece named by its sign on every surface, so a wall face's two "

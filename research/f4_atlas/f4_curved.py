@@ -72,33 +72,33 @@ def build(group):
 
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
     DOM = None
-    if group == "oxitic":               # (oxitic's domain, the tetrahedron T n {b2 >= b4}: a4_dbview.Domain)
-        from a4_dbview import Domain, clip_mesh, clip_line
+    if group == "oxitic":               # (oxitic's domain, the tetrahedron e1, e2, e3, centre: a4_dbview.Domain)
+        from a4_dbview import Domain
         DOM = Domain(group)
-    hcut = lambda v: float(v[1] - v[3])   # noqa: E731     (b2 - b4: A is where it is >= 0)
 
     def into_A(y):
-        """A point of T moved into the domain by oxitic's swap (b1 <-> b3, b2 <-> b4) where it lies beyond the cut."""
+        """A point of T carried into the domain by the half-turn (one of three, each keeping every shape) that makes
+        its b4 the smallest coordinate."""
         y = np.asarray(y, float)
-        return y[[2, 3, 0, 1]] if DOM and hcut(y) < -1e-12 else y
+        return DOM.into(y) if DOM else y
 
     def mesh_in(m):
         """A mesh (T coordinates) cut to the domain, in the chart."""
         V, Fa = (m["verts"], [list(map(int, t_)) for t_ in m["faces"]])
         if DOM:
-            V, Fa = clip_mesh(V, Fa, hcut)
+            V, Fa = DOM.clip_mesh(V, Fa)
         return {"verts": chartv(V), "faces": Fa}
 
     def line_in(Q):
         """A polyline (T coordinates) cut to the domain: its runs, in the chart."""
         Q = Q[:: max(1, len(Q) // 40)] + [Q[-1]]
-        runs = clip_line(Q, hcut) if DOM else [Q]
+        runs = DOM.clip_line(Q) if DOM else [Q]
         return [chartv(r) for r in runs if len(r) > 1]
     BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     if DOM:
-        swap_labels(X)
-        grow_labels(X, SP)
+        turn_labels(X, DOM)
+        grow_labels(X, SP, DOM)
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
@@ -197,7 +197,12 @@ def build(group):
             shells_tri[F_["sides"][0]].append(mesh)
     if DOM:                             # (the cut face b2 = b4 has no faces of the map: each region's part of it)
         from a4_dbview import cut_caps
-        for r, tl in cut_caps(group, DOM).items():
+        caps = defaultdict(list)
+        for sf, _, lp in DOM.FACES:
+            if sf is None:
+                for r, tl in cut_caps(group, DOM, lp).items():
+                    caps[r] += tl
+        for r, tl in caps.items():
             if r in T and T[r]["dim"] == "region":
                 vi = {}
                 for t_ in tl:
@@ -320,7 +325,7 @@ def build(group):
     bn = BETA_OF_B.get(group, [f"β{k + 1}" for k in range(4)])
     if DOM:                             # (the map's own domain, not the tetrahedron T of four chambers)
         dom = {"verts": [r5(chart(e)) for e in DOM.CORNERS],
-               "labels": ["e1", "e2", "e3", "(e2 + e4) / 2"],
+               "labels": DOM.LABELS,
                "edges": [list(e) for e in itertools.combinations(range(4), 2)],
                "faces": [{"loop": list(lp), "name": nm_,
                           "kind": "mirror", "ids": []} for k_, nm_, lp in DOM.FACES]}
@@ -333,6 +338,9 @@ def build(group):
     out = {"group": group, "order": order, "domain": dom, "types": types, "walls": walls, "lines": lines,
            "edges": edges, "points": points, "examples": examples, "shells": shells, "exact": True,
            "unlisted": sum(unl.values())}
+    if DOM:                             # (the half-turns' axes: from the centre across the fold each turns)
+        out["axes"] = [{"pts": [r5(chart(DOM.CORNERS[3])), r5(chart(np.asarray(a, float)))], "name": nm_}
+                       for a, nm_ in DOM.AXES]
     # the outlines of the walls and regions, from the exact arcs (the seed solve's pieces and cells): a wall's, the
     # arcs bounding its pieces (one shared by two of its own pieces, where another wall crosses it, is inside it); a
     # region's, the arcs where its shell turns from one surface, or one wall, to another. Each arc named by the line
@@ -403,10 +411,9 @@ def build(group):
           flush=True)
 
 
-def swap_labels(X, step=2e-4, tol=4e-4):
-    """Line arcs the reading left unlabelled, labelled by oxitic's swap (b1 <-> b3, b2 <-> b4, a symmetry of the
-    group, so of every shape): an arc in the domain (b2 >= b4) all of whose points' images lie on the arcs of one line
-    is that line. (The reading missed many arcs of some lines in the domain, which then showed in broken pieces.)"""
+def turn_labels(X, DOM, step=2e-4, tol=4e-4):
+    """Line arcs the reading left unlabelled, labelled by the map's half-turns (each keeps every shape): an arc in the
+    domain all of whose points' images under one half-turn lie on the arcs of one line is that line."""
     from scipy.spatial import cKDTree
     P, K = [], []
     for sg in X["segments"]:
@@ -425,54 +432,59 @@ def swap_labels(X, step=2e-4, tol=4e-4):
         if sg.get("key") is not None:
             continue
         Q = np.asarray(sg["pts"], float)
-        if (Q[:, 1] - Q[:, 3]).max() < 1e-9:
+        if not DOM.inside_rows(Q, 1e-9).any():
             continue
-        d, j = tree.query(Q[:, [2, 3, 0, 1]])
-        ks = {K[i] for i in j}
-        if d.max() < tol and len(ks) == 1:
-            sg["key"] = ks.pop()
-            got[sg["key"]] += 1
-    print(f"  line arcs labelled by the swap: {dict(got)}", flush=True)
+        for perm in DOM.V4[1:]:
+            d, j = tree.query(Q[:, perm])
+            ks = {K[i] for i in j}
+            if d.max() < tol and len(ks) == 1:
+                sg["key"] = ks.pop()
+                got[sg["key"]] += 1
+                break
+    print(f"  line arcs labelled by the half-turns: {dict(got)}", flush=True)
 
 
-def grow_labels(X, SP, rounds=60):
-    """Lines carried on from their loose ends in the domain: an unlabelled arc at a line's loose end whose middle reads
-    that line is that line (repeated until none is added)."""
-    inA = lambda sg: (np.asarray(sg["pts"], float)[:, 1] - np.asarray(sg["pts"], float)[:, 3]).max() >= -1e-12  # noqa
+def grow_labels(X, SP, DOM):
+    """Lines followed on from their loose ends in the domain: the arc after a line's arc along its curve lies on the
+    same two surfaces (a curve is where two surfaces meet), so an unlabelled arc at a loose end sharing two surfaces
+    with the line's arc there, the only such arc, is taken as that line; all of them read once at the end to confirm
+    (those reading otherwise are left out)."""
+    inD = lambda sg: DOM.inside_rows(np.asarray(sg["pts"], float), 1e-9).any()   # noqa: E731
     at = defaultdict(list)
     for i, sg in enumerate(X["segments"]):
         for v in sg["ends"]:
             at[v].append(i)
-    got = Counter()
-    for _ in range(rounds):
-        deg = defaultdict(Counter)
-        for sg in X["segments"]:
+    on = [set(sg.get("on", ())) for sg in X["segments"]]
+    added = {}
+    while True:
+        deg = defaultdict(list)
+        for i, sg in enumerate(X["segments"]):
             if sg.get("key") is not None:
                 for v in sg["ends"]:
-                    deg[sg["key"]][v] += 1
-        cand = {}
-        for k, dv in deg.items():
-            for v, c in dv.items():
-                if c == 1:
-                    for i in at[v]:
-                        sg = X["segments"][i]
-                        if sg.get("key") is None and inA(sg):
-                            cand.setdefault(i, set()).add(k)
-        if not cand:
-            break
-        ids = sorted(cand)
-        mids = [np.asarray(X["segments"][i]["pts"], float)[len(X["segments"][i]["pts"]) // 2] for i in ids]
-        r = SP.classify(mids, tol=1e-7)
+                    deg[(sg["key"], v)].append(i)
         new = 0
-        for i, kk in zip(ids, r):
-            if kk in cand[i]:
-                X["segments"][i]["key"] = kk
-                got[kk] += 1
+        for (k, v), arcs in deg.items():
+            if len(arcs) != 1:
+                continue
+            i = arcs[0]
+            nxt = [j for j in at[v] if j != i and len(on[j] & on[i]) >= 2]
+            if len(nxt) == 1 and X["segments"][nxt[0]].get("key") is None and inD(X["segments"][nxt[0]]):
+                X["segments"][nxt[0]]["key"] = k
+                added[nxt[0]] = k
                 new += 1
         if not new:
             break
-    print(f"  line arcs labelled from their lines' loose ends: {dict(got)}", flush=True)
-
+    ok = Counter()
+    if added:
+        ids = sorted(added)
+        mids = [np.asarray(X["segments"][i]["pts"], float)[len(X["segments"][i]["pts"]) // 2] for i in ids]
+        r = SP.classify(mids, tol=1e-7)
+        for i, kk in zip(ids, r):
+            if kk == added[i]:
+                ok[kk] += 1
+            else:
+                X["segments"][i]["key"] = None
+    print(f"  line arcs followed from loose ends: {len(added)}, confirmed {dict(ok)}", flush=True)
 
 if __name__ == "__main__":
     for g in sys.argv[1:] or ["kicontic", "iocontic"]:
