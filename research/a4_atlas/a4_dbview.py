@@ -231,3 +231,61 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
             else:
                 out.append((k, Q[len(Q) // 2]))
     return out
+
+
+def region_lookup(group):
+    """A function: points (T coordinates, rows) -> the region key of each (by its piece's signs), None off the map."""
+    import sympy as sp
+    import exactspec
+    SP = exactspec.get(group)
+    SM = pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))
+    key = {k: i for i, k in enumerate(SM["pieces"])}
+    fns = [sp.lambdify([exactspec.B], e, "numpy") for e in SP.exprs]
+    act = {c: [k for k in range(len(fns)) if c in SP.tags[k]] for c in ("C", "R1", "R4", "Q")}
+    names = ("C", "R1", "R4", "Q")
+
+    def look(P):
+        P = np.atleast_2d(np.asarray(P, float))
+        n = len(P)
+        cols = [P[:, j] for j in range(4)]
+        val = np.array([np.broadcast_to(np.asarray(f(cols), float), (n,)) for f in fns]).T
+        ch = np.where(P[:, 1] > P[:, 0], np.where(P[:, 3] > P[:, 2], 0, 2), np.where(P[:, 3] > P[:, 2], 1, 3))
+        out = []
+        for i in range(n):
+            c = names[ch[i]]
+            p = key.get((c, tuple(int(np.sign(val[i, k])) for k in act[c])))
+            out.append(SM["region"][p] if p is not None else None)
+        return out
+    return look
+
+
+def cut_caps(group, dom, start=16, depth=6):
+    """The domain's cut face (b2 = b4: the triangle e1, e3, (e2 + e4) / 2) split among the regions it crosses: small
+    triangles, each in the region all its corners and middle read (refined where they differ, down to
+    1 / (start * 2^depth) of the face) -> {region key: [triangle (3 points, T coordinates)]}."""
+    from collections import defaultdict
+    look = region_lookup(group)
+    A, B, C = (np.asarray(dom.CORNERS[i], float) for i in (0, 2, 3))
+    tris = []
+    for i in range(start):
+        for j in range(start - i):
+            p = lambda a, b: A + (B - A) * a / start + (C - A) * b / start   # noqa: E731
+            tris.append((p(i, j), p(i + 1, j), p(i, j + 1)))
+            if j < start - i - 1:
+                tris.append((p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)))
+    out = defaultdict(list)
+    for lev in range(depth + 1):
+        pts = np.array([q for t in tris for q in (*t, sum(t) / 3)])
+        r = look(pts)
+        nxt = []
+        for n, t in enumerate(tris):
+            rr = r[4 * n:4 * n + 4]
+            if (len(set(rr)) == 1 and rr[0] is not None) or lev == depth:
+                if rr[3] is not None:
+                    out[rr[3]].append(t)
+                continue
+            a, b, c = t
+            ab, bc, ca = (a + b) / 2, (b + c) / 2, (c + a) / 2
+            nxt += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+        tris = nxt
+    return out

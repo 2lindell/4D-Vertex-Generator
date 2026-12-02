@@ -77,6 +77,11 @@ def build(group):
         DOM = Domain(group)
     hcut = lambda v: float(v[1] - v[3])   # noqa: E731     (b2 - b4: A is where it is >= 0)
 
+    def into_A(y):
+        """A point of T moved into the domain by oxitic's swap (b1 <-> b3, b2 <-> b4) where it lies beyond the cut."""
+        y = np.asarray(y, float)
+        return y[[2, 3, 0, 1]] if DOM and hcut(y) < -1e-12 else y
+
     def mesh_in(m):
         """A mesh (T coordinates) cut to the domain, in the chart."""
         V, Fa = (m["verts"], [list(map(int, t_)) for t_ in m["faces"]])
@@ -187,6 +192,17 @@ def build(group):
                             shells_tri[r].append(len(walls) - 1)
         if on_face and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
             shells_tri[F_["sides"][0]].append(mesh)
+    if DOM:                             # (the cut face b2 = b4 has no faces of the map: each region's part of it)
+        from a4_dbview import cut_caps
+        for r, tl in cut_caps(group, DOM).items():
+            if r in T and T[r]["dim"] == "region":
+                vi = {}
+                for t_ in tl:
+                    for q in t_:
+                        vi.setdefault(tuple(np.round(q, 12)), len(vi))
+                Vc = [np.array(q) for q in vi]
+                shells_tri[r].append({"verts": chartv(Vc),
+                                      "faces": [[vi[tuple(np.round(q, 12))] for q in t_] for t_ in tl]})
     shells = {}
     for r, parts in shells_tri.items():
         V, Fa, Wi = [], [], []
@@ -239,11 +255,15 @@ def build(group):
         plab = [pk.get(v) for v in live]
     else:
         plab = SP.classify([X["points"][v] for v in live])
-    points, unl = [], Counter()
+    points, unl, pseen = [], Counter(), set()
     for v, kk in zip(live, plab):
         if kk in T and T[kk]["dim"] == "point":
-            b = beta(X["points"][v])
-            points.append({"id": T[kk]["id"], "q": r5(chart(X["points"][v])), "beta": F4M.beta_text(b),
+            y = into_A(X["points"][v])
+            if (kk, tuple(np.round(y / np.sum(y), 7))) in pseen:
+                continue
+            pseen.add((kk, tuple(np.round(y / np.sum(y), 7))))
+            b = beta(y)
+            points.append({"id": T[kk]["id"], "q": r5(chart(y)), "beta": F4M.beta_text(b),
                            "seed": F4M.seed_text(b)})
         elif kk is not None and kk not in T:
             unl[kk] += 1
@@ -255,6 +275,7 @@ def build(group):
         Tk = {t["key"]: t for t in types}
         cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM)
                 if k in Tk]
+        ncen = len(cand)
         have = {t["id"] for t, _ in cand}
         cand += [(t, tuple(y)) for t in types if t["id"] not in have for x in seeds.get(t["id"].split("_")[0], [])
                  for y in DOM.images(np.asarray(x, float))]
@@ -263,9 +284,9 @@ def build(group):
                 for y in {tuple(np.round(im(x), 15)) for im in imgs}]
     chk = SP.classify([np.asarray(y) for _, y in cand]) if cand else []
     examples, got = [], Counter()
-    for (t, y), kk in zip(cand, chk):
-        if kk != t["key"]:
-            continue
+    for i, ((t, y), kk) in enumerate(zip(cand, chk)):
+        if kk != t["key"] and not (DOM and i < ncen and t["dim"] == "line"):
+            continue          # (a line's middle from its own exact arcs stands: a point on a curve reads unsteadily)
         b = beta(y)
         examples.append({"id": t["id"], "q": r5(chart(y)), "beta": F4M.beta_text(b), "seed": F4M.seed_text(b)})
         if not got[t["id"]]:
@@ -276,9 +297,10 @@ def build(group):
         got[t["id"]] += 1
     for t in types:
         if t["id"] not in got:          # (no atlas seed: the point the map read it at)
-            b = beta(rep[t["key"]])
+            y = into_A(rep[t["key"]])
+            b = beta(y)
             t["seed"], t["beta"], t["example"] = F4M.seed_text(b), F4M.beta_text(b), "a point of the map"
-            examples.append({"id": t["id"], "q": r5(chart(rep[t["key"]])), "beta": t["beta"], "seed": t["seed"]})
+            examples.append({"id": t["id"], "q": r5(chart(y)), "beta": t["beta"], "seed": t["seed"]})
     rng = np.random.default_rng(3)
     R_ = rng.dirichlet([1, 1, 1, 1], 1000)
     if DOM:                             # (points of the shown volumes only: the domain's corners mixed)
