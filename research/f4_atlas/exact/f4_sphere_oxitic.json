@@ -1,27 +1,27 @@
 {
  "group order": 1152,
- "boundary faces glued": 1503,
+ "boundary faces glued": 680,
  "mirror walls' region pairs (faces)": {
   "gabertetic": {
-   "oxitic_region_08 | oxitic_region_11": 24
+   "oxitic_region_08 | oxitic_region_11": 14
   },
   "gabtutic": {
-   "oxitic_region_08 | oxitic_region_11": 296
+   "oxitic_region_08 | oxitic_region_11": 178
   },
   "gosbitic": {
-   "oxitic_region_06 | sidwosbitac": 240
+   "oxitic_region_06 | sidwosbitac": 96
   },
   "mabertetic": {
    "oxitic_region_06 | sidwosbitac": 24,
-   "medwosbitac | oxitic_region_06": 81
+   "medwosbitac | oxitic_region_06": 74
   },
   "sabertetic": {
-   "gitatosbitac_or_mosbitic_1 | sosbitic": 38,
-   "sosbitic | sosbitic": 91
+   "gitatosbitac_or_mosbitic_1 | sosbitic": 12,
+   "sosbitic | sosbitic": 54
   },
   "sabtutic": {
-   "gitatosbitac_or_mosbitic_3 | sosbitic": 344,
-   "gitatosbitac_or_mosbitic_2 | sosbitic": 76
+   "gitatosbitac_or_mosbitic_3 | sosbitic": 125,
+   "gitatosbitac_or_mosbitic_2 | sosbitic": 23
   }
  },
  "pieces with a point found in them": "9414 of 9418",
