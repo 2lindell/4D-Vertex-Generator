@@ -71,6 +71,11 @@ def build(group):
         return F @ (s / (s @ C))
 
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
+    DOM = None
+    if os.path.exists(DP(f"a4_atlasdb_{group}.pkl")):     # (the closed database's domain: f4_atlasdb, a4_dbview)
+        from a4_dbview import Domain
+        DOM = Domain(group)
+    BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
@@ -146,11 +151,11 @@ def build(group):
     for F_ in X["faces"]:
         mesh = {"verts": chartv(F_["mesh"]["verts"]), "faces": [list(map(int, t)) for t in F_["mesh"]["faces"]]}
         t = T[F_["key"]]
-        on_face = F_["surface"] < 4
+        on_face = F_["surface"] in BNDF
         if t["dim"] == "wall":
             t["pieces"] += 1
             if on_face:
-                mirrors[t["key"]].add(F_["surface"])
+                mirrors[t["key"]].add(BNDF.index(F_["surface"]))
             # (a piece off the mirrors drawn face by face, each face in the shells of the regions it lies beside: a
             #  piece runs on across a wall crossing it, and the regions beside it change there)
             parts = F_.get("parts") if not on_face else None
@@ -225,8 +230,12 @@ def build(group):
             unl[kk] += 1
     # examples: the atlas's seeds (and their images under the domain's symmetries) where they read their shape
     imgs = [lambda b: b] + [(lambda p: (lambda b: np.asarray(b)[p]))(perm) for perm in (SP.syms or [])]
-    cand = [(t, y) for t in types for x in seeds.get(t["id"].split("_")[0], [])
-            for y in {tuple(np.round(im(x), 15)) for im in imgs}]
+    if DOM:                             # (each seed's images in the shown volumes, or on their faces)
+        cand = [(t, tuple(y)) for t in types for x in seeds.get(t["id"].split("_")[0], [])
+                for y in DOM.images(np.asarray(x, float), region_point=(t["dim"] == "region"))]
+    else:
+        cand = [(t, y) for t in types for x in seeds.get(t["id"].split("_")[0], [])
+                for y in {tuple(np.round(im(x), 15)) for im in imgs}]
     chk = SP.classify([np.asarray(y) for _, y in cand]) if cand else []
     examples, got = [], Counter()
     for (t, y), kk in zip(cand, chk):
@@ -246,6 +255,9 @@ def build(group):
             examples.append({"id": t["id"], "q": r5(chart(rep[t["key"]])), "beta": t["beta"], "seed": t["seed"]})
     rng = np.random.default_rng(3)
     R_ = rng.dirichlet([1, 1, 1, 1], 1000)
+    if DOM:                             # (points of the shown volumes only: the domain's corners mixed)
+        R_ = rng.dirichlet([1, 1, 1, 1], 6000) @ DOM.CORNERS
+        R_ = [x for x in R_ if DOM.volume_at(x) in DOM.chosen]
     frac = Counter(SP.classify(list(R_), tol=1e-9))
     for t in types:
         if t["dim"] == "region":
@@ -256,9 +268,16 @@ def build(group):
             t["where"] = t["dim"] + (f" ({t['pieces']} pieces)" if t["pieces"] > 1 else "") + (
                 " on the domain's faces" if t["mirrors"] and t["dim"] == "wall" else "")
     bn = BETA_OF_B.get(group, [f"β{k + 1}" for k in range(4)])
-    dom = {"verts": [r5(chart(e)) for e in np.eye(4)], "edges": [list(e) for e in itertools.combinations(range(4), 2)],
-           "faces": [{"loop": [i for i in range(4) if i != k], "name": f"the mirror {bn[k]} = 0", "kind": "mirror",
-                      "ids": []} for k in range(4)]}
+    if DOM:                             # (the map's own domain, not the tetrahedron T of four chambers)
+        dom = {"verts": [r5(chart(e)) for e in DOM.CORNERS],
+               "labels": ["β (1, 0, 0, 0)", "β (0, 0, ½, −½)", "β (0, 0, 0, 1)", "β (0, 1, 0, 0)"],
+               "edges": [list(e) for e in itertools.combinations(range(4), 2)],
+               "faces": [{"loop": list(lp), "name": f"the mirror {nm_}" if k_ != 4 else f"the plane {nm_}",
+                          "kind": "mirror", "ids": []} for k_, nm_, lp in DOM.FACES]}
+    else:
+        dom = {"verts": [r5(chart(e)) for e in np.eye(4)], "edges": [list(e) for e in itertools.combinations(range(4), 2)],
+               "faces": [{"loop": [i for i in range(4) if i != k], "name": f"the mirror {bn[k]} = 0", "kind": "mirror",
+                          "ids": []} for k in range(4)]}
     order_ = {"region": 0, "wall": 1, "line": 2, "point": 3}
     types.sort(key=lambda t: (order_[t["dim"]], -(t.get("vertices") or 0), t["id"]))
     out = {"group": group, "order": order, "domain": dom, "types": types, "walls": walls, "lines": lines,
