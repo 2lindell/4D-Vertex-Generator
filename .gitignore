@@ -246,3 +246,4 @@ research/f4_atlas/exact/f4_curves_*_points.json
 research/f4_atlas/exact/f4_curves_oxitic.json
 research/contic_atlas/recentre_ckpt/
 research/f4_atlas/exact/f4_facepoints_*.pkl
+research/f4_atlas/exact/*.pre_chamberarcs.pkl

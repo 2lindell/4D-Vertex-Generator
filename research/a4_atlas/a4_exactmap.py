@@ -24,9 +24,35 @@ import a4_pieces as P  # noqa: E402
 X = SURFS = None
 
 
+TAGS = None        # (oxitic: the chambers each surface bounds walls in, exactspec)
+
+
+def _chambers(Q):
+    """The chambers an arc lies in or borders (b = (beta2, beta1 + beta2, beta3, beta3 + beta4))."""
+    x = Q[len(Q) // 2]
+    b1, b4 = x[1] - x[0], x[3] - x[2]
+    o1 = [True, False] if abs(b1) < 1e-9 else [b1 > 0]
+    o4 = [True, False] if abs(b4) < 1e-9 else [b4 > 0]
+    return {{(True, True): "C", (False, True): "R1", (True, False): "R4", (False, False): "Q"}[(a, c)]
+            for a in o1 for c in o4}
+
+
 def walk(k):
     S = SURFS[k]
     segs, Pts = X["segments"], X["points"]
+    if TAGS is not None:
+        # (oxitic: on surface k, only the arcs of a surface that applies with k in the arc's chamber. The surfaces of
+        #  one chamber are met only with each other, so an arc of another chamber's surface crosses this chamber's
+        #  arcs with no point where they cross, and faces walked across it are cut through)
+        keep = []
+        for sg in segs:
+            if k not in sg["on"]:
+                keep.append(sg)
+                continue
+            chs = _chambers(np.asarray(sg["pts"], float))
+            ok = any(ch in TAGS[k] and any(m != k and ch in TAGS[m] for m in sg["on"]) for ch in chs)
+            keep.append(sg if ok else {**sg, "on": set(sg["on"]) - {k}})
+        segs = keep
     out = []
     for loops, hc in A.faces_on(k, S, segs, Pts):
         cp = Cl.probes_of(S, k, loops[0], hc[0], segs, frac=0.02)
@@ -53,6 +79,8 @@ def main(group):
     SP = exactspec.get(group)
     SURFS = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
     A.SURFS = SURFS
+    global TAGS
+    TAGS = [set(t) for t in SP.tags] if getattr(SP, "tags", None) is not None else None
     A.EXACT = True
     E.SING = 1e-8
     t0 = time.time()
