@@ -850,7 +850,7 @@ def main(group):
 
     out = {"cells": {fs: root(fs) for fs in ((fi, sd) for fi in range(len(faces)) for sd in (0, 1))},
            "seed_cells": seed_cell, "wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
-           "names": name_of, "kinds": kind_of}
+           "names": name_of, "kinds": kind_of, "live": sorted(live)}
     pickle.dump(out, open(DP(f"a4_seedsolve_{group}.pkl"), "wb"))
     by = defaultdict(int)
     for p in pieces:
