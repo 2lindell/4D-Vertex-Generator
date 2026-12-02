@@ -149,6 +149,8 @@ def main(group):
         live = set()
         for fi, F in enumerate(faces):
             k = F["surface"]
+            if F.get("outer"):
+                continue                # (a loop round a cluster of curves, no face: a4_outerloops)
             if k == 4:
                 live.add(fi)
                 continue

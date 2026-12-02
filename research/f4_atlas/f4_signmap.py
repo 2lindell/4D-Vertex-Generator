@@ -72,7 +72,7 @@ def main(group):
     report["walls the atlas's seeds do not reach (faces read as them)"] = {name_of[k]: n for k, n in unlisted.items()}
 
     # (the map's faces: as a4_seedsolve's live faces)
-    live = sorted(fi for fi in reads)
+    live = sorted(fi for fi in reads if not faces[fi].get("outer"))      # (a4_outerloops: no face)
     pts, side_piece, piece_id, piece_rows = {}, {}, {}, []
     on_other = Counter()
     for fi in live:

@@ -25,7 +25,8 @@ def face_point(F, grad):
     if not cand:
         return None
     L = np.asarray(F["loop"], float)
-    far = lambda c: float(np.min(np.linalg.norm(L - c, axis=1)))  # noqa: E731
+    Lh = np.vstack([L] + [np.asarray(h, float) for h in F.get("holes", [])])
+    far = lambda c: float(np.min(np.linalg.norm(Lh - c, axis=1)))  # noqa: E731     (from its edges, holes too)
     step = max(1, len(L) // 40)
     n = np.mean([grad(x) for x in L[::step]], 0)
     n = n - n.mean()
@@ -34,5 +35,6 @@ def face_point(F, grad):
     n /= np.linalg.norm(n)
     e = np.linalg.svd(np.vstack([np.ones(4) / 2, n]))[2][2:]
     P = L @ e.T
-    ins = [c for c in cand if _inside(P, e @ c)]
+    H = [np.asarray(h, float) @ e.T for h in F.get("holes", [])]      # (a4_outerloops: a face's holes)
+    ins = [c for c in cand if _inside(P, e @ c) and not any(_inside(h, e @ c) for h in H)]
     return max(ins or cand, key=far)
