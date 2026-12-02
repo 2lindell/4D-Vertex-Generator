@@ -508,6 +508,17 @@ def main(fam="a4"):
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
         if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
             d["outlines"] = outlines(d)
+        if g == "oxitic":                       # (suggested names, as on the Isogonals page: pages/oxitic_suggest.py)
+            try:
+                SG = {x["atlas_name"]: x for x in json.load(open(os.path.join(ROOT, "pages", "oxitic_suggested.json")))
+                      ["suggested"].values()}
+            except FileNotFoundError:
+                SG = {}
+            for t in d["types"]:
+                x = SG.get(t["id"])
+                if x:
+                    was = f"; listed as {x['listed']}" if "listed" in x else ""
+                    t["name"] = f"{x['short']}: {x['full']} (a suggested name{was})"
         if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
             compact(d, int(os.environ["PAGE_DIGITS"]))
         maps[g] = d

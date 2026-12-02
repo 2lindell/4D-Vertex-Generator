@@ -1,9 +1,10 @@
 {
- "wall faces": 5018,
- "wall pieces": 111,
- "wall pieces off the mirrors": 89,
+ "wall faces": 5040,
+ "wall pieces": 115,
+ "wall pieces off the mirrors": 93,
  "wall pieces by shape": {
   "awosbitac": 4,
+  "depyosbitac": 2,
   "gabertetic": 3,
   "gabtutic": 7,
   "gosbitic": 8,
@@ -21,7 +22,7 @@
   "oxitic_wall_22": 2,
   "oxitic_wall_23": 2,
   "oxitic_wall_24": 3,
-  "oxitic_wall_25": 4,
+  "oxitic_wall_25": 6,
   "oxitic_wall_27": 2,
   "oxitic_wall_28": 2,
   "oxitic_wall_29": 2,
@@ -80,6 +81,18 @@
  ],
  "faces of the map": "29045 of the arrangement's 88499",
  "wall seeds in no face": [
+  [
+   "depyosbitac",
+   [
+    51
+   ]
+  ],
+  [
+   "depyosbitac",
+   [
+    142
+   ]
+  ],
   [
    "oxitic_wall_20",
    [
@@ -204,15 +217,10 @@
    "rays disagree: 2 cells"
   ]
  ],
- "wall face sides read from a neighbour": 7922,
+ "wall face sides read from a neighbour": 7966,
  "wall face sides whose neighbours read two regions": 73,
  "wall face sides with no region (no neighbour read)": 12,
- "faces read as a shape the atlas does not list": [
-  [
-   "ad5cf8734ce2",
-   22
-  ]
- ],
+ "faces read as a shape the atlas does not list": [],
  "faces read as a line or point shape": [],
  "faces read as each region": [
   [
@@ -1581,8 +1589,8 @@
    "missing": []
   },
   "wall": {
-   "atlas": 29,
-   "placed": 29,
+   "atlas": 30,
+   "placed": 30,
    "missing": []
   },
   "region": {

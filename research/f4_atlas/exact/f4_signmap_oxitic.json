@@ -1,7 +1,5 @@
 {
- "walls the atlas's seeds do not reach (faces read as them)": {
-  "depyosbitac": 22
- },
+ "walls the atlas's seeds do not reach (faces read as them)": {},
  "faces whose deepest point lies on another surface too (count of surfaces: faces)": {
   "1": 70,
   "2": 25,
