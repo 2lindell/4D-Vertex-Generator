@@ -164,6 +164,7 @@ def main(group):
         live = {fi for fi, F in enumerate(faces) if chamber_of(fi) in SP.tags[F["surface"]]}
     else:
         live = set(range(len(faces)))
+    live_faces = sorted(live)            # (kept: "live" is used again below for the map's points)
     allowed = defaultdict(bool, {fi: True for fi in live})
     report["faces of the map"] = f"{len(live)} of the arrangement's {len(faces)}"
 
@@ -850,7 +851,7 @@ def main(group):
 
     out = {"cells": {fs: root(fs) for fs in ((fi, sd) for fi in range(len(faces)) for sd in (0, 1))},
            "seed_cells": seed_cell, "wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
-           "names": name_of, "kinds": kind_of, "live": sorted(live)}
+           "names": name_of, "kinds": kind_of, "live": live_faces}
     pickle.dump(out, open(DP(f"a4_seedsolve_{group}.pkl"), "wb"))
     by = defaultdict(int)
     for p in pieces:
