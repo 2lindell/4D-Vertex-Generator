@@ -60,13 +60,8 @@
   },
   "closure: faces with a side of no region": [],
   "closure: faces whose outline does not close": [],
-  "closure: line ends on no point and no other curve": [
-   [
-    "totabertetic",
-    9951
-   ]
-  ],
-  "closure: line ends on no point and no other curve (count)": 1,
+  "closure: line ends on no point and no other curve": [],
+  "closure: line ends on no point and no other curve (count)": 0,
   "closure: volumes whose faces do not close round them (arcs used an odd number of times)": []
  },
  "volumes": [

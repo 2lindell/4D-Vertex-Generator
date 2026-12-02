@@ -194,8 +194,14 @@ def main(group):
         if i in seg_key or sum(m in BND for m in sg["on"]) >= 2:
             for v in sg["ends"]:
                 curves_at[v].add(seg_key.get(i, "edge"))
+    arcs_at = defaultdict(list)
+    for i, sg in enumerate(segs):
+        for v in sg["ends"]:
+            arcs_at[v].append(i)
     for (k, v), n in line_deg.items():
-        if n == 1 and v not in pt_key and not (curves_at[v] - {k}):
+        on_bnd = any(m in BND for sg in (segs[i] for i in arcs_at[v]) for m in sg["on"])
+        if n == 1 and v not in pt_key and not (curves_at[v] - {k}) and not on_bnd:
+            # (a line ending on the domain's boundary goes on into the copy across it: no loose end)
             bad_end.append((nm(k), int(v)))
     report["closure: line ends on no point and no other curve"] = bad_end[:30]
     report["closure: line ends on no point and no other curve (count)"] = len(bad_end)
