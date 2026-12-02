@@ -97,7 +97,6 @@ OXITIC = {
     "mosbitic": ("Medial Omnisnub Bitetrahedral 48", ""),
     "snoc_oxitic": ("Snub Tetracontoctachoron, oxitic version", "a lower-symmetry snoc"),
     "gadwosbitac": ("Grand Disphenoidal Omnisnub Bitetrahedral 48", ""),
-    "depyosbitac": ("Delta Pyramidic Omnisnub Bitetrahedral 48", ""),   # (proposed 2026-12-02; not on the given list)
 }
 
 # (notes added to an entry's text on the Icoic and Contic Isogonals page)

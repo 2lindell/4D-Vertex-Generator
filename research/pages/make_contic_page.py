@@ -48,6 +48,14 @@ def display(name, group):
     return name.capitalize()
 
 
+# (suggested names for the oxitic shapes, as on the hyic page: oxitic_suggest.py -> atlas name -> record)
+try:
+    SUG = {g["atlas_name"]: g for g in json.load(open(os.path.join(HERE, "oxitic_suggested.json")))["suggested"].values()}
+except FileNotFoundError:
+    SUG = {}
+GREEK_WORDS = {"Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa", "Lambda", "Mu",
+               "Nu", "Xi", "Omicron", "Pi", "Rho", "Sigma", "Tau", "Upsilon", "Phi", "Chi", "Psi", "Omega"}
+
 CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
 CLOSURE = set()  # (wall shapes found by the region closure check: closure_add.py)
 
@@ -182,6 +190,7 @@ def main():
         D.update(describe(sub, items))
         print(sub, len(items), flush=True)
     nav, parts, total = [], [], 0
+    n_new = n_sug = 0
     for si, (title, group, names, intro, rows) in enumerate(secs):
         sid = title.lower()
         nav.append(f'<a href="#{sid}">{html.escape(title)} <span class="n">{len(rows)}</span></a>')
@@ -205,10 +214,26 @@ def main():
                 old = label
                 label, full = CONTIC_RENAMED[name]
                 full += f"; formerly {old}"
+            sug = SUG.get(name) if group == "oxitic" else None
             unnamed = not full
             head = f"{label} - ({full})." if full else f"{label} - not yet named."
             if gv:
                 head = f"{label} - ({full}; {atlas} in the atlas)."
+            if sug:                             # (a suggested name, as on the hyic page: oxitic_suggest.py)
+                old_label = label
+                label = sug["short"] + (f" ({sug['listed']})" if "listed" in sug else "")
+                if full and sug["full"] == full.split(";")[0]:     # (a full name given, a short one suggested)
+                    head = f"{label} - ({full}; {sug['short']}: a suggested short name; {old_label} in the atlas)."
+                elif "listed" in sug and " or " not in sug["listed"]:
+                    head = (f"{label} - ({sug['full']}: a suggested name"
+                            + (", as one of a Greek series" if sug["full"].split()[0] in GREEK_WORDS else "")
+                            + f"; listed as {sug['listed']}, {sug['listed_full']}).")
+                else:
+                    head = (f"{label} - ({sug['full']}: a suggested name"
+                            + (f"; listed as {sug['listed']}, {sug['listed_full']}, which fits three shapes"
+                               if "listed" in sug else "")
+                            + (f"; suggested earlier as {sug['earlier']}, {sug['earlier_full']}" if "earlier" in sug
+                               else "") + f"; {old_label} in the atlas).")
             body = text(d, group, kind, dof, also)
             if name in CROSS and (not full or gv):
                 body += cross_text(name, kind)
@@ -221,26 +246,33 @@ def main():
                 body += " " + N.OXITIC_NOTES[name]
             if "_or_" in name:
                 body += (" Two (or three) atlas shapes fit this name's listed counts; which is which is not settled.")
+            if sug:
+                body += " " + sug["why"]
             beta = ", ".join(f"{v:.6f}" for v in seed)
-            cls = "shape new" if unnamed or gv else "shape"
+            cls = "shape new" if unnamed or gv or sug else "shape"
             tag = ' <span class="tag">new</span>' if unnamed else (' <span class="tag">named</span>' if gv else "")
+            if sug:
+                tag = (' <span class="tag">series name</span>' if "listed" in sug and " or " not in sug["listed"]
+                       and sug["full"].split()[0] in GREEK_WORDS else ' <span class="tag">suggested name</span>')
             P.append(f'<article class="{cls}"><h3>{html.escape(label)}{tag}</h3><p>{html.escape(head[len(label) + 3:])} '
                      f'{html.escape(body)}</p><p class="data">β = ({beta}) · {d["n_cells"]} cells · {kind}'
                      + (f" · {sub} sheet" if sub in ("oxb", "icpb") else "") + '</p></article>')
             total += 1
+            n_new += unnamed and not sug
+            n_sug += bool(sug)
         P.append("</section>")
         parts.append("\n".join(P))
     tpl = open(os.path.join(HERE, "page_template.html")).read()
-    n_new = sum(1 for s in secs for r in s[4] if r[0] not in s[2] and "_or_" not in r[0]
-                and f"{s[1]}_{r[0]}" not in CONTIC_GIVEN)
     intro = (f"There are {total} isogonal polychora with one or more of the icoic family symmetries (F4 = [3,4,3] and "
              "the groups around it) listed below, by the symmetry under which each is isogonal and no larger one.")
     note = (f"Every entry is written from the polychoron itself at the seed given (β = distances to the four F4 mirrors, "
             f"b1 and b2 long, b3 and b4 short): cells by orbit, vertices with the dualcell's face count, edges by how "
             f"many faces meet there, faces by shape. Names and full names are from the accepted lists; the {len(CONTIC_GIVEN)} "
             "kicontic and iocontic shapes marked named were found by the atlas and are named from their kidecaic and "
-            f"iodecaic counterparts (the decaic name's -bid made -bic and -sid made -sc); the {n_new} marked new are not yet "
-            "named.")
+            f"iodecaic counterparts (the decaic name's -bid made -bic and -sid made -sc); the {n_sug} oxitic shapes marked "
+            "suggested name or series name carry names built the way the list builds its own, as on the Hyic page "
+            "(research/pages/oxitic_suggest.py, oxitic_suggested.md: a listed name lettered anew in a Greek series is "
+            f"shown in parentheses); the {n_new} marked new are not yet named.")
     page = (tpl.replace("{{TITLE}}", "Icoic and Contic Isogonals").replace("{{INTRO}}", html.escape(intro))
             .replace("{{NOTE}}", html.escape(note)).replace("{{NAV}}", "\n".join(nav)).replace("{{SECTIONS}}", "\n".join(parts))
             .replace("{{FOOTER}}", "Made by research/pages/make_contic_page.py from the contic and toxitic atlases "

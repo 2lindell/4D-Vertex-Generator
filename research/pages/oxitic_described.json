@@ -1,0 +1,4129 @@
+{
+ "fdec102036a1": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 1728,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ]
+  },
+  "key": "fdec102036a1",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.4060192861759185,
+   0.4996770306461539,
+   0.03173200547167041
+  ],
+  "atlas_name": "sosbitic"
+ },
+ "51ee8ceff001": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2304,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "51ee8ceff001",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.46842686259587596,
+   0.43726945422619645,
+   0.03173200547167041
+  ],
+  "atlas_name": "gitatosbitac_or_mosbitic_1"
+ },
+ "e910898ef869": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2304,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "e910898ef869",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.09377546591623595,
+   0.31240792154598235,
+   0.5620846070661113,
+   0.03173200547167041
+  ],
+  "atlas_name": "gitatosbitac_or_mosbitic_2"
+ },
+ "64745339a7a1": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2304,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "64745339a7a1",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.1561830423361934,
+   0.12518519228610997,
+   0.59328839527609,
+   0.1253433701016066
+  ],
+  "atlas_name": "gitatosbitac_or_mosbitic_3"
+ },
+ "9e2bb739cd87": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "9e2bb739cd87",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.40581334801602315,
+   0.12518519228610997,
+   0.12523157212640923,
+   0.34376988757145766
+  ],
+  "atlas_name": "sidwosbitac"
+ },
+ "a54766660444": {
+  "vertices": 576,
+  "dualcell_faces": 17,
+  "n_cells": 3168,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    576
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "a54766660444",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.21859061875615085,
+   0.34361170975596106,
+   0.25004672496632413,
+   0.18775094652156404
+  ],
+  "atlas_name": "oxitic_region_07"
+ },
+ "0e9339f3a320": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 3264,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "0e9339f3a320",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.031573827656173795,
+   0.8741224891658985,
+   0.03173200547167041
+  ],
+  "atlas_name": "oxitic_region_08"
+ },
+ "b577195e5701": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 3264,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "octagonic": [
+    288
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "b577195e5701",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.49963065080585467,
+   0.40606566601621774,
+   0.03173200547167041
+  ],
+  "atlas_name": "medwosbitac"
+ },
+ "25be69714f79": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 3264,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    576
+   ],
+   "octagonic": [
+    288,
+    288
+   ]
+  },
+  "key": "25be69714f79",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.7178512301158104,
+   0.06277761586615252,
+   0.031620207496473034,
+   0.18775094652156404
+  ],
+  "atlas_name": "oxitic_region_10"
+ },
+ "a2f01eef519b": {
+  "vertices": 576,
+  "dualcell_faces": 17,
+  "n_cells": 3552,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "heptagonic": [
+    576
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "a2f01eef519b",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.6244458036457695,
+   0.28125051317630284,
+   0.03173200547167041
+  ],
+  "atlas_name": "gidwosbitac"
+ },
+ "2a7c00d22f50": {
+  "vertices": 576,
+  "dualcell_faces": 18,
+  "n_cells": 3840,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "octagonic": [
+    288,
+    288
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "2a7c00d22f50",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.34361170975596106,
+   0.5620846070661113,
+   0.03173200547167041
+  ],
+  "atlas_name": "oxitic_region_13"
+ },
+ "dfc58323d987": {
+  "vertices": 576,
+  "dualcell_faces": 18,
+  "n_cells": 3840,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "dfc58323d987",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.06257167770625723,
+   0.37481549796593977,
+   0.5308808188561326,
+   0.03173200547167041
+  ],
+  "atlas_name": "oxitic_region_14"
+ },
+ "63f47ecab99a": {
+  "vertices": 576,
+  "dualcell_faces": 18,
+  "n_cells": 3840,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ],
+   "heptagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "63f47ecab99a",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.09377546591623595,
+   0.5932420154357908,
+   0.25004672496632413,
+   0.06293579368164913
+  ],
+  "atlas_name": "oxitic_region_15"
+ },
+ "17848f9c0c98": {
+  "vertices": 576,
+  "dualcell_faces": 18,
+  "n_cells": 3840,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "17848f9c0c98",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.12497925412621468,
+   0.5308344390158334,
+   0.25004672496632413,
+   0.09413958189162785
+  ],
+  "atlas_name": "gadwosbitac"
+ },
+ "58e2526402eb": {
+  "vertices": 576,
+  "dualcell_faces": 18,
+  "n_cells": 3840,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    576
+   ],
+   "octagonic": [
+    288
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "58e2526402eb",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.7044479893663808,
+   0.030901221575063503,
+   0.01225553980277662,
+   0.25239524925577916
+  ],
+  "atlas_name": "oxitic_region_17"
+ },
+ "a4b56b4de6ce": {
+  "vertices": 576,
+  "dualcell_faces": 19,
+  "n_cells": 4128,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ],
+   "octagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "a4b56b4de6ce",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.022254101786114835,
+   0.7599505378956335,
+   0.20819858968526414,
+   0.009596770632987667
+  ],
+  "atlas_name": "oxitic_region_18"
+ },
+ "1f09ced335b9": {
+  "vertices": 576,
+  "dualcell_faces": 19,
+  "n_cells": 4128,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288
+   ],
+   "octagonic": [
+    576
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "1f09ced335b9",
+  "kind": "region",
+  "sheet": "ox",
+  "seed": [
+   0.6518353191073764,
+   0.03444707980687774,
+   0.011428858615943633,
+   0.3022887424698023
+  ],
+  "atlas_name": "oxitic_region_19"
+ },
+ "223f1e4ac3a9": {
+  "vertices": 576,
+  "dualcell_faces": 6,
+  "n_cells": 336,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "38-faced cells (36 vertices: 32 3-gons + 6 8-gons)": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576
+   ],
+   "equits": [
+    192
+   ],
+   "irregular octagons": [
+    144
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    288,
+    576,
+    576
+   ]
+  },
+  "key": "223f1e4ac3a9",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.1390292809133281,
+   0.1931475305029705,
+   0.6678231885837014,
+   0.0
+  ],
+  "atlas_name": "tetabertetic"
+ },
+ "6f4a50387244": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 1248,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "square pyramids": [
+    576
+   ],
+   "trips": [
+    192
+   ],
+   "squaps / squigyps": [
+    144
+   ],
+   "ratets": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "rectangles": [
+    288
+   ]
+  },
+  "edges": {
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ]
+  },
+  "key": "7443559f1ee3",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.054558389985981004,
+   0.5248967221614868,
+   0.4205448878525324,
+   0.0
+  ],
+  "atlas_name": "totabertetic"
+ },
+ "6fc49066ae8b": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "tricus": [
+    192
+   ],
+   "tuts": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "rectangles": [
+    576
+   ],
+   "equits": [
+    192
+   ],
+   "ditrigons": [
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ]
+  },
+  "key": "44f48f6922fc",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.19924120165668613,
+   0.0,
+   0.7246898839625502,
+   0.0760689143807636
+  ],
+  "atlas_name": "tatbitutic"
+ },
+ "c41b4cd39c7a": {
+  "vertices": 576,
+  "dualcell_faces": 9,
+  "n_cells": 816,
+  "cells": {
+   "irregular tets": [
+    288,
+    288
+   ],
+   "snics": [
+    48
+   ],
+   "gyro-traps": [
+    192
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "rectangles": [
+    144
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ]
+  },
+  "key": "c41b4cd39c7a",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.10945223231,
+   0.2967311549898,
+   0.5620846071029,
+   0.0317320055973
+  ],
+  "atlas_name": "snoc_oxitic"
+ },
+ "8da3f28a95bc": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 864,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "squaps / squigyps": [
+    144
+   ],
+   "ratets": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ],
+   "rectangles": [
+    288
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ]
+  },
+  "key": "8da3f28a95bc",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.025112350533336124,
+   0.44995379676098124,
+   0.5249338527056827,
+   0.0
+  ],
+  "atlas_name": "sabertetic"
+ },
+ "b86bc69f7dea": {
+  "vertices": 576,
+  "dualcell_faces": 11,
+  "n_cells": 1008,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "gyro-traps": [
+    192,
+    192
+   ],
+   "gyrowedges": [
+    288
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ],
+   "rectangles": [
+    144
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ],
+   "pentagonic": [
+    288
+   ]
+  },
+  "key": "b86bc69f7dea",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0625716777063,
+   0.452848158411,
+   0.452848158411,
+   0.0317320054717
+  ],
+  "atlas_name": "oxitic_wall_06"
+ },
+ "89590d9cc67a": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 1056,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "square pyramids": [
+    576
+   ],
+   "squaps / squigyps": [
+    144
+   ],
+   "sircoes": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "rectangles": [
+    288
+   ],
+   "equits": [
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ]
+  },
+  "key": "89590d9cc67a",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.025112350533336124,
+   0.025277219491449947,
+   0.9496104299752138,
+   0.0
+  ],
+  "atlas_name": "gabertetic"
+ },
+ "e39f8da091ec": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 1152,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "irregular tets": [
+    288,
+    288
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "11-faced cells (9 vertices: 10 3-gons + 1 6-gons)": [
+    192
+   ],
+   "tuts": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "ditrigons": [
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    288,
+    576,
+    576
+   ]
+  },
+  "key": "e39f8da091ec",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1999538556679056,
+   0.0,
+   0.624778635511323,
+   0.17526750882077136
+  ],
+  "atlas_name": "sabtutic"
+ },
+ "b900c8edde78": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 1248,
+  "cells": {
+   "irregular tets": [
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "11-faced cells (9 vertices: 8 3-gons + 3 4-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    288
+   ]
+  },
+  "key": "b900c8edde78",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.4370171366234,
+   0.1689745448514,
+   0.1750535837277,
+   0.2189547347975
+  ],
+  "atlas_name": "stitosbetic"
+ },
+ "7443559f1ee3": {
+  "vertices": 576,
+  "dualcell_faces": 10,
+  "n_cells": 1248,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "square pyramids": [
+    576
+   ],
+   "trips": [
+    192
+   ],
+   "squaps / squigyps": [
+    144
+   ],
+   "ratets": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "rectangles": [
+    288
+   ]
+  },
+  "edges": {
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ]
+  },
+  "key": "7443559f1ee3",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.025112350533336124,
+   0.5248967221614868,
+   0.44999092730517715,
+   0.0
+  ],
+  "atlas_name": "mabertetic"
+ },
+ "d43bc476feec": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 1728,
+  "cells": {
+   "irregular tets": [
+    288,
+    288
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "trips": [
+    192
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "d43bc476feec",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1625946716686,
+   0.0875697727199,
+   0.6244921834454,
+   0.125343372166
+  ],
+  "atlas_name": "oxitic_wall_11"
+ },
+ "0f38128f0793": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 1728,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "irregular tets": [
+    288,
+    576
+   ],
+   "gyro-traps": [
+    192,
+    192,
+    288
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288
+   ],
+   "pentagonic": [
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "0f38128f0793",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.2185906188994,
+   0.345945170404,
+   0.2477132643388,
+   0.1877509463579
+  ],
+  "atlas_name": "oxitic_wall_12"
+ },
+ "15028d583027": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 1824,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "11-faced cells (9 vertices: 8 3-gons + 3 4-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    288,
+    576
+   ],
+   "heptagonic": [
+    288
+   ]
+  },
+  "key": "15028d583027",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0625716776374,
+   0.4807942293029,
+   0.4249020875135,
+   0.0317320055462
+  ],
+  "atlas_name": "mitatosbitac"
+ },
+ "74748c41c6c4": {
+  "vertices": 576,
+  "dualcell_faces": 13,
+  "n_cells": 1968,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "gyrowedges": [
+    288
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "rectangles": [
+    144
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576
+   ],
+   "tetragonic": [
+    576,
+    576,
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    288
+   ]
+  },
+  "key": "74748c41c6c4",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.4057669671512,
+   0.1564353608486,
+   0.1564353608486,
+   0.2813623111515
+  ],
+  "atlas_name": "gywosbitic"
+ },
+ "ead1cb7bdff5": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "14-faced cells (9 vertices: 14 3-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "ead1cb7bdff5",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0674612573696,
+   0.3699259188011,
+   0.5308808187021,
+   0.0317320051272
+  ],
+  "atlas_name": "oxitic_wall_15"
+ },
+ "e695c863ed63": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "6-faced cells (6 vertices: 4 3-gons + 2 4-gons)": [
+    288
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "e695c863ed63",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0625716775783,
+   0.6009408749787,
+   0.304755441787,
+   0.031732005656
+  ],
+  "atlas_name": "awosbitac"
+ },
+ "49bf2e589e5d": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "14-faced cells (9 vertices: 14 3-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "49bf2e589e5d",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1561830474094,
+   0.1042183374856,
+   0.6142552467624,
+   0.1253433683426
+  ],
+  "atlas_name": "oxitic_wall_17"
+ },
+ "44f48f6922fc": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "tricus": [
+    192
+   ],
+   "tuts": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "rectangles": [
+    576
+   ],
+   "equits": [
+    192
+   ],
+   "ditrigons": [
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ]
+  },
+  "key": "44f48f6922fc",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.05008698299106487,
+   0.0,
+   0.9245123808650045,
+   0.02540063614393059
+  ],
+  "atlas_name": "gabtutic"
+ },
+ "d5ec887138b0": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "trips": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "rectangles": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ]
+  },
+  "key": "d5ec887138b0",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.5246654131343941,
+   0.0,
+   0.02531114480395991,
+   0.45002344206164613
+  ],
+  "atlas_name": "gosbitic"
+ },
+ "e86435745437": {
+  "vertices": 576,
+  "dualcell_faces": 15,
+  "n_cells": 2400,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "14-faced cells (9 vertices: 14 3-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    288,
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "e86435745437",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.240404598877,
+   0.353001517725,
+   0.2188429366661,
+   0.1877509467319
+  ],
+  "atlas_name": "oxitic_wall_21"
+ },
+ "bc46a0e6bdb1": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2400,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "square pyramids": [
+    576
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "trapezoids": [
+    288
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "heptagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "bc46a0e6bdb1",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.6952891151917,
+   0.062777615307,
+   0.0316202050555,
+   0.2103130644458
+  ],
+  "atlas_name": "oxitic_wall_22"
+ },
+ "dc7e7a842ea3": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "triangular bipyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    288,
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "dc7e7a842ea3",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.085215824161,
+   0.2812041333449,
+   0.6018480371034,
+   0.0317320053907
+  ],
+  "atlas_name": "oxitic_wall_23"
+ },
+ "c3f24045ca31": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "triangular bipyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "c3f24045ca31",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1602131080918,
+   0.0587475506103,
+   0.655695971266,
+   0.1253433700319
+  ],
+  "atlas_name": "oxitic_wall_24"
+ },
+ "9d5f2acc9092": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192,
+    288
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "hexagonic": [
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "9d5f2acc9092",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0625716779222,
+   0.697314158551,
+   0.2083821583714,
+   0.0317320051554
+  ],
+  "atlas_name": "oxitic_wall_25"
+ },
+ "444e8e32e97b": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "gyro-traps": [
+    192,
+    288
+   ],
+   "disphenoids": [
+    144
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "444e8e32e97b",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.0937754657416,
+   0.5783542149931,
+   0.2649345253605,
+   0.0629357939047
+  ],
+  "atlas_name": "otosbitac"
+ },
+ "b723efbea090": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576,
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "dodecagonic": [
+    288
+   ]
+  },
+  "key": "b723efbea090",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1561830397634,
+   0.0939814036429,
+   0.6288420508784,
+   0.1209935057153
+  ],
+  "atlas_name": "oxitic_wall_27"
+ },
+ "bb055ef6e972": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2976,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576,
+    576
+   ],
+   "tetragonic": [
+    576,
+    576
+   ],
+   "pentagonic": [
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    288
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "bb055ef6e972",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.063045306148,
+   0.3431380814572,
+   0.5620846069657,
+   0.0317320054291
+  ],
+  "atlas_name": "oxitic_wall_28"
+ },
+ "0eb4d05eb752": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2976,
+  "cells": {
+   "irregular tets": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    288,
+    288,
+    576
+   ],
+   "hexagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "0eb4d05eb752",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.1249792536297,
+   0.5589324495878,
+   0.2219487133979,
+   0.0941395833846
+  ],
+  "atlas_name": "oxitic_wall_29"
+ },
+ "80b2343fd8f0": {
+  "vertices": 192,
+  "dualcell_faces": 15,
+  "n_cells": 1248,
+  "cells": {
+   "irregular tets": [
+    192,
+    288,
+    576
+   ],
+   "regular tets": [
+    48
+   ],
+   "disphenoids": [
+    144
+   ]
+  },
+  "faces": {
+   "equits": [
+    192
+   ],
+   "isots": [
+    576,
+    576
+   ],
+   "scalene triangles": [
+    576,
+    576
+   ]
+  },
+  "edges": {
+   "tetragonic": [
+    288,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "80b2343fd8f0",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.02512072515262567,
+   0.9748792748473744,
+   0.0,
+   0.0
+  ],
+  "atlas_name": "bitac"
+ },
+ "a8da4ec5c0e2": {
+  "vertices": 288,
+  "dualcell_faces": 11,
+  "n_cells": 528,
+  "cells": {
+   "irregular tets": [
+    288
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576
+   ],
+   "isots": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576
+   ],
+   "tetragonic": [
+    144,
+    576
+   ]
+  },
+  "key": "a8da4ec5c0e2",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.02510998404651458,
+   0.47489001595348546,
+   0.47489001595348546,
+   0.02510998404651458
+  ],
+  "atlas_name": "sebtic"
+ },
+ "b771df7d9ae6": {
+  "vertices": 576,
+  "dualcell_faces": 9,
+  "n_cells": 528,
+  "cells": {
+   "gyrowedges": [
+    288
+   ],
+   "11-faced cells (9 vertices: 8 3-gons + 3 4-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "isots": [
+    576
+   ],
+   "rectangles": [
+    144
+   ],
+   "scalene triangles": [
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "trapezoids": [
+    288
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288
+   ]
+  },
+  "key": "b771df7d9ae6",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.4821850457076059,
+   0.19972758550558056,
+   0.1997275855055807,
+   0.11835978328123288
+  ],
+  "atlas_name": "oxitic_line_01"
+ },
+ "b8c25a009132": {
+  "vertices": 576,
+  "dualcell_faces": 17,
+  "n_cells": 2976,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "triangular bipyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "heptagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "b8c25a009132",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.8111388713576546,
+   0.17303957263960232,
+   0.002436520565222601,
+   0.0133850354375205
+  ],
+  "atlas_name": "oxitic_wall_30"
+ },
+ "d2cbbabe4f15": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "triangular bipyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "d2cbbabe4f15",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.8592432827660116,
+   0.08308226265040382,
+   0.008104634308265544,
+   0.04956982027531909
+  ],
+  "atlas_name": "oxitic_wall_31"
+ },
+ "5a23229b7cf9": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 2688,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "irregular tets": [
+    288,
+    576,
+    576
+   ],
+   "square pyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "6-faced cells (6 vertices: 4 3-gons + 2 4-gons)": [
+    288
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "5a23229b7cf9",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.6462867420465481,
+   0.041673356752295464,
+   0.01890189583147476,
+   0.2931380053696817
+  ],
+  "atlas_name": "oxitic_wall_32"
+ },
+ "a4043696cfa4": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 1824,
+  "cells": {
+   "irregular tets": [
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "gyrowedges": [
+    576
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ],
+   "trapezoids": [
+    288
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576
+   ],
+   "pentagonic": [
+    288,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "a4043696cfa4",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.07210899542071633,
+   0.30456504228413867,
+   0.5581407858836716,
+   0.06518517641147356
+  ],
+  "atlas_name": "oxitic_line_04"
+ },
+ "a02e136d42e8": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 1248,
+  "cells": {
+   "disphenoids": [
+    144
+   ],
+   "6-faced cells (6 vertices: 4 3-gons + 2 4-gons)": [
+    288,
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288,
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288
+   ],
+   "pentagonic": [
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "a02e136d42e8",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.6314521201601697,
+   0.050630877578154994,
+   0.02359891226565973,
+   0.29431808999601555
+  ],
+  "atlas_name": "oxitic_line_05"
+ },
+ "9f3d3a62de03": {
+  "vertices": 576,
+  "dualcell_faces": 12,
+  "n_cells": 1536,
+  "cells": {
+   "irregular tets": [
+    288,
+    288
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "11-faced cells (9 vertices: 8 3-gons + 3 4-gons)": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576,
+    576
+   ],
+   "octagonic": [
+    288
+   ]
+  },
+  "key": "9f3d3a62de03",
+  "kind": "line",
+  "sheet": "ox",
+  "seed": [
+   0.18134346169597318,
+   0.005663012495938033,
+   0.6840180284465409,
+   0.12897549736154784
+  ],
+  "atlas_name": "oxitic_line_06"
+ },
+ "ad5cf8734ce2": {
+  "vertices": 576,
+  "dualcell_faces": 17,
+  "n_cells": 3264,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "square pyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "trapezoids": [
+    288
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    288,
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    288,
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    576
+   ],
+   "decagonic": [
+    288
+   ]
+  },
+  "key": "ad5cf8734ce2",
+  "kind": "wall",
+  "sheet": "ox",
+  "seed": [
+   0.6040483568119543,
+   0.03888921966240623,
+   0.021480141557237657,
+   0.3355822819684018
+  ],
+  "atlas_name": "depyosbitac"
+ },
+ "22386f50729d": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2688,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    576,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288
+   ],
+   "heptagonic": [
+    576
+   ]
+  },
+  "key": "22386f50729d",
+  "kind": "region",
+  "sheet": "oxb",
+  "seed": [
+   0.06257167770625723,
+   0.2812041333360036,
+   0.6244921834860688,
+   0.03173200547167041
+  ],
+  "atlas_name": "oxitic_region_06"
+ },
+ "4546bbe66243": {
+  "vertices": 576,
+  "dualcell_faces": 16,
+  "n_cells": 3264,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576,
+    576,
+    576,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    288,
+    288,
+    576
+   ],
+   "heptagonic": [
+    576
+   ]
+  },
+  "key": "4546bbe66243",
+  "kind": "region",
+  "sheet": "oxb",
+  "seed": [
+   0.06257167770625723,
+   0.031573827656173795,
+   0.8741224891658985,
+   0.03173200547167041
+  ],
+  "atlas_name": "oxitic_region_11"
+ },
+ "64e209745c78": {
+  "vertices": 576,
+  "dualcell_faces": 14,
+  "n_cells": 2112,
+  "cells": {
+   "irregular tets": [
+    288,
+    288,
+    576
+   ],
+   "disphenoids": [
+    144
+   ],
+   "triangular bipyramids": [
+    576
+   ],
+   "gyro-traps": [
+    192
+   ],
+   "snits": [
+    48
+   ]
+  },
+  "faces": {
+   "scalene triangles": [
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576,
+    576
+   ],
+   "isots": [
+    576
+   ],
+   "equits": [
+    192,
+    192
+   ]
+  },
+  "edges": {
+   "trigonic": [
+    576,
+    576
+   ],
+   "tetragonic": [
+    288,
+    288,
+    288,
+    288,
+    576
+   ],
+   "pentagonic": [
+    576
+   ],
+   "hexagonic": [
+    576
+   ]
+  },
+  "key": "64e209745c78",
+  "kind": "wall",
+  "sheet": "oxb",
+  "seed": [
+   0.0781782082261,
+   0.2500003450489,
+   0.6400894408778,
+   0.0317320058472
+  ],
+  "atlas_name": "oxitic_wall_20"
+ }
+}

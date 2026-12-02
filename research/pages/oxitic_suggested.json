@@ -1,0 +1,362 @@
+{
+ "_about": "Suggested names for the oxitic shapes the accepted list does not name (oxitic_suggested.json, and a report\noxitic_suggested.md), built the way the list builds its own names, as ixoic_suggest.py does for the ixoics.",
+ "suggested": {
+  "b771df7d9ae6": {
+   "short": "Tagywosbitac",
+   "full": "Transitional Gyrowedged Omnisnub Bitetrahedral Tetracontoctachoron",
+   "why": "Its full name is the community's (Transitional Gyrowedged Omnisnub Bitetrahedral Tetracontoctachoron); the short name is suggested as the list shortens its own: ta- for Transitional as in Tabiparc and Tabcatic, gyw as in Gywosbitic, -osbitac as in Awosbitac.",
+   "vertices": 576,
+   "kind": "line",
+   "atlas_name": "oxitic_line_01"
+  },
+  "c41b4cd39c7a": {
+   "short": "Snotetic",
+   "full": "Snub Tetratetrahedral 48",
+   "why": "Suggested for the oxitic copy of snoc (Snub Tetracontoctachoron), as the list names its other oxitic copies of contic shapes: sabric (Small Birhombato48) is sabertetic (Small Birhombitetratetrahedral 48), mabric mabertetic and gabric gabertetic; so snoc's copy is Snub Tetratetrahedral 48, short Snotetic (sno- as in snoc, -tetic as in sabertetic). It was snoc_oxitic (Snub Tetracontoctachoron, oxitic version).",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "snoc_oxitic",
+   "listed": "snoc_oxitic",
+   "listed_full": "Snub Tetracontoctachoron, oxitic version"
+  },
+  "5a23229b7cf9": {
+   "short": "Mewosbitac",
+   "full": "Medial Antiwedged Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, antiwedged as in Awosbitac (288 antiwedges); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: antiwedges, disphenoids, gyro-traps, irregular tets x3, snits, square pyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_32"
+  },
+  "a02e136d42e8": {
+   "short": "Gawosbitac",
+   "full": "Great Antiwedged Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, antiwedged as in Awosbitac (288 antiwedges); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: antiwedges x2, disphenoids, gyro-traps, snits.",
+   "vertices": 576,
+   "kind": "line",
+   "atlas_name": "oxitic_line_05"
+  },
+  "64e209745c78": {
+   "short": "Abyosbitac",
+   "full": "Alpha Bipyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, bipyramidic for its triangular bipyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x3, snits, triangular bipyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_20"
+  },
+  "dc7e7a842ea3": {
+   "short": "Bebyosbitac",
+   "full": "Beta Bipyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, bipyramidic for its triangular bipyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x4, snits, triangular bipyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_23"
+  },
+  "c3f24045ca31": {
+   "short": "Gabyosbitac",
+   "full": "Gamma Bipyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, bipyramidic for its triangular bipyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x4, snits, triangular bipyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_24"
+  },
+  "b8c25a009132": {
+   "short": "Debyosbitac",
+   "full": "Delta Bipyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, bipyramidic for its triangular bipyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x5, snits, triangular bipyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_30"
+  },
+  "d2cbbabe4f15": {
+   "short": "Ebyosbitac",
+   "full": "Epsilon Bipyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, bipyramidic for its triangular bipyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x4, snits, triangular bipyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_31"
+  },
+  "9e2bb739cd87": {
+   "short": "Adwosbitac",
+   "full": "Alpha Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Listed as sidwosbitac (Small Disphenoidal Omnisnub Bitetrahedral 48); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "sidwosbitac",
+   "listed": "sidwosbitac",
+   "listed_full": "Small Disphenoidal Omnisnub Bitetrahedral 48"
+  },
+  "22386f50729d": {
+   "short": "Bedwosbitac",
+   "full": "Beta Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x5, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_06"
+  },
+  "0e9339f3a320": {
+   "short": "Dedwosbitac",
+   "full": "Delta Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x6, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_08"
+  },
+  "b577195e5701": {
+   "short": "Edwosbitac",
+   "full": "Epsilon Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Listed as medwosbitac (Medial Disphenoidal Omnisnub Bitetrahedral 48); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "medwosbitac",
+   "listed": "medwosbitac",
+   "listed_full": "Medial Disphenoidal Omnisnub Bitetrahedral 48"
+  },
+  "25be69714f79": {
+   "short": "Zedwosbitac",
+   "full": "Zeta Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x6, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_10"
+  },
+  "4546bbe66243": {
+   "short": "Hedwosbitac",
+   "full": "Eta Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x6, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_11"
+  },
+  "a2f01eef519b": {
+   "short": "Thedwosbitac",
+   "full": "Theta Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Listed as gidwosbitac (Great Disphenoidal Omnisnub Bitetrahedral 48); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "gidwosbitac",
+   "listed": "gidwosbitac",
+   "listed_full": "Great Disphenoidal Omnisnub Bitetrahedral 48"
+  },
+  "2a7c00d22f50": {
+   "short": "Idwosbitac",
+   "full": "Iota Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x7, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_13"
+  },
+  "dfc58323d987": {
+   "short": "Kadwosbitac",
+   "full": "Kappa Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x7, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_14"
+  },
+  "63f47ecab99a": {
+   "short": "Ladwosbitac",
+   "full": "Lambda Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x7, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_15"
+  },
+  "17848f9c0c98": {
+   "short": "Mudwosbitac",
+   "full": "Mu Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Listed as gadwosbitac (Grand Disphenoidal Omnisnub Bitetrahedral 48); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "gadwosbitac",
+   "listed": "gadwosbitac",
+   "listed_full": "Grand Disphenoidal Omnisnub Bitetrahedral 48"
+  },
+  "58e2526402eb": {
+   "short": "Nudwosbitac",
+   "full": "Nu Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x7, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_17"
+  },
+  "a4b56b4de6ce": {
+   "short": "Xidwosbitac",
+   "full": "Xi Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x8, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_18"
+  },
+  "1f09ced335b9": {
+   "short": "Odwosbitac",
+   "full": "Omicron Disphenoidal Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, disphenoidal as in Sidwosbitac, Medwosbitac, Gidwosbitac, Gadwosbitac (one orbit of 192 gyro-traps, the other become tets); 14 shapes read this way (4 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x8, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_19"
+  },
+  "b86bc69f7dea": {
+   "short": "Sigywosbitac",
+   "full": "Small Gyrowedged Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, gyrowedged as in Gywosbitic (288 gyrowedges); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: gyro-traps x2, gyrowedges, irregular tets, snits.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_06"
+  },
+  "a4043696cfa4": {
+   "short": "Gigywosbitac",
+   "full": "Great Gyrowedged Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, gyrowedged as in Gywosbitic (288 gyrowedges); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, gyro-traps, gyrowedges, irregular tets x2, snits.",
+   "vertices": 576,
+   "kind": "line",
+   "atlas_name": "oxitic_line_04"
+  },
+  "0f38128f0793": {
+   "short": "Sotosbitac",
+   "full": "Small Octahedral Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, octahedral transitional as in Otosbitac (an orbit of 288 gyro-traps beside the 192); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, gyro-traps x2, gyro-traps of 288, irregular tets x2, snits.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_12"
+  },
+  "9d5f2acc9092": {
+   "short": "Meotosbitac",
+   "full": "Medial Octahedral Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, octahedral transitional as in Otosbitac (an orbit of 288 gyro-traps beside the 192); 3 shapes read this way (1 of them on the list), Small, Medial, Great and Grand in the atlas's order, the list's own names kept. Cells: disphenoids, gyro-traps, gyro-traps of 288, irregular tets x4, snits.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_25"
+  },
+  "fdec102036a1": {
+   "short": "Aosbitic",
+   "full": "Alpha Omnisnub Bitetrahedral 48",
+   "why": "Listed as sosbitic (Small Omnisnub Bitetrahedral 48); 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "sosbitic",
+   "listed": "sosbitic",
+   "listed_full": "Small Omnisnub Bitetrahedral 48"
+  },
+  "51ee8ceff001": {
+   "short": "Beosbitic",
+   "full": "Beta Omnisnub Bitetrahedral 48",
+   "why": "Listed as gitatosbitac or mosbitic (1) (Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48); 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "gitatosbitac_or_mosbitic_1",
+   "listed": "gitatosbitac or mosbitic (1)",
+   "listed_full": "Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48"
+  },
+  "e910898ef869": {
+   "short": "Gaosbitic",
+   "full": "Gamma Omnisnub Bitetrahedral 48",
+   "why": "Listed as gitatosbitac or mosbitic (2) (Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48); 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "gitatosbitac_or_mosbitic_2",
+   "listed": "gitatosbitac or mosbitic (2)",
+   "listed_full": "Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48"
+  },
+  "64745339a7a1": {
+   "short": "Deosbitic",
+   "full": "Delta Omnisnub Bitetrahedral 48",
+   "why": "Listed as gitatosbitac or mosbitic (3) (Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48); 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "gitatosbitac_or_mosbitic_3",
+   "listed": "gitatosbitac or mosbitic (3)",
+   "listed_full": "Great Triangular Transitional Omnisnub Bitetrahedral 48 or Medial Omnisnub Bitetrahedral 48"
+  },
+  "a54766660444": {
+   "short": "Eosbitic",
+   "full": "Epsilon Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits; 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps x2, irregular tets x6, snits.",
+   "vertices": 576,
+   "kind": "region",
+   "atlas_name": "oxitic_region_07"
+  },
+  "d43bc476feec": {
+   "short": "Zeosbitic",
+   "full": "Zeta Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits; 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x2, snits, square pyramids, trips.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_11"
+  },
+  "d5ec887138b0": {
+   "short": "Heosbitic",
+   "full": "Eta Omnisnub Bitetrahedral 48",
+   "why": "Listed as gosbitic (Great Omnisnub Bitetrahedral 48); 7 shapes read this way (5 of them on the list), lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "gosbitic",
+   "listed": "gosbitic",
+   "listed_full": "Great Omnisnub Bitetrahedral 48"
+  },
+  "bc46a0e6bdb1": {
+   "short": "Apyosbitac",
+   "full": "Alpha Pyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x3, snits, square pyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_22"
+  },
+  "b723efbea090": {
+   "short": "Bepyosbitac",
+   "full": "Beta Pyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x3, snits, square pyramids x2.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_27"
+  },
+  "bb055ef6e972": {
+   "short": "Gapyosbitac",
+   "full": "Gamma Pyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x4, snits, square pyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_28"
+  },
+  "0eb4d05eb752": {
+   "short": "Epyosbitac",
+   "full": "Epsilon Pyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x4, snits, square pyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "oxitic_wall_29"
+  },
+  "ad5cf8734ce2": {
+   "short": "Depyosbitac",
+   "full": "Delta Pyramidic Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc); 5 shapes read this way, lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid (and the kicontic Sabosc Abosc) when their series grew. Cells: disphenoids, gyro-traps, irregular tets x5, snits, square pyramids.",
+   "vertices": 576,
+   "kind": "wall",
+   "atlas_name": "depyosbitac"
+  },
+  "9f3d3a62de03": {
+   "short": "Pytatosbitac",
+   "full": "Pyramidic Triangular Transitional Omnisnub Bitetrahedral 48",
+   "why": "Suggested from the list's own names: omnisnub bitetrahedral for its 48 snits, triangular transitional as in Stitosbetic, Mitatosbitac (192 tricapped trips: 9 vertices, 8 triangles, 3 squares), pyramidic for its square pyramids (py, by: as the kicontic Apybosc and Abybosc). Cells: disphenoids, irregular tets x2, snits, square pyramids, tricapped trips.",
+   "vertices": 576,
+   "kind": "line",
+   "atlas_name": "oxitic_line_06"
+  }
+ },
+ "not_named": [
+  {
+   "key": "ead1cb7bdff5",
+   "atlas_name": "oxitic_wall_15",
+   "kind": "wall"
+  },
+  {
+   "key": "49bf2e589e5d",
+   "atlas_name": "oxitic_wall_17",
+   "kind": "wall"
+  },
+  {
+   "key": "e86435745437",
+   "atlas_name": "oxitic_wall_21",
+   "kind": "wall"
+  }
+ ]
+}

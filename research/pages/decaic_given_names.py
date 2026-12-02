@@ -122,7 +122,13 @@ def _contic(dname):
 
 CONTIC_GIVEN = {k: _contic(v) for k, v in CONTIC_FROM_DECAIC.items()}
 # (the listed contic names changed to follow their decaic counterparts: Gosbid -> Mosbid)
-CONTIC_RENAMED = {"gosbic": ("Mosbic", "Medial Omnisnub Bi48")}
+CONTIC_RENAMED = {"gosbic": ("Mosbic", "Medial Omnisnub Bi48"),
+                  # (the kicontic regions renamed with their kidecaic counterparts, Sabosid -> Abosid, Mebosid ->
+                  #  Bebosid, Gabosid -> Gabosid, when that series grew (exactspec.NEW_NAMES); the page still had the
+                  #  names from before)
+                  "sabosc": ("Abosc", "Alpha Biomnisnub 48"),
+                  "mabosc_or_gabosc_1": ("Bebosc", "Beta Biomnisnub 48"),
+                  "mabosc_or_gabosc_2": ("Gabosc", "Gamma Biomnisnub 48")}
 
 
 def given_any(name):
