@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 A4 = os.path.join(ROOT, "a4_atlas")
 sys.path.insert(0, A4)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 sys.path.insert(0, HERE)
 import f4_map as F4M  # noqa: E402
 from a4_map import parse_sig, r5  # noqa: E402
@@ -70,7 +71,7 @@ def build(group):
         return F @ (s / (s @ C))
 
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
-    X = pickle.load(open(os.path.join(A4, f"a4_pieces_{group}_exact.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
@@ -207,7 +208,7 @@ def build(group):
     live = sorted({e for sg in X["segments"] for e in sg["ends"]})
     print(f"  {group}: reading {len(live)} map points", flush=True)
     # (from the seed solve, where there is one: the map point at each point shape's seed; else each point read)
-    ssp = os.path.join(A4, f"a4_seedsolve_{group}.pkl")
+    ssp = DP(f"a4_seedsolve_{group}.pkl")
     if os.path.exists(ssp):
         pk = pickle.load(open(ssp, "rb"))["pt_key"]
         plab = [pk.get(v) for v in live]
@@ -266,10 +267,12 @@ def build(group):
     # arcs bounding its pieces (one shared by two of its own pieces, where another wall crosses it, is inside it); a
     # region's, the arcs where its shell turns from one surface, or one wall, to another. Each arc named by the line
     # the seed solve grew along it, else drawn as walls meeting. The chamber's own edges are left to the frame.
-    ssp = os.path.join(A4, f"a4_seedsolve_{group}.pkl")
+    ssp = DP(f"a4_seedsolve_{group}.pkl")
     if os.path.exists(ssp):
         SS = pickle.load(open(ssp, "rb"))
-        EX = pickle.load(open(os.path.join(A4, f"a4_exactmap_{group}.pkl"), "rb"))
+        if os.path.exists(DP(f"a4_signmap_{group}.pkl")):   # (exact wall sides, f4_signmap)
+            SS["side_key"] = {**SS["side_key"], **pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))["side_key"]}
+        EX = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
         sg4, fc4 = EX["segments"], EX["faces"]
 
         def lab(i):

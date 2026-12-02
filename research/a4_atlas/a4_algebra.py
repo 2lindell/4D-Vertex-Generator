@@ -27,6 +27,7 @@ import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_exact as E  # noqa: E402
 import a4_pieces as P  # noqa: E402
 
@@ -67,7 +68,7 @@ def kind_of(F):
 
 
 def main(group):
-    X = pickle.load(open(os.path.join(HERE, f"a4_closed_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_closed_{group}.pkl"), "rb"))
     names = X["surfaces"]
     exprs = [sp.expand(P.surf_of(n).expr) for n in names]
     # (each surface's swap image in the list: its expression reversed, a constant multiple of one there)
@@ -105,7 +106,7 @@ def main(group):
                                    "sure": bool(sure)})
             out["pairs"].append({"pair": [i, j], "pieces": pieces})
         print(f"  surface {i}: done ({time.time() - t0:.0f}s)", flush=True)
-    json.dump(out, open(os.path.join(HERE, f"a4_algebra_{group}.json"), "w"), indent=1)
+    json.dump(out, open(DP(f"a4_algebra_{group}.json"), "w"), indent=1)
     real = [(p["pair"], q) for p in out["pairs"] for q in p["pieces"] if q.get("piece")]
     print(f"{len(out['pairs'])} pairs; {len(real)} pieces "
           f"({sum(q['kind'] == 'curved' for _, q in real)} curved, "

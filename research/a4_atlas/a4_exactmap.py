@@ -15,6 +15,7 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_closed as Cl  # noqa: E402
 import a4_exact as E  # noqa: E402
 import a4_faces as A  # noqa: E402
@@ -47,7 +48,7 @@ def walk(k):
 
 def main(group):
     global X, SURFS
-    X = pickle.load(open(os.path.join(HERE, f"a4_arcs_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_arcs_{group}.pkl"), "rb"))
     import exactspec
     SP = exactspec.get(group)
     SURFS = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
@@ -62,7 +63,7 @@ def main(group):
             print(f"  surface {k}: {len(out)} faces ({time.time() - t0:.0f}s)", flush=True)
     faces.sort(key=lambda F: F["surface"])
     X["faces"] = faces
-    pickle.dump(X, open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "wb"))
+    pickle.dump(X, open(DP(f"a4_exactmap_{group}.pkl"), "wb"))
     print(f"{len(faces)} faces on {len(SURFS)} surfaces")
 
 

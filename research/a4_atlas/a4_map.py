@@ -37,6 +37,8 @@ from fractions import Fraction
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 ROOT = os.path.dirname(HERE)
 DEC = os.path.join(ROOT, "decaic_atlas")
 # (shapes shown at their central seed though their most even seed is inside them: it lies too near their edge)
@@ -371,7 +373,7 @@ def build(group):
     types.sort(key=lambda t: (order_t[t["dim"]], -(t.get("vertices") or 0), t["id"]))
     out = {"group": group, "order": order, "domain": domain(), "types": types, "walls": walls, "lines": lines,
            "points": points, "examples": examples, "shells": shells}
-    path = os.path.join(HERE, f"a4_map_{group}.json")
+    path = DP(f"a4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({Counter(t['dim'] for t in types)}), {len(walls)} wall pieces, {len(lines)} "
           f"line pieces, {len(points)} points, {len(examples)} example seeds, {len(shells)} region shells")

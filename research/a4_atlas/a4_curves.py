@@ -29,6 +29,7 @@ import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_pieces as P  # noqa: E402
 
 L2 = "b1+2*b2+3*b3+5*b4"   # (a generic linear function: only to tell whether a curve enters the chamber)
@@ -503,9 +504,9 @@ def main(group):
     global PAIR_CACHE
     SP = exactspec.get(group)
     set_spec(SP)
-    PAIR_CACHE = os.path.join(HERE, f"a4_curves_{group}_pairs.json")
+    PAIR_CACHE = DP(f"a4_curves_{group}_pairs.json")
     global POINT_CACHE
-    POINT_CACHE = os.path.join(HERE, f"a4_curves_{group}_points.json")
+    POINT_CACHE = DP(f"a4_curves_{group}_points.json")
     SYMS.clear()
     for perm in SP.syms:
         B_ = exactspec.B
@@ -517,7 +518,7 @@ def main(group):
     X = {"surfaces": SP.names}
     polys = [SP.poly_str(e) for e in SP.exprs]
     t = time.time()
-    st1 = os.path.join(HERE, f"a4_curves_{group}_stage1.json")
+    st1 = DP(f"a4_curves_{group}_stage1.json")
     if os.path.exists(st1) and json.load(open(st1)).get("polys") == polys:
         st = json.load(open(st1))
         C = st["curves"]
@@ -528,7 +529,7 @@ def main(group):
         C = drop_edges(polys, curves(polys, log=print), log=print)
         json.dump({"polys": polys, "curves": C, "edges_out": True}, open(st1, "w"))
     print(f"  curves: {time.time() - t:.0f}s", flush=True)
-    prev = os.path.join(HERE, f"a4_curves_{group}.json")
+    prev = DP(f"a4_curves_{group}.json")
     if "meets-only" in sys.argv and os.path.exists(prev):
         C = json.load(open(prev))["curves"]
         for cur in C:
@@ -569,7 +570,7 @@ def main(group):
     C = meets(C, log=print)
     inside = [c for c in C if c["points"]]
     json.dump({"surfaces": X["surfaces"], "polys": polys, "curves": C},
-              open(os.path.join(HERE, f"a4_curves_{group}.json"), "w"), indent=1)
+              open(DP(f"a4_curves_{group}.json"), "w"), indent=1)
     print(f"{len(C)} curves; {len(inside)} with points in the chamber; "
           f"{sum(len(c['points']) for c in C)} points in all ({time.time() - t:.0f}s)")
 

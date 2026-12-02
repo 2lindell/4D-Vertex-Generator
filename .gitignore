@@ -235,5 +235,13 @@ research/a4_atlas/a4_pieces_*_exact.pkl
 research/a4_atlas/a4_curves_*_pairs.json
 research/a4_atlas/a4_curves_*_points.json
 research/a4_atlas/a4_curves_oxitic.json
-research/a4_atlas/a4_seedsolve_cells_*.pkl
-research/a4_atlas/a4_facereads_*.pkl
+research/f4_atlas/exact/f4_seedsolve_cells_*.pkl
+research/f4_atlas/exact/f4_facereads_*.pkl
+# (the F4 exact-map data too big for the repository, as for a4_atlas above)
+research/f4_atlas/exact/f4_arcs_*.pkl
+research/f4_atlas/exact/f4_exactmap_*.pkl
+research/f4_atlas/exact/f4_pieces_*_exact.pkl
+research/f4_atlas/exact/f4_curves_*_pairs.json
+research/f4_atlas/exact/f4_curves_*_points.json
+research/f4_atlas/exact/f4_curves_oxitic.json
+research/contic_atlas/recentre_ckpt/

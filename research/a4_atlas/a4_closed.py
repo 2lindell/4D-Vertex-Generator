@@ -35,6 +35,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_exact as E  # noqa: E402
 import a4_faces as A  # noqa: E402
 import a4_pieces as P  # noqa: E402
@@ -241,7 +242,7 @@ def build(group, log=print):
     #  edge by a stretch on neither surface)
     E.SING = 1e-8
     sub = SN.SUB[group]
-    X0 = pickle.load(open(os.path.join(HERE, f"a4_exact_{group}.pkl"), "rb"))
+    X0 = pickle.load(open(DP(f"a4_exact_{group}.pkl"), "rb"))
     names = X0["surfaces"]
     surfs = [P.surf_of(n) for n in names]
     A.SURFS = surfs
@@ -513,8 +514,8 @@ def build(group, log=print):
     report["faces whose probes disagree on the shape"] = len(mixed)
     report["faces by shape"] = dict(Counter(keyname.get(F["key"], "other") for F in faces))
     pickle.dump({"surfaces": names, "points": Pts, "segments": segs, "faces": faces, "keyname": keyname,
-                 "report": report}, open(os.path.join(HERE, f"a4_closed_{group}.pkl"), "wb"))
-    json.dump(report, open(os.path.join(HERE, f"a4_closed_{group}.json"), "w"), indent=1, default=str)
+                 "report": report}, open(DP(f"a4_closed_{group}.pkl"), "wb"))
+    json.dump(report, open(DP(f"a4_closed_{group}.json"), "w"), indent=1, default=str)
     log(json.dumps(report, indent=1, default=str))
     return report
 

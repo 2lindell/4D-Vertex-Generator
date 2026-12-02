@@ -26,6 +26,8 @@ import numpy as np
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 ROOT = os.path.dirname(HERE)
 CON = os.path.join(ROOT, "contic_atlas")
 B = sp.symbols("b1 b2 b3 b4")
@@ -75,9 +77,9 @@ def a4_spec(group):
     import a4_pieces as P
     sp_ = Spec()
     sp_.group = group
-    path = os.path.join(HERE, f"a4_curves_{group}_stage1.json")
-    if os.path.exists(os.path.join(HERE, f"a4_closed_{group}.pkl")):
-        names = pickle.load(open(os.path.join(HERE, f"a4_closed_{group}.pkl"), "rb"))["surfaces"]
+    path = DP(f"a4_curves_{group}_stage1.json")
+    if os.path.exists(DP(f"a4_closed_{group}.pkl")):
+        names = pickle.load(open(DP(f"a4_closed_{group}.pkl"), "rb"))["surfaces"]
     else:
         names = load_curves(group)["surfaces"]
     sp_.names = names
@@ -394,7 +396,7 @@ if __name__ == "__main__":
 def load_curves(group):
     """a4_curves_<group>.json, or its gzipped copy (kept in git when the json is over GitHub's file limit)."""
     import gzip
-    path = os.path.join(HERE, f"a4_curves_{group}.json")
+    path = DP(f"a4_curves_{group}.json")
     if os.path.exists(path):
         return json.load(open(path))
     return json.load(gzip.open(path + ".gz", "rt"))

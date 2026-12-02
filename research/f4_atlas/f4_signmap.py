@@ -4,13 +4,13 @@ A piece of the arrangement is the set of points with one sign on every surface o
 a piece, named exactly by the signs of the surfaces at the face's deepest point (its own surface's sign the side's: side 0
 is where its normal points, + ). No order round the arcs and no point off a face is used.
 
-A piece's region is read on the faces round it that are no wall (one reading each, a4_facereads_<group>.pkl: a face that
+A piece's region is read on the faces round it that are no wall (one reading each, exact/f4_facereads_<group>.pkl: a face that
 is no wall has one region on both its sides). Pieces join into region volumes across faces that are no wall, the plane
 between the map's two chambers included. A wall face's two regions are its two pieces'.
 
-    python a4_signmap.py oxitic        (after a4_seedsolve.py with SEEDSOLVE_READ=1)
+    python f4_signmap.py oxitic        (after ../a4_atlas/a4_seedsolve.py with SEEDSOLVE_READ=1)
 
-Writes a4_signmap_<group>.pkl (pieces, the faces' side pieces, regions, volumes) and a4_signmap_<group>.json (checks).
+Writes exact/f4_signmap_<group>.pkl (pieces, the faces' side pieces, regions, volumes) and exact/f4_signmap_<group>.json (checks).
 """
 from __future__ import annotations
 
@@ -25,6 +25,8 @@ import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "a4_atlas"))   # (the exact-map steps' code)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 
 TOL = 1e-9          # (a surface this close to zero at a face's deepest point: the point is on it, reported)
 
@@ -46,10 +48,10 @@ def main(group):
     import exactspec
     SP = exactspec.get(group)
     B = exactspec.B
-    X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
     faces = X["faces"]
-    SS = pickle.load(open(os.path.join(HERE, f"a4_seedsolve_{group}.pkl"), "rb"))
-    reads = pickle.load(open(os.path.join(HERE, f"a4_facereads_{group}.pkl"), "rb"))
+    SS = pickle.load(open(DP(f"a4_seedsolve_{group}.pkl"), "rb"))
+    reads = pickle.load(open(DP(f"a4_facereads_{group}.pkl"), "rb"))
     kind_of, name_of, wall = SS["kinds"], SS["names"], dict(SS["wall"])
     # (a face reading a shape the atlas does not list, no region: a wall the atlas misses. Kept as a wall, named by its
     #  key and reported, so the regions it parts stay apart)
@@ -57,14 +59,16 @@ def main(group):
     for fi, k in reads.items():
         if k is not None and k not in kind_of:
             wall[fi] = k
-    name_of = {**name_of, **{k: f"unlisted wall {k}" for k in unlisted}}
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "contic_atlas"))
+    from given_names import OXITIC as GIVEN
+    name_of = {**name_of, **{k: GIVEN.get(k, f"unlisted wall {k}") for k in unlisted}}
     nS = len(SP.exprs)
     fns = [sp.lambdify([B], e, "numpy") for e in SP.exprs]
     BND = {0, 1, 2, 3, 4}                   # (the map's boundary: the chamber's mirrors and beta1 = 0)
     MID = 5                                 # (beta4 = 0: between the map's two chambers C and r4 C)
     active = {ch: [k for k in range(nS) if ch in SP.tags[k]] for ch in ("C", "R4")}
     report = defaultdict(list)
-    report["walls the atlas does not list (faces read as them)"] = {f"unlisted wall {k}": n for k, n in unlisted.items()}
+    report["walls the atlas's seeds do not reach (faces read as them)"] = {name_of[k]: n for k, n in unlisted.items()}
 
     # (the map's faces: as a4_seedsolve's live faces)
     live = sorted(fi for fi in reads)
@@ -192,8 +196,8 @@ def main(group):
                                            "missing": sorted(want - placed)}
     pickle.dump({"pieces": piece_rows, "side_piece": side_piece, "region": region, "volume": [root(p) for p in range(nP)],
                  "side_key": side_key, "points": pts, "wall": wall, "names": name_of},
-                open(os.path.join(HERE, f"a4_signmap_{group}.pkl"), "wb"))
-    json.dump(report, open(os.path.join(HERE, f"a4_signmap_{group}.json"), "w"), indent=1, default=str)
+                open(DP(f"a4_signmap_{group}.pkl"), "wb"))
+    json.dump(report, open(DP(f"a4_signmap_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in report.items() if k != "region pairs of each wall (faces)"}, indent=1,
                      default=str)[:5000])
 

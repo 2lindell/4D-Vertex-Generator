@@ -60,7 +60,7 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "kidemitessic": "D4 chamber = ½ domain",
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
-         "toxitic": "chamber = ¼ domain", "oxitic": "chamber = ½ domain"}
+         "toxitic": "chamber = ¼ domain", "oxitic": "map = C ∪ r4 C"}
 
 
 def notes(g, d):
@@ -281,6 +281,29 @@ def notes_f4(g, d, syms):
                "One polychoron fills the whole chamber: sebtidi. Its mirror faces give pysni (β1 = 0, β4 = 0) and prissi "
                "(β2 = 0, β3 = 0), its edges sadi (β1 = β2 = 0 and β3 = β4 = 0), icoi and sidpii, its corners ico and "
                "rico.", chart, seeds]
+    elif g == "oxitic":
+        dom = ["Oxitic symmetry [[3+,4,3+]] (order 576) is toxitic with the swap. The F4 reflections do not normalise "
+               "it, so a seed and its mirror image give different polychora. The map is the tetrahedron C ∪ r4 C: "
+               "the chamber C (oxitic's own orbits) and its mirror image across β4 = 0 (the orbits of oxitic's mirror "
+               "image), glued along β4 = 0. Each half is folded onto itself by its own swap, so every shape shows "
+               "twice: half of C and half of r4 C hold one of each.",
+               "Its walls are curved: surfaces over Q(√2), cut exactly into faces (a4_atlas: a4_curves, a4_arcs, "
+               "a4_exactmap). Each face is read once at its deepest point; each side of a face is a piece named by "
+               "its sign on every surface, so a wall face's two regions are exact (f4_atlas/f4_signmap.py). Glued "
+               "copy to copy over the whole 3-sphere (f4_atlas/f4_sphere.py), every boundary face and every swap "
+               "image closes up.",
+               "<b>Walls that are curves.</b> The atlas lists tetabertetic, totabertetic and tatbitutic as walls, but "
+               "each is a curve in a mirror, so they are drawn as lines. Each lies on the mirror and on one more "
+               "equation, with a mirror wall on either side: tetabertetic on β4 = 0, where all 12 of its equations "
+               "meet the mirror in one straight line, between gabertetic and sabertetic; totabertetic on β4 = 0, "
+               "where stitosbetic's quadric meets the mirror, between mabertetic and sabertetic; tatbitutic on "
+               "β2 = 0, where all 5 of its equations meet the mirror in one conic, between gabtutic and sabtutic. "
+               "Points beside each curve in the mirror read one of the two walls.",
+               "<b>A wall the atlas missed.</b> depyosbitac (Delta Pyramidic Omnisnub Bitetrahedral 48, a name "
+               "proposed by the project) lies between oxitic_region_18 and _19, on the quadric of oxitic_wall_22: "
+               "576 vertices, 3264 cells, 576 of them square pyramids. It is the flat moment of a diagonal flip; the "
+               "two regions have the same cells and differ in which diagonal of 288 squares they use.",
+               "So the map has 19 regions, 30 walls, 11 lines and 4 points.", chart, seeds]
     else:
         dom = [f"{g.capitalize()} has curved walls; its map is not built yet.", chart, seeds]
     mapped = [s for s in syms if s["key"] in d]

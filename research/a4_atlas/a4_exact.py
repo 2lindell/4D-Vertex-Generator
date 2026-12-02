@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEC = os.path.join(ROOT, "decaic_atlas")
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_map as M  # noqa: E402
 import a4_snub as S  # noqa: E402
 
@@ -560,4 +561,4 @@ if __name__ == "__main__":
     import pickle
     for g in sys.argv[1:] or ["iodecaic"]:
         res = build(g)
-        pickle.dump(res, open(os.path.join(HERE, f"a4_exact_{g}.pkl"), "wb"))
+        pickle.dump(res, open(DP(f"a4_exact_{g}.pkl"), "wb"))

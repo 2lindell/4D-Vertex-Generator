@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEC = os.path.join(ROOT, "decaic_atlas")
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 sys.path.insert(0, os.path.join(ROOT, "pages"))
 import a4_map as M  # noqa: E402
 
@@ -200,8 +201,8 @@ def build(group):
     import pickle
     sub = SUB[group]
     # (a4_pieces.py's pieces when made: each meshed inside its exact loop, the lines carried to their ends)
-    pp = os.environ.get("A4_PIECES") or os.path.join(HERE, f"a4_pieces_{group}.pkl")
-    X = pickle.load(open(pp if os.path.exists(pp) else os.path.join(HERE, f"a4_exact_{group}.pkl"), "rb"))
+    pp = os.environ.get("A4_PIECES") or DP(f"a4_pieces_{group}.pkl")
+    X = pickle.load(open(pp if os.path.exists(pp) else DP(f"a4_exact_{group}.pkl"), "rb"))
     S = X["shapes"]
     by_key = {s["key"]: s for s in S}
     types = []
@@ -436,7 +437,7 @@ def build(group):
     out = {"group": group, "order": 120, "domain": dom, "types": types, "walls": walls, "lines": lines, "edges": edges,
            "points": points, "examples": examples, "shells": shells, "exact": True,
            "unlisted": {k: v for k, v in unlisted.items()}}
-    path = os.environ.get("A4_MAP_OUT") or os.path.join(HERE, f"a4_map_{group}.json")
+    path = os.environ.get("A4_MAP_OUT") or DP(f"a4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({Counter(t['dim'] for t in types)}), {len(walls)} wall pieces, "
           f"{len(lines)} line pieces, {len(edges)} edges, {len(examples)} example seeds, {len(shells)} region shells; "

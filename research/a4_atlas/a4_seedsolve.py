@@ -29,6 +29,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_exact as E  # noqa: E402
 import a4_pieces as P  # noqa: E402
 import a4_walls as W  # noqa: E402
@@ -126,7 +127,7 @@ def main(group):
     import exactspec
     SP = exactspec.get(group)
     surfs = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
-    X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
     segs, faces, Pts = X["segments"], X["faces"], X["points"]
     nS = len(surfs)
     report = defaultdict(list)
@@ -405,7 +406,7 @@ def main(group):
         pickle.dump({"cells": {(fi, sd): root((fi, sd)) for fi in range(len(faces)) for sd in (0, 1)},
                      "seed_cells": seed_cell, "wall_seed_faces": dict(wall_seed_faces), "out": root(OUT),
                      "beside": dict(beside), "allowed": dict(allowed) if SP.tags is not None else None},
-                    open(os.path.join(HERE, f"a4_seedsolve_cells_{group}.pkl"), "wb"))
+                    open(DP(f"a4_seedsolve_cells_{group}.pkl"), "wb"))
         print("  cells saved", flush=True)
         return
 
@@ -489,7 +490,7 @@ def main(group):
     #  so a run stopped part way goes on from there)
     READ = os.environ.get("SEEDSOLVE_READ") == "1"
     if READ:
-        rp = os.path.join(HERE, f"a4_facereads_{group}.pkl")
+        rp = DP(f"a4_facereads_{group}.pkl")
         reads = pickle.load(open(rp, "rb")) if os.path.exists(rp) else {}
         todo = []
         for fi in sorted(live):
@@ -812,7 +813,7 @@ def main(group):
     out = {"cells": {fs: root(fs) for fs in ((fi, sd) for fi in range(len(faces)) for sd in (0, 1))},
            "seed_cells": seed_cell, "wall": wall, "side_key": side_key, "seg_key": seg_key, "pt_key": pt_key, "pieces": pieces,
            "names": name_of, "kinds": kind_of}
-    pickle.dump(out, open(os.path.join(HERE, f"a4_seedsolve_{group}.pkl"), "wb"))
+    pickle.dump(out, open(DP(f"a4_seedsolve_{group}.pkl"), "wb"))
     by = defaultdict(int)
     for p in pieces:
         by[name_of.get(p["key"], p["key"])] += 1
@@ -830,7 +831,7 @@ def main(group):
            "point": set(summary["points placed"])}
     summary["against the atlas"] = {kd: {"atlas": len(want[kd]), "placed": len(got[kd] & want[kd]),
                                          "missing": sorted(want[kd] - got[kd])} for kd in ("point", "line", "wall", "region")}
-    json.dump(summary, open(os.path.join(HERE, f"a4_seedsolve_{group}.json"), "w"), indent=1, default=str)
+    json.dump(summary, open(DP(f"a4_seedsolve_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps(summary, indent=1, default=str)[:6000])
 
 

@@ -23,6 +23,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_faces as A  # noqa: E402
 import a4_pieces as P  # noqa: E402
 import a4_snub as SN  # noqa: E402
@@ -254,16 +255,19 @@ def cusps_cut(S, F):
 
 def main(group):
     global X, SURFS
-    X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
     # (the shapes from the seed solve, where there is one: walls, the regions beside every face, the lines' arcs, all
     #  grown from the atlas's seeds over the exact curves, no point read; else a4_walls' pieces, read by probes)
-    sp_path = os.path.join(HERE, f"a4_seedsolve_{group}.pkl")
+    sp_path = DP(f"a4_seedsolve_{group}.pkl")
     SS = pickle.load(open(sp_path, "rb")) if os.path.exists(sp_path) else None
-    pieces = SS["pieces"] if SS else pickle.load(open(os.path.join(HERE, f"a4_walls_exact_{group}.pkl"), "rb"))
+    smp = DP(f"a4_signmap_{group}.pkl")
+    if SS and os.path.exists(smp):           # (oxitic: each wall face's two regions from its pieces' signs, f4_signmap)
+        SS["side_key"] = {**SS["side_key"], **pickle.load(open(smp, "rb"))["side_key"]}
+    pieces = SS["pieces"] if SS else pickle.load(open(DP(f"a4_walls_exact_{group}.pkl"), "rb"))
     import a4_exact as E
     import exactspec
     SP = exactspec.get(group)
-    op = os.path.join(HERE, f"a4_exact_{group}.pkl")
+    op = DP(f"a4_exact_{group}.pkl")
     old = pickle.load(open(op, "rb")) if os.path.exists(op) else {"shapes": []}
     SURFS = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
     assert list(SP.names) == list(X["surfaces"]), "the map was made from another surface list"
@@ -366,7 +370,7 @@ def main(group):
            "segments": [{"key": s["key"], "pts": s["pts"], "ends": s["ends"], "on": s["on"], "edge": i in edge}
                         for i, s in enumerate(segs)],
            "faces": faces}
-    pickle.dump(out, open(os.path.join(HERE, f"a4_pieces_{group}_exact.pkl"), "wb"))
+    pickle.dump(out, open(DP(f"a4_pieces_{group}_exact.pkl"), "wb"))
     print(f"{len(faces)} pieces meshed ({sum(f['surface'] >= 4 for f in faces)} walls off the mirrors); "
           f"faces that failed to mesh: {failed[:20]}")
 

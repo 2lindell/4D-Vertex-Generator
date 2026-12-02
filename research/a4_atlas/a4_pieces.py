@@ -29,6 +29,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_exact as E  # noqa: E402
 
 BZ = np.linalg.svd(np.ones((1, 4)))[2][1:]          # (an orthonormal basis of sum(beta) = 0: the chart's 3-space)
@@ -773,7 +774,7 @@ def run_forked(jobs, fn, workers=None, timeout=120, log=print):
 
 
 def rework(group, log=print):
-    X = pickle.load(open(os.path.join(HERE, f"a4_exact_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_exact_{group}.pkl"), "rb"))
     surfs = [surf_of(n) for n in X["surfaces"]]
     log(f"{group}: {len(X['faces'])} pieces, {len(X['segments'])} segments")
     extend_lines(X, surfs, log)
@@ -788,7 +789,7 @@ def rework(group, log=print):
         return mesh_face(X["faces"][i], surfs, Pts, h, X, by_surf)
     global QUALITY
     if os.environ.get("A4_NO_REMESH"):            # (only the lines carried to their ends; the marching meshes kept)
-        pickle.dump(X, open(os.path.join(HERE, f"a4_pieces_{group}.pkl"), "wb"))
+        pickle.dump(X, open(DP(f"a4_pieces_{group}.pkl"), "wb"))
         log("  meshes kept as marched (A4_NO_REMESH)")
         return X
     res = run_forked(range(len(X["faces"])), job, log=log)
@@ -809,7 +810,7 @@ def rework(group, log=print):
         how[tag] += 1
         done += 1
     log(f"  {done} pieces meshed inside their loops ({dict(how)}); kept their marching mesh: {dict(kept)}")
-    pickle.dump(X, open(os.path.join(HERE, f"a4_pieces_{group}.pkl"), "wb"))
+    pickle.dump(X, open(DP(f"a4_pieces_{group}.pkl"), "wb"))
     return X
 
 

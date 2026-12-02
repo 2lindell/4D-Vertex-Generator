@@ -32,6 +32,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_curves as AC  # noqa: E402
 import a4_faces as A  # noqa: E402
 
@@ -384,7 +385,7 @@ def main(group):
         for b in bad:
             print("   ", b[0], b[1], "seed", np.round(b[2], 6).tolist(), "stopped at", np.round(b[3], 6).tolist())
         return bad
-    pickle.dump(X, open(os.path.join(HERE, f"a4_arcs_{group}.pkl"), "wb"))
+    pickle.dump(X, open(DP(f"a4_arcs_{group}.pkl"), "wb"))
     print(f"{len(keep)} arcs ({len(segs) - len(keep)} found twice) from {nseeds} level points; "
           f"{len(bad)} traces failed")
     for b in bad[:20]:

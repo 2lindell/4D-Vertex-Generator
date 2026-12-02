@@ -1,16 +1,16 @@
 """Oxitic's map on the whole 3-sphere (the swirlprism sphere map's way: sphere_map/build.py, steps 3-5, on
 claude/sharp-rubin-c0puiw). The map's domain D = C u r4 C tiles S^3 under oxitic's 576 elements, once. Each face of D's
 boundary is glued to the copy beyond it: the point just outside the face, carried by the one element that brings it back
-into D, lies in a piece of D (found by its signs, a4_signmap). So
+into D, lies in a piece of D (found by its signs, f4_signmap). So
 
   * a region's volumes in D (pieces joined across faces that are no wall) join across D's boundary faces that are no
     wall, copy to copy: its components on S^3, their orbits under oxitic and each one's stabiliser;
   * a wall face on D's boundary (a mirror's wall) gets the region beyond it, its second side;
   * closure: a boundary face that is no wall must have the same region on both sides.
 
-    python a4_sphere.py oxitic       (after a4_signmap.py)
+    python f4_sphere.py oxitic       (after f4_signmap.py)
 
-Writes a4_sphere_<group>.json (the components, the walls' region pairs with both sides, the checks) and .pkl.
+Writes exact/f4_sphere_<group>.json (the components, the walls' region pairs with both sides, the checks) and .pkl.
 """
 from __future__ import annotations
 
@@ -26,7 +26,9 @@ import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from a4_signmap import chamber  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "a4_atlas"))   # (the exact-map steps' code)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
+from f4_signmap import chamber  # noqa: E402
 
 EPS = 1e-7
 
@@ -49,10 +51,10 @@ def main(group):
     Bm = np.linalg.inv(Mb)
     U, Ui, W = exactspec.f4_frame()
     W4 = np.array(W[3].evalf(), float)
-    X = pickle.load(open(os.path.join(HERE, f"a4_exactmap_{group}.pkl"), "rb"))
+    X = pickle.load(open(DP(f"a4_exactmap_{group}.pkl"), "rb"))
     faces = X["faces"]
-    SM = pickle.load(open(os.path.join(HERE, f"a4_signmap_{group}.pkl"), "rb"))
-    name_of, wall = SM["names"], SM["wall"]           # (the atlas's walls, and any it misses, a4_signmap)
+    SM = pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))
+    name_of, wall = SM["names"], SM["wall"]           # (the atlas's walls, and any it misses, f4_signmap)
     nm = lambda k: name_of.get(k, k)  # noqa: E731
     side_piece, region, vol = SM["side_piece"], SM["region"], SM["volume"]
     key_of = {k: i for i, k in enumerate(SM["pieces"])}
@@ -227,8 +229,8 @@ def main(group):
         out[str(nm(r))] = orbits
     report["regions on S^3 (orbits of components)"] = out
     pickle.dump({"glue": glue, "across": across, "comp": comp, "vols": vols, "elements": G},
-                open(os.path.join(HERE, f"a4_sphere_{group}.pkl"), "wb"))
-    json.dump(report, open(os.path.join(HERE, f"a4_sphere_{group}.json"), "w"), indent=1, default=str)
+                open(DP(f"a4_sphere_{group}.pkl"), "wb"))
+    json.dump(report, open(DP(f"a4_sphere_{group}.json"), "w"), indent=1, default=str)
     print(json.dumps(report, indent=1, default=str)[:7000])
 
 

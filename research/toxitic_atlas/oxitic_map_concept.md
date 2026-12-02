@@ -17,7 +17,7 @@ different polychora: the shape space is **two half-chambers** (b1 ≥ b4), sheet
 Total 63 shapes.
 
 **Correction from the exact equations (2026-12-01):** three of the atlas's walls are curves in a mirror, so the map has
-**29 walls and 11 lines**. Each lies on a mirror and on one more equation, with a mirror wall on each side:
+**29 walls and 11 lines** (30 walls with depyosbitac, found later on the exact 3-sphere map between regions 18 and 19). Each lies on a mirror and on one more equation, with a mirror wall on each side:
 
 | shape | mirror | its equations restricted to the mirror | between |
 |---|---|---|---|
@@ -78,6 +78,7 @@ the fold. All lie on mirrors, so both sheets share them.
 | (unnamed wall 64e209) | 576 | 2112 | on b1**2*b2*b3 - sqrt(2)*b1**2*b2*b4/2 + b1**2*b2*b4/2 + sqrt(2…; fold b1 = b4 | oxb |
 | (unnamed wall e86435) | 576 | 2400 | on b1**2 - sqrt(2)*b1*b2 + b1*b2 + b1*b3 + 2*sqrt(2)*b1*b3 - b1… | ox |
 | (unnamed wall bc46a0) | 576 | 2400 | on b1*b3 - sqrt(2)*b1*b4/2 - sqrt(2)*b2*b3/2 + b2*b3 + sqrt(2)*… | ox |
+| depyosbitac (Delta Pyramidic Omnisnub Bitetrahedral 48; added 2026-12-02, not in the atlas) | 576 | 3264 | on bc46a0's quadric, between regions 18 and 19 (found on the exact 3-sphere map) | ox |
 | (unnamed wall dc7e7a) | 576 | 2688 | on b1**2*b2*b3 - sqrt(2)*b1**2*b2*b4/2 + b1**2*b2*b4/2 + sqrt(2… | ox |
 | (unnamed wall c3f240) | 576 | 2688 | on b1**2*b2*b3 - sqrt(2)*b1**2*b2*b4/2 + b1**2*b2*b4/2 + sqrt(2…; fold b1 = b4 | ox |
 | (unnamed wall 9d5f2a) | 576 | 2688 | on b1*b3 - sqrt(2)*b2*b4 + b2*b4 - 2*b3*b4 + sqrt(2)*b3*b4… | ox |
@@ -117,7 +118,7 @@ the fold. All lie on mirrors, so both sheets share them.
 
 - The domain: the two half-chambers, not four chambers. Every shape above once per sheet it lies on (and its pieces).
 - Exactly these 4 points at the corners, 11 lines (4 along the chamber's edges and the fold line, 4 where walls cross,
-  3 in the mirrors), 29 walls and 19 regions; nothing more. A shape the calculation finds that is not here, or one here it does not find,
+  3 in the mirrors), 30 walls (29 and depyosbitac, which the atlas missed) and 19 regions; nothing more. A shape the calculation finds that is not here, or one here it does not find,
   is reported, not patched.
 - Which lines bound which walls, and which walls bound which regions, is not recorded by the atlas reliably (its map's
   wall sides are read on a grid); it comes out of the calculation, checked against the counts above.

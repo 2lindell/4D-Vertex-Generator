@@ -116,6 +116,22 @@
     "b1*b3 - sqrt(2)*b1*b4/2 + b1*b4 - sqrt(2)*b2*b3/2 + b2*b3 - 3*sqrt(2)*b2*b4/2 + b2*b4 - b3**2 + sqrt(2)*b3**2/2 - 2*b3*b4 + 3*sqrt(2)*b3*b4/2 - b4**2 + sqrt(2)*b4**2/2"
    ],
    "source": "found where walls cross (crossing_search.py)"
+  },
+  {
+   "key": "ad5cf8734ce2",
+   "name": "depyosbitac",
+   "signature": "576: cells 48x[12v20f]+144x[4v4f]+192x[6v8f]+288x[4v4f]+288x[4v4f]+576x[4v4f]+576x[4v4f]+576x[4v4f]+576x[5v5f] | faces 192x3g+192x3g+288x4g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g | edges 288x3+288x4+288x5+288x6+288x10+576x3+576x3+576x4+576x4+576x5+576x7",
+   "seed": [
+    0.6040483568119543,
+    0.03888921966240623,
+    0.021480141557237657,
+    0.3355822819684018
+   ],
+   "kind": "wall",
+   "locus": [
+    "b1*b3 - sqrt(2)*b1*b4/2 - sqrt(2)*b2*b3/2 + b2*b3 + sqrt(2)*b2*b4/2 + 2*b2*b4 - b3**2 + sqrt(2)*b3**2/2 + 3*sqrt(2)*b3*b4/2 + sqrt(2)*b4**2/2"
+   ],
+   "source": "found on the exact 3-sphere map (f4_atlas/f4_signmap.py): the wall between oxitic_region_18 and oxitic_region_19, on oxitic_wall_22's quadric"
   }
  ]
 }

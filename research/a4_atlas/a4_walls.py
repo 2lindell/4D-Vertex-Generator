@@ -33,6 +33,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 
 import a4_pieces as P  # noqa: E402
 import a4_snub as SN  # noqa: E402
@@ -105,11 +106,11 @@ def dims_of_a4(group):
     a point on three) and read there; that key is the shape's too (a wall's name kept where a line reads alike)."""
     import a4_exact as E
     import a4_pieces as P_
-    m = json.load(open(os.path.join(HERE, f"a4_map_{group}.json")))
+    m = json.load(open(DP(f"a4_map_{group}.json")))
     dim = {t["key"]: t["dim"] for t in m["types"] if t.get("key")}
     name = {t["key"]: t["id"] for t in m["types"] if t.get("key")}
     T = {t["id"]: t for t in m["types"]}
-    names = pickle.load(open(os.path.join(HERE, f"a4_closed_{group}.pkl"), "rb"))["surfaces"]
+    names = pickle.load(open(DP(f"a4_closed_{group}.pkl"), "rb"))["surfaces"]
     surfs = [P_.surf_of(n) for n in names]
     codim = {"wall": 1, "line": 2, "point": 3}
     ex, pts = [], []
@@ -413,7 +414,7 @@ def solve(X, surfs, group, log=print, rounds=12, forced=None):
 if __name__ == "__main__":
     for g in [a for a in sys.argv[1:] if a != "exact"]:
         src = "exactmap" if "exact" in sys.argv[2:] else "rewalked"
-        X = pickle.load(open(os.path.join(HERE, f"a4_{src}_{g}.pkl"), "rb"))
+        X = pickle.load(open(DP(f"a4_{src}_{g}.pkl"), "rb"))
         import exactspec
         import a4_exact as E
         SP_ = exactspec.get(g)
@@ -447,6 +448,6 @@ if __name__ == "__main__":
         for p in pieces:
             p["deep"] = [float(v) for v in p["deep"]]
         tag = "_exact" if src == "exactmap" else ""
-        pickle.dump(pieces, open(os.path.join(HERE, f"a4_walls{tag}_{g}.pkl"), "wb"))
-        json.dump(report, open(os.path.join(HERE, f"a4_walls{tag}_{g}.json"), "w"), indent=1, default=str)
+        pickle.dump(pieces, open(DP(f"a4_walls{tag}_{g}.pkl"), "wb"))
+        json.dump(report, open(DP(f"a4_walls{tag}_{g}.json"), "w"), indent=1, default=str)
         print(json.dumps(report, indent=1, default=str))

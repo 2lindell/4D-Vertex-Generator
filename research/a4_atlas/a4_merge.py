@@ -27,6 +27,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 
 import a4_pieces as P  # noqa: E402
 import a4_snub as SN  # noqa: E402
@@ -320,7 +321,7 @@ def repair(X, surfs, sub, log=print, rounds=4):
 
 if __name__ == "__main__":
     for g in sys.argv[1:]:
-        X = pickle.load(open(os.path.join(HERE, f"a4_closed_{g}.pkl"), "rb"))
+        X = pickle.load(open(DP(f"a4_closed_{g}.pkl"), "rb"))
         surfs = [P.surf_of(n) for n in X["surfaces"]]
         import a4_exact as E
         E.SING = 1e-8
@@ -328,9 +329,9 @@ if __name__ == "__main__":
         A.SURFS = surfs
         # (every surface walked again: the order curves leave a point in is now read on the curves exactly)
         rewalk(X, surfs, SN.SUB[g], set(range(len(surfs))))
-        pickle.dump(X, open(os.path.join(HERE, f"a4_rewalked_{g}.pkl"), "wb"))
+        pickle.dump(X, open(DP(f"a4_rewalked_{g}.pkl"), "wb"))
         pieces, report = repair(X, surfs, SN.SUB[g], rounds=int(os.environ.get("A4_REPAIR_ROUNDS", "0")))
-        pickle.dump(X, open(os.path.join(HERE, f"a4_repaired_{g}.pkl"), "wb"))
-        pickle.dump(pieces, open(os.path.join(HERE, f"a4_merged_{g}.pkl"), "wb"))
-        json.dump(report, open(os.path.join(HERE, f"a4_merged_{g}.json"), "w"), indent=1, default=str)
+        pickle.dump(X, open(DP(f"a4_repaired_{g}.pkl"), "wb"))
+        pickle.dump(pieces, open(DP(f"a4_merged_{g}.pkl"), "wb"))
+        json.dump(report, open(DP(f"a4_merged_{g}.json"), "w"), indent=1, default=str)
         print(json.dumps(report, indent=1, default=str))

@@ -2426,6 +2426,51 @@
     1536
    ],
    "central_R": 4.584971268181049
+  },
+  {
+   "group": "oxitic",
+   "name": "depyosbitac",
+   "kind": "wall",
+   "degrees": 2,
+   "key": "ad5cf8734ce2",
+   "locus": [
+    "b1*b3 - sqrt(2)*b1*b4/2 - sqrt(2)*b2*b3/2 + b2*b3 + sqrt(2)*b2*b4/2 + 2*b2*b4 - b3**2 + sqrt(2)*b3**2/2 + 3*sqrt(2)*b3*b4/2 + sqrt(2)*b4**2/2"
+   ],
+   "sheet": "ox",
+   "seed": [
+    0.6040483568119543,
+    0.03888921966240623,
+    0.021480141557237657,
+    0.3355822819684018
+   ],
+   "start_R": 9.00188396889359,
+   "R": 4.623832017875893,
+   "optimized": [
+    0.7104482656619624,
+    0.11202437202949152,
+    0.012479315462805932,
+    0.16504804684574023
+   ],
+   "optimized_status": "infimum on the shape's edge (a sign condition is active): not attained",
+   "central": [
+    0.6040483568119543,
+    0.03888921966240623,
+    0.021480141557237657,
+    0.3355822819684018
+   ],
+   "depth": null,
+   "central_status": "pending (recentre.py --oxitic)",
+   "opt_off": "optimized_off/oxitic/depyosbitac_576v_3264c_opt.off",
+   "opt_counts": [
+    576,
+    3264
+   ],
+   "off_R": 4.625670769904923,
+   "central_off": "central_off/oxitic/depyosbitac_576v_3264c_central.off",
+   "central_counts": [
+    576,
+    3264
+   ]
   }
  ]
 }

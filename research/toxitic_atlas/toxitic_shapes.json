@@ -2070,6 +2070,37 @@
     "4": 2016,
     "8": 288
    }
+  },
+  {
+   "key": "ad5cf8734ce2",
+   "signature": "576: cells 48x[12v20f]+144x[4v4f]+192x[6v8f]+288x[4v4f]+288x[4v4f]+576x[4v4f]+576x[4v4f]+576x[4v4f]+576x[5v5f] | faces 192x3g+192x3g+288x4g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g+576x3g | edges 288x3+288x4+288x5+288x6+288x10+576x3+576x3+576x4+576x4+576x5+576x7",
+   "kind": "wall",
+   "seed": [
+    0.6040483568119543,
+    0.03888921966240623,
+    0.021480141557237657,
+    0.3355822819684018
+   ],
+   "sheet": "ox",
+   "symmetry": 576,
+   "improper": 0,
+   "sources": [
+    "ox found on the exact 3-sphere map (f4_atlas/f4_signmap.py): the wall between oxitic_region_18 and oxitic_region_19, on oxitic_wall_22's quadric"
+   ],
+   "sheets": [
+    "ox"
+   ],
+   "name": "depyosbitac",
+   "vertices": 576,
+   "cells": 3264,
+   "edges": {
+    "3": 1440,
+    "4": 1440,
+    "5": 864,
+    "6": 288,
+    "7": 576,
+    "10": 288
+   }
   }
  ]
 }

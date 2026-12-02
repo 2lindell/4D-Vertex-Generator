@@ -21,6 +21,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_exact as E  # noqa: E402
 import a4_walls as W  # noqa: E402
 
@@ -55,7 +56,7 @@ def main(group):
     import exactspec
     SP = exactspec.get(group)
     surfs = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
-    path = os.path.join(HERE, f"a4_arcs_{group}.pkl")
+    path = DP(f"a4_arcs_{group}.pkl")
     X = pickle.load(open(path, "rb"))
     segs, Pts = X["segments"], X["points"]
     bad, pt_sw = unmatched(segs, Pts, SP.swap, SP.perm)

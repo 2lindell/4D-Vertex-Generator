@@ -23,6 +23,7 @@ from scipy.spatial import cKDTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from datapath import DP  # noqa: E402  (F4 data in f4_atlas/exact)
 import a4_pieces as P  # noqa: E402
 import a4_exact as E  # noqa: E402
 
@@ -1222,7 +1223,7 @@ def complete_graph(X, surfs, log=print, near=3e-3):
 
 
 def rework(group, log=print):
-    path = os.path.join(HERE, f"a4_pieces_{group}.pkl")
+    path = DP(f"a4_pieces_{group}.pkl")
     X = pickle.load(open(path, "rb"))
     surfs = [P.surf_of(n) for n in X["surfaces"]]
     X["points"] = [np.asarray(p, float) for p in X["points"]]
