@@ -378,7 +378,8 @@ def region_lookup(group):
     #  across walls)
     pr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "f4_atlas", "exact", f"f4_pieceread_{group}.pkl")
     PR = pickle.load(open(pr, "rb")) if os.path.exists(pr) else {}
-    region = {p: PR.get(p) or SM["region"][p] for p in range(len(SM["pieces"]))}
+    regs = set(SM["region"].values())          # (a reading naming a wall, a point too near one, is not taken)
+    region = {p: PR[p] if PR.get(p) in regs else SM["region"][p] for p in range(len(SM["pieces"]))}
 
     def look(P):
         P = np.atleast_2d(np.asarray(P, float))
