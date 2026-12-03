@@ -119,7 +119,7 @@ class Domain:
             for c in self._cuts_for(g):
                 if not Fg:
                     break
-                Vg, Fg = clip_mesh(Vg, Fg, lambda v, c=c: float(np.dot(c, v)))
+                Vg, Fg = clip_mesh(Vg, Fg, lambda v, c=c: float(np.dot(c, v)) + 1e-12)   # (a wall in the cut stays)
             if Fg:
                 o = len(outV)
                 outV += [np.asarray(v, float)[g] for v in Vg]
@@ -131,7 +131,7 @@ class Domain:
         for g in self.GENS:
             runs = [list(P)]
             for c in self._cuts_for(g):
-                runs = [r for q in runs for r in clip_line(q, lambda v, c=c: float(np.dot(c, v))) if len(r) > 1]
+                runs = [r for q in runs for r in clip_line(q, lambda v, c=c: float(np.dot(c, v)) + 1e-12) if len(r) > 1]
             out += [[np.asarray(q, float)[g] for q in r] for r in runs]
         return out
 
@@ -389,36 +389,68 @@ def region_lookup(group):
         out = []
         for i in range(n):
             c = names[ch[i]]
+            if not np.all(np.isfinite(val[i])):
+                out.append(None)
+                continue
             p = key.get((c, tuple(int(np.sign(val[i, k])) for k in act[c])))
             out.append(region[p] if p is not None else None)
         return out
     return look
 
 
-def triangle_sides(V, F, look, dom, eps=1e-6):
-    """For each triangle of a mesh (T coordinates) on a wall: the regions read just off it on either side (read at
-    their images in A), each kept only where that side is in the domain."""
+def triangle_sides(V, F, look, dom, f, grad, eps=1e-6):
+    """For each triangle of a wall mesh (domain coordinates; the wall's surface f = 0, with gradient grad, in A): the
+    regions read just off the surface on either side, each kept only where that side is in the domain (the same
+    region twice where the wall lies inside it). The triangle's
+    middle is carried back into A, put on the surface exactly (a flat triangle's middle lies off a curved wall), and
+    read a step either way along the normal."""
     V = np.asarray(V, float)
     F = np.asarray(F, int)
     if not len(F):
         return []
-    A, B, C = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
-    cen = (A + B + C) / 3
-    N = []
-    for u, v in zip(B - A, C - A):
-        n = np.linalg.svd(np.vstack([u, v, np.ones(4)]))[2][-1]
-        N.append(n / np.linalg.norm(n))
-    N = np.array(N)
+    cen = (V[F[:, 0]] + V[F[:, 1]] + V[F[:, 2]]) / 3
+    cen = cen / cen.sum(1, keepdims=True)
+    cd = dom.to_data(cen)
+    moved = np.abs(cd - cen).max(1) > 1e-12            # (which middles the swap carried back)
+    pts, info = [], []
+    for i, y0 in enumerate(cd):
+        y = y0.copy()
+        for _ in range(8):                             # (Newton onto f = 0 within the plane sum = 1)
+            g = np.broadcast_to(np.asarray(grad(y), float), (4,)) - 0.0
+            g = g - g.mean()
+            gg = g @ g
+            if not np.isfinite(gg) or gg < 1e-30:
+                break
+            y = y - float(f(y)) / gg * g
+        n = np.broadcast_to(np.asarray(grad(y), float), (4,)) - 0.0
+        n = n - n.mean()
+        if not (np.all(np.isfinite(y)) and np.isfinite(n).all() and np.linalg.norm(n) > 1e-15) \
+                or np.abs(y - y0).max() > 1e-2:        # (no projection: the triangle's own normal, at its middle)
+            y = y0
+            tri = V[F[i]]
+            tri = tri / tri.sum(1, keepdims=True)
+            tri = dom.to_data(tri) if moved[i] else tri
+            n = np.linalg.svd(np.vstack([tri[1] - tri[0], tri[2] - tri[0], np.ones(4)]))[2][-1]
+        n = n / np.linalg.norm(n)
+        pts += [y + eps * n, y - eps * n]
+    R = look(np.clip(np.array(pts), 0, None))
     out = []
-    plus, minus = cen + eps * N, cen - eps * N
-    rp = look(dom.to_data(np.clip(plus, 0, None)))
-    rm = look(dom.to_data(np.clip(minus, 0, None)))
     for i in range(len(F)):
         s_ = []
-        for q, r in ((plus[i], rp[i]), (minus[i], rm[i])):
-            if r is not None and dom.inside(q / q.sum(), 1e-9):
+        for j in (0, 1):
+            q, r = pts[2 * i + j], R[2 * i + j]
+            qd = q[[2, 3, 0, 1]] if moved[i] else q
+            if r is not None and dom.inside(qd / qd.sum(), 1e-9):
                 s_.append(r)
-        out.append(tuple(sorted(set(s_))))
+        out.append(tuple(sorted(s_)))     # (one region twice: a wall inside the region, bounding nothing)
+    # (a triangle on the domain's face where neither side read: the region just inside the domain, as its patches)
+    empty = [i for i, x in enumerate(out) if not x]
+    if empty:
+        mid = np.asarray(dom.CORNERS, float).mean(0)
+        Q = cen[empty] + 1e-7 * (mid - cen[empty])
+        for i, r in zip(empty, look(dom.to_data(Q))):
+            if r is not None:
+                out[i] = (r,)
     return out
 
 

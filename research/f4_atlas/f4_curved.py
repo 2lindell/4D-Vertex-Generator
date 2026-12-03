@@ -179,7 +179,15 @@ def build(group):
     walls, shells_tri, sep, mirrors = [], defaultdict(list), defaultdict(set), defaultdict(set)
     if DOM:                             # (each wall triangle beside the regions read just off it: f4_pieceread)
         from a4_dbview import region_lookup, triangle_sides
+        import sympy as sp_
         LOOK = region_lookup(group)
+        FN = {}
+
+        def surf_fns(k):                # (a surface's function and gradient, in T coordinates)
+            if k not in FN:
+                FN[k] = (sp_.lambdify([exactspec.B], SP.exprs[k], "numpy"),
+                         sp_.lambdify([exactspec.B], [sp_.diff(SP.exprs[k], b_) for b_ in exactspec.B], "numpy"))
+            return FN[k]
     for F_ in X["faces"]:
         t = T[F_["key"]]
         on_face = F_["surface"] in BNDF
@@ -191,13 +199,15 @@ def build(group):
             if not Ft:
                 continue
             groups = defaultdict(list)
-            for f_, sd in zip(Ft, triangle_sides(Vt, Ft, LOOK, DOM)):
+            for f_, sd in zip(Ft, triangle_sides(Vt, Ft, LOOK, DOM, *surf_fns(F_["surface"]))):
                 groups[sd].append(f_)
             for sd, fs in groups.items():
                 used = sorted({v for f_ in fs for v in f_})
                 re_ = {v: i for i, v in enumerate(used)}
                 walls.append({"id": t["id"], "verts": chartv([Vt[v] for v in used]),
                               "faces": [[re_[v] for v in f_] for f_ in fs]})
+                if len(sd) == 2 and sd[0] == sd[1]:
+                    continue            # (a wall inside one region: no part of its boundary)
                 for r in sd:
                     if r in T and T[r]["dim"] == "region":
                         sep[t["key"]].add(T[r]["id"])
