@@ -177,10 +177,33 @@ def build(group):
     T = {t["key"]: t for t in types}
     # walls and the regions' shells
     walls, shells_tri, sep, mirrors = [], defaultdict(list), defaultdict(set), defaultdict(set)
+    if DOM:                             # (each wall triangle beside the regions read just off it: f4_pieceread)
+        from a4_dbview import region_lookup, triangle_sides
+        LOOK = region_lookup(group)
     for F_ in X["faces"]:
-        mesh = mesh_in(F_["mesh"])
         t = T[F_["key"]]
         on_face = F_["surface"] in BNDF
+        if DOM and t["dim"] == "wall":
+            t["pieces"] += 1
+            if on_face:
+                mirrors[t["key"]].add(BNDF.index(F_["surface"]))
+            Vt, Ft = DOM.clip_mesh(F_["mesh"]["verts"], [list(map(int, t_)) for t_ in F_["mesh"]["faces"]])
+            if not Ft:
+                continue
+            groups = defaultdict(list)
+            for f_, sd in zip(Ft, triangle_sides(Vt, Ft, LOOK, DOM)):
+                groups[sd].append(f_)
+            for sd, fs in groups.items():
+                used = sorted({v for f_ in fs for v in f_})
+                re_ = {v: i for i, v in enumerate(used)}
+                walls.append({"id": t["id"], "verts": chartv([Vt[v] for v in used]),
+                              "faces": [[re_[v] for v in f_] for f_ in fs]})
+                for r in sd:
+                    if r in T and T[r]["dim"] == "region":
+                        sep[t["key"]].add(T[r]["id"])
+                        shells_tri[r].append(len(walls) - 1)
+            continue
+        mesh = mesh_in(F_["mesh"])
         if t["dim"] == "wall":
             t["pieces"] += 1
             if on_face:
@@ -205,18 +228,23 @@ def build(group):
     if DOM:                             # (the folds have no faces of the map: each region's part of them; on a
         #                                    mirror, the parts no wall of the map covers, where a region runs up to it)
         from a4_dbview import cut_caps, wall_cover
-        covers = {s_: wall_cover([F_["mesh"] for F_ in X["faces"] if F_["surface"] == s_], s_) for s_ in (0, 1, 2, 3)}
+        from a4_dbview import PLANES
+        covers = {s_: wall_cover([F_["mesh"] for F_ in X["faces"] if F_["surface"] == s_ and F_["key"] in T
+                                  and T[F_["key"]]["dim"] == "wall"], s_) for s_ in PLANES}
 
-        def cover_at(P):                # (a point of a mirror face, read at its image in A, on that image's plane)
+        def cover_at(P):                # (a point of a face of the domain, read at its image in A: covered where a wall
+            #                              of the map lies in a plane through it, a mirror or an F4 mirror between chambers)
             Pd = DOM.to_data(P)
-            pl = np.argmin(Pd / Pd.sum(1, keepdims=True), axis=1)
+            Pn = Pd / Pd.sum(1, keepdims=True)
             out = np.zeros(len(Pd), bool)
-            for s_ in set(pl.tolist()):
-                out[pl == s_] = covers[s_](Pd[pl == s_])
+            for s_, (c_, _) in PLANES.items():
+                on = np.abs(Pn @ np.asarray(c_, float)) < 1e-9
+                if on.any():
+                    out[on] |= covers[s_](Pd[on])
             return out
         caps = defaultdict(list)
         for sf, _, lp in DOM.FACES:
-            cov = None if sf is None else cover_at
+            cov = cover_at                  # (on a fold too: walls can lie in it, as the birhombi walls in beta1 = 0)
             for r, tl in cut_caps(group, DOM, lp, covered=cov).items():
                 caps[r] += tl
         for r, tl in caps.items():

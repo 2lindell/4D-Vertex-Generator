@@ -374,6 +374,11 @@ def region_lookup(group):
     fns = [sp.lambdify([exactspec.B], e, "numpy") for e in SP.exprs]
     act = {c: [k for k in range(len(fns)) if c in SP.tags[k]] for c in ("C", "R1", "R4", "Q")}
     names = ("C", "R1", "R4", "Q")
+    # (each piece's own exact reading where there is one, f4_atlas/f4_pieceread.py: the volumes joined some regions
+    #  across walls)
+    pr = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "f4_atlas", "exact", f"f4_pieceread_{group}.pkl")
+    PR = pickle.load(open(pr, "rb")) if os.path.exists(pr) else {}
+    region = {p: PR.get(p) or SM["region"][p] for p in range(len(SM["pieces"]))}
 
     def look(P):
         P = np.atleast_2d(np.asarray(P, float))
@@ -385,16 +390,49 @@ def region_lookup(group):
         for i in range(n):
             c = names[ch[i]]
             p = key.get((c, tuple(int(np.sign(val[i, k])) for k in act[c])))
-            out.append(SM["region"][p] if p is not None else None)
+            out.append(region[p] if p is not None else None)
         return out
     return look
 
 
+def triangle_sides(V, F, look, dom, eps=1e-6):
+    """For each triangle of a mesh (T coordinates) on a wall: the regions read just off it on either side (read at
+    their images in A), each kept only where that side is in the domain."""
+    V = np.asarray(V, float)
+    F = np.asarray(F, int)
+    if not len(F):
+        return []
+    A, B, C = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
+    cen = (A + B + C) / 3
+    N = []
+    for u, v in zip(B - A, C - A):
+        n = np.linalg.svd(np.vstack([u, v, np.ones(4)]))[2][-1]
+        N.append(n / np.linalg.norm(n))
+    N = np.array(N)
+    out = []
+    plus, minus = cen + eps * N, cen - eps * N
+    rp = look(dom.to_data(np.clip(plus, 0, None)))
+    rm = look(dom.to_data(np.clip(minus, 0, None)))
+    for i in range(len(F)):
+        s_ = []
+        for q, r in ((plus[i], rp[i]), (minus[i], rm[i])):
+            if r is not None and dom.inside(q / q.sum(), 1e-9):
+                s_.append(r)
+        out.append(tuple(sorted(set(s_))))
+    return out
+
+
+# (the planes walls of the map can lie in, by surface: b_s = 0 for the four mirrors, b1 = b2 and b3 = b4 for the F4
+#  mirrors beta1 = 0 and beta4 = 0 between T's chambers; each with two coordinates that place a point in it)
+PLANES = {0: ((1, 0, 0, 0), [1, 2]), 1: ((0, 1, 0, 0), [0, 2]), 2: ((0, 0, 1, 0), [0, 1]), 3: ((0, 0, 0, 1), [0, 1]),
+          4: ((-1, 1, 0, 0), [1, 2]), 5: ((0, 0, -1, 1), [0, 2])}
+
+
 def wall_cover(meshes, s):
-    """A function: points (T coordinates, rows) in the plane b_s = 0 -> whether one of the wall meshes there covers
-    each (a point-in-triangle test in that plane, through the triangles nearest it)."""
+    """A function: points (T coordinates, rows) in the plane of surface s (PLANES) -> whether one of the wall meshes
+    there covers each (a point-in-triangle test in that plane, through the triangles nearest it)."""
     from scipy.spatial import cKDTree
-    keep = [i for i in range(4) if i != s][:2]
+    keep = PLANES[s][1]
     tri = [np.asarray(m_["verts"], float)[np.asarray(m_["faces"], int)] for m_ in meshes if len(m_["faces"])]
     if not tri:
         return lambda P: np.zeros(len(P), bool)
@@ -442,6 +480,8 @@ def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6, covered=None):
     mid = np.asarray(dom.CORNERS, float).mean(0)   # (each point read a hair inside the domain: a face may be a
     #                                                 plane of the arrangement, where a sign is 0 and no piece matches)
     for lev in range(depth + 1):
+        if not tris:
+            break
         pts = np.array([q for t in tris for q in (*t, sum(t) / 3)])
         r = look(dom.to_data(pts + 1e-7 * (mid - pts)))
         if covered is not None:         # (on a mirror: where a wall of the map covers the face, no region's patch)
