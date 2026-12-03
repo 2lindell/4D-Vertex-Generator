@@ -102,6 +102,9 @@ def build(group):
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
+    if DOM:
+        read_labels(X, DOM, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
+                    {k for k, v in dim.items() if v == "line"})
     # every key the map holds, with a point of it (to read its signature) and its kind where the atlas names none
     rep, kind_seen = {}, defaultdict(set)
     for F_ in X["faces"]:
@@ -444,47 +447,66 @@ def turn_labels(X, DOM, step=2e-4, tol=4e-4):
     print(f"  line arcs labelled by the half-turns: {dict(got)}", flush=True)
 
 
-def grow_labels(X, SP, DOM):
-    """Lines followed on from their loose ends in the domain: the arc after a line's arc along its curve lies on the
-    same two surfaces (a curve is where two surfaces meet), so an unlabelled arc at a loose end sharing two surfaces
-    with the line's arc there, the only such arc, is taken as that line; all of them read once at the end to confirm
-    (those reading otherwise are left out)."""
-    inD = lambda sg: DOM.inside_rows(np.asarray(sg["pts"], float), 1e-9).any()   # noqa: E731
+def grow_labels(X, SP, DOM, rounds=20):
+    """Lines followed on from their loose ends in the domain (inside it or on its mirror, not on a fold): each
+    unlabelled arc at such an end is read at its middle, and is the line where it reads so; repeated until none is
+    added. (Ends where every arc reads a wall or a region are the line's true ends, where it meets other walls.)"""
     at = defaultdict(list)
     for i, sg in enumerate(X["segments"]):
         for v in sg["ends"]:
             at[v].append(i)
-    on = [set(sg.get("on", ())) for sg in X["segments"]]
-    added = {}
-    while True:
-        deg = defaultdict(list)
-        for i, sg in enumerate(X["segments"]):
+    got, seen = Counter(), set()
+    for _ in range(rounds):
+        deg = defaultdict(Counter)
+        for sg in X["segments"]:
             if sg.get("key") is not None:
                 for v in sg["ends"]:
-                    deg[(sg["key"], v)].append(i)
+                    deg[sg["key"]][v] += 1
+        cand = defaultdict(set)
+        for k, dv in deg.items():
+            for v, c in dv.items():
+                p = np.asarray(X["points"][v], float)
+                p = p / p.sum()
+                if c != 1 or not DOM.inside(p) or min(h(p) for h in DOM.CUTS) < 1e-6:
+                    continue                    # (an end on a fold goes on from the turned point: not followed)
+                for j in at[v]:
+                    if X["segments"][j].get("key") is None and (j, k) not in seen:
+                        cand[j].add(k)
+                        seen.add((j, k))
+        if not cand:
+            break
+        ids = sorted(cand)
+        r = SP.classify([np.asarray(X["segments"][j]["pts"], float)[len(X["segments"][j]["pts"]) // 2] for j in ids],
+                        tol=1e-7)
         new = 0
-        for (k, v), arcs in deg.items():
-            if len(arcs) != 1:
-                continue
-            i = arcs[0]
-            nxt = [j for j in at[v] if j != i and len(on[j] & on[i]) >= 2]
-            if len(nxt) == 1 and X["segments"][nxt[0]].get("key") is None and inD(X["segments"][nxt[0]]):
-                X["segments"][nxt[0]]["key"] = k
-                added[nxt[0]] = k
+        for j, kk in zip(ids, r):
+            if kk in cand[j]:
+                X["segments"][j]["key"] = kk
+                got[kk] += 1
                 new += 1
         if not new:
             break
-    ok = Counter()
-    if added:
-        ids = sorted(added)
-        mids = [np.asarray(X["segments"][i]["pts"], float)[len(X["segments"][i]["pts"]) // 2] for i in ids]
-        r = SP.classify(mids, tol=1e-7)
-        for i, kk in zip(ids, r):
-            if kk == added[i]:
-                ok[kk] += 1
-            else:
-                X["segments"][i]["key"] = None
-    print(f"  line arcs followed from loose ends: {len(added)}, confirmed {dict(ok)}", flush=True)
+    print(f"  line arcs followed from loose ends inside the domain: {dict(got)}", flush=True)
+
+def read_labels(X, DOM, group, line_keys):
+    """Every arc meeting the domain labelled by its own reading (f4_arcread.py: read once at its middle, an exact point
+    of its curve), where there is one: a line where it reads a line, and no line where it reads a wall or region."""
+    path = os.path.join(HERE, "exact", f"f4_arcread_{group}.pkl")
+    if not os.path.exists(path):
+        print("  (no arc readings: f4_arcread.py)", flush=True)
+        return
+    R = pickle.load(open(path, "rb"))
+    add, drop = Counter(), Counter()
+    for i, k in R.items():
+        sg = X["segments"][i]
+        if k in line_keys and sg.get("key") != k:
+            add[k] += 1
+            sg["key"] = k
+        elif k not in line_keys and sg.get("key") is not None:
+            drop[sg["key"]] += 1
+            sg["key"] = None
+    print(f"  arcs labelled by their own reading: {dict(add)}; labels the reading drops: {dict(drop)}", flush=True)
+
 
 if __name__ == "__main__":
     for g in sys.argv[1:] or ["kicontic", "iocontic"]:

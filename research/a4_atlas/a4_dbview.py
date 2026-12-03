@@ -309,13 +309,15 @@ def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6):
             if j < start - i - 1:
                 tris.append((p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)))
     out = defaultdict(list)
+    mid = np.asarray(dom.CORNERS, float).mean(0)   # (each point read a hair inside the domain: a face may be a
+    #                                                 plane of the arrangement, where a sign is 0 and no piece matches)
     for lev in range(depth + 1):
         pts = np.array([q for t in tris for q in (*t, sum(t) / 3)])
-        r = look(pts)
+        r = look(pts + 1e-7 * (mid - pts))
         nxt = []
         for n, t in enumerate(tris):
             rr = r[4 * n:4 * n + 4]
-            if (len(set(rr)) == 1 and rr[0] is not None) or lev == depth:
+            if (len(set(rr)) == 1 and rr[0] is not None) or lev == depth or len(tris) > 60000:
                 if rr[3] is not None:
                     out[rr[3]].append(t)
                 continue
