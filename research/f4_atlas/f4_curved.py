@@ -254,7 +254,9 @@ def build(group):
             return out
         caps = defaultdict(list)
         for sf, _, lp in DOM.FACES:
-            cov = cover_at                  # (on a fold too: walls can lie in it, as the birhombi walls in beta1 = 0)
+            if sf is None:                  # (a fold is no edge of a region: it goes on past it, turned; left unfilled)
+                continue
+            cov = cover_at
             for r, tl in cut_caps(group, DOM, lp, covered=cov).items():
                 caps[r] += tl
         for r, tl in caps.items():
@@ -399,7 +401,7 @@ def build(group):
                "labels": DOM.LABELS,
                "edges": [list(e) for e in itertools.combinations(range(4), 2)],
                "faces": [{"loop": list(lp), "name": nm_,
-                          "kind": "mirror", "ids": []} for k_, nm_, lp in DOM.FACES]}
+                          "kind": "mirror" if k_ is not None else "fold", "ids": []} for k_, nm_, lp in DOM.FACES]}
     else:
         dom = {"verts": [r5(chart(e)) for e in np.eye(4)], "edges": [list(e) for e in itertools.combinations(range(4), 2)],
                "faces": [{"loop": [i for i in range(4) if i != k], "name": f"the mirror {bn[k]} = 0", "kind": "mirror",
@@ -629,8 +631,10 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
     the domain's own edges are left to the frame."""
     from scipy.spatial import cKDTree
     V0 = np.array(d["domain"]["verts"], float)
-    planes = []
+    planes, folds = [], set()
     for fc in d["domain"]["faces"]:
+        if fc.get("kind") == "fold" or str(fc.get("name", "")).startswith("the fold"):
+            folds.add(len(planes))
         a, b, c = V0[fc["loop"]]
         n = np.cross(b - a, c - a)
         planes.append((a, n / np.linalg.norm(n)))
@@ -711,9 +715,20 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
                 e = tuple(sorted((tuple(np.round(V[f[i]], 5)), tuple(np.round(V[f[(i + 1) % 3]], 5)))))
                 if e[0] != e[1]:
                     by_wall[w["id"]][e] += 1
+    in_fold = set()
+    for w in walls:
+        V = np.asarray(w["verts"], float).reshape(-1, 3)
+        for f in w["faces"]:
+            if any(all(abs((V[q] - planes[i][0]) @ planes[i][1]) < 2e-4 for q in f) for i in folds):
+                in_fold.add(w["id"])
+                break
     for wid, cnt in by_wall.items():
         es = [e for e, c in cnt.items() if c == 1]
         es = [e for e in es if len(set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1])))) < 2]
+        if wid not in in_fold:
+            es = [e for e in es if not (set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1]))) & folds)]
+        #   (a wall that runs into a fold goes on past it, turned: its edge there is no edge of it; a wall lying in
+        #    the fold keeps its edges)
         ol[wid] = chain([(e, label(e)) for e in es])
     # (a region: every named line that lies on its boundary, drawn as far as it lies there, read from the line's own
     #  drawn points against the region's drawn boundary; plus, dashed, where its boundary turns from one wall to
@@ -757,6 +772,8 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
             common = set(on_planes(pa)) & set(on_planes(pb))
             if len(common) >= 2:
                 continue                # (the domain's own edge)
+            if common & folds and len(ws) < 2:
+                continue                # (a wall running into a fold: the region goes on past it, turned)
             if (len(ws) >= 2 or common) and not label(e):
                 es.append((e, ""))
         ol[rid] = out + chain(es)
