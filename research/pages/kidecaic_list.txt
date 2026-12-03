@@ -1,6 +1,6 @@
-Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Espyric	1
+Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Monic	1
 Abosid	Alpha Biomnisnub Decachoron	Kidecaic	120	558,4^7,33	5,44,3^13	Monic	3
-zebosid	Zeta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3
+Zebosid	Zeta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3
 Hebosid	Eta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3
 Apbosid	Antipodial Biomnisnub Decachoron	Kidecaic	120	88,4^5,3^6	5,4^4,3^11	Monic	3
 Gabosid	Gamma Biomnisnub Decachoron	Kidecaic	120	6688,4^6,3^4	5,44,3^17	Monic	3
@@ -13,22 +13,20 @@ Edwebosid	Epsilon Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6^3 10 10,4^5,
 Gadwebosid	Gamma Disphenoidal Biomnisnub Decachoron	Kidecaic	120	5566 10 10, 4^4,3^6	5,44,3^21	Monic	3
 Adwebosid	Alpha Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6688 10,4^5,3^6	5,44,3^21	Monic	3
 Bedwebosid	Beta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6668 10,55,4^3,3^6	5,44,3^21	Monic	3
-Gapybosid	Gamma Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	3
 Sigwebosid	Small Gyrowedged Biomnisnub Decachoron	Kidecaic	120	7,4^5,3^5	5,4^4,3^7	Monic	2
 Gigwebosid	Great Gyrowedged Biomnisnub Decachoron	Kidecaic	120	8,4^6,3^4	5,444,3^9	Monic	2
 Tetbosid	Tetrahedral Transitional Biomnisnub Decachoron	Kidecaic	120	56,44,3^5	544,3^7	Monic	2
-Petbosid	Prismatic Transitional ∫iomnisnub Decachoron	Kidecaic	120	564,3^7	55,44,3^6	Monic	2
+Petbosid	Prismatic Transitional Biomnisnub Decachoron	Kidecaic	120	564,3^7	55,44,3^6	Monic	2
 Apybosid	Alpha Pyramidic Biomnisnub Decachoron	Kidecaic	120	568,4^4,3^5	5,444,3^11	Monic	2
 Gabybosid	Gamma Bipyramidic Biomnisnub Decachoron	Kidecaic	120	688,4^3,3^8	5,4^5,3^11	Monic	2
-Thepybosid	Theta Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2
-zepybosid	Zeta Pyramidic Biomnisnub Decachoron	Kidecaic	120	55668,44,3^7	5,444,3^15	Monic	2
+Hepybosid	Eta Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2
+Epybosid	Epsilon Pyramidic Biomnisnub Decachoron	Kidecaic	120	56668,44,3^7	5,444,3^15	Monic	2
+Gapybosid	Gamma Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	2
 Depybosid	Delta Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	2
-Epybosid	Epsilon Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	2
 Bepybosid	Beta Pyramidic Biomnisnub Decachoron	Kidecaic	120	568,4^4,3^5	5,444,3^11	Monic	2
 Debybosid	Delta Bipyramidic Biomnisnub Decachoron	Kidecaic	120	688,4^3,3^8	5,4^5,3^11	Monic	2
-Ebybosid	Epsilon Bipyramidic Biomnisnub Decachoron	Kidecaic	120	688,4^3,3^8	5,4^5,3^11	Monic	2
-Ipybosid	Iota Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2
-Hepybosid	Eta Pyramidic Biomnisnub Decachoron	Kidecaic	120	55668,44,3^7	5,444,3^15	Monic	2
+Thepybosid	Theta Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2
+Zepybosid	Zeta Pyramidic Biomnisnub Decachoron	Kidecaic	120	56668,44,3^7	5,444,3^15	Monic	2
 Abybosid	Alpha Bipyramidic Biomnisnub Decachoron	Kidecaic	120	88,4^6,3^6	5,4^5,3^11	Monic	2
 Bebybosid	Beta Bipyramidic Biomnisnub Decachoron	Kidecaic	120	88,4^6,3^6	5,4^5,3^11	Monic	2
 Sawbosid	Small Antiwedged Biomnisnub Decachoron	Kidecaic	120	456,3^7	5,4^4,3^5	Monic	1

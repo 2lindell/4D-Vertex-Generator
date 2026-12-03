@@ -8,11 +8,11 @@
    "Abosid",
    "Alpha Biomnisnub Decachoron"
   ],
-  "bebosid": [
+  "zebosid": [
    "Zebosid",
    "Zeta Biomnisnub Decachoron"
   ],
-  "gabosid": [
+  "hebosid": [
    "Hebosid",
    "Eta Biomnisnub Decachoron"
   ],
@@ -20,53 +20,45 @@
    "Apbosid",
    "Antipodial Biomnisnub Decachoron"
   ],
-  "debosid": [
+  "gabosid": [
    "Gabosid",
    "Gamma Biomnisnub Decachoron"
   ],
-  "adwebosid": [
+  "zedwebosid": [
    "Zedwebosid",
    "Zeta Disphenoidal Biomnisnub Decachoron"
   ],
-  "bedwebosid": [
+  "dedwebosid": [
    "Dedwebosid",
    "Delta Disphenoidal Biomnisnub Decachoron"
   ],
-  "gadwebosid": [
+  "edwebosid": [
    "Edwebosid",
    "Epsilon Disphenoidal Biomnisnub Decachoron"
   ],
-  "ebosid": [
+  "debosid": [
    "Debosid",
    "Delta Biomnisnub Decachoron"
   ],
-  "zebosid": [
+  "ebosid": [
    "Ebosid",
    "Epsilon Biomnisnub Decachoron"
   ],
-  "hebosid": [
+  "bebosid": [
    "Bebosid",
    "Beta Biomnisnub Decachoron"
   ],
-  "dedwebosid": [
+  "gadwebosid": [
    "Gadwebosid",
    "Gamma Disphenoidal Biomnisnub Decachoron"
   ],
-  "edwebosid": [
+  "adwebosid": [
    "Adwebosid",
    "Alpha Disphenoidal Biomnisnub Decachoron"
   ],
-  "zedwebosid": [
+  "bedwebosid": [
    "Bedwebosid",
    "Beta Disphenoidal Biomnisnub Decachoron"
-  ],
-  "depybosid": [
-   "Depybosid",
-   "Delta Pyramidic Biomnisnub Decachoron"
-  ],
-  "epybosid": [
-   "Epybosid",
-   "Epsilon Pyramidic Biomnisnub Decachoron"
   ],
   "sigwebosid": [
    "Sigwebosid",
@@ -88,39 +80,47 @@
    "Apybosid",
    "Alpha Pyramidic Biomnisnub Decachoron"
   ],
-  "zepybosid": [
+  "bepybosid": [
    "Bepybosid",
    "Beta Pyramidic Biomnisnub Decachoron"
   ],
-  "abybosid": [
+  "gabybosid": [
    "Gabybosid",
    "Gamma Bipyramidic Biomnisnub Decachoron"
   ],
-  "bebybosid": [
+  "debybosid": [
    "Debybosid",
    "Delta Bipyramidic Biomnisnub Decachoron"
   ],
-  "bepybosid": [
+  "thepybosid": [
    "Thepybosid",
    "Theta Pyramidic Biomnisnub Decachoron"
   ],
-  "hepybosid": [
-   "Ipybosid",
-   "Iota Pyramidic Biomnisnub Decachoron"
-  ],
-  "gapybosid": [
-   "Zepybosid",
-   "Zeta Pyramidic Biomnisnub Decachoron"
-  ],
-  "thepybosid": [
+  "ipybosid": [
    "Hepybosid",
    "Eta Pyramidic Biomnisnub Decachoron"
   ],
-  "gabybosid": [
+  "zepybosid": [
+   "Zepybosid",
+   "Zeta Pyramidic Biomnisnub Decachoron"
+  ],
+  "hepybosid": [
+   "Epybosid",
+   "Epsilon Pyramidic Biomnisnub Decachoron"
+  ],
+  "depybosid": [
+   "Depybosid",
+   "Delta Pyramidic Biomnisnub Decachoron"
+  ],
+  "epybosid": [
+   "Gapybosid",
+   "Gamma Pyramidic Biomnisnub Decachoron"
+  ],
+  "abybosid": [
    "Abybosid",
    "Alpha Bipyramidic Biomnisnub Decachoron"
   ],
-  "debybosid": [
+  "bebybosid": [
    "Bebybosid",
    "Beta Bipyramidic Biomnisnub Decachoron"
   ],
@@ -133,12 +133,9 @@
    "Small Antiwedged Biomnisnub Decachoron"
   ]
  },
- "no_shape": [
-  "Gapybosid",
-  "Ebybosid"
- ],
+ "no_shape": [],
  "notes": {
-  "gapybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))",
-  "thepybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))"
+  "zepybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 6, 8))",
+  "hepybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 6, 8))"
  }
 }
