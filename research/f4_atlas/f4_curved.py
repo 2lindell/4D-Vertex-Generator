@@ -103,8 +103,9 @@ def build(group):
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
     if DOM:
-        read_labels(X, DOM, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
-                    {k for k, v in dim.items() if v == "line"})
+        for k in read_labels(X, DOM, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
+                             {k for k, v in dim.items() if v == "line"}):
+            dim[k] = "line"             # (a line the atlas did not have: a shape of the map's own)
     # every key the map holds, with a point of it (to read its signature) and its kind where the atlas names none
     rep, kind_seen = {}, defaultdict(set)
     for F_ in X["faces"]:
@@ -494,8 +495,14 @@ def read_labels(X, DOM, group, line_keys):
     path = os.path.join(HERE, "exact", f"f4_arcread_{group}.pkl")
     if not os.path.exists(path):
         print("  (no arc readings: f4_arcread.py)", flush=True)
-        return
+        return set()
     R = pickle.load(open(path, "rb"))
+    # (a reading of a shape the map has no wall or region of is a line of its own: a curve where walls cross)
+    surf = {F_["key"] for F_ in X["faces"]} | {r for F_ in X["faces"] for r in F_["sides"] if r is not None}
+    found = {k for k in R.values() if k is not None and k not in line_keys and k not in surf}
+    if found:
+        print(f"  lines found by the readings, no shape the map had: {sorted(found)}", flush=True)
+    line_keys = set(line_keys) | found
     add, drop = Counter(), Counter()
     for i, k in R.items():
         sg = X["segments"][i]
@@ -506,6 +513,7 @@ def read_labels(X, DOM, group, line_keys):
             drop[sg["key"]] += 1
             sg["key"] = None
     print(f"  arcs labelled by their own reading: {dict(add)}; labels the reading drops: {dict(drop)}", flush=True)
+    return found
 
 
 if __name__ == "__main__":
