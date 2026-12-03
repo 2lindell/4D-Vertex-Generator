@@ -203,6 +203,9 @@ __TYPE_CSS__
       // (corner labels: beta = e_k, the corner opposite the mirror beta_k = 0's... the k-th node ringed alone)
       out.push({ type: "scatter3d", mode: "text", x: dom.verts.map((v) => v[0]), y: dom.verts.map((v) => v[1]), z: dom.verts.map((v) => v[2]),
         text: dom.verts.map((_, k) => (dom.labels ? dom.labels[k] : `β${k + 1}`)), textposition: "top center", textfont: { color: css("--muted"), size: 12 }, hoverinfo: "skip" });
+      if (D.axes && el("showFold").checked)   // (half-turns' axes, each across the fold face it turns onto itself)
+        out.push(lines(D.axes.map((a) => a.pts), "half-turn axes", { color: css("--qaxis"), width: 4, dash: "dash" },
+          { hoverinfo: "text", text: D.axes.flatMap((a) => [...a.pts.map(() => a.name), null]) }));
       if (D.fold && el("showFold").checked) {
         if (D.fold.axis) out.push(lines([D.fold.axis], "the swap's axis", { color: css("--qaxis"), width: 4, dash: "dash" },
           { hoverinfo: "text", text: D.fold.axis.map(() => D.fold.axisName) }));
@@ -413,6 +416,14 @@ __TYPE_CSS__
     // a symmetry: its header, stats, notes, key and map
     function load(key) {
       if (!ALL.maps[key]) key = ALL.symmetries.find((g) => ALL.maps[g.key]).key;
+      if (ALL.maps[key].src) {                  // (a map in a file of its own beside the page: fetched once)
+        const src = ALL.maps[key].src;
+        el("lede").textContent = "Loading this map\u2026";
+        fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then((m) => { ALL.maps[key] = m; load(key); })
+          .catch(() => { el("lede").textContent = "This map could not be loaded (" + src + ")."; });
+        return;
+      }
       D = ALL.maps[key];
       byId = Object.fromEntries(D.types.map((t) => [t.id, t]));
       state.sel = new Set(); pinned = false;
@@ -425,8 +436,9 @@ __TYPE_CSS__
       el("stats").innerHTML = [`order ${D.order}`, D.domainChip, `${D.types.length} shapes`]
         .concat(DIMS.map(([d, name]) => `${nDim(d)} ${name}`)).map((s) => `<span class="chip">${s}</span>`).join("");
       el("notes").innerHTML = D.notes.map((n) => `<div class="panel${n.status ? " status" : ""}"><h2>${n.title}</h2><ul>${n.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
-      el("foldBox").style.display = D.fold ? "" : "none";
+      el("foldBox").style.display = D.fold || D.axes ? "" : "none";
       if (D.fold) el("foldLabel").textContent = D.fold.label || "the swap's axis and fold";
+      else if (D.axes) el("foldLabel").textContent = "the half-turns' axes (each folds a face onto itself)";
       el("hoverbox").textContent = HOVER0;
       buildKey();
       render().then(() => {

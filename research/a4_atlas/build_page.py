@@ -543,13 +543,17 @@ def main(fam="a4"):
             t["shared"] = [names[h] for h in maps if h != g and t["id"] in ids[h]]
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
                 f"{{ {' '.join(dark)} }} }}\n:root[data-theme=\"dark\"] {{ {' '.join(dark)} }}")
+    out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])
+    for g in [x for x in os.environ.get("PAGE_SPLIT", "").split(",") if x in maps]:   # (a map in a file of its own,
+        name = f"{FAM['prefix']}_{g}.data.json"                                         #  fetched when chosen)
+        json.dump(maps[g], open(os.path.join(os.path.dirname(os.path.abspath(out)), name), "w"), separators=(",", ":"))
+        maps[g] = {"src": name}
     data = {"symmetries": syms, "family": FAM["chamber"], "maps": maps}
     page = (open(os.path.join(HERE, "a4_template.html")).read().replace("__TITLE__", FAM["title"])
             .replace("__FAMILY__", FAM["chamber"])
             .replace("__TYPE_CSS__", type_css).replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/")))
-    out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])
     open(out, "w").write(page)
-    summary = ", ".join(f"{g} {len(d['types'])} shapes" for g, d in maps.items())
+    summary = ", ".join(f"{g} {len(d['types'])} shapes" if 'types' in d else f"{g} (its own file)" for g, d in maps.items())
     print(f"{out}: {summary}, {len(page) // 1024} KB")
 
 
