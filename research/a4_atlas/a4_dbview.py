@@ -95,18 +95,59 @@ class Domain:
         y = np.asarray(y, float)
         return y[cls.V4[int(np.argmin([y[p[3]] for p in cls.V4]))]]
 
+    # (the map's data are read in A = T n {b2 >= b4}; a domain is the union of the images y[g] of parts of A, for g in
+    #  GENS, permutations of T's coordinates that keep every shape)
+    A_CUT = (0, 1, 0, -1)
+    GENS = [[0, 1, 2, 3]]
+
+    @classmethod
+    def _cuts_for(cls, g):
+        """The cuts, on a point y of A, that put its image y[g] in the domain (and y in A)."""
+        out = [np.asarray(cls.A_CUT, float)]
+        for c in cls.CUT_VECS:
+            v = np.zeros(4)
+            for i in range(4):
+                v[g[i]] += c[i]
+            out.append(v)
+        return out
+
     def clip_mesh(self, V, F):
-        for h in self.CUTS:
-            if not F:
-                break
-            V, F = clip_mesh(V, F, h)
-        return V, F
+        """A mesh of A (T coordinates) cut to the domain, every image together."""
+        outV, outF = [], []
+        for g in self.GENS:
+            Vg, Fg = V, F
+            for c in self._cuts_for(g):
+                if not Fg:
+                    break
+                Vg, Fg = clip_mesh(Vg, Fg, lambda v, c=c: float(np.dot(c, v)))
+            if Fg:
+                o = len(outV)
+                outV += [np.asarray(v, float)[g] for v in Vg]
+                outF += [[a + o for a in f] for f in Fg]
+        return outV, outF
 
     def clip_line(self, P):
-        runs = [list(P)]
-        for h in self.CUTS:
-            runs = [r for q in runs for r in clip_line(q, h) if len(r) > 1]
-        return runs
+        out = []
+        for g in self.GENS:
+            runs = [list(P)]
+            for c in self._cuts_for(g):
+                runs = [r for q in runs for r in clip_line(q, lambda v, c=c: float(np.dot(c, v))) if len(r) > 1]
+            out += [[np.asarray(q, float)[g] for q in r] for r in runs]
+        return out
+
+    @classmethod
+    def to_data(cls, P):
+        """Points of the domain (rows) carried back into A, where the map's data are read."""
+        P = np.atleast_2d(np.asarray(P, float)).copy()
+        if len(cls.GENS) == 1:
+            return P
+        out = P.copy()
+        for g in cls.GENS[1:]:
+            inv = np.argsort(g)
+            Y = P[:, inv]
+            need = (P[:, 1] - P[:, 3] < 0) & (Y[:, 1] - Y[:, 3] >= -1e-12)
+            out[need] = Y[need]
+        return out
 
     def images(self, x, region_point=True):
         """x's images (T coordinates) in D, under f4_sphere's elements (oxitic with r1 r4)."""
@@ -144,6 +185,35 @@ class DomainFull(Domain):
     def into(cls, y):
         y = np.asarray(y, float)
         return y if y[1] - y[3] >= -1e-12 else y[[2, 3, 0, 1]]
+
+
+
+class DomainF4(Domain):
+    """Oxitic's full domain on the F4 chamber: C (where every beta >= 0, the chamber the other F4 maps are drawn on)
+    with its neighbour r4 C across beta4 = 0, the tetrahedron T n {b2 >= b1} (corners e2, e3, e4 and (e1 + e2) / 2),
+    two chambers' worth. The half-turn r1 r4 (b1 <-> b2, b3 <-> b4, about bimtec's line) carries it onto the other
+    half of T and folds its face beta1 = 0 (b1 = b2) onto itself; the swap and b1 <-> b4, b2 <-> b3 keep every
+    shape too, so each shows twice here, once in each chamber's half they exchange. The part outside A is the
+    swap's image of a part of A."""
+
+    CORNERS = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0.5, 0.5, 0, 0]], float)
+    LABELS = ["e2", "e3", "e4", "(e1 + e2) / 2"]
+    FACES = [(0, "the mirror \u03b22 = 0", (0, 1, 2)),
+             (None, "the fold \u03b21 = 0 (b1 = b2; the half-turn r1 r4, b1 \u2194 b2, b3 \u2194 b4, about bimtec's line, "
+                    "(e1 + e2) / 2 \u2013 (e3 + e4) / 2)", (1, 2, 3)),
+             (2, "the mirror \u03b23 = 0", (0, 2, 3)), (3, "the mirror \u03b23 + \u03b24 = 0", (0, 1, 3))]
+    AXES = [((0, 0, 0.5, 0.5), "the half-turn r1 r4 (bimtec's line)")]   # (drawn from corner 3, (e1 + e2) / 2)
+    # (the face beta4 = 0 between the two chambers: C on one side, r4 C on the other)
+    INNER = [([0, 1, 0, 0], [0.5, 0.5, 0, 0], [0, 0, 0.5, 0.5], "the F4 chamber's face \u03b24 = 0: C beyond it, "
+              "r4 C before it")]
+    GENS = [[0, 1, 2, 3], [2, 3, 0, 1]]
+    CUT_VECS = [(-1, 1, 0, 0)]
+    CUTS = [lambda v: float(v[1] - v[0])]
+
+    @classmethod
+    def into(cls, y):
+        y = np.asarray(y, float)
+        return y if y[1] - y[0] >= -1e-12 else y[[1, 0, 3, 2]]
 
 
 def clip_mesh(V, F, h):
@@ -219,9 +289,10 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
     # (regions: points of the domain, by their pieces' volumes)
     rng = np.random.default_rng(seed)
     P = rng.dirichlet([1, 1, 1, 1], n) @ dom.CORNERS
-    cols = [P[:, j] for j in range(4)]
+    Pd = dom.to_data(P)                 # (each point read where the data are, at its image in A)
+    cols = [Pd[:, j] for j in range(4)]
     val = np.array([np.broadcast_to(np.asarray(f(cols), float), (n,)) for f in fns]).T
-    ch = np.where(P[:, 1] > P[:, 0], np.where(P[:, 3] > P[:, 2], 0, 2), np.where(P[:, 3] > P[:, 2], 1, 3))
+    ch = np.where(Pd[:, 1] > Pd[:, 0], np.where(Pd[:, 3] > Pd[:, 2], 0, 2), np.where(Pd[:, 3] > Pd[:, 2], 1, 3))
     names = ("C", "R1", "R4", "Q")
     vol = np.full(n, -1)
     for i in range(n):
@@ -372,7 +443,7 @@ def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6, covered=None):
     #                                                 plane of the arrangement, where a sign is 0 and no piece matches)
     for lev in range(depth + 1):
         pts = np.array([q for t in tris for q in (*t, sum(t) / 3)])
-        r = look(pts + 1e-7 * (mid - pts))
+        r = look(dom.to_data(pts + 1e-7 * (mid - pts)))
         if covered is not None:         # (on a mirror: where a wall of the map covers the face, no region's patch)
             r = ["wall" if w else x for x, w in zip(r, covered(pts))]
         nxt = []

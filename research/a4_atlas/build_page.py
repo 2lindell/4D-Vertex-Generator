@@ -66,7 +66,7 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
          "toxitic": "chamber = ¼ domain", "oxitic": "domain = 1 chamber: ¼ T (b4 smallest)",
-         "oxitic_full": "domain = 2 chambers: ½ T (b2 ≥ b4)"}
+         "oxitic_full": "domain = 2 chambers: C and r4 C (β1 ≥ 0)"}
 
 
 OXITIC_COMMON = [
@@ -316,13 +316,13 @@ def notes_f4(g, d, syms):
                "The planes β1 = 0 and β4 = 0 between the chambers run through it; the map crosses them.",
                ] + OXITIC_COMMON + [chart, seeds]
     elif g == "oxitic_full":
-        dom = ["The same map on oxitic's full domain, two F4 chambers' worth: the tetrahedron T ∩ {b2 ≥ b4}, with "
-               "corners e1, e2, e3 and (e2 + e4) / 2, half of toxitic's tetrahedron T. Oxitic's own elements give "
-               "each seed exactly one image here; the swap b1 ↔ b3, b2 ↔ b4 carries it onto the other half of T. Its "
-               "faces are the mirrors β2 = 0, β3 = 0, β3 + β4 = 0 and the fold b2 = b4, which the swap turns onto "
-               "itself about sebtic, the axis from (e2 + e4) / 2 to (e1 + e3) / 2 (drawn dashed). The other two "
-               "half-turns, r1 r4 (b1 ↔ b2, b3 ↔ b4) and b1 ↔ b4, b2 ↔ b3, give the same polychora, so each shape "
-               "shows twice here, once in each half they exchange; the Oxitic map shows one of the two.",
+        dom = ["The same map on two F4 chambers: the F4 chamber C (where every β ≥ 0, the chamber the other F4 maps "
+               "are drawn on) and its neighbour r4 C across β4 = 0 (their shared face drawn dotted), together the "
+               "tetrahedron T ∩ {β1 ≥ 0}, with corners e2, e3, e4 and (e1 + e2) / 2. Its faces are the mirrors "
+               "β2 = 0, β3 = 0, β3 + β4 = 0 and the fold β1 = 0, which the half-turn r1 r4 (b1 ↔ b2, b3 ↔ b4) turns "
+               "onto itself about bimtec's line (drawn dashed). The swap and b1 ↔ b4, b2 ↔ b3 give the same "
+               "polychora too, so each shape shows twice here, once in each chamber's half they exchange; the "
+               "Oxitic map shows one of the two.",
                ] + OXITIC_COMMON + [chart, seeds]
     else:
         dom = [f"{g.capitalize()} has curved walls; its map is not built yet.", chart, seeds]

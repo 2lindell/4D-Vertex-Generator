@@ -203,6 +203,9 @@ __TYPE_CSS__
       // (corner labels: beta = e_k, the corner opposite the mirror beta_k = 0's... the k-th node ringed alone)
       out.push({ type: "scatter3d", mode: "text", x: dom.verts.map((v) => v[0]), y: dom.verts.map((v) => v[1]), z: dom.verts.map((v) => v[2]),
         text: dom.verts.map((_, k) => (dom.labels ? dom.labels[k] : `β${k + 1}`)), textposition: "top center", textfont: { color: css("--muted"), size: 12 }, hoverinfo: "skip" });
+      if (D.inner && D.inner.length && el("showFaces").checked)   // (a face inside the domain, e.g. between two chambers)
+        out.push(lines(D.inner.map((f) => f.pts), "inner faces", { color: css("--faint"), width: 2, dash: "dot" },
+          { hoverinfo: "text", text: D.inner.flatMap((f) => [...f.pts.map(() => f.name), null]) }));
       if (D.axes && el("showFold").checked)   // (half-turns' axes, each across the fold face it turns onto itself)
         out.push(lines(D.axes.map((a) => a.pts), "half-turn axes", { color: css("--qaxis"), width: 4, dash: "dash" },
           { hoverinfo: "text", text: D.axes.flatMap((a) => [...a.pts.map(() => a.name), null]) }));

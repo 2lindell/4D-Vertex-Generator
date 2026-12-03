@@ -73,8 +73,11 @@ def build(group):
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
     DOM = None
     if group == "oxitic":               # (oxitic's domain, the tetrahedron e1, e2, e3, centre: a4_dbview.Domain)
-        from a4_dbview import Domain, DomainFull     # (F4_DOMAIN=full: the two chambers T n {b2 >= b4})
-        DOM = (DomainFull if os.environ.get("F4_DOMAIN") == "full" else Domain)(group)
+        from a4_dbview import Domain, DomainFull, DomainF4
+        # (F4_DOMAIN=full: the two chambers C and r4 C, T n {b2 >= b1}; F4_DOMAIN=half: T n {b2 >= b4}; else the
+        #  one-chamber domain. Arcs are labelled in A = T n {b2 >= b4}, where the map's data are read)
+        DOM = {"full": DomainF4, "half": DomainFull}.get(os.environ.get("F4_DOMAIN"), Domain)(group)
+        LAB = DomainFull(group) if isinstance(DOM, DomainF4) else DOM
 
     def into_A(y):
         """A point of T carried into the domain by the half-turn (one of three, each keeping every shape) that makes
@@ -97,13 +100,13 @@ def build(group):
     BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     if DOM:
-        turn_labels(X, DOM)
-        grow_labels(X, SP, DOM)
+        turn_labels(X, LAB)
+        grow_labels(X, SP, LAB)
     sub, order = F4M.SUBS[group], F4M.ORDER[group]
     # the names: the atlas's shapes read at their seeds put exactly on their sets (a4_walls.dims_of_f4)
     dim, name = W.dims_of_f4(group, SP)
     if DOM:
-        for k in read_labels(X, DOM, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
+        for k in read_labels(X, LAB, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
                              {k for k, v in dim.items() if v == "line"}):
             dim[k] = "line"             # (a line the atlas did not have: a shape of the map's own)
     # every key the map holds, with a point of it (to read its signature) and its kind where the atlas names none
@@ -202,9 +205,18 @@ def build(group):
     if DOM:                             # (the folds have no faces of the map: each region's part of them; on a
         #                                    mirror, the parts no wall of the map covers, where a region runs up to it)
         from a4_dbview import cut_caps, wall_cover
+        covers = {s_: wall_cover([F_["mesh"] for F_ in X["faces"] if F_["surface"] == s_], s_) for s_ in (0, 1, 2, 3)}
+
+        def cover_at(P):                # (a point of a mirror face, read at its image in A, on that image's plane)
+            Pd = DOM.to_data(P)
+            pl = np.argmin(Pd / Pd.sum(1, keepdims=True), axis=1)
+            out = np.zeros(len(Pd), bool)
+            for s_ in set(pl.tolist()):
+                out[pl == s_] = covers[s_](Pd[pl == s_])
+            return out
         caps = defaultdict(list)
         for sf, _, lp in DOM.FACES:
-            cov = None if sf is None else wall_cover([F_["mesh"] for F_ in X["faces"] if F_["surface"] == sf], sf)
+            cov = None if sf is None else cover_at
             for r, tl in cut_caps(group, DOM, lp, covered=cov).items():
                 caps[r] += tl
         for r, tl in caps.items():
@@ -296,11 +308,13 @@ def build(group):
         for i, kk in RD.items():
             if kk in Tk and Tk[kk]["dim"] == "line":
                 Q = np.asarray(X["segments"][i]["pts"], float)
-                y = Q[len(Q) // 2] / Q[len(Q) // 2].sum()
-                if DOM.inside(y):
-                    dep = min(h(y) for h in DOM.CUTS)
-                    if dep > best.get(kk, (-1, None))[0]:
-                        best[kk] = (dep, y)
+                y0 = Q[len(Q) // 2] / Q[len(Q) // 2].sum()
+                for g in DOM.GENS:          # (the arc where the data are, or its image in the domain)
+                    y = y0[g]
+                    if DOM.inside(y) and (len(DOM.GENS) == 1 or y0[1] - y0[3] >= -1e-12):
+                        dep = min(h(y) for h in DOM.CUTS)
+                        if dep > best.get(kk, (-1, None))[0]:
+                            best[kk] = (dep, y)
         cand += [(Tk[kk], tuple(y)) for kk, (_, y) in best.items()]
         ncen = len(cand)
         have = {t["id"] for t, _ in cand}
@@ -360,6 +374,8 @@ def build(group):
     if DOM:                             # (the half-turns' axes: from the centre across the fold each turns)
         out["axes"] = [{"pts": [r5(chart(DOM.CORNERS[3])), r5(chart(np.asarray(a, float)))], "name": nm_}
                        for a, nm_ in DOM.AXES]
+        out["inner"] = [{"pts": [r5(chart(np.asarray(q, float))) for q in (a, b, c, a)], "name": nm_}
+                        for a, b, c, nm_ in getattr(DOM, "INNER", [])]
     # the outlines of the walls and regions, from the exact arcs (the seed solve's pieces and cells): a wall's, the
     # arcs bounding its pieces (one shared by two of its own pieces, where another wall crosses it, is inside it); a
     # region's, the arcs where its shell turns from one surface, or one wall, to another. Each arc named by the line
@@ -374,14 +390,13 @@ def build(group):
         SS = narrow(group, SS, EX)           # (the closed database's domain, where there is one: f4_atlasdb)
         sg4, fc4 = EX["segments"], EX["faces"]
 
-        def lab(i):
-            t_ = T.get(SS["seg_key"].get(i))
+        def lab(i):                     # (the arc's own label: its reading where there is one, as the lines have)
+            t_ = T.get(X["segments"][i].get("key") if DOM else SS["seg_key"].get(i))
             return t_["id"] if t_ and t_["dim"] == "line" else ""
 
-        def apts(i):
+        def apts(i):                    # (every run of the arc in the domain: one may come by a half-turn)
             Q = [np.asarray(q, float) for q in sg4[i]["pts"]]
-            rr = line_in(Q)
-            return rr[0] if rr else []
+            return line_in(Q)
         frame_arc = lambda i: sum(m < 4 for m in sg4[i]["on"]) >= 2   # noqa: E731
         ol = {}
         by_id = defaultdict(Counter)
@@ -391,7 +406,8 @@ def build(group):
                 for i, _ in p["edges"]:
                     by_id[t_["id"]][i] += 1
         for wid, cnt in by_id.items():
-            ol[wid] = [{"line": lab(i), "pts": apts(i)} for i, c in cnt.items() if c == 1 and not frame_arc(i)]
+            ol[wid] = [{"line": lab(i), "pts": r_} for i, c in cnt.items() if c == 1 and not frame_arc(i)
+                       for r_ in apts(i)]
         beside4 = defaultdict(list)
         for fi, FF in enumerate(fc4):
             for i, _ in FF["cycle"]:
@@ -419,7 +435,7 @@ def build(group):
                 surf = {fc4[fj]["surface"] for fj in mine}
                 wk = {SS["wall"].get(fj, ("m", fc4[fj]["surface"])) for fj in mine}
                 if len(surf) > 1 or len(wk) > 1:
-                    keep.append({"line": lab(i), "pts": apts(i)})
+                    keep += [{"line": lab(i), "pts": r_} for r_ in apts(i)]
             ol[t_["id"]] = keep
         out["outlines"] = ol
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
