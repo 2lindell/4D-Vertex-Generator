@@ -476,6 +476,8 @@ def build(group):
                     keep += [{"line": lab(i), "pts": r_} for r_ in apts(i)]
             ol[t_["id"]] = keep
         out["outlines"] = ol
+    if DOM:                             # (outlines from the drawn surfaces themselves: shells_outlines)
+        out["outlines"] = shells_outlines(out)
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({dict(Counter(t['dim'] for t in types))}), {len(walls)} wall pieces, "
@@ -584,6 +586,181 @@ def read_labels(X, DOM, group, line_keys):
     print(f"  arcs labelled by their own reading: {dict(add)}; labels the reading drops: {dict(drop)}", flush=True)
     return found
 
+
+def _pt_tri(p, A, B, C):
+    """Distance from each point p[i] to triangle (A[i], B[i], C[i])."""
+    ab, ac = B - A, C - A
+    d1, d2 = (ab * (p - A)).sum(1), (ac * (p - A)).sum(1)
+    d3, d4 = (ab * (p - B)).sum(1), (ac * (p - B)).sum(1)
+    d5, d6 = (ab * (p - C)).sum(1), (ac * (p - C)).sum(1)
+    va, vb, vc = d3 * d6 - d5 * d4, d5 * d2 - d1 * d6, d1 * d4 - d3 * d2
+    den = va + vb + vc
+    den[den == 0] = 1e-30
+    q = A + ab * (vb / den)[:, None] + ac * (vc / den)[:, None]
+    out = (va < 0) | (vb < 0) | (vc < 0)
+    if out.any():
+        def seg(P, X, Y):
+            t = np.clip(((P - X) * (Y - X)).sum(1) / np.maximum(((Y - X) ** 2).sum(1), 1e-30), 0, 1)
+            return X + (Y - X) * t[:, None]
+        po = p[out]
+        cs = np.stack([seg(po, A[out], B[out]), seg(po, B[out], C[out]), seg(po, C[out], A[out])])
+        k = np.linalg.norm(cs - po, axis=2).argmin(0)
+        q[out] = cs[k, np.arange(len(po))]
+    return np.linalg.norm(q - p, axis=1)
+
+
+def shell_dist(V, F, P, k=24):
+    """Distance from points P to the mesh (V, F), over the k triangles with the nearest centres."""
+    from scipy.spatial import cKDTree
+    _, idx = cKDTree(V[F].mean(1)).query(P, k=min(k, len(F)))
+    idx = idx.reshape(len(P), -1)
+    best = np.full(len(P), np.inf)
+    for j in range(idx.shape[1]):
+        t = F[idx[:, j]]
+        best = np.minimum(best, _pt_tri(P, V[t[:, 0]], V[t[:, 1]], V[t[:, 2]]))
+    return best
+
+
+def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
+    """Each wall's and region's outline, from the map's own drawing (chart coordinates): a wall's, the edge of all its
+    drawn surface; a region's, the curves where its boundary turns from one wall to another (an edge two of its
+    boundary's wall pieces of different walls share) or where one of its walls meets a face of the domain. Each
+    curve named for the line it runs along (within near of the line's drawn points), else drawn as walls meeting;
+    the domain's own edges are left to the frame."""
+    from scipy.spatial import cKDTree
+    V0 = np.array(d["domain"]["verts"], float)
+    planes = []
+    for fc in d["domain"]["faces"]:
+        a, b, c = V0[fc["loop"]]
+        n = np.cross(b - a, c - a)
+        planes.append((a, n / np.linalg.norm(n)))
+    LP, LI = [], []
+    for ln in d["lines"]:
+        P = np.asarray(ln["pts"], float)
+        for a, b in zip(P[:-1], P[1:]):
+            k = max(1, int(np.ceil(np.linalg.norm(b - a) / (near / 2))))
+            LP += [a + (b - a) * t for t in np.arange(k + 1) / k]
+            LI += [ln["id"]] * (k + 1)
+    tree = cKDTree(np.array(LP)) if LP else None
+
+    def on_planes(p):
+        return [i for i, (a, n) in enumerate(planes) if abs((p - a) @ n) < 2e-4]
+
+    def piece_edges(V, F):
+        """The boundary edges of one mesh (used by one triangle), as pairs of rounded points."""
+        cnt = Counter()
+        for f in F:
+            for i in range(3):
+                e = tuple(sorted((tuple(np.round(V[f[i]], 5)), tuple(np.round(V[f[(i + 1) % 3]], 5)))))
+                if e[0] != e[1]:
+                    cnt[e] += 1
+        return [e for e, c in cnt.items() if c == 1]
+
+    def label(e):
+        m = (np.asarray(e[0]) + np.asarray(e[1])) / 2
+        if tree is None:
+            return ""
+        dd, i = tree.query(m)
+        if dd > near:
+            return ""
+        d0, i0 = tree.query(e[0])
+        d1, i1 = tree.query(e[1])
+        return LI[i] if (d0 < near and d1 < near) else ""
+
+    def chain(edges):
+        """Edges -> polylines (joined where they meet end to end, by label)."""
+        out = []
+        by = defaultdict(list)
+        for e, lab in edges:
+            by[lab].append(e)
+        for lab, es in by.items():
+            adj = defaultdict(list)
+            for k, (a, b) in enumerate(es):
+                adj[a].append((k, b))
+                adj[b].append((k, a))
+            used = set()
+            for k, (a, b) in enumerate(es):
+                if k in used:
+                    continue
+                used.add(k)
+                path = [a, b]
+                for end in (0, 1):
+                    while True:
+                        tip = path[-1] if end == 0 else path[0]
+                        nxt = [(j, q) for j, q in adj[tip] if j not in used]
+                        if len(nxt) != 1 or len(adj[tip]) != 2:
+                            break
+                        j, q = nxt[0]
+                        used.add(j)
+                        if end == 0:
+                            path.append(q)
+                        else:
+                            path.insert(0, q)
+                out.append({"line": lab, "pts": [list(p) for p in path]})
+        return out
+
+    walls = d["walls"]
+    pe = [piece_edges(np.asarray(w["verts"], float), w["faces"]) if w["faces"] else [] for w in walls]
+    ol = {}
+    # (a wall: the edges of its drawn surface, pieces taken together)
+    by_wall = defaultdict(Counter)
+    for wi, w in enumerate(walls):
+        V = np.asarray(w["verts"], float)
+        for f in w["faces"]:
+            for i in range(3):
+                e = tuple(sorted((tuple(np.round(V[f[i]], 5)), tuple(np.round(V[f[(i + 1) % 3]], 5)))))
+                if e[0] != e[1]:
+                    by_wall[w["id"]][e] += 1
+    for wid, cnt in by_wall.items():
+        es = [e for e, c in cnt.items() if c == 1]
+        es = [e for e in es if len(set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1])))) < 2]
+        ol[wid] = chain([(e, label(e)) for e in es])
+    # (a region: every named line that lies on its boundary, drawn as far as it lies there, read from the line's own
+    #  drawn points against the region's drawn boundary; plus, dashed, where its boundary turns from one wall to
+    #  another with no named line there)
+    for rid, sh in d["shells"].items():
+        SV, SF = [np.asarray(sh["verts"], float).reshape(-1, 3)], [np.asarray(sh["faces"], int).reshape(-1, 3)]
+        o = len(SV[0])
+        for wi in sh["walls"]:
+            w = walls[wi]
+            SV.append(np.asarray(w["verts"], float).reshape(-1, 3))
+            SF.append(np.asarray(w["faces"], int).reshape(-1, 3) + o)
+            o += len(SV[-1])
+        SV, SF = np.vstack(SV), np.vstack(SF)
+        out = []
+        if len(SF):
+            for ln in d["lines"]:
+                P = np.asarray(ln["pts"], float)
+                if len(P) < 2:
+                    continue
+                Q = [P[0]]
+                for a, b in zip(P[:-1], P[1:]):
+                    k = max(1, int(np.ceil(np.linalg.norm(b - a) / 2e-3)))
+                    Q += [a + (b - a) * t for t in np.arange(1, k + 1) / k]
+                Q = np.array(Q)
+                on = shell_dist(SV, SF, Q) < touch
+                run = []
+                for q, ok in zip(list(Q) + [None], list(on) + [False]):
+                    if ok:
+                        run.append(q)
+                        continue
+                    if len(run) >= 2 and np.linalg.norm(np.diff(run, axis=0), axis=1).sum() > min_run:
+                        out.append({"line": ln["id"], "pts": [list(np.round(p, 6)) for p in run]})
+                    run = []
+        own = defaultdict(set)
+        for wi in sh["walls"]:
+            for e in pe[wi]:
+                own[e].add(walls[wi]["id"])
+        es = []
+        for e, ws in own.items():
+            pa, pb = np.asarray(e[0]), np.asarray(e[1])
+            common = set(on_planes(pa)) & set(on_planes(pb))
+            if len(common) >= 2:
+                continue                # (the domain's own edge)
+            if (len(ws) >= 2 or common) and not label(e):
+                es.append((e, ""))
+        ol[rid] = out + chain(es)
+    return ol
 
 if __name__ == "__main__":
     for g in sys.argv[1:] or ["kicontic", "iocontic"]:
