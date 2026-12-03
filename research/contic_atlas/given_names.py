@@ -67,7 +67,9 @@ NOTES = {
                "line): R = 1.48563 at beta = (0.33139, 0.16861, 0.16861, 0.33139); most even sebtidi, just off the "
                "line: R = 1.48512.",
     "mabosc_or_gabosc": "Mabosc and Gabosc have the same cells and edge valences in the list; two atlas regions fit both "
-                        "(as mebosid / gabosid for kidecaic).",
+                        "(as mebosid / gabosid for kidecaic). Told apart as kidecaic's were (Mebosid, now Bebosid, is "
+                        "the one by gabred; Gabosid the one by mabred): on the kicontic map _1 borders gabric (Bebosc) "
+                        "and _2 borders mabric (Gabosc), read just off both lines (2026-12-03).",
     "gidwosbitac": "the list gives 192x2 trigypos (3744 cells); the atlas shape with its edge valences and cells at a "
                    "vertex (544,3^23) has one 192 orbit of octahedra (3552 cells).",
     "mitatosbitac": "the list's edges 77,555,444,3^4; the atlas shape with its cells (and cells at a vertex 5,444,3^11) "

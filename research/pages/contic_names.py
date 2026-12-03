@@ -138,12 +138,12 @@ OXITIC = {
 
 # (notes added to an entry's text on the Icoic and Contic Isogonals page)
 OXITIC_NOTES = {
-    "tetabertetic": "It is a curve in the mirror b4 = 0: all 12 of its equations meet the "
-                    "mirror in one straight line, b1 + (1 - sqrt2/2)(b2 - b3) = 0, between the mirror walls gabertetic "
+    "tetabertetic": "It is a curve in the mirror β4 = 0: all 12 of its equations meet the "
+                    "mirror in one straight line, β1 + (1 - √2/2)(β2 - β3) = 0, between the mirror walls gabertetic "
                     "and sabertetic.",
-    "totabertetic": "It is a curve in the mirror b4 = 0, where stitosbetic's quadric meets "
+    "totabertetic": "It is a curve in the mirror β4 = 0, where stitosbetic's quadric meets "
                     "the mirror, between the mirror walls mabertetic and sabertetic.",
-    "tatbitutic": "It is a curve in the mirror b2 = 0: all 5 of its equations meet the "
+    "tatbitutic": "It is a curve in the mirror β2 = 0: all 5 of its equations meet the "
                   "mirror in one conic, between the mirror walls gabtutic and sabtutic.",
     "hepyosbitac": "It is the wall between Ladwosbitac and Mudwosbitac, on Gapyosbitac's quadric: the flat moment of a "
                    "diagonal flip, where 288 tetrahedra flatten into squares and 1152 merge in pairs into 576 square "

@@ -136,8 +136,12 @@ def cell_kind(nv, nf, Pfaces, P):
             hexes = [face_kind(np.array([P[v] for v in f])) for f in Pfaces if len(f) == 6]
             return "tuts" if all(h in ("hexagons", "ditrigons") for h in hexes) else "gyrotuts"
         return "12-vertex 8-faced cells"
-    if (nv, nf) == (12, 14):
+    if (nv, nf) == (12, 14) and sizes.get(3) == 8 and sizes.get(4) == 6:    # (a cuboctahedron's faces only)
         return "ratets"
+    if (nv, nf) == (12, 14) and sizes.get(3) == 10 and sizes.get(4) == 3 and sizes.get(6) == 1:
+        return "semirectified tricus"     # (the community list's name: a triangular cupola half rectified)
+    if (nv, nf) == (9, 11) and sizes.get(3) == 8 and sizes.get(4) == 3:
+        return "retrips"                  # (the community list's name: 9 vertices, 8 triangles and 3 squares)
     if (nv, nf) == (24, 14):
         return "tics" if sizes.get(8) else "gratets / toes"
     if (nv, nf) == (24, 26):

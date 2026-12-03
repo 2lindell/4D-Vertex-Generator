@@ -286,7 +286,21 @@ def build(group):
         from a4_dbview import centres
         Tk = {t["key"]: t for t in types}
         cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM)
-                if k in Tk]
+                if k in Tk and Tk[k]["dim"] != "line"]
+        # (a line's marker: the middle of one of its arcs whose own reading (f4_arcread.py) is the line, the one
+        #  farthest from the folds, so the seed there makes the line itself)
+        rp = os.path.join(HERE, "exact", f"f4_arcread_{group}.pkl")
+        RD = pickle.load(open(rp, "rb")) if os.path.exists(rp) else {}
+        best = {}
+        for i, kk in RD.items():
+            if kk in Tk and Tk[kk]["dim"] == "line":
+                Q = np.asarray(X["segments"][i]["pts"], float)
+                y = Q[len(Q) // 2] / Q[len(Q) // 2].sum()
+                if DOM.inside(y):
+                    dep = min(h(y) for h in DOM.CUTS)
+                    if dep > best.get(kk, (-1, None))[0]:
+                        best[kk] = (dep, y)
+        cand += [(Tk[kk], tuple(y)) for kk, (_, y) in best.items()]
         ncen = len(cand)
         have = {t["id"] for t, _ in cand}
         cand += [(t, tuple(y)) for t in types if t["id"] not in have for x in seeds.get(t["id"].split("_")[0], [])

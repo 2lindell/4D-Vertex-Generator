@@ -34,6 +34,10 @@ def describe(sub, items):
     return json.loads(r.stdout)
 
 
+# (oxitic shapes the atlas listed as walls that are curves in a mirror, between two of its walls: lines)
+MIRROR_CURVES = {"tetabertetic", "totabertetic", "tatbitutic"}
+
+
 def tol(kind, snub):
     return 1e-7 if (snub and kind == "wall") else 1e-9
 
@@ -211,6 +215,8 @@ def main():
                                                       order.get(rows[i][1], 4), D[f"{si}:{i}"]["vertices"]))
         for ri in idx:
             name, kind, dof, seed, sub, snub = rows[ri]
+            if group == "oxitic" and name in MIRROR_CURVES:   # (the atlas had them as walls: each is a curve)
+                kind, dof = "line", 1
             d = D[f"{si}:{ri}"]
             base = re.sub(r"_or_\w+$", "", name)
             full, also = names.get(name, names.get(base, ("", "")))
@@ -228,7 +234,7 @@ def main():
             body = text(d, group, kind, dof, also)
             if group == "oxitic" and name in N.OXITIC_NOTES:
                 body += " " + N.OXITIC_NOTES[name]
-            if "_or_" in name:
+            if "_or_" in name and name not in CONTIC_RENAMED:     # (a pair the map has told apart is renamed)
                 body += (" Two (or three) atlas shapes fit this name's listed counts; which is which is not settled.")
             beta = ", ".join(f"{v:.6f}" for v in seed)
             P.append(f'<article class="shape"><h3>{html.escape(label)}</h3><p>{html.escape(head[len(label) + 3:])} '
