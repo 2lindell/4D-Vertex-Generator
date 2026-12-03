@@ -200,12 +200,6 @@ def write_page(new):
                           if ng else "")
                        + (f"; {len(extra) - ng} are not yet named" if len(extra) > ng else "")
                        + ". Each is described from its polychoron at the seed given.")
-            if title == "Kidecaics":
-                sintro += (" Sabosid and Mebosid are now Abosid and Bebosid; Gabosid is now the Gamma (not Great) "
-                           "biomnisnub decachoron.")
-            if title == "Iodecaics":
-                sintro += (" The list's Gosbid is now Mosbid (medial omnisnub bidecachoron); Gosbid is now the region "
-                           "first named Dawosbid.")
         P = [f'<section id="{sid}"><h2>{html.escape(title)}</h2><p class="lede">{html.escape(sintro)}</p>']
         items = []                              # (degrees of variation first; named before new; then as listed)
         for i, e in enumerate(entries):
@@ -214,7 +208,8 @@ def write_page(new):
             if title == "Iodecaics":            # (the original page's text says kidecaic here: a slip)
                 body = body.replace("isogonal under kidecaic symmetry", "isogonal under iodecaic symmetry")
             if nm in RENAMED:
-                body = (f"{RENAMED[nm][1]}" + (f" (formerly {nm})" if RENAMED[nm][0] != nm else "") + ". " + body)
+                # (the original entry's pronunciation and full name are the old name's: the new full name instead)
+                body = f"{RENAMED[nm][1]}. " + re.sub(r"^\([^)]*\)\.\s*[^.]*\.\s*", "", body)
                 nm = RENAMED[nm][0]
             items.append((text_degrees(e), 0, i, f'<article class="shape"><h3>{html.escape(nm)}</h3>'
                                                  f'<p>{html.escape(body)}</p></article>'))

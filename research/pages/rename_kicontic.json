@@ -1,0 +1,144 @@
+{
+ "rename": {
+  "snoc": [
+   "Snoc",
+   "Snub Tetracontoctachoron"
+  ],
+  "abosc": [
+   "Abosc",
+   "Alpha Biomnisnub 48"
+  ],
+  "bebosc": [
+   "Zebosc",
+   "Zeta Biomnisnub 48"
+  ],
+  "gabosc": [
+   "Hebosc",
+   "Eta Biomnisnub 48"
+  ],
+  "apbosc": [
+   "Apbosc",
+   "Antipodial Biomnisnub 48"
+  ],
+  "debosc": [
+   "Gabosc",
+   "Gamma Biomnisnub 48"
+  ],
+  "adwebosc": [
+   "Zedwebosc",
+   "Zeta Disphenoidal Biomnisnub 48"
+  ],
+  "bedwebosc": [
+   "Dedwebosc",
+   "Delta Disphenoidal Biomnisnub 48"
+  ],
+  "gadwebosc": [
+   "Edwebosc",
+   "Epsilon Disphenoidal Biomnisnub 48"
+  ],
+  "ebosc": [
+   "Debosc",
+   "Delta Biomnisnub 48"
+  ],
+  "zebosc": [
+   "Ebosc",
+   "Epsilon Biomnisnub 48"
+  ],
+  "hebosc": [
+   "Bebosc",
+   "Beta Biomnisnub 48"
+  ],
+  "dedwebosc": [
+   "Gadwebosc",
+   "Gamma Disphenoidal Biomnisnub 48"
+  ],
+  "edwebosc": [
+   "Adwebosc",
+   "Alpha Disphenoidal Biomnisnub 48"
+  ],
+  "zedwebosc": [
+   "Bedwebosc",
+   "Beta Disphenoidal Biomnisnub 48"
+  ],
+  "depybosc": [
+   "Depybosc",
+   "Delta Pyramidic Biomnisnub 48"
+  ],
+  "epybosc": [
+   "Epybosc",
+   "Epsilon Pyramidic Biomnisnub 48"
+  ],
+  "sigawbosc": [
+   "Sigwebosc",
+   "Small Gyrowedged Biomnisnub 48"
+  ],
+  "gigawbosc": [
+   "Gigwebosc",
+   "Great Gyrowedged Biomnisnub 48"
+  ],
+  "catbosc": [
+   "Tetbosc",
+   "Tetrahedral Transitional Biomnisnub 48"
+  ],
+  "petbosc": [
+   "Petbosc",
+   "Prismatic Transitional Biomnisnub 48"
+  ],
+  "apybosc": [
+   "Apybosc",
+   "Alpha Pyramidic Biomnisnub 48"
+  ],
+  "zepybosc": [
+   "Bepybosc",
+   "Beta Pyramidic Biomnisnub 48"
+  ],
+  "abybosc": [
+   "Gabybosc",
+   "Gamma Bipyramidic Biomnisnub 48"
+  ],
+  "bebybosc": [
+   "Debybosc",
+   "Delta Bipyramidic Biomnisnub 48"
+  ],
+  "bepybosc": [
+   "Thepybosc",
+   "Theta Pyramidic Biomnisnub 48"
+  ],
+  "hepybosc": [
+   "Ipybosc",
+   "Iota Pyramidic Biomnisnub 48"
+  ],
+  "gapybosc": [
+   "Zepybosc",
+   "Zeta Pyramidic Biomnisnub 48"
+  ],
+  "thepybosc": [
+   "Hepybosc",
+   "Eta Pyramidic Biomnisnub 48"
+  ],
+  "gabybosc": [
+   "Abybosc",
+   "Alpha Bipyramidic Biomnisnub 48"
+  ],
+  "debybosc": [
+   "Bebybosc",
+   "Beta Bipyramidic Biomnisnub 48"
+  ],
+  "sawbosc": [
+   "Sawbosc",
+   "Small Antiwedged Biomnisnub 48"
+  ],
+  "gawbosc": [
+   "Gawbosc",
+   "Great Antiwedged Biomnisnub 48"
+  ]
+ },
+ "no_shape": [
+  "Gapybosc",
+  "Ebybosc"
+ ],
+ "notes": {
+  "gapybosc": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))",
+  "thepybosc": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))"
+ }
+}

@@ -227,16 +227,17 @@ def _v(x):
 #  regions, the iocontic names and the shared shapes so; its -pybosc / -bybosc letters are those from before the shift)
 NEW_NAMES = {
     "kicontic": {
-        "sabosc": "abosc", "mabosc_or_gabosc_1": "bebosc", "mabosc_or_gabosc_2": "gabosc",
-        "region_02_1152v_5280c": "debosc", "region_03_1152v_5280c": "ebosc", "region_07_1152v_5280c": "zebosc",
-        "region_08_1152v_5280c": "hebosc", "region_09_1152v_6432c": "bedwebosc", "region_10_1152v_6432c": "zedwebosc",
-        "region_11_1152v_6432c": "adwebosc", "region_12_1152v_6432c": "gadwebosc", "region_13_1152v_6432c": "edwebosc",
-        "region_14_1152v_6432c": "dedwebosc",
-        "wall_02_1152v_3552c": "apybosc", "wall_08_1152v_3552c": "zepybosc",
-        "wall_28": "bepybosc", "wall_23": "hepybosc", "wall_29": "gapybosc", "wall_31": "thepybosc",
+        "sabosc": "abosc", "mabosc_or_gabosc_1": "zebosc", "mabosc_or_gabosc_2": "hebosc",
+        "region_02_1152v_5280c": "gabosc", "region_03_1152v_5280c": "debosc", "region_07_1152v_5280c": "ebosc",
+        "region_08_1152v_5280c": "bebosc", "region_09_1152v_6432c": "dedwebosc", "region_10_1152v_6432c": "bedwebosc",
+        "region_11_1152v_6432c": "zedwebosc", "region_12_1152v_6432c": "edwebosc", "region_13_1152v_6432c": "adwebosc",
+        "region_14_1152v_6432c": "gadwebosc",
+        "wall_02_1152v_3552c": "apybosc", "wall_08_1152v_3552c": "bepybosc",
+        "wall_28": "thepybosc", "wall_23": "ipybosc", "wall_29": "zepybosc", "wall_31": "hepybosc",
         "wall_03_1152v_3552c": "depybosc", "wall_07_1152v_3552c": "epybosc",
-        "wall_27": "abybosc", "wall_30": "bebybosc", "wall_32": "debybosc", "wall_24": "gabybosc",
+        "wall_27": "gabybosc", "wall_30": "debybosc", "wall_32": "bebybosc", "wall_24": "abybosc",
         "line_25": "sawbosc", "line_26": "gawbosc",
+        "sigawbosc": "sigwebosc", "gigawbosc": "gigwebosc", "catbosc": "tetbosc",
     },
     "iocontic": {"gosbic": "mosbic", "region_03_1152v_4704c": "gosbic", "wall_06": "bipyosbic"},
 }

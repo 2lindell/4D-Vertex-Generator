@@ -1,0 +1,144 @@
+{
+ "rename": {
+  "snad": [
+   "Snad",
+   "Snub Decachoron"
+  ],
+  "abosid": [
+   "Abosid",
+   "Alpha Biomnisnub Decachoron"
+  ],
+  "bebosid": [
+   "Zebosid",
+   "Zeta Biomnisnub Decachoron"
+  ],
+  "gabosid": [
+   "Hebosid",
+   "Eta Biomnisnub Decachoron"
+  ],
+  "apbosid": [
+   "Apbosid",
+   "Antipodial Biomnisnub Decachoron"
+  ],
+  "debosid": [
+   "Gabosid",
+   "Gamma Biomnisnub Decachoron"
+  ],
+  "adwebosid": [
+   "Zedwebosid",
+   "Zeta Disphenoidal Biomnisnub Decachoron"
+  ],
+  "bedwebosid": [
+   "Dedwebosid",
+   "Delta Disphenoidal Biomnisnub Decachoron"
+  ],
+  "gadwebosid": [
+   "Edwebosid",
+   "Epsilon Disphenoidal Biomnisnub Decachoron"
+  ],
+  "ebosid": [
+   "Debosid",
+   "Delta Biomnisnub Decachoron"
+  ],
+  "zebosid": [
+   "Ebosid",
+   "Epsilon Biomnisnub Decachoron"
+  ],
+  "hebosid": [
+   "Bebosid",
+   "Beta Biomnisnub Decachoron"
+  ],
+  "dedwebosid": [
+   "Gadwebosid",
+   "Gamma Disphenoidal Biomnisnub Decachoron"
+  ],
+  "edwebosid": [
+   "Adwebosid",
+   "Alpha Disphenoidal Biomnisnub Decachoron"
+  ],
+  "zedwebosid": [
+   "Bedwebosid",
+   "Beta Disphenoidal Biomnisnub Decachoron"
+  ],
+  "depybosid": [
+   "Depybosid",
+   "Delta Pyramidic Biomnisnub Decachoron"
+  ],
+  "epybosid": [
+   "Epybosid",
+   "Epsilon Pyramidic Biomnisnub Decachoron"
+  ],
+  "sigwebosid": [
+   "Sigwebosid",
+   "Small Gyrowedged Biomnisnub Decachoron"
+  ],
+  "gigwebosid": [
+   "Gigwebosid",
+   "Great Gyrowedged Biomnisnub Decachoron"
+  ],
+  "tetbosid": [
+   "Tetbosid",
+   "Tetrahedral Transitional Biomnisnub Decachoron"
+  ],
+  "petbosid": [
+   "Petbosid",
+   "Prismatic Transitional Biomnisnub Decachoron"
+  ],
+  "apybosid": [
+   "Apybosid",
+   "Alpha Pyramidic Biomnisnub Decachoron"
+  ],
+  "zepybosid": [
+   "Bepybosid",
+   "Beta Pyramidic Biomnisnub Decachoron"
+  ],
+  "abybosid": [
+   "Gabybosid",
+   "Gamma Bipyramidic Biomnisnub Decachoron"
+  ],
+  "bebybosid": [
+   "Debybosid",
+   "Delta Bipyramidic Biomnisnub Decachoron"
+  ],
+  "bepybosid": [
+   "Thepybosid",
+   "Theta Pyramidic Biomnisnub Decachoron"
+  ],
+  "hepybosid": [
+   "Ipybosid",
+   "Iota Pyramidic Biomnisnub Decachoron"
+  ],
+  "gapybosid": [
+   "Zepybosid",
+   "Zeta Pyramidic Biomnisnub Decachoron"
+  ],
+  "thepybosid": [
+   "Hepybosid",
+   "Eta Pyramidic Biomnisnub Decachoron"
+  ],
+  "gabybosid": [
+   "Abybosid",
+   "Alpha Bipyramidic Biomnisnub Decachoron"
+  ],
+  "debybosid": [
+   "Bebybosid",
+   "Beta Bipyramidic Biomnisnub Decachoron"
+  ],
+  "gawbosid": [
+   "Gawbosid",
+   "Great Antiwedged Biomnisnub Decachoron"
+  ],
+  "sawbosid": [
+   "Sawbosid",
+   "Small Antiwedged Biomnisnub Decachoron"
+  ]
+ },
+ "no_shape": [
+  "Gapybosid",
+  "Ebybosid"
+ ],
+ "notes": {
+  "gapybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))",
+  "thepybosid": "edges at a vertex one count apart from the list's ((3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 8) for (3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 6, 6, 8))"
+ }
+}
