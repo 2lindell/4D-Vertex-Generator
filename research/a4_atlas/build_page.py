@@ -51,8 +51,13 @@ FAMILIES = {
                           {"key": "iocontic", "name": "Iocontic", "bracket": "[[3,4,3]+]", "order": 1152},
                           {"key": "icopyritic", "name": "Icopyritic", "bracket": "[3,4,3+]", "order": 576},
                           {"key": "toxitic", "name": "Toxitic", "bracket": "[3+,4,3+]", "order": 288},
-                          {"key": "oxitic", "name": "Oxitic", "bracket": "[[3+,4,3+]]", "order": 576}]},
+                          {"key": "oxitic", "name": "Oxitic", "bracket": "[[3+,4,3+]]", "order": 576},
+                          {"key": "oxitic_full", "name": "Oxitic, full domain", "bracket": "[[3+,4,3+]]",
+                           "order": 576}]},
 }
+# (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
+NEW_OXITIC = {"96fc94118810": "Biotosbitac: Bipyramidic Octahedral Transitional Omnisnub Bitetrahedral 48 (suggested name)",
+              "3398d34513d3": "Otatosbitac: Octahedral Triangular Transitional Omnisnub Bitetrahedral 48 (suggested name)"}
 CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
          "iodecaic": "chamber = 1 domain", "kidecaic": "chamber = 1 domain",
          "tessic": "chamber = 1 domain", "kitessic": "chamber = ½ domain", "tessipyritic": "chamber = ½ domain",
@@ -60,7 +65,23 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "kidemitessic": "D4 chamber = ½ domain",
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
-         "toxitic": "chamber = ¼ domain", "oxitic": "domain = ¼ T (b4 smallest)"}
+         "toxitic": "chamber = ¼ domain", "oxitic": "domain = 1 chamber: ¼ T (b4 smallest)",
+         "oxitic_full": "domain = 2 chambers: ½ T (b2 ≥ b4)"}
+
+
+OXITIC_COMMON = [
+    "Its walls are curved: surfaces over Q(√2), cut exactly into faces (a4_atlas: a4_curves, a4_arcs, a4_exactmap). "
+    "Each face is read once at a point inside it and each arc once at an exact point on it (f4_atlas/f4_arcread.py); "
+    "each side of a face is a piece named by its sign on every surface, so a wall face's two regions are exact "
+    "(f4_atlas/f4_signmap.py). Each shape is marked at a point near the middle of its piece, read to confirm it.",
+    "<b>Names.</b> The community's agreed list (research/pages/oxitic_list.txt), matched by vertices and the edges at "
+    "a vertex (research/pages/oxitic_match.py).",
+    "<b>Curves in a mirror.</b> Tetabertetic, totabertetic and tatbitutic are curves in a mirror, each between two of "
+    "the mirror's walls, drawn as lines.",
+    "<b>Two lines no list has.</b> Biotosbitac (where the bipyramidic sheet crosses the octahedral transitional one) and "
+    "Otatosbitac (where the octahedral and triangular transitional sheets cross): suggested names, for the community "
+    "to confirm (research/oxitic_new_lines.md).",
+    "So the map has 19 regions, 30 walls, 13 lines and 4 points."]
 
 
 def notes(g, d):
@@ -293,18 +314,16 @@ def notes_f4(g, d, syms):
                "runs across it from the centre to the middle of the opposite edge (drawn dashed) and turns one half of "
                "the face onto the other, so a curve meeting a fold goes on from the turned point of the same face. "
                "The planes β1 = 0 and β4 = 0 between the chambers run through it; the map crosses them.",
-               "Its walls are curved: surfaces over Q(√2), cut exactly into faces (a4_atlas: a4_curves, a4_arcs, "
-               "a4_exactmap). Each face is read once at a point inside it, and each arc of a line's curve once at its "
-               "middle; each side of a face is a piece named by its sign on every surface, so a wall face's two "
-               "regions are exact (f4_atlas/f4_signmap.py). Each shape is marked at a point near the middle of its "
-               "piece in the domain, read to confirm it.",
-               "<b>Names.</b> The community's agreed list (research/pages/oxitic_list.txt), matched to the atlas by "
-               "vertices and the edges at a vertex (research/pages/oxitic_match.py).",
-               "<b>Walls that are curves.</b> The atlas listed tetabertetic, totabertetic and tatbitutic as walls; "
-               "each is a curve in a mirror, between two of the mirror's walls, and is drawn as a line.",
-               "<b>A wall the atlas missed.</b> Hepyosbitac lies between Ladwosbitac and Mudwosbitac, on "
-               "Gapyosbitac's quadric: the flat moment of a diagonal flip (576 square pyramids, 288 squares).",
-               "So the map has 19 regions, 30 walls, 11 lines and 4 points.", chart, seeds]
+               ] + OXITIC_COMMON + [chart, seeds]
+    elif g == "oxitic_full":
+        dom = ["The same map on oxitic's full domain, two F4 chambers' worth: the tetrahedron T ∩ {b2 ≥ b4}, with "
+               "corners e1, e2, e3 and (e2 + e4) / 2, half of toxitic's tetrahedron T. Oxitic's own elements give "
+               "each seed exactly one image here; the swap b1 ↔ b3, b2 ↔ b4 carries it onto the other half of T. Its "
+               "faces are the mirrors β2 = 0, β3 = 0, β3 + β4 = 0 and the fold b2 = b4, which the swap turns onto "
+               "itself about sebtic, the axis from (e2 + e4) / 2 to (e1 + e3) / 2 (drawn dashed). The other two "
+               "half-turns, r1 r4 (b1 ↔ b2, b3 ↔ b4) and b1 ↔ b4, b2 ↔ b3, give the same polychora, so each shape "
+               "shows twice here, once in each half they exchange; the Oxitic map shows one of the two.",
+               ] + OXITIC_COMMON + [chart, seeds]
     else:
         dom = [f"{g.capitalize()} has curved walls; its map is not built yet.", chart, seeds]
     mapped = [s for s in syms if s["key"] in d]
@@ -509,17 +528,10 @@ def main(fam="a4"):
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
         if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
             d["outlines"] = outlines(d)
-        if g == "oxitic":                       # (suggested names, as on the Isogonals page: pages/oxitic_suggest.py)
-            try:
-                SG = {x["atlas_name"]: x for x in json.load(open(os.path.join(ROOT, "pages", "oxitic_suggested.json")))
-                      ["suggested"].values()}
-            except FileNotFoundError:
-                SG = {}
+        if g in ("oxitic", "oxitic_full"):      # (the two lines the exact map found, by their suggested names)
             for t in d["types"]:
-                x = SG.get(t["id"])
-                if x:
-                    was = f"; listed as {x['listed']}" if "listed" in x else ""
-                    t["name"] = f"{x['short']}: {x['full']} (a suggested name{was})"
+                if t["key"] in NEW_OXITIC:
+                    t["name"] = NEW_OXITIC[t["key"]]
         if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
             compact(d, int(os.environ["PAGE_DIGITS"]))
         maps[g] = d

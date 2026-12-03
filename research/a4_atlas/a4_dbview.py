@@ -69,6 +69,7 @@ class Domain:
     AXES = [((0, 0.5, 0.5, 0), "the half-turn b1 \u2194 b4, b2 \u2194 b3"), ((0.5, 0, 0.5, 0), "the swap (sebtic)"),
             ((0.5, 0.5, 0, 0), "the half-turn r1 r4 (bimtec)")]
     V4 = [[0, 1, 2, 3], [2, 3, 0, 1], [1, 0, 3, 2], [3, 2, 1, 0]]
+    CUT_VECS = [(1, 0, 0, -1), (0, 1, 0, -1), (0, 0, 1, -1)]
     CUTS = [lambda v: float(v[0] - v[3]), lambda v: float(v[1] - v[3]), lambda v: float(v[2] - v[3])]
 
     def __init__(self, group):
@@ -78,15 +79,15 @@ class Domain:
         self.Bm = np.linalg.inv(self.Mb)
         self.G = np.asarray(pickle.load(open(DP(f"a4_sphere_{group}.pkl"), "rb"))["elements"], float)
 
-    @staticmethod
-    def inside(y, tol=1e-9):
+    @classmethod
+    def inside(cls, y, tol=1e-9):
         y = np.asarray(y, float)
-        return y.min() >= -tol and min(y[0], y[1], y[2]) - y[3] >= -tol
+        return y.min() >= -tol and all(float(np.dot(c, y)) >= -tol for c in cls.CUT_VECS)
 
     @classmethod
     def inside_rows(cls, Q, tol=1e-12):
         Q = np.asarray(Q, float)
-        return (Q.min(1) >= -tol) & (Q[:, :3].min(1) - Q[:, 3] >= -tol)
+        return (Q.min(1) >= -tol) & ((Q @ np.asarray(cls.CUT_VECS, float).T).min(1) >= -tol)
 
     @classmethod
     def into(cls, y):
@@ -119,6 +120,30 @@ class Domain:
             if self.inside(y) and all(np.linalg.norm(y - u) > 1e-9 for u in out):
                 out.append(y)
         return out
+
+
+
+class DomainFull(Domain):
+    """Oxitic's full domain, two F4 chambers' worth: the tetrahedron A = T n {b2 >= b4} (corners e1, e2, e3 and
+    (e2 + e4) / 2). The swap (b1 <-> b3, b2 <-> b4, about sebtic) carries it onto the other half of T and folds its cut
+    face onto itself; the other two half-turns (r1 r4 and b1 <-> b4, b2 <-> b3) keep every shape too, so each shape
+    shows twice here, once in each half of A they exchange."""
+
+    CORNERS = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0.5, 0, 0.5]], float)
+    LABELS = ["e1", "e2", "e3", "(e2 + e4) / 2"]
+    FACES = [(0, "the mirror \u03b22 = 0", (1, 2, 3)),
+             (None, "the fold b2 = b4 (the swap b1 \u2194 b3, b2 \u2194 b4 about sebtic, (e2 + e4) / 2 \u2013 (e1 + e3) / 2)",
+              (0, 2, 3)),
+             (2, "the mirror \u03b23 = 0", (0, 1, 3)), (3, "the mirror \u03b23 + \u03b24 = 0", (0, 1, 2))]
+    AXES = [((0.5, 0, 0.5, 0), "the swap (sebtic)")]       # (drawn from corner 3, (e2 + e4) / 2, on the axis)
+    V4 = [[0, 1, 2, 3], [2, 3, 0, 1]]
+    CUT_VECS = [(0, 1, 0, -1)]
+    CUTS = [lambda v: float(v[1] - v[3])]
+
+    @classmethod
+    def into(cls, y):
+        y = np.asarray(y, float)
+        return y if y[1] - y[3] >= -1e-12 else y[[2, 3, 0, 1]]
 
 
 def clip_mesh(V, F, h):

@@ -2,7 +2,7 @@
 seed there makes. The reading of the line curves (a4_seedsolve) missed whole stretches of some lines (tatbitutic's
 in the base mirror, on the Q side); f4_curved labels every arc whose own reading is a line from this.
 Saved in batches to exact/f4_arcread_<group>.pkl (index of the arc -> key), so a stopped run goes on where it was.
-(python f4_arcread.py oxitic)"""
+(python f4_arcread.py oxitic [full])"""
 import os
 import pickle
 import sys
@@ -15,10 +15,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "a4_atlas"))
 from datapath import DP  # noqa: E402
 
 
-def main(group="oxitic", batch=800):
+def main(group="oxitic", domain="", batch=800):
     import exactspec
-    from a4_dbview import Domain
-    SP, D = exactspec.get(group), Domain(group)
+    from a4_dbview import Domain, DomainFull
+    SP, D = exactspec.get(group), (DomainFull if domain == "full" else Domain)(group)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     out_path = os.path.join(HERE, "exact", f"f4_arcread_{group}.pkl")
     got = pickle.load(open(out_path, "rb")) if os.path.exists(out_path) else {}
@@ -38,4 +38,4 @@ def main(group="oxitic", batch=800):
 
 
 if __name__ == "__main__":
-    main(*(sys.argv[1:2] or ["oxitic"]))
+    main(*(sys.argv[1:3] or ["oxitic"]))       # (python f4_arcread.py oxitic full: the arcs of the full domain too)

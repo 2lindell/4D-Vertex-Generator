@@ -73,8 +73,8 @@ def build(group):
     chartv = lambda V: [r5(chart(v)) for v in V]   # noqa: E731
     DOM = None
     if group == "oxitic":               # (oxitic's domain, the tetrahedron e1, e2, e3, centre: a4_dbview.Domain)
-        from a4_dbview import Domain
-        DOM = Domain(group)
+        from a4_dbview import Domain, DomainFull     # (F4_DOMAIN=full: the two chambers T n {b2 >= b4})
+        DOM = (DomainFull if os.environ.get("F4_DOMAIN") == "full" else Domain)(group)
 
     def into_A(y):
         """A point of T carried into the domain by the half-turn (one of three, each keeping every shape) that makes
