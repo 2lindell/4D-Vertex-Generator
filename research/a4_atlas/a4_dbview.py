@@ -319,7 +319,41 @@ def region_lookup(group):
     return look
 
 
-def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6):
+def wall_cover(meshes, s):
+    """A function: points (T coordinates, rows) in the plane b_s = 0 -> whether one of the wall meshes there covers
+    each (a point-in-triangle test in that plane, through the triangles nearest it)."""
+    from scipy.spatial import cKDTree
+    keep = [i for i in range(4) if i != s][:2]
+    tri = [np.asarray(m_["verts"], float)[np.asarray(m_["faces"], int)] for m_ in meshes if len(m_["faces"])]
+    if not tri:
+        return lambda P: np.zeros(len(P), bool)
+    T3 = np.concatenate(tri)
+    T3 = T3 / T3.sum(-1, keepdims=True)
+    T2 = T3[:, :, keep]
+    tree = cKDTree(T2.mean(1))
+    reach = float(np.max(np.linalg.norm(T2 - T2.mean(1, keepdims=True), axis=-1))) + 1e-9
+
+    def covered(P):
+        P = np.atleast_2d(np.asarray(P, float))
+        P2 = (P / P.sum(1, keepdims=True))[:, keep]
+        out = np.zeros(len(P2), bool)
+        for n, near in enumerate(tree.query_ball_point(P2, reach)):
+            if not near:
+                continue
+            a, b, c = T2[near, 0], T2[near, 1], T2[near, 2]
+            v0, v1, v2 = c - a, b - a, P2[n] - a
+            d00 = (v0 * v0).sum(1); d01 = (v0 * v1).sum(1); d11 = (v1 * v1).sum(1)
+            d20 = (v2 * v0).sum(1); d21 = (v2 * v1).sum(1)
+            den = d00 * d11 - d01 * d01
+            ok = np.abs(den) > 1e-20
+            u = np.where(ok, (d11 * d20 - d01 * d21) / np.where(ok, den, 1), -1)
+            v = np.where(ok, (d00 * d21 - d01 * d20) / np.where(ok, den, 1), -1)
+            out[n] = bool(((u >= -1e-9) & (v >= -1e-9) & (u + v <= 1 + 1e-9)).any())
+        return out
+    return covered
+
+
+def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6, covered=None):
     """The domain's cut face (b2 = b4: the triangle e1, e3, (e2 + e4) / 2) split among the regions it crosses: small
     triangles, each in the region all its corners and middle read (refined where they differ, down to
     1 / (start * 2^depth) of the face) -> {region key: [triangle (3 points, T coordinates)]}."""
@@ -339,11 +373,13 @@ def cut_caps(group, dom, corners=(0, 2, 3), start=16, depth=6):
     for lev in range(depth + 1):
         pts = np.array([q for t in tris for q in (*t, sum(t) / 3)])
         r = look(pts + 1e-7 * (mid - pts))
+        if covered is not None:         # (on a mirror: where a wall of the map covers the face, no region's patch)
+            r = ["wall" if w else x for x, w in zip(r, covered(pts))]
         nxt = []
         for n, t in enumerate(tris):
             rr = r[4 * n:4 * n + 4]
             if (len(set(rr)) == 1 and rr[0] is not None) or lev == depth or len(tris) > 60000:
-                if rr[3] is not None:
+                if rr[3] is not None and rr[3] != "wall":
                     out[rr[3]].append(t)
                 continue
             a, b, c = t

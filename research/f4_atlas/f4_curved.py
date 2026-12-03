@@ -199,13 +199,14 @@ def build(group):
                             shells_tri[r].append(len(walls) - 1)
         if on_face and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
             shells_tri[F_["sides"][0]].append(mesh)
-    if DOM:                             # (the cut face b2 = b4 has no faces of the map: each region's part of it)
-        from a4_dbview import cut_caps
+    if DOM:                             # (the folds have no faces of the map: each region's part of them; on a
+        #                                    mirror, the parts no wall of the map covers, where a region runs up to it)
+        from a4_dbview import cut_caps, wall_cover
         caps = defaultdict(list)
         for sf, _, lp in DOM.FACES:
-            if sf is None:
-                for r, tl in cut_caps(group, DOM, lp).items():
-                    caps[r] += tl
+            cov = None if sf is None else wall_cover([F_["mesh"] for F_ in X["faces"] if F_["surface"] == sf], sf)
+            for r, tl in cut_caps(group, DOM, lp, covered=cov).items():
+                caps[r] += tl
         for r, tl in caps.items():
             if r in T and T[r]["dim"] == "region":
                 vi = {}
