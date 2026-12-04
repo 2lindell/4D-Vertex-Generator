@@ -645,6 +645,7 @@ def build(group):
         out["outlines"] = ol
     if DOM:                             # (outlines from the drawn surfaces themselves: shells_outlines)
         out["outlines"] = shells_outlines(out, reader=exact_reader(group, dom=DOM))
+    fill_bounds(out)
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({dict(Counter(t['dim'] for t in types))}), {len(walls)} wall pieces, "
@@ -943,6 +944,79 @@ def piece_stops(lines, planes, axes, tol=2e-5):
                 stops.add(p)
                 break
     return stops
+
+
+def fill_bounds(d, near=1e-4):
+    """Each shape's boundary, from the map's own drawing (as a4_map gives the A4 maps theirs): a region's, the walls of
+    its shell, the named lines its outline runs along and the points on its boundary; a wall's, the named lines its
+    outline runs along and the points on it; a line's, the points on it; a point has none. Then each wall's and line's
+    "separates": the shapes one degree up whose boundary it is."""
+    from scipy.spatial import cKDTree
+    walls, lines_ = d["walls"], d["lines"]
+    dim = {t["id"]: t["dim"] for t in d["types"]}
+    pts = [(p["id"], np.asarray(p["q"], float)) for p in d.get("points", [])]
+    by_wall = defaultdict(lambda: [[], []])
+    for w in walls:
+        V = np.asarray(w["verts"], float).reshape(-1, 3)
+        F = np.asarray(w["faces"], int).reshape(-1, 3)
+        m = by_wall[w["id"]]
+        o = sum(len(v) for v in m[0])
+        m[0].append(V)
+        m[1].append(F + o)
+    by_line = defaultdict(list)
+    for ln in lines_:
+        P = np.asarray(ln["pts"], float)
+        for a, b in zip(P[:-1], P[1:]):
+            k = max(1, int(np.ceil(np.linalg.norm(b - a) / (near / 2))))
+            by_line[ln["id"]] += list(a + np.outer(np.arange(k + 1) / k, b - a))
+    line_tree = {k: cKDTree(np.array(v)) for k, v in by_line.items() if v}
+
+    def pts_near_mesh(V, F):
+        if not pts or not len(F):
+            return set()
+        Q = np.array([q for _, q in pts])
+        dd = shell_dist(V, F, Q)
+        return {pid for (pid, _), x in zip(pts, dd) if x < near}
+
+    def outline_lines(i):
+        out = set()
+        for sgm in d.get("outlines", {}).get(i, []):
+            if sgm.get("line"):
+                out.add(sgm["line"])
+        return out
+    bounds = {t["id"]: set() for t in d["types"]}
+    for t in d["types"]:
+        i = t["id"]
+        if t["dim"] == "line" and i in line_tree:
+            bounds[i] |= {pid for pid, q in pts if line_tree[i].query(q)[0] < near}
+        elif t["dim"] == "wall" and by_wall[i][0]:
+            V, F = np.vstack(by_wall[i][0]), np.vstack(by_wall[i][1])
+            bounds[i] |= outline_lines(i) | pts_near_mesh(V, F)
+        elif t["dim"] == "region" and i in d.get("shells", {}):
+            sh = d["shells"][i]
+            ws = sorted({walls[wi]["id"] for wi in sh["walls"]})
+            bounds[i] |= set(ws) | outline_lines(i)
+            Vs = [np.asarray(walls[wi]["verts"], float).reshape(-1, 3) for wi in sh["walls"]]
+            Fs, o = [], 0
+            for wi, V in zip(sh["walls"], Vs):
+                Fs.append(np.asarray(walls[wi]["faces"], int).reshape(-1, 3) + o)
+                o += len(V)
+            if Vs:
+                bounds[i] |= pts_near_mesh(np.vstack(Vs), np.vstack(Fs))
+    order_ = {"region": 0, "wall": 1, "line": 2, "point": 3}
+    for t in d["types"]:
+        t["bounds"] = sorted((b for b in bounds[t["id"]] if b in dim and b != t["id"]),
+                             key=lambda b: (order_[dim[b]], b))
+    up = {"point": "line", "line": "wall", "wall": "region"}
+    sep = defaultdict(set)
+    for t in d["types"]:
+        for b in t["bounds"]:
+            if up.get(dim[b]) == t["dim"]:
+                sep[b].add(t["id"])
+    for t in d["types"]:
+        if t["dim"] in ("wall", "line") and (sep[t["id"]] or not t.get("separates")):
+            t["separates"] = sorted(sep[t["id"]] | set(t.get("separates") or []))
+    return d
 
 
 def join_runs(runs, tol=1e-5, stop=()):
