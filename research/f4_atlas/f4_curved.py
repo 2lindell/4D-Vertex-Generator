@@ -1229,6 +1229,22 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=6e-3, reader=None):
                     inside[other] |= shell_dist(V, F, mids[other]) < 1e-5
             es = [e for e, x in zip(es, inside) if not x]
         ol[wid] = chain([(e, label(e)) for e in es])
+        # (and every named line lying on the wall, inside it as well as on its edge: where the wall goes on across a
+        #  line as its own copy (sigwosbitic across sebtic, the swap's axis), the line is still an edge of each copy)
+        if pieces_of[wid]:
+            WV = np.vstack([V for _, V, _ in pieces_of[wid]])
+            WF, o_ = [], 0
+            for _, V, F in pieces_of[wid]:
+                WF.append(F + o_)
+                o_ += len(V)
+            WF = np.vstack(WF)
+            for li, ln in enumerate(d["lines"]):
+                P = np.asarray(ln["pts"], float)
+                if len(P) < 2 or np.linalg.norm(np.diff(P, axis=0), axis=1).sum() < 1e-4:
+                    continue            # (an arc of no length: a point, no edge)
+                Q = P[np.linspace(0, len(P) - 1, 5).astype(int)]
+                if np.median(shell_dist(WV, WF, Q)) < 1e-4:
+                    ol[wid].append({"line": ln["id"], "arc": li})
     # (a region: every named line along which the region itself is met, read exactly in a small ball about each point
     #  of the line (reader), drawn as far as it is met there; else, from the drawing, how far the line lies on the
     #  region's drawn boundary. Plus, dashed, where two different walls of its boundary meet with no named line there.
