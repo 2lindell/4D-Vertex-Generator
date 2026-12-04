@@ -126,13 +126,15 @@ class Domain:
                 outF += [[a + o for a in f] for f in Fg]
         return outV, outF
 
-    def clip_line(self, P):
+    def clip_line(self, P, with_copy=False):
+        """A polyline's runs in the domain; with_copy: each as (the index in GENS of the copy it is in, the run)."""
         out = []
-        for g in self.GENS:
+        for gi, g in enumerate(self.GENS):
             runs = [list(P)]
             for c in self._cuts_for(g):
                 runs = [r for q in runs for r in clip_line(q, lambda v, c=c: float(np.dot(c, v)) + 1e-12) if len(r) > 1]
-            out += [[np.asarray(q, float)[g] for q in r] for r in runs]
+            out += [(gi, [np.asarray(q, float)[g] for q in r]) if with_copy else [np.asarray(q, float)[g] for q in r]
+                    for r in runs]
         return out
 
     @classmethod

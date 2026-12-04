@@ -95,11 +95,12 @@ def build(group):
             V, Fa = DOM.clip_mesh(V, Fa)
         return {"verts": chartv(V), "faces": Fa}
 
-    def line_in(Q):
-        """A polyline (T coordinates) cut to the domain: its runs, in the chart."""
+    def line_in(Q, with_copy=False):
+        """A polyline (T coordinates) cut to the domain: its runs, in the chart (with_copy: with the copy each is in)."""
         Q = Q[:: max(1, len(Q) // 40)] + [Q[-1]]
-        runs = DOM.clip_line(Q) if DOM else [Q]
-        return [chartv(r) for r in runs if len(r) > 1]
+        runs = DOM.clip_line(Q, with_copy=True) if DOM else [(0, Q)]
+        out = [(gi, chartv(r)) for gi, r in runs if len(r) > 1]
+        return out if with_copy else [r for _, r in out]
     BNDF = [f[0] for f in DOM.FACES] if DOM else [0, 1, 2, 3]   # (the surfaces the frame's faces lie on, in order)
     X = pickle.load(open(DP(f"a4_pieces_{group}_exact.pkl"), "rb"))
     if DOM:
@@ -210,8 +211,13 @@ def build(group):
             for sd, fs in groups.items():
                 used = sorted({v for f_ in fs for v in f_})
                 re_ = {v: i for i, v in enumerate(used)}
-                walls.append({"id": t["id"], "verts": chartv([Vt[v] for v in used]),
-                              "faces": [[re_[v] for v in f_] for f_ in fs]})
+                vv = chartv([Vt[v] for v in used])
+                ff = [[re_[v] for v in f_] for f_ in fs]
+                VV = np.asarray(vv, float)
+                ff = [f_ for f_ in ff if np.linalg.norm(np.cross(VV[f_[1]] - VV[f_[0]], VV[f_[2]] - VV[f_[0]])) > 1e-10]
+                if not ff:
+                    continue            # (a sliver of no area, along an edge of the domain: no wall there)
+                walls.append({"id": t["id"], "verts": vv, "faces": ff})
                 if len(sd) == 2 and sd[0] == sd[1]:
                     continue            # (a wall inside one region: no part of its boundary)
                 for r in sd:
@@ -358,19 +364,24 @@ def build(group):
         t["separates"] = sorted(sep.get(t["key"], ()))
         t["mirrors"] = sorted(mirrors.get(t["key"], ()))
     # lines (by their runs: segments joined at shared points), and the edges where walls meet
-    lines, edges, runs = [], [], defaultdict(dict)
+    lines, edges, runs, seen_runs = [], [], defaultdict(dict), set()
     for sg in X["segments"]:
         Q = [np.asarray(q, float) for q in sg["pts"]]
         if np.linalg.norm(np.diff(np.array(Q), axis=0), axis=1).sum() < 1e-5:
             continue
-        rr = line_in(Q)
-        if not rr:
+        rrc = line_in(Q, with_copy=True)
+        if not rrc:
             continue
+        rr = [r for _, r in rrc]
         pts = rr[0]
         t = T.get(sg["key"])
         if t is not None and t["dim"] == "line":
-            for pts_ in rr:
-                lines.append({"id": t["id"], "pts": pts_})
+            for gi, pts_ in rrc:
+                sig = (t["id"], frozenset(map(tuple, pts_)))
+                if sig in seen_runs:
+                    continue            # (an arc on the plane between the copies: both copies give it; drawn once)
+                seen_runs.add(sig)
+                lines.append({"id": t["id"], "pts": pts_, "copy": gi})
             par = runs[t["key"]]
 
             def root(a):
@@ -441,7 +452,9 @@ def build(group):
                 continue
             from scipy.spatial import cKDTree
             tree = cKDTree(chart_rows(Y))
-            for cv in join_runs([{"line": t["id"], "pts": ln["pts"]} for ln in lines if ln["id"] == t["id"]]):
+            for cv in [c_ for gi in range(len(DOM.GENS)) for c_ in join_runs(
+                    [{"line": t["id"], "pts": ln["pts"]} for ln in lines if ln["id"] == t["id"] and ln.get("copy", 0) == gi])]:
+                #   (the curves of each copy of the line in the domain by themselves: a seed on every copy)
                 P_ = np.asarray(cv["pts"], float)
                 cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
                 if cum[-1] < 1e-4:
