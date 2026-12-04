@@ -241,6 +241,75 @@ def build(group):
                             shells_tri[r].append(len(walls) - 1)
         if on_face and not DOM and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
             shells_tri[F_["sides"][0]].append(mesh)
+    if DOM:                             # (a wall whose copy under a half-turn lies in a face of the domain, a fold or a
+        #                                    mirror, where the domain's own data have none of it: megwosbitic's plane
+        #                                    b1 = b3 turned into the one-chamber domain's fold b2 = b4)
+        from a4_dbview import clip_mesh as clip1
+        Cn = np.asarray(DOM.CORNERS, float)
+        fplanes = []
+        for fi_, (_, _, lp) in enumerate(DOM.FACES):
+            n_ = np.linalg.svd(Cn[list(lp)])[2][-1]
+            fplanes.append((fi_, n_ / np.linalg.norm(n_)))
+        halves = [(lambda k: (lambda v: np.asarray(v, float)[k] + 1e-12))(k) for k in range(4)] + \
+                 [(lambda c: (lambda v: np.asarray(v, float) @ np.asarray(c, float) + 1e-12))(c) for c in DOM.CUT_VECS]
+        #   (+1e-12: a copy lying in a face is kept whole, not cut at random by rounding)
+        cen_dom = Cn.mean(0)
+        have = defaultdict(lambda: [[], []])
+        for w in walls:
+            V_ = np.asarray(w["verts"], float).reshape(-1, 3)
+            h_ = have[w["id"]]
+            o_ = sum(len(v) for v in h_[0])
+            h_[0].append(V_)
+            h_[1].append(np.asarray(w["faces"], int).reshape(-1, 3) + o_)
+        added = Counter()
+        for F_ in X["faces"]:
+            t = T.get(F_["key"])
+            if t is None or t["dim"] != "wall":
+                continue
+            V0_ = np.asarray(F_["mesh"]["verts"], float)
+            V0_ = V0_ / V0_.sum(1, keepdims=True)
+            Fa0 = [list(map(int, f_)) for f_ in F_["mesh"]["faces"]]
+            for g in ([1, 0, 3, 2], [2, 3, 0, 1], [3, 2, 1, 0]):
+                Vg = V0_[:, g]
+                for fi_, n_ in fplanes:
+                    if np.abs(Vg @ n_).max() > 1e-9:
+                        continue        # (the copy does not lie in this face)
+                    Vc, Fc = list(Vg), Fa0
+                    for h in halves:
+                        Vc, Fc = clip1(Vc, Fc, h)
+                        if not Fc:
+                            break
+                    if not Fc:
+                        continue
+                    Vc = np.asarray(Vc, float)
+                    cen = Vc[np.asarray(Fc)].mean(1)
+                    h_ = have[t["id"]]
+                    if h_[0]:           # (already drawn there, from the domain's own data or an earlier copy)
+                        dd = shell_dist(np.vstack(h_[0]), np.vstack(h_[1]), np.asarray(chartv(cen), float))
+                        keep = dd > 2e-3
+                    else:
+                        keep = np.ones(len(Fc), bool)
+                    if keep.sum() < 3:
+                        continue
+                    Fk = [f_ for f_, k_ in zip(Fc, keep) if k_]
+                    reg = LOOK(DOM.to_data(cen[keep] + 1e-7 * (cen_dom - cen[keep])))
+                    by = defaultdict(list)
+                    for f_, r in zip(Fk, reg):
+                        by[r].append(f_)
+                    for r, fs in by.items():
+                        used = sorted({v for f_ in fs for v in f_})
+                        re_ = {v: i for i, v in enumerate(used)}
+                        walls.append({"id": t["id"], "verts": chartv([Vc[v] for v in used]),
+                                      "faces": [[re_[v] for v in f_] for f_ in fs]})
+                        h_[0].append(np.asarray(walls[-1]["verts"], float))
+                        h_[1].append(np.asarray(walls[-1]["faces"], int) + sum(len(v) for v in h_[0][:-1]))
+                        mirrors[t["key"]].add(fi_)
+                        added[t["id"]] += len(fs)
+                        if r in T and T[r]["dim"] == "region":
+                            sep[t["key"]].add(T[r]["id"])
+                            shells_tri[r].append(len(walls) - 1)
+        if added:
+            print(f"  {group}: walls added from their copies lying in the domain's faces: {dict(added)}", flush=True)
     if DOM:                             # (the folds have no faces of the map: each region's part of them; on a
         #                                    mirror, the parts no wall of the map covers, where a region runs up to it)
         from a4_dbview import cut_caps, wall_cover
