@@ -1050,12 +1050,14 @@ def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5):
     (its seams left out), given in T coordinates (exact, so it reads its wall). -> [(key, point)]."""
     from scipy.spatial import cKDTree
     out = []
-    # (a piece: the drawn parts of one face of the exact map (and one copy of it), joined where they touch; a wall's
-    #  faces are its pieces, so a wall met by another wall or a fold shows a seed on each side)
+    # (a piece: what shows as one contiguous sheet: the wall's drawn parts joined where they share a stretch of edge
+    #  (the wall going on across another wall it meets is one piece), not where they only touch at a point; a wall's
+    #  copies lying in a face of the domain (its mirror copies there, across the axis in the face) are kept apart)
     by = defaultdict(list)
     for wi, w in enumerate(walls):
         if wi in wallT and w["faces"]:
-            by[(w["id"], (src or {}).get(wi))].append(wi)
+            cp = (src or {}).get(wi)
+            by[(w["id"], None if cp is None else cp[1])].append(wi)
     for (wid, _), wis in by.items():
         Vs = [np.asarray(walls[wi]["verts"], float).reshape(-1, 3) for wi in wis]
         Fs = [np.asarray(walls[wi]["faces"], int).reshape(-1, 3) for wi in wis]
@@ -1068,9 +1070,14 @@ def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5):
                 par[x] = par[par[x]]
                 x = par[x]
             return x
+        shared = defaultdict(list)
         for a, b in cKDTree(allV).query_pairs(join):
             if owner[a] != owner[b]:
-                par[rt(owner[a])] = rt(owner[b])
+                shared[tuple(sorted((owner[a], owner[b])))].append(allV[a])
+        for (ka, kb), P in shared.items():
+            P = np.asarray(P)
+            if len(P) >= 2 and np.linalg.norm(P.max(0) - P.min(0)) > 1e-3:
+                par[rt(ka)] = rt(kb)            # (a shared stretch of edge, not a point)
         comps = defaultdict(list)
         for k in range(len(wis)):
             comps[rt(k)].append(k)
