@@ -1234,6 +1234,7 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=6e-3, reader=None):
         ol[rid] = out + chain(es)
     return ol
 
+
 if __name__ == "__main__":
     for g in sys.argv[1:] or ["kicontic", "iocontic"]:
         build(g)
