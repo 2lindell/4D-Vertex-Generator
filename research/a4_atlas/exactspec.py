@@ -237,7 +237,6 @@ NEW_NAMES = {
         "wall_03_1152v_3552c": "depybosc", "wall_07_1152v_3552c": "gapybosc",
         "wall_27": "gabybosc", "wall_30": "debybosc", "wall_32": "bebybosc", "wall_24": "abybosc",
         "line_25": "sawbosc", "line_26": "gawbosc",
-        "sigawbosc": "sigwebosc", "gigawbosc": "gigwebosc", "catbosc": "tetbosc",
     },
     "iocontic": {"gosbic": "mosbic", "region_03_1152v_4704c": "gosbic", "wall_06": "bipyosbic"},
 }

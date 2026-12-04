@@ -1,0 +1,33 @@
+Snoc	Snub Tetracontoctachoron	Kicontic	576	4^3,3^6	55,44,3^4	Espyric	1
+Abosc	Alpha Biomnisnub 48	Kicontic	1152	558,4^7,33	5,44,3^13	Monic	3
+zebosc	Zeta Biomnisnub 48	Kicontic	1152	5568 10,4^3,3^6	5,44,3^17	Monic	3
+Hebosc	Eta Biomnisnub 48	Kicontic	1152	5568 10,4^3,3^6	5,44,3^17	Monic	3
+Apbosc	Antipodial Biomnisnub 48	Kicontic	1152	88,4^5,3^6	5,4^4,3^11	Monic	3
+Gabosc	Gamma Biomnisnub 48	Kicontic	1152	6688,4^6,3^4	5,44,3^17	Monic	3
+Zedwebosc	Zeta Disphenoidal Biomnisnub 48	Kicontic	1152	68 10 10,4^6,3^6	5,44,3^21	Monic	3
+Dedwebosc	Delta Disphenoidal Biomnisnub 48	Kicontic	1152	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3
+Debosc	Delta Biomnisnub 48	Kicontic	1152	8 10,4^10,33	5,44,3^17	Monic	3
+Ebosc	Epsilon Biomnisnub 48	Kicontic	1152	68 10,4^7,3^4	5,44,3^17	Monic	3
+Bebosc	Beta Biomnisnub 48	Kicontic	1152	688,4^9,33	5,44,3^17	Monic	3
+Edwebosc	Epsilon Disphenoidal Biomnisnub 48	Kicontic	1152	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3
+Gadwebosc	Gamma Disphenoidal Biomnisnub 48	Kicontic	1152	5566 10 10, 4^4,3^6	5,44,3^21	Monic	3
+Adwebosc	Alpha Disphenoidal Biomnisnub 48	Kicontic	1152	6688 10,4^5,3^6	5,44,3^21	Monic	3
+Bedwebosc	Beta Disphenoidal Biomnisnub 48	Kicontic	1152	6668 10,55,4^3,3^6	5,44,3^21	Monic	3
+Sigawbosc	Small Gyrowedged Biomnisnub 48	Kicontic	1152	7,4^5,3^5	5,4^4,3^7	Monic	2
+Gigawbosc	Great Gyrowedged Biomnisnub 48	Kicontic	1152	8,4^6,3^4	5,444,3^9	Monic	2
+Catbosc	Cubic Transitional Biomnisnub 48	Kicontic	1152	56,44,3^5	544,3^7	Monic	2
+Petbosc	Prismatic Transitional ∫iomnisnub 48	Kicontic	1152	564,3^7	55,44,3^6	Monic	2
+Apybosc	Alpha Pyramidic Biomnisnub 48	Kicontic	1152	568,4^4,3^5	5,444,3^11	Monic	2
+Gabybosc	Gamma Bipyramidic Biomnisnub 48	Kicontic	1152	688,4^3,3^8	5,4^5,3^11	Monic	2
+Hepybosc	Eta Pyramidic Biomnisnub 48	Kicontic	1152	5689,4^4,3^6	5,444,3^15	Monic	2
+Epybosc	Epsilon Pyramidic Biomnisnub 48	Kicontic	1152	56668,44,3^7	5,444,3^15	Monic	2
+Gapybosc	Gamma Pyramidic Biomnisnub 48	Kicontic	1152	78,4^5,3^5	5,444,3^11	Monic	2
+Depybosc	Delta Pyramidic Biomnisnub 48	Kicontic	1152	78,4^5,3^5	5,444,3^11	Monic	2
+Bepybosc	Beta Pyramidic Biomnisnub 48	Kicontic	1152	568,4^4,3^5	5,444,3^11	Monic	2
+Debybosc	Delta Bipyramidic Biomnisnub 48	Kicontic	1152	688,4^3,3^8	5,4^5,3^11	Monic	2
+Thepybosc	Theta Pyramidic Biomnisnub 48	Kicontic	1152	5689,4^4,3^6	5,444,3^15	Monic	2
+zepybosc	Zeta Pyramidic Biomnisnub 48	Kicontic	1152	56668,44,3^7	5,444,3^15	Monic	2
+Abybosc	Alpha Bipyramidic Biomnisnub 48	Kicontic	1152	88,4^6,3^6	5,4^5,3^11	Monic	2
+Bebybosc	Beta Bipyramidic Biomnisnub 48	Kicontic	1152	88,4^6,3^6	5,4^5,3^11	Monic	2
+Sawbosc	Small Antiwedged Biomnisnub 48	Kicontic	1152	456,3^7	5,4^4,3^5	Monic	1
+Gawbosc	Great Antiwedged Biomnisnub 48	Kicontic	1152	456,3^7	5,4^4,3^5	Monic	0

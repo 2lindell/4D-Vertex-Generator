@@ -60,18 +60,6 @@
    "Bedwebosc",
    "Beta Disphenoidal Biomnisnub 48"
   ],
-  "sigwebosc": [
-   "Sigwebosc",
-   "Small Gyrowedged Biomnisnub 48"
-  ],
-  "gigwebosc": [
-   "Gigwebosc",
-   "Great Gyrowedged Biomnisnub 48"
-  ],
-  "tetbosc": [
-   "Tetbosc",
-   "Tetrahedral Transitional Biomnisnub 48"
-  ],
   "petbosc": [
    "Petbosc",
    "Prismatic Transitional Biomnisnub 48"
@@ -131,6 +119,18 @@
   "gawbosc": [
    "Gawbosc",
    "Great Antiwedged Biomnisnub 48"
+  ],
+  "sigawbosc": [
+   "Sigawbosc",
+   "Small Gyrowedged Biomnisnub 48"
+  ],
+  "gigawbosc": [
+   "Gigawbosc",
+   "Great Gyrowedged Biomnisnub 48"
+  ],
+  "catbosc": [
+   "Catbosc",
+   "Cubic Transitional Biomnisnub 48"
   ]
  },
  "no_shape": [],

@@ -1,0 +1,33 @@
+Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Espyric	1	10 snits; 20 trigyps; 60 phydows
+Abosid	Alpha Biomnisnub Decachoron	Kidecaic	120	558,4^7,33	5,44,3^13	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x2 irr. tets
+zebosid	Zeta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Hebosid	Eta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Apbosid	Antipodial Biomnisnub Decachoron	Kidecaic	120	88,4^5,3^6	5,4^4,3^11	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 40 trigypos; 60 phydows; 120x2 irr. tets
+Gabosid	Gamma Biomnisnub Decachoron	Kidecaic	120	6688,4^6,3^4	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Zedwebosid	Zeta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	68 10 10,4^6,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Dedwebosid	Delta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Debosid	Delta Biomnisnub Decachoron	Kidecaic	120	8 10,4^10,33	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Ebosid	Epsilon Biomnisnub Decachoron	Kidecaic	120	68 10,4^7,3^4	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Bebosid	Beta Biomnisnub Decachoron	Kidecaic	120	688,4^9,33	5,44,3^17	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x3 irr. tets
+Edwebosid	Epsilon Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Gadwebosid	Gamma Disphenoidal Biomnisnub Decachoron	Kidecaic	120	5566 10 10, 4^4,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Adwebosid	Alpha Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6688 10,4^5,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Bedwebosid	Beta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6668 10,55,4^3,3^6	5,44,3^21	Monic	3	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120x4 irr. tets
+Sigwebosid	Small Gyrowedged Biomnisnub Decachoron	Kidecaic	120	7,4^5,3^5	5,4^4,3^7	Monic	2	10 snits; 20 trigyps; 20 trigyps; 60 phydows, 60 gyrowedges; 120 irr. tets
+Gigwebosid	Great Gyrowedged Biomnisnub Decachoron	Kidecaic	120	8,4^6,3^4	5,444,3^9	Monic	2	10 snits; 20 trips; 20 trigyps; 30 rhodows; 60 phydows, 60 gyrowedges; 120 irr. tets
+Tetbosid	Tetrahedral Transitional Biomnisnub Decachoron	Kidecaic	120	56,44,3^5	544,3^7	Monic	2	10 gyrotuts; 20 trigyps; 30 rhodows; 60 phydows; 120 irr. tets
+Petbosid	Prismatic Transitional ∫iomnisnub Decachoron	Kidecaic	120	564,3^7	55,44,3^6	Monic	2	10 snits; 20 gyrotrips; 20 trigyps; 60 phydows; 120 irr. tets
+Apybosid	Alpha Pyramidic Biomnisnub Decachoron	Kidecaic	120	568,4^4,3^5	5,444,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120 irr. tets, 120 trapyrs
+Gabybosid	Gamma Bipyramidic Biomnisnub Decachoron	Kidecaic	120	688,4^3,3^8	5,4^5,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120 irr. tets, 120 skew notches
+Heppybosid	Eta Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120x2 irr. tets, 120 trapyrs
+Epybosid	Epsilon Pyramidic Biomnisnub Decachoron	Kidecaic	120	56668,44,3^7	5,444,3^15	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120x2 irr. tets, 120 trapyrs
+Gapybosid	Gamma Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120 irr. tets, 120 trapyrs
+Depybosid	Delta Pyramidic Biomnisnub Decachoron	Kidecaic	120	78,4^5,3^5	5,444,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120 irr. tets, 120 trapyrs
+Bepybosid	Beta Pyramidic Biomnisnub Decachoron	Kidecaic	120	568,4^4,3^5	5,444,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120 irr. tets, 120 trapyrs
+Debybosid	Delta Bipyramidic Biomnisnub Decachoron	Kidecaic	120	688,4^3,3^8	5,4^5,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120 irr. tets, 120 skew notches
+Thepybosid	Theta Pyramidic Biomnisnub Decachoron	Kidecaic	120	5689,4^4,3^6	5,444,3^15	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120x2 irr. tets, 120 trapyrs
+Zepybosid	zeta Pyramidic Biomnisnub Decachoron	Kidecaic	120	56668,44,3^7	5,444,3^15	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60 phydows; 120x2 irr. tets, 120 trapyrs
+Abybosid	Alpha Bipyramidic Biomnisnub Decachoron	Kidecaic	120	88,4^6,3^6	5,4^5,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120 irr. tets, 120 skew notches
+Bebybosid	Beta Bipyramidic Biomnisnub Decachoron	Kidecaic	120	88,4^6,3^6	5,4^5,3^11	Monic	2	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 60x2 phydows; 120 skew notches, 120 irr. tets
+Sawbosid	Small Antiwedged Biomnisnub Decachoron	Kidecaic	120	456,3^7	5,4^4,3^5	Monic	1	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 120 hexflanges
+Gawbosid	Great Antiwedged Biomnisnub Decachoron	Kidecaic	120	456,3^7	5,4^4,3^5	Monic	0	10 snits; 20 trigyps; 20 trigyps; 30 rhodows; 120 hexflanges

@@ -133,9 +133,9 @@ CONTIC_RENAMED = {"gosbic": ("Mosbic", "Medial Omnisnub Bi48"),
                   "sabosc": ("Abosc", "Alpha Biomnisnub 48"),
                   "mabosc_or_gabosc_1": ("Zebosc", "Zeta Biomnisnub 48"),
                   "mabosc_or_gabosc_2": ("Hebosc", "Eta Biomnisnub 48"),
-                  "sigawbosc": ("Sigwebosc", "Small Gyrowedged Biomnisnub 48"),
-                  "gigawbosc": ("Gigwebosc", "Great Gyrowedged Biomnisnub 48"),
-                  "catbosc": ("Tetbosc", "Tetrahedral Transitional Biomnisnub 48")}
+                  "sigawbosc": ("Sigawbosc", "Small Gyrowedged Biomnisnub 48"),
+                  "gigawbosc": ("Gigawbosc", "Great Gyrowedged Biomnisnub 48"),
+                  "catbosc": ("Catbosc", "Cubic Transitional Biomnisnub 48")}
 
 
 def given_any(name):

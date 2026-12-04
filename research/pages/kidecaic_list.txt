@@ -1,4 +1,4 @@
-Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Monic	1
+Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Espyric	1
 Abosid	Alpha Biomnisnub Decachoron	Kidecaic	120	558,4^7,33	5,44,3^13	Monic	3
 Zebosid	Zeta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3
 Hebosid	Eta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3
