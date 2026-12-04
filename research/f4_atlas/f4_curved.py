@@ -483,7 +483,8 @@ def build(group):
                                                     chart=lambda Y: np.array([chart(y) for y in np.atleast_2d(Y)]))
                 if k in Tk and Tk[k]["dim"] == "region"]
         # (a wall's markers: one in the middle of each piece of it as drawn, from the drawn pieces themselves)
-        cand += [(Tk[k], tuple(y)) for k, y in wall_seeds(walls, wallT, {t["id"]: t["key"] for t in types}, wallSrc)]
+        cand += [(Tk[k], tuple(y)) for k, y in wall_seeds(walls, wallT, {t["id"]: t["key"] for t in types}, wallSrc,
+                                                             folds={i for i, (k_, _, _) in enumerate(DOM.FACES) if k_ is None} if DOM else set())]
         # (a line's markers: one at the middle of each of its curves as drawn in the domain (its arcs joined end to
         #  end), so every copy of it in the domain has one; each moved onto the exact arc there, so its seed is a
         #  point of the line itself)
@@ -1044,7 +1045,7 @@ def fill_bounds(d, near=1e-4):
 
 
 
-def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5):
+def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5, folds=()):
     """A point in the middle of each piece of each wall as drawn: the wall's drawn pieces joined where they touch
     (the exact parts it is drawn from meet along curves), and in each the drawn point farthest from the piece's edge
     (its seams left out), given in T coordinates (exact, so it reads its wall). -> [(key, point)]."""
@@ -1052,12 +1053,13 @@ def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5):
     out = []
     # (a piece: what shows as one contiguous sheet: the wall's drawn parts joined where they share a stretch of edge
     #  (the wall going on across another wall it meets is one piece), not where they only touch at a point; a wall's
-    #  copies lying in a face of the domain (its mirror copies there, across the axis in the face) are kept apart)
+    #  copies lying in a fold of the domain (its mirror copies there, across the half-turn's axis in the fold) are kept
+    #  apart; copies lying in a mirror of the domain are more of the same sheet, the mirror fixing it)
     by = defaultdict(list)
     for wi, w in enumerate(walls):
         if wi in wallT and w["faces"]:
             cp = (src or {}).get(wi)
-            by[(w["id"], None if cp is None else cp[1])].append(wi)
+            by[(w["id"], None if cp is None or cp[1] is None or cp[1][1] not in folds else cp[1])].append(wi)
     for (wid, _), wis in by.items():
         Vs = [np.asarray(walls[wi]["verts"], float).reshape(-1, 3) for wi in wis]
         Fs = [np.asarray(walls[wi]["faces"], int).reshape(-1, 3) for wi in wis]
