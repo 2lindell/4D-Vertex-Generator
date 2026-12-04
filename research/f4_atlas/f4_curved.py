@@ -336,7 +336,7 @@ def build(group):
                     h_ = have[t["id"]]
                     if h_[0]:           # (already drawn there, from the domain's own data or an earlier copy)
                         dd = shell_dist(np.vstack(h_[0]), np.vstack(h_[1]), np.asarray(chartv(cen), float))
-                        keep = dd > 2e-3
+                        keep = dd > 1e-6     # (only what lies on a piece already drawn: an exact duplicate)
                     else:
                         keep = np.ones(len(Fc), bool)
                     if keep.sum() < 3:
@@ -570,6 +570,8 @@ def build(group):
         out["axes"] = [{"pts": [r5(chart(DOM.CORNERS[3])), r5(chart(np.asarray(a, float)))], "name": nm_}
                        for a, nm_ in DOM.AXES]
         out["axes"] = axes_off_lines(out["axes"], lines)
+        dom["frame"] = [a["pts"] for a in axes_off_lines(
+            [{"pts": [dom["verts"][i], dom["verts"][j]], "name": ""} for i, j in dom["edges"]], lines)]
         out["inner"] = [{"pts": [r5(chart(np.asarray(q, float))) for q in (a, b, c, a)], "name": nm_}
                         for a, b, c, nm_ in getattr(DOM, "INNER", [])]
     # the outlines of the walls and regions, from the exact arcs (the seed solve's pieces and cells): a wall's, the

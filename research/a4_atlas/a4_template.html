@@ -194,7 +194,9 @@ __TYPE_CSS__
         return { type: "scatter3d", mode: "lines", x, y, z, name, line, hoverinfo: "skip", ...extra };
       };
       const dom = D.domain;
-      out.push(lines(dom.edges.map(([a, b]) => [dom.verts[a], dom.verts[b]]), "chamber edges", { color: faint, width: 2 }));
+      // (the frame's edges: where the map gives them (dom.frame), only the stretches no line lies along, so a line on an
+      //  edge of the domain is not drawn over by the frame)
+      out.push(lines(dom.frame || dom.edges.map(([a, b]) => [dom.verts[a], dom.verts[b]]), "chamber edges", { color: faint, width: 2 }));
       if (el("showFaces").checked) for (const f of dom.faces) {
         const P = f.loop.map((k) => dom.verts[k]);
         out.push({ type: "mesh3d", x: P.map((q) => q[0]), y: P.map((q) => q[1]), z: P.map((q) => q[2]), i: [0], j: [1], k: [2],
@@ -321,7 +323,7 @@ __TYPE_CSS__
       }
     };
     let unpickHooked = false;
-    const render = () => Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: true }).then(() => {
+    const render = () => Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false }).then(() => {
       if (!unpickHooked) {
         unpickHooked = true;
         plot.on("plotly_afterplot", unpick);
@@ -474,8 +476,19 @@ __TYPE_CSS__
     const fromHash = () => load(location.hash.replace("#", "") || ALL.symmetries[0].key);
     window.addEventListener("hashchange", fromHash);
     ["showRegions", "showWalls", "showLines", "showPoints", "showFaces", "showFold"].forEach((id) => el(id).addEventListener("input", render));
-    let resizeTimer = null;
-    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 200); });
+    // (a change of the plot's size, the window's or the page's own (an embedding frame resized): redrawn whole, so the
+    //  surfaces are taken out of the picking again; Plotly's own resizing is off, since it rebuilds the picking
+    //  after this and leaves the surfaces catching the cursor in front of the seeds)
+    let resizeTimer = null, lastSize = "";
+    const onResize = () => {
+      const r = plot.getBoundingClientRect(), sz = Math.round(r.width) + "x" + Math.round(r.height);
+      if (sz === lastSize) return;
+      lastSize = sz;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 200);
+    };
+    window.addEventListener("resize", onResize);
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(plot);
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     fromHash();
