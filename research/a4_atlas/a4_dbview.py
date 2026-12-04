@@ -336,6 +336,9 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5, chart=None):
         V = np.asarray(V, float)
         Vc = np.asarray(chart(V), float) if chart is not None else V
         # (each connected piece of the face in the domain by itself: a face may lie in the domain in two pieces)
+        # (vertices at one place counted as one: the faces' meshes repeat a corner for each triangle)
+        weld = {}
+        same = [weld.setdefault(tuple(np.round(v, 9)), i) for i, v in enumerate(V)]
         par = list(range(len(V)))
 
         def rt(x):
@@ -344,18 +347,18 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5, chart=None):
                 x = par[x]
             return x
         for a, b, c in Fa:
-            par[rt(b)] = rt(a)
-            par[rt(c)] = rt(a)
+            par[rt(same[b])] = rt(same[a])
+            par[rt(same[c])] = rt(same[a])
         comps = defaultdict(list)
         for f in Fa:
-            comps[rt(f[0])].append(f)
+            comps[rt(same[f[0]])].append(f)
         for Fp in comps.values():
             cnt = defaultdict(int)
             for a, b, c in Fp:
-                for e in ((a, b), (b, c), (c, a)):
+                for e in ((same[a], same[b]), (same[b], same[c]), (same[c], same[a])):
                     cnt[tuple(sorted(e))] += 1
             rim = sorted({i for e, c in cnt.items() if c == 1 for i in e})
-            inner = sorted({i for f in Fp for i in f} - set(rim))
+            inner = sorted({same[i] for f in Fp for i in f} - set(rim))
             if not inner or not rim:
                 continue
             ar = sum(np.linalg.norm(np.cross(Vc[b] - Vc[a], Vc[c] - Vc[a])) / 2 for a, b, c in Fp)

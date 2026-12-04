@@ -323,7 +323,15 @@ __TYPE_CSS__
       }
     };
     let unpickHooked = false;
-    const render = () => Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false }).then(() => {
+    const liveCamera = () => {           // (the view as it is now, read from the scene itself: a turn or zoom the
+      //                                       page was not told of is kept too, so no click ever moves the camera)
+      try {
+        const sc = plot._fullLayout && plot._fullLayout.scene && plot._fullLayout.scene._scene;
+        const c = sc && sc.getCamera ? sc.getCamera() : null;
+        if (c && c.eye) camera = JSON.parse(JSON.stringify(c));
+      } catch (e) { /* (no scene yet) */ }
+    };
+    const render = () => (liveCamera(), Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false })).then(() => {
       if (!unpickHooked) {
         unpickHooked = true;
         plot.on("plotly_afterplot", unpick);
