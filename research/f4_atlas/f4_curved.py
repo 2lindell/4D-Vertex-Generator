@@ -202,9 +202,52 @@ def build(group):
             t["pieces"] += 1
             if on_face:
                 mirrors[t["key"]].add(BNDF.index(F_["surface"]))
-            Vt, Ft = DOM.clip_mesh(F_["mesh"]["verts"], [list(map(int, t_)) for t_ in F_["mesh"]["faces"]])
-            if not Ft:
-                continue
+            # (the face drawn part by part: the exact data cut it along every curve where another wall crosses it,
+            #  so each part's edges follow those curves exactly; a part's sides are the regions most of its own
+            #  triangles read just off it, by area)
+            for pt in (F_.get("parts") or [{"mesh": F_["mesh"]}]):
+                Vt, Ft = DOM.clip_mesh(pt["mesh"]["verts"], [list(map(int, t_)) for t_ in pt["mesh"]["faces"]])
+                if not Ft:
+                    continue
+                VV = np.asarray(chartv(Vt), float)
+                FF = np.asarray(Ft, int)
+                ar = np.linalg.norm(np.cross(VV[FF[:, 1]] - VV[FF[:, 0]], VV[FF[:, 2]] - VV[FF[:, 0]]), axis=1) / 2
+                if ar.sum() < 1e-6:
+                    continue            # (a sliver of no area, along an edge of the domain: no wall there)
+                # (a part may lie in two copies in the domain (a fold between them): each connected piece by itself)
+                comp = list(range(len(Vt)))
+
+                def root(x):
+                    while comp[x] != x:
+                        comp[x] = comp[comp[x]]
+                        x = comp[x]
+                    return x
+                for f_ in Ft:
+                    for q in f_[1:]:
+                        comp[root(q)] = root(f_[0])
+                pieces = defaultdict(list)
+                for k_, f_ in enumerate(Ft):
+                    pieces[root(f_[0])].append(k_)
+                sides = triangle_sides(Vt, Ft, LOOK, DOM, *surf_fns(F_["surface"]))
+                for ks in pieces.values():
+                    vote = Counter()
+                    for k_ in ks:
+                        vote[sides[k_]] += ar[k_]
+                    sd = max(vote, key=vote.get)
+                    fs = [Ft[k_] for k_ in ks if ar[k_] > 0]
+                    if not fs or sum(ar[k_] for k_ in ks) < 1e-6:
+                        continue
+                    used = sorted({v for f_ in fs for v in f_})
+                    re_ = {v: i for i, v in enumerate(used)}
+                    walls.append({"id": t["id"], "verts": [list(VV[v]) for v in used],
+                                  "faces": [[re_[v] for v in f_] for f_ in fs]})
+                    if len(sd) == 2 and sd[0] == sd[1]:
+                        continue        # (a wall inside one region: no part of its boundary)
+                    for r in sd:
+                        if r in T and T[r]["dim"] == "region":
+                            sep[t["key"]].add(T[r]["id"])
+                            shells_tri[r].append(len(walls) - 1)
+            continue
             groups = defaultdict(list)
             for f_, sd in zip(Ft, triangle_sides(Vt, Ft, LOOK, DOM, *surf_fns(F_["surface"]))):
                 groups[sd].append(f_)
@@ -526,6 +569,7 @@ def build(group):
     if DOM:                             # (the half-turns' axes: from the centre across the fold each turns)
         out["axes"] = [{"pts": [r5(chart(DOM.CORNERS[3])), r5(chart(np.asarray(a, float)))], "name": nm_}
                        for a, nm_ in DOM.AXES]
+        out["axes"] = axes_off_lines(out["axes"], lines)
         out["inner"] = [{"pts": [r5(chart(np.asarray(q, float))) for q in (a, b, c, a)], "name": nm_}
                         for a, b, c, nm_ in getattr(DOM, "INNER", [])]
     # the outlines of the walls and regions, from the exact arcs (the seed solve's pieces and cells): a wall's, the
@@ -591,7 +635,7 @@ def build(group):
             ol[t_["id"]] = keep
         out["outlines"] = ol
     if DOM:                             # (outlines from the drawn surfaces themselves: shells_outlines)
-        out["outlines"] = shells_outlines(out, reader=exact_reader(group))
+        out["outlines"] = shells_outlines(out, reader=exact_reader(group, dom=DOM))
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({dict(Counter(t['dim'] for t in types))}), {len(walls)} wall pieces, "
@@ -701,7 +745,7 @@ def read_labels(X, DOM, group, line_keys):
     return found
 
 
-def exact_reader(group, eps=1e-4, ndir=24):
+def exact_reader(group, eps=1e-4, ndir=24, dom=None):
     """reader(chart points) -> for each point, the set of region keys read exactly in a small ball about it (the points
     of T: across a mirror the ball's other half is its own mirror image, read on this side). From the chart back to T
     (the chart is a central projection of b), each sample carried into A by the half-turn swap, where the data are."""
@@ -745,6 +789,8 @@ def exact_reader(group, eps=1e-4, ndir=24):
         n = Dk.shape[1]
         Q = (b[:, None, :] + eps * Dk).reshape(-1, 4)
         ok = (Q >= 0).all(1)
+        if dom is not None:             # (only the part of the ball inside the domain: across a fold lies a turned
+            ok &= dom.inside_rows(Q, tol=1e-12)   # copy of some other part of the domain, not this one)
         Q = np.where((Q[:, 1] >= Q[:, 3])[:, None], Q, Q[:, [2, 3, 0, 1]])
         Qc = np.clip(Q, 0, None)
         R = look(Qc / Qc.sum(1, keepdims=True))
@@ -829,6 +875,35 @@ def split_at_walls(X, SP, line_keys, tol=1e-5):
     X["segments"] = new
     X["points"] = pts
     return nsplit
+
+
+def axes_off_lines(axes, lines, near=2e-4, n=600):
+    """The half-turns' axes drawn only where no line of the map lies along them (a dashed axis over a line hides
+    stretches of it): each axis cut into the runs no line covers."""
+    from scipy.spatial import cKDTree
+    LP = []
+    for ln in lines:
+        P = np.asarray(ln["pts"], float)
+        for a, b in zip(P[:-1], P[1:]):
+            k = max(1, int(np.ceil(np.linalg.norm(b - a) / (near / 2))))
+            LP += list(a + np.outer(np.arange(k + 1) / k, b - a))
+    if not LP:
+        return axes
+    tree = cKDTree(np.array(LP))
+    out = []
+    for ax in axes:
+        A, B = (np.asarray(p, float) for p in (ax["pts"][0], ax["pts"][-1]))
+        P = A + np.outer(np.linspace(0, 1, n), B - A)
+        free = tree.query(P)[0] > near
+        run = []
+        for p, f in zip(list(P) + [None], list(free) + [False]):
+            if f:
+                run.append(p)
+                continue
+            if len(run) >= 2:
+                out.append({"pts": [list(np.round(run[0], 5)), list(np.round(run[-1], 5))], "name": ax["name"]})
+            run = []
+    return out
 
 
 def join_runs(runs, tol=1e-5):
