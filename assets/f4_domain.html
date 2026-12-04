@@ -313,12 +313,13 @@ td.pending { color: var(--faint); font-style: italic; }
     // (one camera for the page: every symmetry is drawn on the same chamber, so the view stays put when the
     //  symmetry changes)
     let camera = null;
+    let dataRev = 0;                    // (raised to make a redraw rebuild every trace)
     function layout() {
       const hidden = { visible: false, showbackground: false };
       const V = D.domain.verts, lo = [0, 1, 2].map((a) => Math.min(...V.map((v) => v[a]))), hi = [0, 1, 2].map((a) => Math.max(...V.map((v) => v[a])));
       const pad = 0.06, span = [0, 1, 2].map((a) => hi[a] - lo[a] + 2 * pad), m = Math.max(...span);
       return { paper_bgcolor: css("--panel"), plot_bgcolor: css("--panel"), font: { family: "Spline Sans, system-ui, sans-serif", color: css("--ink"), size: 12 },
-        margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, uirevision: "chamber", hoverlabel: { font: { size: 11 }, namelength: 40 },
+        margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, uirevision: "chamber", datarevision: dataRev, hoverlabel: { font: { size: 11 }, namelength: 40 },
         scene: { aspectmode: "manual", aspectratio: { x: span[0] / m, y: span[1] / m, z: span[2] / m },
           xaxis: { ...hidden, range: [lo[0] - pad, hi[0] + pad] }, yaxis: { ...hidden, range: [lo[1] - pad, hi[1] + pad] },
           zaxis: { ...hidden, range: [lo[2] - pad, hi[2] + pad] },
@@ -329,12 +330,17 @@ td.pending { color: var(--faint); font-style: italic; }
     //  done after every redraw: a resize or relayout rebuilds the meshes, and with them their picking)
     const unpick = () => {
       const sc = plot._fullLayout && plot._fullLayout.scene && plot._fullLayout.scene._scene;
-      if (sc) for (const t of Object.values(sc.traces)) if (t.mesh && t.data && t.data.meta === "nopick") {
+      if (!sc) return;
+      let changed = false;
+      for (const t of Object.values(sc.traces)) if (t.mesh && t.data && t.data.meta === "nopick") {
         // (it never draws into the picking buffer, so it cannot hide what lies behind it, whenever the scene
         //  rebuilds its picking; and it is out of the pick slots)
-        if (!t.mesh._noPick) { t.mesh.drawPick = () => {}; t.mesh.pick = () => null; t.mesh._noPick = true; }
-        if (t.mesh.pickSlots) { t.mesh.pickSlots = 0; sc.glplot.remove(t.mesh); sc.glplot.add(t.mesh); }
+        if (!t.mesh._noPick) { t.mesh.drawPick = () => {}; t.mesh.pick = () => null; t.mesh._noPick = true; changed = true; }
+        if (t.mesh.pickSlots) { t.mesh.pickSlots = 0; changed = true; }
       }
+      // (the scene gives each object its picking ids when it is added: every object added again, in order, once the
+      //  surfaces are out, so the lines and seeds get ids that pick (the surfaces held the first ones before))
+      if (changed) for (const o of sc.glplot.objects.slice()) { sc.glplot.remove(o); sc.glplot.add(o); }
     };
     let unpickHooked = false;
     const liveCamera = () => {           // (the view as it is now, read from the scene itself: a turn or zoom the
@@ -490,8 +496,17 @@ td.pending { color: var(--faint); font-style: italic; }
       render().then(() => {
         if (hooked) return;
         hooked = true;
-        plot.on("plotly_hover", (ev) => show(ev, false));
+        // (a click pins the point under the cursor: the point last hovered, on a press and release without a drag; the
+        //  3D view's own click only comes when it redraws while the button is down, which it may not)
+        let lastHover = null, downAt = null;
+        plot.on("plotly_hover", (ev) => { lastHover = ev; show(ev, false); });
+        plot.on("plotly_unhover", () => { lastHover = null; });
         plot.on("plotly_click", (ev) => show(ev, true));
+        plot.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+        plot.addEventListener("pointerup", (e) => {
+          if (downAt && lastHover && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 5) show(lastHover, true);
+          downAt = null;
+        });
         plot.on("plotly_relayout", (e) => { const c = e && e["scene.camera"]; if (c) camera = JSON.parse(JSON.stringify(c)); });
       });
     }
@@ -502,6 +517,7 @@ td.pending { color: var(--faint); font-style: italic; }
     //  surfaces are taken out of the picking again; Plotly's own resizing is off, since it rebuilds the picking
     //  after this and leaves the surfaces catching the cursor in front of the seeds)
     let resizeTimer = null, lastSize = "";
+    { const r = plot.getBoundingClientRect(); lastSize = Math.round(r.width) + "x" + Math.round(r.height); }
     const onResize = () => {
       const r = plot.getBoundingClientRect(), sz = Math.round(r.width) + "x" + Math.round(r.height);
       if (sz === lastSize) return;
@@ -511,7 +527,9 @@ td.pending { color: var(--faint); font-style: italic; }
       //  are taken out of the picking again, which the resize rebuilds)
       resizeTimer = setTimeout(() => {
         liveCamera();
-        Plotly.Plots.resize(plot).then(render);   // (then drawn again whole, which rebuilds the picking as a click does)
+        // (then drawn again whole: a new data revision makes Plotly rebuild every trace, and with them the picking, as
+        //  a click in the list does; a redraw with nothing changed leaves the picking as the resize left it)
+        Plotly.Plots.resize(plot).then(() => { dataRev++; return render(); });
       }, 150);
     };
     window.addEventListener("resize", onResize);
