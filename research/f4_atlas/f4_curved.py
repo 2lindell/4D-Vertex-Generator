@@ -215,7 +215,8 @@ def build(group):
                 ff = [[re_[v] for v in f_] for f_ in fs]
                 VV = np.asarray(vv, float)
                 ff = [f_ for f_ in ff if np.linalg.norm(np.cross(VV[f_[1]] - VV[f_[0]], VV[f_[2]] - VV[f_[0]])) > 1e-10]
-                if not ff:
+                ar = sum(np.linalg.norm(np.cross(VV[f_[1]] - VV[f_[0]], VV[f_[2]] - VV[f_[0]])) / 2 for f_ in ff)
+                if not ff or ar < 1e-6:
                     continue            # (a sliver of no area, along an edge of the domain: no wall there)
                 walls.append({"id": t["id"], "verts": vv, "faces": ff})
                 if len(sd) == 2 and sd[0] == sd[1]:
@@ -303,6 +304,10 @@ def build(group):
                     for f_, r in zip(Fk, reg):
                         by[r].append(f_)
                     for r, fs in by.items():
+                        Vcc = np.asarray(chartv(Vc), float)
+                        if sum(np.linalg.norm(np.cross(Vcc[f_[1]] - Vcc[f_[0]], Vcc[f_[2]] - Vcc[f_[0]])) / 2
+                               for f_ in fs) < 1e-6:
+                            continue    # (a sliver of no area)
                         used = sorted({v for f_ in fs for v in f_})
                         re_ = {v: i for i, v in enumerate(used)}
                         walls.append({"id": t["id"], "verts": chartv([Vc[v] for v in used]),
