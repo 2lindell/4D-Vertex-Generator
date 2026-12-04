@@ -472,12 +472,16 @@ def build(group):
         #                                    below: kept where it reads its shape; the atlas's seeds where none does)
         from a4_dbview import centres
         Tk = {t["key"]: t for t in types}
-        cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM)
+        cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM,
+                                                    chart=lambda Y: np.array([chart(y) for y in np.atleast_2d(Y)]))
                 if k in Tk and Tk[k]["dim"] != "line"]
         # (a line's markers: one at the middle of each of its curves as drawn in the domain (its arcs joined end to
         #  end), so every copy of it in the domain has one; each moved onto the exact arc there, so its seed is a
         #  point of the line itself)
         Pb = F4M.RI @ Mb
+        line_stops = piece_stops(lines, dom_chart_planes(DOM, chart), [
+            (np.asarray(chart(np.asarray(DOM.CORNERS[3], float)), float), np.asarray(chart(np.asarray(a_, float)), float))
+            for a_, _ in getattr(DOM, "AXES", [])])
 
         def chart_rows(Y):
             S_ = np.clip(Y, 0, None) @ Pb.T
@@ -501,8 +505,11 @@ def build(group):
             from scipy.spatial import cKDTree
             tree = cKDTree(chart_rows(Y))
             for cv in [c_ for gi in range(len(DOM.GENS)) for c_ in join_runs(
-                    [{"line": t["id"], "pts": ln["pts"]} for ln in lines if ln["id"] == t["id"] and ln.get("copy", 0) == gi])]:
-                #   (the curves of each copy of the line in the domain by themselves: a seed on every copy)
+                    [{"line": t["id"], "pts": ln["pts"]} for ln in lines if ln["id"] == t["id"] and ln.get("copy", 0) == gi],
+                    stop=line_stops)]:
+                #   (each piece of the line by itself: the curves of each copy in the domain, cut wherever another
+                #    line, a face of the domain or a half-turn's axis meets them, so a curve and its mirror copy
+                #    each get their own seed)
                 P_ = np.asarray(cv["pts"], float)
                 cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
                 if cum[-1] < 1e-4:
@@ -908,8 +915,39 @@ def axes_off_lines(axes, lines, near=2e-4, n=600):
     return out
 
 
-def join_runs(runs, tol=1e-5):
-    """Polylines {"line", "pts"} of the same line joined where an end of one meets an end of another."""
+def dom_chart_planes(DOM, chart):
+    """The domain's faces as planes of the chart: [(point, unit normal)]."""
+    Cc = np.array([chart(np.asarray(c, float)) for c in DOM.CORNERS], float)
+    out = []
+    for _, _, lp in DOM.FACES:
+        a, b, c = Cc[list(lp)]
+        n = np.cross(b - a, c - a)
+        out.append((a, n / np.linalg.norm(n)))
+    return out
+
+
+def piece_stops(lines, planes, axes, tol=2e-5):
+    """The points (rounded chart points) where a line's pieces end: where any number of arcs but two meet (another
+    line, a branch, an end), on a face of the domain, or on a half-turn's axis."""
+    deg = Counter(tuple(np.round(ln["pts"][k], 5)) for ln in lines if len(ln["pts"]) > 1 for k in (0, -1))
+    stops = set()
+    for p, c in deg.items():
+        q = np.asarray(p, float)
+        if c != 2 or any(abs((q - a) @ n) < tol for a, n in planes):
+            stops.add(p)
+            continue
+        for A, B in axes:
+            u = (B - A) / np.linalg.norm(B - A)
+            r = q - A
+            if np.linalg.norm(r - (r @ u) * u) < tol:
+                stops.add(p)
+                break
+    return stops
+
+
+def join_runs(runs, tol=1e-5, stop=()):
+    """Polylines {"line", "pts"} of the same line joined where an end of one meets an end of another (never at a point
+    of stop: rounded chart points where pieces end)."""
     out = []
     by = defaultdict(list)
     for r in runs:
@@ -924,7 +962,8 @@ def join_runs(runs, tol=1e-5):
                     if i == j or ps[i] is None or ps[j] is None:
                         continue
                     a, b = ps[i], ps[j]
-                    near = lambda u, v: np.linalg.norm(np.subtract(u, v)) < tol   # noqa: E731
+                    near = lambda u, v: (np.linalg.norm(np.subtract(u, v)) < tol   # noqa: E731
+                                         and tuple(np.round(u, 5)) not in stop)
                     if near(a[-1], b[0]):
                         ps[i] = a + b[1:]
                     elif near(a[-1], b[-1]):

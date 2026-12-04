@@ -273,7 +273,7 @@ def clip_line(P, h):
     return runs
 
 
-def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
+def centres(group, X, keys_of_lines, dom, n=40000, seed=5, chart=None):
     """A point near the middle of each shape's piece in the domain (T coordinates), for its marker: a region volume's
     point farthest from the other volumes (of many points of the domain, each put in its piece by its signs); a wall
     piece's mesh point farthest from the piece's edge; a line run's point farthest from the run's ends.
@@ -307,12 +307,26 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
     reg = {}
     for p, v in enumerate(SM["volume"]):
         reg.setdefault(v, SM["region"][p])
+    # (chart: distances as the map shows them, and the domain's faces counted as an edge of each piece, so a marker
+    #  sits in the middle of the piece one sees)
+    Pc = np.asarray(chart(P), float) if chart is not None else P
+    if chart is not None:
+        Cc = np.asarray(chart(np.asarray(dom.CORNERS, float)), float)
+        fd = []
+        for _, _, lp in dom.FACES:
+            a_, b_, c_ = Cc[list(lp)]
+            nrm = np.cross(b_ - a_, c_ - a_)
+            fd.append(np.abs((Pc - a_) @ (nrm / np.linalg.norm(nrm))))
+        face_d = np.min(fd, axis=0)
+    else:
+        face_d = np.full(len(P), np.inf)
     for v in sorted(set(vol)):
-        mine, other = P[vol == v], P[vol != v]
+        mine, other = Pc[vol == v], Pc[vol != v]
         if len(mine) == 0 or len(other) == 0:
             continue
         d, _ = cKDTree(other).query(mine)
-        out.append((reg[v], mine[int(np.argmax(d))]))
+        d = np.minimum(d, face_d[vol == v])
+        out.append((reg[v], P[vol == v][int(np.argmax(d))]))
     # (walls: each piece's mesh point farthest from its edge)
     for F_ in X["faces"]:
         m = F_["mesh"]
@@ -320,16 +334,35 @@ def centres(group, X, keys_of_lines, dom, n=40000, seed=5):
         if not Fa:
             continue
         V = np.asarray(V, float)
-        cnt = defaultdict(int)
+        Vc = np.asarray(chart(V), float) if chart is not None else V
+        # (each connected piece of the face in the domain by itself: a face may lie in the domain in two pieces)
+        par = list(range(len(V)))
+
+        def rt(x):
+            while par[x] != x:
+                par[x] = par[par[x]]
+                x = par[x]
+            return x
         for a, b, c in Fa:
-            for e in ((a, b), (b, c), (c, a)):
-                cnt[tuple(sorted(e))] += 1
-        rim = sorted({i for e, c in cnt.items() if c == 1 for i in e})
-        inner = sorted({i for f in Fa for i in f} - set(rim))
-        if not inner or not rim:
-            continue
-        d, _ = cKDTree(V[rim]).query(V[inner])
-        out.append((F_["key"], V[inner[int(np.argmax(d))]]))
+            par[rt(b)] = rt(a)
+            par[rt(c)] = rt(a)
+        comps = defaultdict(list)
+        for f in Fa:
+            comps[rt(f[0])].append(f)
+        for Fp in comps.values():
+            cnt = defaultdict(int)
+            for a, b, c in Fp:
+                for e in ((a, b), (b, c), (c, a)):
+                    cnt[tuple(sorted(e))] += 1
+            rim = sorted({i for e, c in cnt.items() if c == 1 for i in e})
+            inner = sorted({i for f in Fp for i in f} - set(rim))
+            if not inner or not rim:
+                continue
+            ar = sum(np.linalg.norm(np.cross(Vc[b] - Vc[a], Vc[c] - Vc[a])) / 2 for a, b, c in Fp)
+            if ar < 1e-5:
+                continue                # (a piece too small to mark)
+            d, _ = cKDTree(Vc[rim]).query(Vc[inner])
+            out.append((F_["key"], V[inner[int(np.argmax(d))]]))
     # (lines: each run's point farthest from the run's ends)
     runs = defaultdict(list)
     for sg in X["segments"]:
