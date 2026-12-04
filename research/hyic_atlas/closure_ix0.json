@@ -3,8 +3,9 @@
  "sheet": "ix0",
  "regions": 3,
  "walks": 288,
- "changes": 134,
+ "changes": 113,
  "on_no_surface": 0,
+ "no_surface_points": [],
  "new_regions": {},
  "new_wall_shapes": {}
 }
