@@ -32,6 +32,7 @@ SYMMETRIES = [
 DIM_N = {"region": 3, "wall": 2, "line": 1, "point": 0}
 B4D4 = os.path.join(ROOT, "b4d4_atlas")
 F4 = os.path.join(ROOT, "f4_atlas")
+H4 = os.path.join(ROOT, "h4_atlas")
 # (each family's page: its symmetries, where their maps are, its title, chamber chips and notes)
 FAMILIES = {
     "a4": {"title": "A4 Symmetry Domain", "out": "a4_domain.html", "dir": HERE, "prefix": "a4_map", "chamber": "A4",
@@ -55,6 +56,11 @@ FAMILIES = {
                           {"key": "oxitic_full", "name": "Oxitic, full domain", "bracket": "[[3+,4,3+]]",
                            "order": 576}]},
 }
+FAMILIES["h4"] = {"title": "H4 Symmetry Domain", "out": "h4_domain.html", "dir": H4, "prefix": "h4_map", "chamber": "H4",
+                  "symmetries": [{"key": "hyic", "name": "Hyic", "bracket": "[5,3,3]", "order": 14400},
+                                 {"key": "kihyic", "name": "Kihyic", "bracket": "[5,3,3]+", "order": 7200},
+                                 {"key": "ixitic", "name": "Ixitic", "bracket": "5[3+,4,3+]", "order": 1440},
+                                 {"key": "ixoic", "name": "Ixoic", "bracket": "5[[3+,4,3+]]", "order": 2880}]}
 # (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
 NEW_OXITIC = {"96fc94118810": "Biotosbitac: Bipyramidic Octahedral Transitional Omnisnub Bitetrahedral 48 (suggested name)",
               "3398d34513d3": "Otatosbitac: Octahedral Triangular Transitional Omnisnub Bitetrahedral 48 (suggested name)"}
@@ -66,7 +72,8 @@ CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "dec
          "icoic": "chamber = 1 domain", "kiicoic": "chamber = ½ domain", "contic": "chamber = 2 domains (the swap)",
          "kicontic": "chamber = 1 domain", "iocontic": "chamber = 1 domain", "icopyritic": "chamber = ½ domain",
          "toxitic": "chamber = ¼ domain", "oxitic": "domain = 1 chamber: ¼ T (b4 smallest)",
-         "oxitic_full": "domain = 2 chambers: C and r4 C (β1 ≥ 0)"}
+         "oxitic_full": "domain = 2 chambers: C and r4 C (β1 ≥ 0)",
+         "hyic": "chamber = 1 domain", "kihyic": "chamber = ½ domain"}
 
 
 OXITIC_COMMON = [
@@ -348,6 +355,55 @@ def notes_f4(g, d, syms):
     ]
 
 
+def notes_h4(g, d, syms):
+    """The H4 page's notes."""
+    chart = ("The chamber is drawn in the gnomonic chart of the 3-sphere at its centre: a seed s is shown where the ray "
+             "through it meets the tangent space there, so the mirrors are the faces of a flat tetrahedron, every plane "
+             "of β is a plane and great circles are straight lines. Each corner is marked by the β that is not zero "
+             "there.")
+    seeds = ("β are a seed's distances to the four H4 mirrors, scaled to sum to 1 (β1's corner is the 120-cell's "
+             "vertex, hi; β4's the 600-cell's, ex). The seed is s = R⁻¹β, with R the generator's simple roots for H4, "
+             "so it can be pasted into the generator's Coordinates mode.")
+    exact = ("Exact: every shape here is a face of the chamber, on the mirrors β = 0, drawn with its exact corners. "
+             "Each face is read at its centre (hyic_atlas/group.py) and checked against the symmetry: the fifteen faces "
+             "read as the fifteen Wythoffian polychora, each once, with the vertex counts of the Hyic atlas, and every "
+             "seed shown is read again and gives its own shape.")
+    if g == "hyic":
+        dom = ["Hyic symmetry [5,3,3] is the 120-cell's full symmetry group, order 14400: the H4 reflection group. Its "
+               "chamber, the tetrahedron between four mirrors, is one fundamental domain.",
+               "As a reflection group the polychoron is the same over each open face of the chamber: the fifteen "
+               "Wythoffian polychora of the 120-cell family. The interior is gidpixhi; the faces grahi, prix, prahi "
+               "and grix; the edges thi, srahi, sidpixhi, xhi, srix and tex; the corners hi, rahi, rox and ex.",
+               exact, chart, seeds]
+    elif g == "kihyic":
+        dom = ["Kihyic symmetry [5,3,3]+ is the rotation half of hyic, order 7200. Its fundamental domain is two "
+               "chambers, a chamber and its mirror image, so the chamber shown is half of one.",
+               "On the chamber's faces a seed's rotation images are its hyic ones, so the faces carry hyic's "
+               "Wythoffian polychora. Inside, every seed makes snixhi, the snub 600-120: 7200 vertices, 120 snids, "
+               "600 snits, 720 pegyps, 1200 trigyps and 7200 irregular tets. It is chiral: the mirror chamber gives "
+               "its mirror image.", exact, chart, seeds]
+    else:
+        dom = [f"{g.capitalize()} has curved walls; its map is not built yet.", chart, seeds]
+    mapped = [s for s in syms if s["key"] in d]
+    rest = [s for s in syms if s["key"] not in d]
+    return [
+        {"title": "The domain", "items": dom},
+        {"title": "Names and markers", "items": [
+            "Shapes are named from the accepted list (pages/hyic_list.txt, as on the Hyic Isogonals page).",
+            "Lightness shows dimension, as on the Symmetry Domain page: regions lightest, walls darker, lines darker "
+            "still, points darkest.",
+            "Every shape is marked by an example seed: walls, lines and points at their uniform seed (equal β on their "
+            "ringed nodes: all edges equal), the region at its central seed (the Hyic atlas's deepest point). "
+            "Selecting a region in the key paints its extent.",
+            "Boundaries are the shapes on the edges of a shape; separates lists the regions or walls a wall or line "
+            "lies between."]},
+        {"title": "Status", "status": True, "items": [
+            "<b>Mapped:</b> " + ", ".join(f"{s['name']} {s['bracket']}" for s in mapped) + "."]
+            + ([("<b>Next:</b> " + ", ".join(f"{s['name']} {s['bracket']}" for s in rest)
+                 + " (curved walls over ten sheets of the chamber: the exact pipeline of the F4 page).")] if rest else [])},
+    ]
+
+
 def outlines(d, tol=2.5e-3):
     """Each wall's and region's outline, for drawing when it is selected (as on the swirlprism page): the edges of its
     pieces (a wall's pieces; a region's outer walls and mirror patches), each labelled with the named line it lies along
@@ -565,7 +621,8 @@ def main(fam="a4"):
     ids = {g: {t["id"] for t in d["types"]} for g, d in maps.items()}
     names = {s["key"]: s["name"] for s in syms}
     for g, d in maps.items():                   # (the family's other symmetries whose maps have the same polychoron)
-        d["notes"] = notes(g, maps) if fam == "a4" else notes_f4(g, maps, syms) if fam == "f4" else notes_b4d4(g, maps, syms)
+        d["notes"] = (notes(g, maps) if fam == "a4" else notes_f4(g, maps, syms) if fam == "f4"
+                      else notes_h4(g, maps, syms) if fam == "h4" else notes_b4d4(g, maps, syms))
         for t in d["types"]:
             t["shared"] = [names[h] for h in maps if h != g and t["id"] in ids[h]]
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
