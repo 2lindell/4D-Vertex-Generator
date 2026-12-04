@@ -40,7 +40,7 @@ p { margin: 0; max-width: 72ch; }
 .controls label { display: flex; gap: 8px; align-items: center; color: var(--muted); }
 select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 5px 10px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-#plot { width: 100%; height: min(74vh, 700px); min-height: 380px; }
+#plot { width: 100%; height: min(74vh, 700px); min-height: 380px; overflow: hidden; }
 /* inside the web app's tab the frame grows to the page, so nothing may depend on the window height */
 html.embedded #plot { height: 640px; }
 html.embedded .explore > .viewer { position: static; height: auto; }
@@ -507,7 +507,12 @@ td.pending { color: var(--faint); font-style: italic; }
       if (sz === lastSize) return;
       lastSize = sz;
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(render, 200);
+      // (resized to its box: a redraw alone keeps the old size, since nothing in the drawing changed; then the surfaces
+      //  are taken out of the picking again, which the resize rebuilds)
+      resizeTimer = setTimeout(() => {
+        liveCamera();
+        Plotly.Plots.resize(plot).then(render);   // (then drawn again whole, which rebuilds the picking as a click does)
+      }, 150);
     };
     window.addEventListener("resize", onResize);
     if (window.ResizeObserver) new ResizeObserver(onResize).observe(plot);
