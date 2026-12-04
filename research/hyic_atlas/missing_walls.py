@@ -203,7 +203,7 @@ if __name__ == "__main__":
     from collections import Counter
     summ = Counter((w["surface"], tuple(w["sides"]), w["wall_type"]) for w in M["wall_points"])
     M["walls"] = [{"surface": s, "sides": list(sd), "wall_type": wt, "crossings": n} for (s, sd, wt), n in summ.most_common()]
-    M["surfaces_note"] += ("; missing walls added by missing_walls.py (flats of the wall polytope that are cells on "
+    M["surfaces_note"] = M.get("surfaces_note", "") + ("; missing walls added by missing_walls.py (flats of the wall polytope that are cells on "
                            "neither side; near misses checked two-sided)")
     json.dump(M, open(path, "w"), indent=1)
     json.dump(rep, open(G.fname("missing_walls"), "w"), indent=1)
