@@ -1,0 +1,559 @@
+<meta charset="utf-8">
+<title>H4 Symmetry Domain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: plot with its controls first, then the key grouped in the wiki's order, then notes. */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --ink: #16191f; --muted: #5b6270; --rule: #d9dde4; --faint: #aab1bc; --x: #9aa1ab; --xw: #80878f; --xl: #666d76; --xp: #4e545c; --edge-open: #a9b0ba;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300; --s7: #4a3aa7; --s8: #e34948; --s9: #0f93b0; --qaxis: #a68ae6; --g3axis: #5fbf6a; --rprism: #c2185b; --ranti: #6d4c41; --rdec: #1d1d1b; --dom1: #d39a2c; --dom2: #2f9e8f; --domring: #7f8ea3;
+  --mirror: #4a3aa7;
+  --font-text: "Spline Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --panel: #1b1e24; --ink: #eef0f4; --muted: #a3aab6; --rule: #2f343d; --faint: #5d6570; --x: #6b737e; --xw: #858c96; --xl: #a0a7b1; --xp: #bcc2cb; --edge-open: #7d848e;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s9: #2fb4d2; --qaxis: #c3aef7; --g3axis: #7fd88a; --rprism: #f06292; --ranti: #c8a27a; --rdec: #f1f0ea; --dom1: #e2b04f; --dom2: #4cbfae; --domring: #98a6ba;
+    --mirror: #9085e9; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1b1e24; --ink: #eef0f4; --muted: #a3aab6; --rule: #2f343d; --faint: #5d6570; --x: #6b737e; --xw: #858c96; --xl: #a0a7b1; --xp: #bcc2cb; --edge-open: #7d848e;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300; --s7: #9085e9; --s8: #e66767; --s9: #2fb4d2; --qaxis: #c3aef7; --g3axis: #7fd88a; --rprism: #f06292; --ranti: #c8a27a; --rdec: #f1f0ea; --dom1: #e2b04f; --dom2: #4cbfae; --domring: #98a6ba;
+  --mirror: #9085e9; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 48px; display: grid; gap: 22px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+h3 { font-size: 0.8rem; margin: 0; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; max-width: 72ch; }
+.lede { color: var(--muted); }
+.eyebrow { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-data); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 0.9rem; }
+.controls label { display: flex; gap: 8px; align-items: center; color: var(--muted); }
+select { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 5px 10px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#plot { width: 100%; height: min(74vh, 700px); min-height: 380px; overflow: hidden; }
+/* inside the web app's tab the frame grows to the page, so nothing may depend on the window height */
+html.embedded #plot { height: 640px; }
+html.embedded .explore > .viewer { position: static; height: auto; }
+html.embedded .explore .tablewrap { max-height: 760px; }
+#hoverbox { font-family: var(--font-data); font-size: 0.84rem; color: var(--muted); min-height: 2.6em; }
+.tablewrap { overflow-x: auto; }
+.explore { display: grid; gap: 22px; min-width: 0; }
+/* wide screens: the model stays in view while the key scrolls in its own box beside it */
+@media (min-width: 1270px) {
+  .wrap { max-width: 1680px; }
+  .explore { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+  .explore #key td:nth-child(3) { max-width: 13rem; overflow-wrap: anywhere; }
+  .explore #key td.counts { min-width: 11rem; }
+  .explore #key td.where { max-width: 10rem; }
+  .explore #key td.bounds { max-width: 10rem; }
+  .explore #key th, .explore #key td { padding-right: 8px; }
+  .explore > .viewer { position: sticky; top: 12px; height: min(calc(100vh - 24px), 960px); display: flex; flex-direction: column; }
+  .explore #plot { flex: 1 1 auto; height: auto; min-height: 280px; }
+  .explore .tablewrap { max-height: min(calc(100vh - 200px), 780px); min-height: 300px; overflow: auto; overscroll-behavior: contain;
+    border-top: 1px solid var(--rule); }
+  .explore .tablewrap thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); border-top: none;
+    box-shadow: inset 0 -1px 0 var(--rule); }
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.03em; }
+tr.group td { border-top: none; padding-top: 18px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-data); }
+td.id { white-space: nowrap; font-weight: 600; }
+.seedline { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--ink); }
+.seedline .seedtext { overflow-wrap: anywhere; }
+.copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: -3px;
+  padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--muted); cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--faint); }
+.copy:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+.copy.copied { color: var(--s3); border-color: var(--s3); }
+.copy svg { width: 14px; height: 14px; }
+#hoverbox .pinned { font-size: 0.74rem; color: var(--faint); }
+td.counts .exact { margin-top: 0.4rem; } td.counts .xmark { font-weight: 700; }
+td.counts { font-family: var(--font-data); font-size: 0.76rem; color: var(--muted); word-break: break-word; min-width: 15rem; }
+td.where { color: var(--muted); font-size: 0.82rem; }
+td.bounds { font-size: 0.82rem; }
+td.bounds .separates { margin-top: 0.35rem; padding-top: 0.3rem; border-top: 1px solid var(--rule, #8884); }
+tr.row { cursor: pointer; }
+.keytools { margin: 0 0 8px; font-size: 0.88rem; }
+tr.row:hover td { background: var(--bg); }
+tr.row.active td { background: var(--bg); box-shadow: inset 0 1px 0 var(--ink); }
+.sw { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 9px; }
+.notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+@media (max-width: 780px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+code { font-family: var(--font-data); font-size: 0.86em; }
+  .locus { opacity: 0.75; font-size: 0.92em; }
+</style>
+<style>
+/* (the Symmetry Domain page's styles, above, shared as they are; the few additions for this atlas) */
+.status { border-left: 3px solid var(--s4); padding-left: 12px; }
+.status b { color: var(--ink); }
+td.pending { color: var(--faint); font-style: italic; }
+</style>
+<style>
+/* (the Symmetry Domain page's styles, above, shared as they are; the additions for the A4, B4 and D4 viewers) */
+.symbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.symbar .lbl { font-size: 0.82rem; color: var(--muted); margin-right: 4px; }
+#facePick { max-width: 100%; }
+.symbtn { font: inherit; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel);
+  color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
+.symbtn code { color: var(--muted); font-size: 0.8rem; }
+.symbtn[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.symbtn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.symbtn:not([disabled]):hover { border-color: var(--faint); }
+td.pending { color: var(--faint); font-style: italic; }
+</style>
+<style id="type-colors">
+:root { --ty-hyic-gidpixhi: #fda19a; --ty-hyic-grahi: #cf6963; --ty-hyic-grix: #8a9527; --ty-hyic-prahi: #199eaa; --ty-hyic-prix: #927ad2; --ty-hyic-srahi: #ab413e; --ty-hyic-srix: #846305; --ty-hyic-xhi: #267d30; --ty-hyic-sidpixhi: #117780; --ty-hyic-thi: #4064b9; --ty-hyic-tex: #904895; --ty-hyic-rahi: #7c2524; --ty-hyic-rox: #474d01; --ty-hyic-hi: #095258; --ty-hyic-ex: #4e3680; --ty-kihyic-snixhi: #fda19a; --ty-kihyic-grahi: #cf6963; --ty-kihyic-grix: #8a9527; --ty-kihyic-prahi: #199eaa; --ty-kihyic-prix: #927ad2; --ty-kihyic-srahi: #ab413e; --ty-kihyic-srix: #846305; --ty-kihyic-xhi: #267d30; --ty-kihyic-sidpixhi: #117780; --ty-kihyic-thi: #4064b9; --ty-kihyic-tex: #904895; --ty-kihyic-rahi: #7c2524; --ty-kihyic-rox: #474d01; --ty-kihyic-hi: #095258; --ty-kihyic-ex: #4e3680; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ty-hyic-gidpixhi: #83423e; --ty-hyic-grahi: #c46761; --ty-hyic-grix: #848e2d; --ty-hyic-prahi: #0698a4; --ty-hyic-prix: #8c76c6; --ty-hyic-srahi: #f28881; --ty-hyic-srix: #d0a43a; --ty-hyic-xhi: #73c076; --ty-hyic-sidpixhi: #0dc1d0; --ty-hyic-thi: #82a8fd; --ty-hyic-tex: #d48dd8; --ty-hyic-rahi: #fdb5af; --ty-hyic-rox: #c8d386; --ty-hyic-hi: #73dee9; --ty-hyic-ex: #cec0fd; --ty-kihyic-snixhi: #83423e; --ty-kihyic-grahi: #c46761; --ty-kihyic-grix: #848e2d; --ty-kihyic-prahi: #0698a4; --ty-kihyic-prix: #8c76c6; --ty-kihyic-srahi: #f28881; --ty-kihyic-srix: #d0a43a; --ty-kihyic-xhi: #73c076; --ty-kihyic-sidpixhi: #0dc1d0; --ty-kihyic-thi: #82a8fd; --ty-kihyic-tex: #d48dd8; --ty-kihyic-rahi: #fdb5af; --ty-kihyic-rox: #c8d386; --ty-kihyic-hi: #73dee9; --ty-kihyic-ex: #cec0fd; } }
+:root[data-theme="dark"] { --ty-hyic-gidpixhi: #83423e; --ty-hyic-grahi: #c46761; --ty-hyic-grix: #848e2d; --ty-hyic-prahi: #0698a4; --ty-hyic-prix: #8c76c6; --ty-hyic-srahi: #f28881; --ty-hyic-srix: #d0a43a; --ty-hyic-xhi: #73c076; --ty-hyic-sidpixhi: #0dc1d0; --ty-hyic-thi: #82a8fd; --ty-hyic-tex: #d48dd8; --ty-hyic-rahi: #fdb5af; --ty-hyic-rox: #c8d386; --ty-hyic-hi: #73dee9; --ty-hyic-ex: #cec0fd; --ty-kihyic-snixhi: #83423e; --ty-kihyic-grahi: #c46761; --ty-kihyic-grix: #848e2d; --ty-kihyic-prahi: #0698a4; --ty-kihyic-prix: #8c76c6; --ty-kihyic-srahi: #f28881; --ty-kihyic-srix: #d0a43a; --ty-kihyic-xhi: #73c076; --ty-kihyic-sidpixhi: #0dc1d0; --ty-kihyic-thi: #82a8fd; --ty-kihyic-tex: #d48dd8; --ty-kihyic-rahi: #fdb5af; --ty-kihyic-rox: #c8d386; --ty-kihyic-hi: #73dee9; --ty-kihyic-ex: #cec0fd; }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:6px">
+    <span class="eyebrow" id="eyebrow"></span>
+    <h1 id="title"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="symbar" id="symbar" role="group" aria-label="H4 symmetry"><span class="lbl">Symmetry</span></div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="explore">
+  <section class="panel viewer">
+    <div class="controls">
+      <label><input id="showRegions" type="checkbox" checked> regions</label>
+      <label><input id="showWalls" type="checkbox" checked> walls</label>
+      <label><input id="showLines" type="checkbox" checked> lines</label>
+      <label><input id="showPoints" type="checkbox" checked> points</label>
+      <label><input id="showFaces" type="checkbox" checked> mirrors (the chamber's faces)</label>
+      <label id="foldBox"><input id="showFold" type="checkbox" checked> <span id="foldLabel">the swap's axis and fold</span></label>
+    </div>
+    <div id="plot" role="img" aria-label="3D map of the polychora produced by seeds in the H4 chamber"></div>
+    <p id="hoverbox"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Key</h2>
+    <p class="lede">Counts are symmetry classes of cells, faces and edges: <code>10×[24v14f]</code> is a class of 10 cells with 24 vertices and 14 faces, <code>40×3g</code> a class of 40 triangles, <code>120×3</code> a class of 120 edges each on 3 cells. The example seed can be pasted into the generator's Coordinates mode with the same symmetry; β are its distances to the four mirrors.</p>
+    <p class="keytools"><label>Select the shapes in <select id="facePick"></select></label></p>
+    <div class="tablewrap"><table id="key"></table></div>
+  </section>
+  </div>
+
+  <section class="notes" id="notes"></section>
+</div>
+
+<script id="atlas-data" type="application/json">{"symmetries":[{"key":"hyic","name":"Hyic","bracket":"[5,3,3]","order":14400},{"key":"kihyic","name":"Kihyic","bracket":"[5,3,3]+","order":7200},{"key":"ixitic","name":"Ixitic","bracket":"5[3+,4,3+]","order":1440},{"key":"ixoic","name":"Ixoic","bracket":"5[[3+,4,3+]]","order":2880}],"family":"H4","maps":{"hyic":{"group":"hyic","order":14400,"domain":{"verts":[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]],"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"faces":[{"loop":[1,2,3],"name":"the mirror \u03b21 = 0","kind":"mirror","ids":["grix","srix","xhi","tex","rahi","rox","ex"]},{"loop":[0,2,3],"name":"the mirror \u03b22 = 0","kind":"mirror","ids":["prahi","srahi","sidpixhi","tex","rox","hi","ex"]},{"loop":[0,1,3],"name":"the mirror \u03b23 = 0","kind":"mirror","ids":["prix","srix","sidpixhi","thi","rahi","hi","ex"]},{"loop":[0,1,2],"name":"the mirror \u03b24 = 0","kind":"mirror","ids":["grahi","srahi","xhi","thi","rahi","rox","hi"]}]},"types":[{"id":"gidpixhi","name":"Great Disprismato600-120","dim":"region","group":"regions","key":"d65c7355b7be","sig":"14400: cells 120x[120v62f]+600x[24v14f]+720x[20v12f]+1200x[12v8f] | faces 1440x10g+2400x6g+2400x6g+3600x4g+3600x4g+3600x4g | edges 7200x3+7200x3+7200x3+7200x3","vertices":14400,"cells":"120\u00d7[120v62f] + 600\u00d7[24v14f] + 720\u00d7[20v12f] + 1200\u00d7[12v8f]","faces":"1440\u00d710g + 2400\u00d76g + 2400\u00d76g + 3600\u00d74g + 3600\u00d74g + 3600\u00d74g","edges":"7200\u00d73 + 7200\u00d73 + 7200\u00d73 + 7200\u00d73","valence":"3: 28800","pieces":1,"degrees":3,"locus":"","symbol":"circle","mirrors":[],"bounds":["grahi","grix","prahi","prix","sidpixhi","srahi","srix","tex","thi","xhi","ex","hi","rahi","rox"],"separates":[],"seed":"0.039103280039, 0.120347521225, 0.269105238382, 0.954761634284","beta":"(0.2500, 0.2500, 0.2500, 0.2500)","example":"central seed (the deepest point of the region)","where":"region","color":"--ty-hyic-gidpixhi","shared":[]},{"id":"grahi","name":"Great Rhombated Hi","dim":"wall","group":"walls","key":"0416bb569c76","sig":"7200: cells 120x[120v62f]+600x[12v8f]+1200x[6v5f] | faces 720x10g+2400x3g+2400x6g+3600x4g | edges 3600x3+3600x3+7200x3","vertices":7200,"cells":"120\u00d7[120v62f] + 600\u00d7[12v8f] + 1200\u00d7[6v5f]","faces":"720\u00d710g + 2400\u00d73g + 2400\u00d76g + 3600\u00d74g","edges":"3600\u00d73 + 3600\u00d73 + 7200\u00d73","valence":"3: 14400","pieces":1,"degrees":2,"locus":"on \u03b24 = 0","symbol":"diamond","mirrors":[3],"bounds":["srahi","thi","xhi","hi","rahi","rox"],"separates":["gidpixhi"],"seed":"0.044436123556, 0.136760325925, 0.305805385394, 0.941172200206","beta":"(0.3333, 0.3333, 0.3333, 0.0000)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-hyic-grahi","shared":["Kihyic"]},{"id":"grix","name":"Great Rhombated Ex","dim":"wall","group":"walls","key":"4d3e6b28dd05","sig":"7200: cells 120x[60v32f]+600x[24v14f]+720x[10v7f] | faces 1200x6g+1440x5g+2400x6g+3600x4g | edges 3600x3+3600x3+7200x3","vertices":7200,"cells":"120\u00d7[60v32f] + 600\u00d7[24v14f] + 720\u00d7[10v7f]","faces":"1200\u00d76g + 1440\u00d75g + 2400\u00d76g + 3600\u00d74g","edges":"3600\u00d73 + 3600\u00d73 + 7200\u00d73","valence":"3: 14400","pieces":1,"degrees":2,"locus":"on \u03b21 = 0","symbol":"diamond","mirrors":[0],"bounds":["srix","tex","xhi","ex","rahi","rox"],"separates":["gidpixhi"],"seed":"0.000000000000, 0.093231189042, 0.255086870843, 0.962412922665","beta":"(0.0000, 0.3333, 0.3333, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-hyic-grix","shared":["Kihyic"]},{"id":"prahi","name":"Prismatorhombated Hi","dim":"wall","group":"walls","key":"b26cc770d034","sig":"7200: cells 120x[60v62f]+600x[12v8f]+720x[10v7f]+1200x[12v8f] | faces 1440x5g+2400x3g+2400x6g+3600x4g+3600x4g | edges 3600x4+7200x3+7200x3","vertices":7200,"cells":"120\u00d7[60v62f] + 600\u00d7[12v8f] + 720\u00d7[10v7f] + 1200\u00d7[12v8f]","faces":"1440\u00d75g + 2400\u00d73g + 2400\u00d76g + 3600\u00d74g + 3600\u00d74g","edges":"3600\u00d74 + 7200\u00d73 + 7200\u00d73","valence":"3: 14400, 4: 3600","pieces":1,"degrees":2,"locus":"on \u03b22 = 0","symbol":"diamond","mirrors":[1],"bounds":["sidpixhi","srahi","tex","ex","hi","rox"],"separates":["gidpixhi"],"seed":"0.060394129216, 0.083125387555, 0.249376162666, 0.962940417987","beta":"(0.3333, 0.0000, 0.3333, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-hyic-prahi","shared":["Kihyic"]},{"id":"prix","name":"Prismatorhombated Ex","dim":"wall","group":"walls","key":"c6f1b1320c5b","sig":"7200: cells 120x[60v32f]+600x[12v14f]+720x[20v12f]+1200x[6v5f] | faces 1440x10g+2400x3g+2400x3g+3600x4g+3600x4g | edges 3600x4+7200x3+7200x3","vertices":7200,"cells":"120\u00d7[60v32f] + 600\u00d7[12v14f] + 720\u00d7[20v12f] + 1200\u00d7[6v5f]","faces":"1440\u00d710g + 2400\u00d73g + 2400\u00d73g + 3600\u00d74g + 3600\u00d74g","edges":"3600\u00d74 + 7200\u00d73 + 7200\u00d73","valence":"3: 14400, 4: 3600","pieces":1,"degrees":2,"locus":"on \u03b23 = 0","symbol":"diamond","mirrors":[2],"bounds":["sidpixhi","srix","thi","ex","hi","rahi"],"separates":["gidpixhi"],"seed":"0.051310415794, 0.157917221975, 0.255515432564, 0.952439633760","beta":"(0.3333, 0.3333, 0.0000, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-hyic-prix","shared":["Kihyic"]},{"id":"srahi","name":"Small Rhombated Hi","dim":"line","group":"lines","key":"d721d4f1c22d","sig":"3600: cells 120x[60v62f]+600x[6v8f]+1200x[6v5f] | faces 720x5g+2400x3g+2400x3g+3600x4g | edges 3600x3+7200x3","vertices":3600,"cells":"120\u00d7[60v62f] + 600\u00d7[6v8f] + 1200\u00d7[6v5f]","faces":"720\u00d75g + 2400\u00d73g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d73 + 7200\u00d73","valence":"3: 10800","pieces":1,"degrees":1,"locus":"on \u03b22 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[1,3],"bounds":["hi","rox"],"separates":["grahi","prahi"],"seed":"0.074238677588, 0.102180773632, 0.306542320896, 0.943440254468","beta":"(0.5000, 0.0000, 0.5000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-srahi","shared":["Kihyic"]},{"id":"srix","name":"Small Rhombated Ex","dim":"line","group":"lines","key":"d6f73e4afe6e","sig":"3600: cells 120x[30v32f]+600x[12v14f]+720x[10v7f] | faces 1200x3g+1440x5g+2400x3g+3600x4g | edges 3600x3+7200x3","vertices":3600,"cells":"120\u00d7[30v32f] + 600\u00d7[12v14f] + 720\u00d7[10v7f]","faces":"1200\u00d73g + 1440\u00d75g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d73 + 7200\u00d73","valence":"3: 10800","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b23 = 0","symbol":"diamond","mirrors":[0,2],"bounds":["ex","rahi"],"separates":["grix","prix"],"seed":"0.000000000000, 0.140057239801, 0.226617374369, 0.963861263468","beta":"(0.0000, 0.5000, 0.0000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-srix","shared":["Kihyic"]},{"id":"xhi","name":"Hexecosahecatonicosachoron","dim":"line","group":"lines","key":"f99b79ad8cc0","sig":"3600: cells 120x[60v32f]+600x[12v8f] | faces 720x5g+1200x3g+2400x6g | edges 3600x3+3600x3","vertices":3600,"cells":"120\u00d7[60v32f] + 600\u00d7[12v8f]","faces":"720\u00d75g + 1200\u00d73g + 2400\u00d76g","edges":"3600\u00d73 + 3600\u00d73","valence":"3: 7200","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[0,3],"bounds":["rahi","rox"],"separates":["grahi","grix"],"seed":"0.000000000000, 0.112228482548, 0.307064757262, 0.945048148272","beta":"(0.0000, 0.5000, 0.5000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-xhi","shared":["Kihyic"]},{"id":"sidpixhi","name":"Small Disprismato600-120","dim":"line","group":"lines","key":"4b3835310513","sig":"2400: cells 120x[20v12f]+600x[4v4f]+720x[10v7f]+1200x[6v5f] | faces 1440x5g+2400x3g+3600x4g | edges 3600x4+3600x4","vertices":2400,"cells":"120\u00d7[20v12f] + 600\u00d7[4v4f] + 720\u00d7[10v7f] + 1200\u00d7[6v5f]","faces":"1440\u00d75g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d74 + 3600\u00d74","valence":"4: 7200","pieces":1,"degrees":1,"locus":"on \u03b22 = 0 and \u03b23 = 0","symbol":"diamond","mirrors":[1,2],"bounds":["ex","hi"],"separates":["prahi","prix"],"seed":"0.095491502813, 0.131432778030, 0.212662702088, 0.963525491562","beta":"(0.5000, 0.0000, 0.0000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-sidpixhi","shared":["Kihyic"]},{"id":"thi","name":"Truncated Hi","dim":"line","group":"lines","key":"4ef85064911b","sig":"2400: cells 120x[60v32f]+600x[4v4f] | faces 720x10g+2400x3g | edges 1200x3+3600x3","vertices":2400,"cells":"120\u00d7[60v32f] + 600\u00d7[4v4f]","faces":"720\u00d710g + 2400\u00d73g","edges":"1200\u00d73 + 3600\u00d73","valence":"3: 4800","pieces":1,"degrees":1,"locus":"on \u03b23 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[2,3],"bounds":["hi","rahi"],"separates":["grahi","prix"],"seed":"0.060839578686, 0.187244969731, 0.302968725247, 0.932441857972","beta":"(0.5000, 0.5000, 0.0000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-thi","shared":["Kihyic"]},{"id":"tex","name":"Truncated Ex","dim":"line","group":"lines","key":"9588f7594ad5","sig":"1440: cells 120x[12v20f]+600x[12v8f] | faces 1200x6g+2400x3g | edges 720x5+3600x3","vertices":1440,"cells":"120\u00d7[12v20f] + 600\u00d7[12v8f]","faces":"1200\u00d76g + 2400\u00d73g","edges":"720\u00d75 + 3600\u00d73","valence":"3: 3600, 5: 720","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b22 = 0","symbol":"diamond","mirrors":[0,1],"bounds":["ex","rox"],"separates":["grix","prahi"],"seed":"0.000000000000, -0.000000000000, 0.204813568330, 0.978801002364","beta":"(0.0000, 0.0000, 0.5000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-hyic-tex","shared":["Kihyic"]},{"id":"rahi","name":"Rectified Hi","dim":"point","group":"points","key":"1c13ccff2342","sig":"1200: cells 120x[30v32f]+600x[4v4f] | faces 720x5g+2400x3g | edges 3600x3","vertices":1200,"cells":"120\u00d7[30v32f] + 600\u00d7[4v4f]","faces":"720\u00d75g + 2400\u00d73g","edges":"3600\u00d73","valence":"3: 3600","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,2,3],"bounds":[],"separates":["srix","thi","xhi"],"seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963","beta":"(0.0000, 1.0000, 0.0000, 0.0000)","example":"the point","where":"point","color":"--ty-hyic-rahi","shared":["Kihyic"]},{"id":"rox","name":"Rectified Ex","dim":"point","group":"points","key":"88afbd762889","sig":"720: cells 120x[12v20f]+600x[6v8f] | faces 1200x3g+2400x3g | edges 3600x3","vertices":720,"cells":"120\u00d7[12v20f] + 600\u00d7[6v8f]","faces":"1200\u00d73g + 2400\u00d73g","edges":"3600\u00d73","valence":"3: 3600","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,1,3],"bounds":[],"separates":["srahi","tex","xhi"],"seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295","beta":"(0.0000, 0.0000, 1.0000, 0.0000)","example":"the point","where":"point","color":"--ty-hyic-rox","shared":["Kihyic"]},{"id":"hi","name":"Hecatonicosachoron","dim":"point","group":"points","key":"a5bb85d72df5","sig":"600: cells 120x[20v12f] | faces 720x5g | edges 1200x3","vertices":600,"cells":"120\u00d7[20v12f]","faces":"720\u00d75g","edges":"1200\u00d73","valence":"3: 1200","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[1,2,3],"bounds":[],"separates":["sidpixhi","srahi","thi"],"seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411","beta":"(1.0000, 0.0000, 0.0000, 0.0000)","example":"the point","where":"point","color":"--ty-hyic-hi","shared":["Kihyic"]},{"id":"ex","name":"Hexecosachoron","dim":"point","group":"points","key":"4223f2e7f761","sig":"120: cells 600x[4v4f] | faces 1200x3g | edges 720x5","vertices":120,"cells":"600\u00d7[4v4f]","faces":"1200\u00d73g","edges":"720\u00d75","valence":"5: 720","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,1,2],"bounds":[],"separates":["sidpixhi","srix","tex"],"seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000","beta":"(0.0000, 0.0000, 0.0000, 1.0000)","example":"the point","where":"point","color":"--ty-hyic-ex","shared":["Kihyic"]}],"walls":[{"id":"grahi","verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],"faces":[[0,1,2]]},{"id":"prix","verts":[[0.17308,-0.0,-0.195804],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],"faces":[[0,1,2]]},{"id":"prahi","verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2]]},{"id":"grix","verts":[[-0.096146,-0.076009,-0.039625],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2]]}],"lines":[{"id":"thi","pts":[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]]},{"id":"srahi","pts":[[0.0,-0.0,0.15943],[-0.096146,-0.076009,-0.039625]]},{"id":"sidpixhi","pts":[[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]]},{"id":"xhi","pts":[[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625]]},{"id":"srix","pts":[[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]]},{"id":"tex","pts":[[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]]}],"points":[{"id":"hi","q":[0.0,-0.0,0.15943],"beta":"(1.0000, 0.0000, 0.0000, 0.0000)","seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411"},{"id":"rahi","q":[-0.07268,0.075995,0.071877],"beta":"(0.0000, 1.0000, 0.0000, 0.0000)","seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963"},{"id":"rox","q":[-0.096146,-0.076009,-0.039625],"beta":"(0.0000, 0.0000, 1.0000, 0.0000)","seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295"},{"id":"ex","q":[0.17308,-0.0,-0.195804],"beta":"(0.0000, 0.0000, 0.0000, 1.0000)","seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000"}],"examples":[{"id":"hi","q":[0.0,-0.0,0.15943],"beta":"(1.0000, 0.0000, 0.0000, 0.0000)","seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411"},{"id":"rahi","q":[-0.07268,0.075995,0.071877],"beta":"(0.0000, 1.0000, 0.0000, 0.0000)","seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963"},{"id":"rox","q":[-0.096146,-0.076009,-0.039625],"beta":"(0.0000, 0.0000, 1.0000, 0.0000)","seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295"},{"id":"ex","q":[0.17308,-0.0,-0.195804],"beta":"(0.0000, 0.0000, 0.0000, 1.0000)","seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000"},{"id":"thi","q":[-0.040092,0.041921,0.111134],"beta":"(0.5000, 0.5000, 0.0000, 0.0000)","seed":"0.060839578686, 0.187244969731, 0.302968725247, 0.932441857972"},{"id":"srahi","q":[-0.043746,-0.034584,0.06886],"beta":"(0.5000, 0.0000, 0.5000, 0.0000)","seed":"0.074238677588, 0.102180773632, 0.306542320896, 0.943440254468"},{"id":"sidpixhi","q":[0.051889,-0.0,0.052932],"beta":"(0.5000, 0.0000, 0.0000, 0.5000)","seed":"0.095491502813, 0.131432778030, 0.212662702088, 0.963525491562"},{"id":"xhi","q":[-0.082167,0.014546,0.026801],"beta":"(0.0000, 0.5000, 0.5000, 0.0000)","seed":"0.000000000000, 0.112228482548, 0.307064757262, 0.945048148272"},{"id":"srix","q":[-0.009233,0.056375,0.00277],"beta":"(0.0000, 0.5000, 0.0000, 0.5000)","seed":"0.000000000000, 0.140057239801, 0.226617374369, 0.963861263468"},{"id":"tex","q":[-0.004879,-0.050242,-0.092569],"beta":"(0.0000, 0.0000, 0.5000, 0.5000)","seed":"0.000000000000, -0.000000000000, 0.204813568330, 0.978801002364"},{"id":"grahi","q":[-0.05536,0.0098,0.070071],"beta":"(0.3333, 0.3333, 0.3333, 0.0000)","seed":"0.044436123556, 0.136760325925, 0.305805385394, 0.941172200206"},{"id":"prix","q":[-0.00576,0.035169,0.0617],"beta":"(0.3333, 0.3333, 0.0000, 0.3333)","seed":"0.051310415794, 0.157917221975, 0.255515432564, 0.952439633760"},{"id":"prahi","q":[-0.002723,-0.028041,0.018786],"beta":"(0.3333, 0.0000, 0.3333, 0.3333)","seed":"0.060394129216, 0.083125387555, 0.249376162666, 0.962940417987"},{"id":"grix","q":[-0.038335,0.012048,-0.011426],"beta":"(0.0000, 0.3333, 0.3333, 0.3333)","seed":"0.000000000000, 0.093231189042, 0.255086870843, 0.962412922665"},{"id":"gidpixhi","q":[-0.027361,0.008599,0.037484],"beta":"(0.2500, 0.2500, 0.2500, 0.2500)","seed":"0.039103280039, 0.120347521225, 0.269105238382, 0.954761634284"}],"shells":{"gidpixhi":{"verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804],[-0.096146,-0.076009,-0.039625],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2],[3,4,5],[6,7,8],[9,10,11]],"edges":[[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],[[0.0,-0.0,0.15943],[-0.096146,-0.076009,-0.039625]],[[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]],[[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625]],[[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],[[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]]]}},"exact":true,"key":"hyic","title":"H4 Symmetry Domain \u00b7 Hyic","eyebrow":"H4 \u00b7 hyic [5,3,3] \u00b7 order 14400","lede":"A map of every isogonal polychoron the hyic group [5,3,3] produces from a single seed. Each point of the H4 chamber is a seed; it is coloured by the polychoron its 14400 images make. Choose another H4 symmetry above to see its map on the same chamber.","domainChip":"chamber = 1 domain","outlines":{"grahi":[],"prix":[],"prahi":[],"grix":[],"gidpixhi":[]},"notes":[{"title":"The domain","items":["Hyic symmetry [5,3,3] is the 120-cell's full symmetry group, order 14400: the H4 reflection group. Its chamber, the tetrahedron between four mirrors, is one fundamental domain.","As a reflection group the polychoron is the same over each open face of the chamber: the fifteen Wythoffian polychora of the 120-cell family. The interior is gidpixhi; the faces grahi, prix, prahi and grix; the edges thi, srahi, sidpixhi, xhi, srix and tex; the corners hi, rahi, rox and ex.","Exact: every shape here is a face of the chamber, on the mirrors \u03b2 = 0, drawn with its exact corners. Each face is read at its centre (hyic_atlas/group.py) and checked against the symmetry: the fifteen faces read as the fifteen Wythoffian polychora, each once, with the vertex counts of the Hyic atlas, and every seed shown is read again and gives its own shape.","The chamber is drawn in the gnomonic chart of the 3-sphere at its centre: a seed s is shown where the ray through it meets the tangent space there, so the mirrors are the faces of a flat tetrahedron, every plane of \u03b2 is a plane and great circles are straight lines. Each corner is marked by the \u03b2 that is not zero there.","\u03b2 are a seed's distances to the four H4 mirrors, scaled to sum to 1 (\u03b21's corner is the 120-cell's vertex, hi; \u03b24's the 600-cell's, ex). The seed is s = R\u207b\u00b9\u03b2, with R the generator's simple roots for H4, so it can be pasted into the generator's Coordinates mode."]},{"title":"Names and markers","items":["Shapes are named from the accepted list (pages/hyic_list.txt, as on the Hyic Isogonals page).","Lightness shows dimension, as on the Symmetry Domain page: regions lightest, walls darker, lines darker still, points darkest.","Every shape is marked by an example seed: walls, lines and points at their uniform seed (equal \u03b2 on their ringed nodes: all edges equal), the region at its central seed (the Hyic atlas's deepest point). Selecting a region in the key paints its extent.","Boundaries are the shapes on the edges of a shape; separates lists the regions or walls a wall or line lies between."]},{"title":"Status","status":true,"items":["<b>Mapped:<\/b> Hyic [5,3,3], Kihyic [5,3,3]+.","<b>Next:<\/b> Ixitic 5[3+,4,3+], Ixoic 5[[3+,4,3+]] (curved walls over ten sheets of the chamber: the exact pipeline of the F4 page)."]}]},"kihyic":{"group":"kihyic","order":7200,"domain":{"verts":[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]],"edges":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],"faces":[{"loop":[1,2,3],"name":"the mirror \u03b21 = 0","kind":"mirror","ids":["grix","srix","xhi","tex","rahi","rox","ex"]},{"loop":[0,2,3],"name":"the mirror \u03b22 = 0","kind":"mirror","ids":["prahi","srahi","sidpixhi","tex","rox","hi","ex"]},{"loop":[0,1,3],"name":"the mirror \u03b23 = 0","kind":"mirror","ids":["prix","srix","sidpixhi","thi","rahi","hi","ex"]},{"loop":[0,1,2],"name":"the mirror \u03b24 = 0","kind":"mirror","ids":["grahi","srahi","xhi","thi","rahi","rox","hi"]}]},"types":[{"id":"snixhi","name":"Snub 600-120","dim":"region","group":"regions","key":"bfbd524fa0f7","sig":"7200: cells 120x[60v92f]+600x[12v20f]+720x[10v12f]+1200x[6v8f]+7200x[4v4f] | faces 1440x5g+2400x3g+2400x3g+7200x3g+7200x3g+7200x3g+7200x3g | edges 3600x4+3600x4+3600x4+7200x3+7200x3+7200x3","vertices":7200,"cells":"120\u00d7[60v92f] + 600\u00d7[12v20f] + 720\u00d7[10v12f] + 1200\u00d7[6v8f] + 7200\u00d7[4v4f]","faces":"1440\u00d75g + 2400\u00d73g + 2400\u00d73g + 7200\u00d73g + 7200\u00d73g + 7200\u00d73g + 7200\u00d73g","edges":"3600\u00d74 + 3600\u00d74 + 3600\u00d74 + 7200\u00d73 + 7200\u00d73 + 7200\u00d73","valence":"3: 21600, 4: 10800","pieces":1,"degrees":3,"locus":"","symbol":"circle","mirrors":[],"bounds":["grahi","grix","prahi","prix","sidpixhi","srahi","srix","tex","thi","xhi","ex","hi","rahi","rox"],"separates":[],"seed":"0.039103280039, 0.120347521225, 0.269105238382, 0.954761634284","beta":"(0.2500, 0.2500, 0.2500, 0.2500)","example":"central seed (the deepest point of the region)","where":"region","color":"--ty-kihyic-snixhi","shared":[]},{"id":"grahi","name":"Great Rhombated Hi","dim":"wall","group":"walls","key":"0416bb569c76","sig":"7200: cells 120x[120v62f]+600x[12v8f]+1200x[6v5f] | faces 720x10g+2400x3g+2400x6g+3600x4g | edges 3600x3+3600x3+7200x3","vertices":7200,"cells":"120\u00d7[120v62f] + 600\u00d7[12v8f] + 1200\u00d7[6v5f]","faces":"720\u00d710g + 2400\u00d73g + 2400\u00d76g + 3600\u00d74g","edges":"3600\u00d73 + 3600\u00d73 + 7200\u00d73","valence":"3: 14400","pieces":1,"degrees":2,"locus":"on \u03b24 = 0","symbol":"circle","mirrors":[3],"bounds":["srahi","thi","xhi","hi","rahi","rox"],"separates":["snixhi"],"seed":"0.044436123556, 0.136760325925, 0.305805385394, 0.941172200206","beta":"(0.3333, 0.3333, 0.3333, 0.0000)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-kihyic-grahi","shared":["Hyic"]},{"id":"grix","name":"Great Rhombated Ex","dim":"wall","group":"walls","key":"4d3e6b28dd05","sig":"7200: cells 120x[60v32f]+600x[24v14f]+720x[10v7f] | faces 1200x6g+1440x5g+2400x6g+3600x4g | edges 3600x3+3600x3+7200x3","vertices":7200,"cells":"120\u00d7[60v32f] + 600\u00d7[24v14f] + 720\u00d7[10v7f]","faces":"1200\u00d76g + 1440\u00d75g + 2400\u00d76g + 3600\u00d74g","edges":"3600\u00d73 + 3600\u00d73 + 7200\u00d73","valence":"3: 14400","pieces":1,"degrees":2,"locus":"on \u03b21 = 0","symbol":"circle","mirrors":[0],"bounds":["srix","tex","xhi","ex","rahi","rox"],"separates":["snixhi"],"seed":"0.000000000000, 0.093231189042, 0.255086870843, 0.962412922665","beta":"(0.0000, 0.3333, 0.3333, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-kihyic-grix","shared":["Hyic"]},{"id":"prahi","name":"Prismatorhombated Hi","dim":"wall","group":"walls","key":"b26cc770d034","sig":"7200: cells 120x[60v62f]+600x[12v8f]+720x[10v7f]+1200x[12v8f] | faces 1440x5g+2400x3g+2400x6g+3600x4g+3600x4g | edges 3600x4+7200x3+7200x3","vertices":7200,"cells":"120\u00d7[60v62f] + 600\u00d7[12v8f] + 720\u00d7[10v7f] + 1200\u00d7[12v8f]","faces":"1440\u00d75g + 2400\u00d73g + 2400\u00d76g + 3600\u00d74g + 3600\u00d74g","edges":"3600\u00d74 + 7200\u00d73 + 7200\u00d73","valence":"3: 14400, 4: 3600","pieces":1,"degrees":2,"locus":"on \u03b22 = 0","symbol":"circle","mirrors":[1],"bounds":["sidpixhi","srahi","tex","ex","hi","rox"],"separates":["snixhi"],"seed":"0.060394129216, 0.083125387555, 0.249376162666, 0.962940417987","beta":"(0.3333, 0.0000, 0.3333, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-kihyic-prahi","shared":["Hyic"]},{"id":"prix","name":"Prismatorhombated Ex","dim":"wall","group":"walls","key":"c6f1b1320c5b","sig":"7200: cells 120x[60v32f]+600x[12v14f]+720x[20v12f]+1200x[6v5f] | faces 1440x10g+2400x3g+2400x3g+3600x4g+3600x4g | edges 3600x4+7200x3+7200x3","vertices":7200,"cells":"120\u00d7[60v32f] + 600\u00d7[12v14f] + 720\u00d7[20v12f] + 1200\u00d7[6v5f]","faces":"1440\u00d710g + 2400\u00d73g + 2400\u00d73g + 3600\u00d74g + 3600\u00d74g","edges":"3600\u00d74 + 7200\u00d73 + 7200\u00d73","valence":"3: 14400, 4: 3600","pieces":1,"degrees":2,"locus":"on \u03b23 = 0","symbol":"circle","mirrors":[2],"bounds":["sidpixhi","srix","thi","ex","hi","rahi"],"separates":["snixhi"],"seed":"0.051310415794, 0.157917221975, 0.255515432564, 0.952439633760","beta":"(0.3333, 0.3333, 0.0000, 0.3333)","example":"uniform seed (all edges equal)","where":"wall","color":"--ty-kihyic-prix","shared":["Hyic"]},{"id":"srahi","name":"Small Rhombated Hi","dim":"line","group":"lines","key":"d721d4f1c22d","sig":"3600: cells 120x[60v62f]+600x[6v8f]+1200x[6v5f] | faces 720x5g+2400x3g+2400x3g+3600x4g | edges 3600x3+7200x3","vertices":3600,"cells":"120\u00d7[60v62f] + 600\u00d7[6v8f] + 1200\u00d7[6v5f]","faces":"720\u00d75g + 2400\u00d73g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d73 + 7200\u00d73","valence":"3: 10800","pieces":1,"degrees":1,"locus":"on \u03b22 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[1,3],"bounds":["hi","rox"],"separates":["grahi","prahi"],"seed":"0.074238677588, 0.102180773632, 0.306542320896, 0.943440254468","beta":"(0.5000, 0.0000, 0.5000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-srahi","shared":["Hyic"]},{"id":"srix","name":"Small Rhombated Ex","dim":"line","group":"lines","key":"d6f73e4afe6e","sig":"3600: cells 120x[30v32f]+600x[12v14f]+720x[10v7f] | faces 1200x3g+1440x5g+2400x3g+3600x4g | edges 3600x3+7200x3","vertices":3600,"cells":"120\u00d7[30v32f] + 600\u00d7[12v14f] + 720\u00d7[10v7f]","faces":"1200\u00d73g + 1440\u00d75g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d73 + 7200\u00d73","valence":"3: 10800","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b23 = 0","symbol":"diamond","mirrors":[0,2],"bounds":["ex","rahi"],"separates":["grix","prix"],"seed":"0.000000000000, 0.140057239801, 0.226617374369, 0.963861263468","beta":"(0.0000, 0.5000, 0.0000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-srix","shared":["Hyic"]},{"id":"xhi","name":"Hexecosahecatonicosachoron","dim":"line","group":"lines","key":"f99b79ad8cc0","sig":"3600: cells 120x[60v32f]+600x[12v8f] | faces 720x5g+1200x3g+2400x6g | edges 3600x3+3600x3","vertices":3600,"cells":"120\u00d7[60v32f] + 600\u00d7[12v8f]","faces":"720\u00d75g + 1200\u00d73g + 2400\u00d76g","edges":"3600\u00d73 + 3600\u00d73","valence":"3: 7200","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[0,3],"bounds":["rahi","rox"],"separates":["grahi","grix"],"seed":"0.000000000000, 0.112228482548, 0.307064757262, 0.945048148272","beta":"(0.0000, 0.5000, 0.5000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-xhi","shared":["Hyic"]},{"id":"sidpixhi","name":"Small Disprismato600-120","dim":"line","group":"lines","key":"4b3835310513","sig":"2400: cells 120x[20v12f]+600x[4v4f]+720x[10v7f]+1200x[6v5f] | faces 1440x5g+2400x3g+3600x4g | edges 3600x4+3600x4","vertices":2400,"cells":"120\u00d7[20v12f] + 600\u00d7[4v4f] + 720\u00d7[10v7f] + 1200\u00d7[6v5f]","faces":"1440\u00d75g + 2400\u00d73g + 3600\u00d74g","edges":"3600\u00d74 + 3600\u00d74","valence":"4: 7200","pieces":1,"degrees":1,"locus":"on \u03b22 = 0 and \u03b23 = 0","symbol":"diamond","mirrors":[1,2],"bounds":["ex","hi"],"separates":["prahi","prix"],"seed":"0.095491502813, 0.131432778030, 0.212662702088, 0.963525491562","beta":"(0.5000, 0.0000, 0.0000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-sidpixhi","shared":["Hyic"]},{"id":"thi","name":"Truncated Hi","dim":"line","group":"lines","key":"4ef85064911b","sig":"2400: cells 120x[60v32f]+600x[4v4f] | faces 720x10g+2400x3g | edges 1200x3+3600x3","vertices":2400,"cells":"120\u00d7[60v32f] + 600\u00d7[4v4f]","faces":"720\u00d710g + 2400\u00d73g","edges":"1200\u00d73 + 3600\u00d73","valence":"3: 4800","pieces":1,"degrees":1,"locus":"on \u03b23 = 0 and \u03b24 = 0","symbol":"diamond","mirrors":[2,3],"bounds":["hi","rahi"],"separates":["grahi","prix"],"seed":"0.060839578686, 0.187244969731, 0.302968725247, 0.932441857972","beta":"(0.5000, 0.5000, 0.0000, 0.0000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-thi","shared":["Hyic"]},{"id":"tex","name":"Truncated Ex","dim":"line","group":"lines","key":"9588f7594ad5","sig":"1440: cells 120x[12v20f]+600x[12v8f] | faces 1200x6g+2400x3g | edges 720x5+3600x3","vertices":1440,"cells":"120\u00d7[12v20f] + 600\u00d7[12v8f]","faces":"1200\u00d76g + 2400\u00d73g","edges":"720\u00d75 + 3600\u00d73","valence":"3: 3600, 5: 720","pieces":1,"degrees":1,"locus":"on \u03b21 = 0 and \u03b22 = 0","symbol":"diamond","mirrors":[0,1],"bounds":["ex","rox"],"separates":["grix","prahi"],"seed":"0.000000000000, -0.000000000000, 0.204813568330, 0.978801002364","beta":"(0.0000, 0.0000, 0.5000, 0.5000)","example":"uniform seed (all edges equal)","where":"line","color":"--ty-kihyic-tex","shared":["Hyic"]},{"id":"rahi","name":"Rectified Hi","dim":"point","group":"points","key":"1c13ccff2342","sig":"1200: cells 120x[30v32f]+600x[4v4f] | faces 720x5g+2400x3g | edges 3600x3","vertices":1200,"cells":"120\u00d7[30v32f] + 600\u00d7[4v4f]","faces":"720\u00d75g + 2400\u00d73g","edges":"3600\u00d73","valence":"3: 3600","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,2,3],"bounds":[],"separates":["srix","thi","xhi"],"seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963","beta":"(0.0000, 1.0000, 0.0000, 0.0000)","example":"the point","where":"point","color":"--ty-kihyic-rahi","shared":["Hyic"]},{"id":"rox","name":"Rectified Ex","dim":"point","group":"points","key":"88afbd762889","sig":"720: cells 120x[12v20f]+600x[6v8f] | faces 1200x3g+2400x3g | edges 3600x3","vertices":720,"cells":"120\u00d7[12v20f] + 600\u00d7[6v8f]","faces":"1200\u00d73g + 2400\u00d73g","edges":"3600\u00d73","valence":"3: 3600","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,1,3],"bounds":[],"separates":["srahi","tex","xhi"],"seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295","beta":"(0.0000, 0.0000, 1.0000, 0.0000)","example":"the point","where":"point","color":"--ty-kihyic-rox","shared":["Hyic"]},{"id":"hi","name":"Hecatonicosachoron","dim":"point","group":"points","key":"a5bb85d72df5","sig":"600: cells 120x[20v12f] | faces 720x5g | edges 1200x3","vertices":600,"cells":"120\u00d7[20v12f]","faces":"720\u00d75g","edges":"1200\u00d73","valence":"3: 1200","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[1,2,3],"bounds":[],"separates":["sidpixhi","srahi","thi"],"seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411","beta":"(1.0000, 0.0000, 0.0000, 0.0000)","example":"the point","where":"point","color":"--ty-kihyic-hi","shared":["Hyic"]},{"id":"ex","name":"Hexecosachoron","dim":"point","group":"points","key":"4223f2e7f761","sig":"120: cells 600x[4v4f] | faces 1200x3g | edges 720x5","vertices":120,"cells":"600\u00d7[4v4f]","faces":"1200\u00d73g","edges":"720\u00d75","valence":"5: 720","pieces":1,"degrees":0,"locus":"","symbol":"diamond","mirrors":[0,1,2],"bounds":[],"separates":["sidpixhi","srix","tex"],"seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000","beta":"(0.0000, 0.0000, 0.0000, 1.0000)","example":"the point","where":"point","color":"--ty-kihyic-ex","shared":["Hyic"]}],"walls":[{"id":"grahi","verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],"faces":[[0,1,2]]},{"id":"prix","verts":[[0.17308,-0.0,-0.195804],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],"faces":[[0,1,2]]},{"id":"prahi","verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2]]},{"id":"grix","verts":[[-0.096146,-0.076009,-0.039625],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2]]}],"lines":[{"id":"thi","pts":[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]]},{"id":"srahi","pts":[[0.0,-0.0,0.15943],[-0.096146,-0.076009,-0.039625]]},{"id":"sidpixhi","pts":[[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]]},{"id":"xhi","pts":[[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625]]},{"id":"srix","pts":[[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]]},{"id":"tex","pts":[[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]]}],"points":[{"id":"hi","q":[0.0,-0.0,0.15943],"beta":"(1.0000, 0.0000, 0.0000, 0.0000)","seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411"},{"id":"rahi","q":[-0.07268,0.075995,0.071877],"beta":"(0.0000, 1.0000, 0.0000, 0.0000)","seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963"},{"id":"rox","q":[-0.096146,-0.076009,-0.039625],"beta":"(0.0000, 0.0000, 1.0000, 0.0000)","seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295"},{"id":"ex","q":[0.17308,-0.0,-0.195804],"beta":"(0.0000, 0.0000, 0.0000, 1.0000)","seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000"}],"examples":[{"id":"hi","q":[0.0,-0.0,0.15943],"beta":"(1.0000, 0.0000, 0.0000, 0.0000)","seed":"0.135045378369, 0.185874017230, 0.300750477504, 0.925614793411"},{"id":"rahi","q":[-0.07268,0.075995,0.071877],"beta":"(0.0000, 1.0000, 0.0000, 0.0000)","seed":"0.000000000000, 0.187592474085, 0.303530999103, 0.934172358963"},{"id":"rox","q":[-0.096146,-0.076009,-0.039625],"beta":"(0.0000, 0.0000, 1.0000, 0.0000)","seed":"0.000000000000, -0.000000000000, 0.309016994375, 0.951056516295"},{"id":"ex","q":[0.17308,-0.0,-0.195804],"beta":"(0.0000, 0.0000, 0.0000, 1.0000)","seed":"0.000000000000, -0.000000000000, -0.000000000000, 1.000000000000"},{"id":"thi","q":[-0.040092,0.041921,0.111134],"beta":"(0.5000, 0.5000, 0.0000, 0.0000)","seed":"0.060839578686, 0.187244969731, 0.302968725247, 0.932441857972"},{"id":"srahi","q":[-0.043746,-0.034584,0.06886],"beta":"(0.5000, 0.0000, 0.5000, 0.0000)","seed":"0.074238677588, 0.102180773632, 0.306542320896, 0.943440254468"},{"id":"sidpixhi","q":[0.051889,-0.0,0.052932],"beta":"(0.5000, 0.0000, 0.0000, 0.5000)","seed":"0.095491502813, 0.131432778030, 0.212662702088, 0.963525491562"},{"id":"xhi","q":[-0.082167,0.014546,0.026801],"beta":"(0.0000, 0.5000, 0.5000, 0.0000)","seed":"0.000000000000, 0.112228482548, 0.307064757262, 0.945048148272"},{"id":"srix","q":[-0.009233,0.056375,0.00277],"beta":"(0.0000, 0.5000, 0.0000, 0.5000)","seed":"0.000000000000, 0.140057239801, 0.226617374369, 0.963861263468"},{"id":"tex","q":[-0.004879,-0.050242,-0.092569],"beta":"(0.0000, 0.0000, 0.5000, 0.5000)","seed":"0.000000000000, -0.000000000000, 0.204813568330, 0.978801002364"},{"id":"grahi","q":[-0.05536,0.0098,0.070071],"beta":"(0.3333, 0.3333, 0.3333, 0.0000)","seed":"0.044436123556, 0.136760325925, 0.305805385394, 0.941172200206"},{"id":"prix","q":[-0.00576,0.035169,0.0617],"beta":"(0.3333, 0.3333, 0.0000, 0.3333)","seed":"0.051310415794, 0.157917221975, 0.255515432564, 0.952439633760"},{"id":"prahi","q":[-0.002723,-0.028041,0.018786],"beta":"(0.3333, 0.0000, 0.3333, 0.3333)","seed":"0.060394129216, 0.083125387555, 0.249376162666, 0.962940417987"},{"id":"grix","q":[-0.038335,0.012048,-0.011426],"beta":"(0.0000, 0.3333, 0.3333, 0.3333)","seed":"0.000000000000, 0.093231189042, 0.255086870843, 0.962412922665"},{"id":"snixhi","q":[-0.027361,0.008599,0.037484],"beta":"(0.2500, 0.2500, 0.2500, 0.2500)","seed":"0.039103280039, 0.120347521225, 0.269105238382, 0.954761634284"}],"shells":{"snixhi":{"verts":[[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804],[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625],[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804],[-0.096146,-0.076009,-0.039625],[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],"faces":[[0,1,2],[3,4,5],[6,7,8],[9,10,11]],"edges":[[[0.0,-0.0,0.15943],[-0.07268,0.075995,0.071877]],[[0.0,-0.0,0.15943],[-0.096146,-0.076009,-0.039625]],[[0.0,-0.0,0.15943],[0.17308,-0.0,-0.195804]],[[-0.07268,0.075995,0.071877],[-0.096146,-0.076009,-0.039625]],[[-0.07268,0.075995,0.071877],[0.17308,-0.0,-0.195804]],[[-0.096146,-0.076009,-0.039625],[0.17308,-0.0,-0.195804]]]}},"exact":true,"key":"kihyic","title":"H4 Symmetry Domain \u00b7 Kihyic","eyebrow":"H4 \u00b7 kihyic [5,3,3]+ \u00b7 order 7200","lede":"A map of every isogonal polychoron the kihyic group [5,3,3]+ produces from a single seed. Each point of the H4 chamber is a seed; it is coloured by the polychoron its 7200 images make. Choose another H4 symmetry above to see its map on the same chamber.","domainChip":"chamber = \u00bd domain","outlines":{"grahi":[],"prix":[],"prahi":[],"grix":[],"snixhi":[]},"notes":[{"title":"The domain","items":["Kihyic symmetry [5,3,3]+ is the rotation half of hyic, order 7200. Its fundamental domain is two chambers, a chamber and its mirror image, so the chamber shown is half of one.","On the chamber's faces a seed's rotation images are its hyic ones, so the faces carry hyic's Wythoffian polychora. Inside, every seed makes snixhi, the snub 600-120: 7200 vertices, 120 snids, 600 snits, 720 pegyps, 1200 trigyps and 7200 irregular tets. It is chiral: the mirror chamber gives its mirror image.","Exact: every shape here is a face of the chamber, on the mirrors \u03b2 = 0, drawn with its exact corners. Each face is read at its centre (hyic_atlas/group.py) and checked against the symmetry: the fifteen faces read as the fifteen Wythoffian polychora, each once, with the vertex counts of the Hyic atlas, and every seed shown is read again and gives its own shape.","The chamber is drawn in the gnomonic chart of the 3-sphere at its centre: a seed s is shown where the ray through it meets the tangent space there, so the mirrors are the faces of a flat tetrahedron, every plane of \u03b2 is a plane and great circles are straight lines. Each corner is marked by the \u03b2 that is not zero there.","\u03b2 are a seed's distances to the four H4 mirrors, scaled to sum to 1 (\u03b21's corner is the 120-cell's vertex, hi; \u03b24's the 600-cell's, ex). The seed is s = R\u207b\u00b9\u03b2, with R the generator's simple roots for H4, so it can be pasted into the generator's Coordinates mode."]},{"title":"Names and markers","items":["Shapes are named from the accepted list (pages/hyic_list.txt, as on the Hyic Isogonals page).","Lightness shows dimension, as on the Symmetry Domain page: regions lightest, walls darker, lines darker still, points darkest.","Every shape is marked by an example seed: walls, lines and points at their uniform seed (equal \u03b2 on their ringed nodes: all edges equal), the region at its central seed (the Hyic atlas's deepest point). Selecting a region in the key paints its extent.","Boundaries are the shapes on the edges of a shape; separates lists the regions or walls a wall or line lies between."]},{"title":"Status","status":true,"items":["<b>Mapped:<\/b> Hyic [5,3,3], Kihyic [5,3,3]+.","<b>Next:<\/b> Ixitic 5[3+,4,3+], Ixoic 5[[3+,4,3+]] (curved walls over ten sheets of the chamber: the exact pipeline of the F4 page)."]}]}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>
+(function boot() {
+  if (!window.Plotly) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js";
+    s.onload = start; s.onerror = () => { document.getElementById("plot").textContent = "The 3D plot library could not be loaded."; };
+    document.head.appendChild(s);
+  } else start();
+
+  function start() {
+    // the data (build_page.py): every symmetry of the family's 3-sphere map on its chamber, and the page's text
+    const ALL = JSON.parse(document.getElementById("atlas-data").textContent);
+    const el = (id) => document.getElementById(id);
+    const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    const DIMS = [["region", "regions"], ["wall", "walls"], ["line", "lines"], ["point", "points"]];
+    const dimBox = { region: "showRegions", wall: "showWalls", line: "showLines", point: "showPoints" };
+    const HOVER0 = "Each shape is marked by its example seed in every piece: walls and lines at their most even seed, regions at their central seed. Walls and shells let the cursor through, so every seed can be reached, even inside a region: hover a seed for its shape, β and seed; click it to pin those details here and copy the seed. Click a row in the key to show only that shape (a region: its extent, the walls round it, in its colour), Ctrl-click (⌘-click on a Mac) to add or remove more, and click the only selected row again to show everything.";
+    let D = null, byId = {}, state = { sel: new Set() }, pinned = false;
+    const color = (t) => css(t.color);
+    const label = (t) => t.id;
+    const visibleFor = (id) => !state.sel.size || state.sel.has(id);
+
+    // the symmetry buttons (a symmetry still to be mapped is listed, greyed)
+    for (const g of ALL.symmetries) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "symbtn"; b.dataset.key = g.key;
+      b.innerHTML = `${g.name} <code>${g.bracket}</code>`;
+      if (!ALL.maps[g.key]) { b.disabled = true; b.title = "not mapped yet"; }
+      b.addEventListener("click", () => { location.hash = g.key; });
+      el("symbar").appendChild(b);
+    }
+
+    function traces() {
+      const out = [], ink = css("--ink"), faint = css("--faint");
+      const lines = (segs, name, line, extra = {}) => {
+        const x = [], y = [], z = [];
+        for (const s of segs) { for (const p of s) { x.push(p[0]); y.push(p[1]); z.push(p[2]); } x.push(null); y.push(null); z.push(null); }
+        return { type: "scatter3d", mode: "lines", x, y, z, name, line, hoverinfo: "skip", ...extra };
+      };
+      const dom = D.domain;
+      // (the frame's edges: where the map gives them (dom.frame), only the stretches no line lies along, so a line on an
+      //  edge of the domain is not drawn over by the frame)
+      out.push(lines(dom.frame || dom.edges.map(([a, b]) => [dom.verts[a], dom.verts[b]]), "chamber edges", { color: faint, width: 2 }));
+      if (el("showFaces").checked) for (const f of dom.faces) {
+        const P = f.loop.map((k) => dom.verts[k]);
+        out.push({ type: "mesh3d", x: P.map((q) => q[0]), y: P.map((q) => q[1]), z: P.map((q) => q[2]), i: [0], j: [1], k: [2],
+          color: css("--mirror"), opacity: 0.06, name: f.name, hoverinfo: "skip", meta: "nopick" });
+      }
+      // (corner labels: beta = e_k, the corner opposite the mirror beta_k = 0's... the k-th node ringed alone)
+      out.push({ type: "scatter3d", mode: "text", x: dom.verts.map((v) => v[0]), y: dom.verts.map((v) => v[1]), z: dom.verts.map((v) => v[2]),
+        text: dom.verts.map((_, k) => (dom.labels ? dom.labels[k] : `β${k + 1}`)), textposition: "top center", textfont: { color: css("--muted"), size: 12 }, hoverinfo: "skip" });
+      if (D.inner && D.inner.length && el("showFaces").checked)   // (a face inside the domain, e.g. between two chambers)
+        out.push(lines(D.inner.map((f) => f.pts), "inner faces", { color: css("--faint"), width: 2, dash: "dot" },
+          { hoverinfo: "text", text: D.inner.flatMap((f) => [...f.pts.map(() => f.name), null]) }));
+      if (D.axes && el("showFold").checked)   // (half-turns' axes, each across the fold face it turns onto itself)
+        out.push(lines(D.axes.map((a) => a.pts), "half-turn axes", { color: css("--qaxis"), width: 4, dash: "dash" },
+          { hoverinfo: "text", text: D.axes.flatMap((a) => [...a.pts.map(() => a.name), null]) }));
+      if (D.fold && el("showFold").checked) {
+        if (D.fold.axis) out.push(lines([D.fold.axis], "the swap's axis", { color: css("--qaxis"), width: 4, dash: "dash" },
+          { hoverinfo: "text", text: D.fold.axis.map(() => D.fold.axisName) }));
+        const P = D.fold.plane;
+        out.push({ type: "mesh3d", x: P.map((q) => q[0]), y: P.map((q) => q[1]), z: P.map((q) => q[2]),
+          i: P.slice(2).map(() => 0), j: P.slice(2).map((_, k) => k + 1), k: P.slice(2).map((_, k) => k + 2),
+          color: css("--qaxis"), opacity: D.fold.axis ? 0.08 : 0.14, name: "fold", hoverinfo: "skip", meta: "nopick" });
+        if (!D.fold.axis) out.push(lines([P.concat([P[0]])], D.fold.label, { color: css("--qaxis"), width: 3, dash: "dash" },
+          { hoverinfo: "text", text: P.concat([P[0]]).map(() => D.fold.name) }));
+      }
+      // (each wall drawn as one surface, all its pieces together: a map may hold thousands of pieces, and a trace for
+      //  each makes the view crawl)
+      const wallMesh = {};
+      for (const w of D.walls) {
+        const t = byId[w.id];
+        if (!t || !visibleFor(w.id) || !el("showWalls").checked) continue;
+        const m = (wallMesh[w.id] ||= { x: [], y: [], z: [], i: [], j: [], k: [] }), o = m.x.length;
+        for (const q of w.verts) { m.x.push(q[0]); m.y.push(q[1]); m.z.push(q[2]); }
+        for (const f of w.faces) { m.i.push(f[0] + o); m.j.push(f[1] + o); m.k.push(f[2] + o); }
+      }
+      for (const [id, m] of Object.entries(wallMesh)) {
+        const t = byId[id];
+        out.push({ type: "mesh3d", ...m, color: color(t), opacity: state.sel.has(id) ? 0.55 : 0.28, flatshading: true,
+          name: label(t), hoverinfo: "skip", meta: "nopick" });   // (a surface would catch the cursor before the seeds inside it)
+      }
+      // the map's edges (where walls meet each other or a mirror), traced exactly: each wall piece ends on them
+      if (D.edges && el("showWalls").checked && !state.sel.size) {
+        const tr = lines(D.edges.map((e) => e.pts), "edges of the map", { color: css("--xl"), width: 2 });
+        out.push(tr);
+      }
+      const lineArcs = {};              // (each line drawn as one trace, all its arcs together)
+      for (const s of D.lines) {
+        const t = byId[s.id];
+        if (!t || !visibleFor(s.id) || !el("showLines").checked) continue;
+        (lineArcs[s.id] ||= []).push(s.pts);
+      }
+      for (const [id, arcs] of Object.entries(lineArcs)) {
+        const t = byId[id], txt = `${label(t)}${t.name ? " · " + t.name : ""}`;
+        const tr = lines(arcs, label(t), { color: color(t), width: 6 });
+        tr.hoverinfo = "text"; tr.text = tr.x.map(() => txt);
+        out.push(tr);
+      }
+      // a selected region's extent: the walls round it, in its colour, and their edges (as on the swirlprism page)
+      for (const id of state.sel) {
+        const t = byId[id], sh0 = (D.shells || {})[id];
+        if (!t || !sh0 || t.dim !== "region") continue;
+        // (a shell's wall pieces are given by their index in D.walls, not copied)
+        const sh = { verts: sh0.verts.slice(), faces: sh0.faces.slice(), edges: sh0.edges || [] };
+        for (const wi of sh0.walls || []) {
+          const w = D.walls[wi], o = sh.verts.length;
+          sh.verts.push(...w.verts);
+          for (const f of w.faces) sh.faces.push([f[0] + o, f[1] + o, f[2] + o]);
+        }
+        const nm = `${id}: its outer walls`;
+        out.push({ type: "mesh3d", x: sh.verts.map((q) => q[0]), y: sh.verts.map((q) => q[1]), z: sh.verts.map((q) => q[2]),
+          i: sh.faces.map((f) => f[0]), j: sh.faces.map((f) => f[1]), k: sh.faces.map((f) => f[2]),
+          color: color(t), opacity: 0.4, flatshading: true, name: nm, hoverinfo: "skip", meta: "nopick" });
+        if (!(D.outlines || {})[id]) {
+          const tr = lines(sh.edges, `Boundary of ${id}`, { color: color(t), width: 3 });
+          tr.hovertemplate = `Boundary of ${id}<extra></extra>`;
+          out.push(tr);
+        }
+      }
+      // a selected wall's or region's outline (as on the swirlprism page): solid along a named line, in that line's
+      // colour but thinner than the line itself; dashed light grey where it only meets another wall (no shape there)
+      for (const id of state.sel) {
+        const ol = (D.outlines || {})[id];
+        if (!ol || !byId[id] || !["wall", "region"].includes(byId[id].dim)) continue;
+        const byLine = {};
+        for (const s of ol) (byLine[s.line] ||= []).push(s.pts || D.lines[s.arc].pts);   // (an outline arc may name a line arc by its index)
+        for (const [lid, segs] of Object.entries(byLine)) {
+          const lt = byId[lid];
+          const tr = lid && lt
+            ? lines(segs, `${id}: its edge on ${label(lt)}`, { color: color(lt), width: 3 })
+            : lines(segs, `${id}: its edges where it meets other walls`, { color: css("--edge-open"), width: 2, dash: "dash" });
+          tr.hovertemplate = (lid && lt ? `Edge of ${id} on ${label(lt)}` : `Edge of ${id} (where walls meet)`) + "<extra></extra>";
+          tr.hoverinfo = undefined;
+          out.push(tr);
+        }
+      }
+      // example seeds: every shape in each of its pieces (walls, lines: the most even seed; regions: the central seed)
+      for (const [d, size, sym] of [["region", 10, "circle"], ["wall", 7, "circle"], ["line", 7, "circle"], ["point", 8, "diamond"]]) {
+        const ex = D.examples.filter((p) => byId[p.id] && byId[p.id].dim === d && visibleFor(p.id) && el(dimBox[d]).checked);
+        if (!ex.length) continue;
+        out.push({ type: "scatter3d", mode: "markers", name: `${d} seeds`,
+          x: ex.map((p) => p.q[0]), y: ex.map((p) => p.q[1]), z: ex.map((p) => p.q[2]),
+          customdata: ex.map((p) => `${p.id}${byId[p.id].name ? " · " + byId[p.id].name : ""}<br>β ${p.beta}<br>${byId[p.id].example}<br>seed ${p.seed}`),
+          marker: { size, symbol: sym, color: ex.map((p) => color(byId[p.id])), line: { color: ink, width: 1.5 } },
+          hovertemplate: "%{customdata}<extra></extra>" });
+      }
+      const brief = (h) => h.split("<br>").slice(0, 2).join("<br>");
+      for (const t of out) if (Array.isArray(t.customdata)) {
+        t.customdata = t.customdata.map((h) => [brief(h), h]);
+        t.hovertemplate = "%{customdata[0]}<extra></extra>";
+      }
+      return out;
+    }
+    // (one camera for the page: every symmetry is drawn on the same chamber, so the view stays put when the
+    //  symmetry changes)
+    let camera = null;
+    let dataRev = 0;                    // (raised to make a redraw rebuild every trace)
+    function layout() {
+      const hidden = { visible: false, showbackground: false };
+      const V = D.domain.verts, lo = [0, 1, 2].map((a) => Math.min(...V.map((v) => v[a]))), hi = [0, 1, 2].map((a) => Math.max(...V.map((v) => v[a])));
+      const pad = 0.06, span = [0, 1, 2].map((a) => hi[a] - lo[a] + 2 * pad), m = Math.max(...span);
+      return { paper_bgcolor: css("--panel"), plot_bgcolor: css("--panel"), font: { family: "Spline Sans, system-ui, sans-serif", color: css("--ink"), size: 12 },
+        margin: { l: 0, r: 0, t: 0, b: 0 }, showlegend: false, uirevision: "chamber", datarevision: dataRev, hoverlabel: { font: { size: 11 }, namelength: 40 },
+        scene: { aspectmode: "manual", aspectratio: { x: span[0] / m, y: span[1] / m, z: span[2] / m },
+          xaxis: { ...hidden, range: [lo[0] - pad, hi[0] + pad] }, yaxis: { ...hidden, range: [lo[1] - pad, hi[1] + pad] },
+          zaxis: { ...hidden, range: [lo[2] - pad, hi[2] + pad] },
+          camera: camera || { eye: { x: 1.35, y: -1.5, z: 0.4 }, center: { x: 0, y: 0, z: 0 }, up: { x: 0, y: 0, z: 1 } } } };
+    }
+    const plot = el("plot");
+    // (surfaces marked nopick are taken out of the scene's picking, so the cursor reaches the seeds behind them;
+    //  done after every redraw: a resize or relayout rebuilds the meshes, and with them their picking)
+    const unpick = () => {
+      const sc = plot._fullLayout && plot._fullLayout.scene && plot._fullLayout.scene._scene;
+      if (!sc) return;
+      let changed = false;
+      for (const t of Object.values(sc.traces)) if (t.mesh && t.data && t.data.meta === "nopick") {
+        // (it never draws into the picking buffer, so it cannot hide what lies behind it, whenever the scene
+        //  rebuilds its picking; and it is out of the pick slots)
+        if (!t.mesh._noPick) { t.mesh.drawPick = () => {}; t.mesh.pick = () => null; t.mesh._noPick = true; changed = true; }
+        if (t.mesh.pickSlots) { t.mesh.pickSlots = 0; changed = true; }
+      }
+      // (the scene gives each object its picking ids when it is added: every object added again, in order, once the
+      //  surfaces are out, so the lines and seeds get ids that pick (the surfaces held the first ones before))
+      if (changed) for (const o of sc.glplot.objects.slice()) { sc.glplot.remove(o); sc.glplot.add(o); }
+    };
+    let unpickHooked = false;
+    const liveCamera = () => {           // (the view as it is now, read from the scene itself: a turn or zoom the
+      //                                       page was not told of is kept too, so no click ever moves the camera)
+      try {
+        const sc = plot._fullLayout && plot._fullLayout.scene && plot._fullLayout.scene._scene;
+        const c = sc && sc.getCamera ? sc.getCamera() : null;
+        if (c && c.eye) camera = JSON.parse(JSON.stringify(c));
+      } catch (e) { /* (no scene yet) */ }
+    };
+    const render = () => (liveCamera(), Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false })).then(() => {
+      if (!unpickHooked) {
+        unpickHooked = true;
+        plot.on("plotly_afterplot", unpick);
+        plot.on("plotly_relayout", unpick);
+        plot.addEventListener("pointerenter", unpick);       // (and before the cursor can pick anything)
+        plot.addEventListener("pointerdown", unpick, true);
+      }
+      unpick();
+      requestAnimationFrame(unpick);
+    });
+
+    // copy buttons for seeds
+    const COPY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+    const DONE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const copyButton = (text) => `<button type="button" class="copy" data-copy="${text}" title="Copy seed" aria-label="Copy seed">${COPY_ICON}</button>`;
+    const seedLine = (text) => `<span class="seedline"><span class="seedtext">${text}</span>${copyButton(text)}</span>`;
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* blocked in some frames */ }
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    document.addEventListener("click", async (ev) => {
+      const b = ev.target.closest(".copy");
+      if (!b) return;
+      ev.stopPropagation(); ev.preventDefault();
+      const ok = await copyText(b.dataset.copy);
+      b.innerHTML = ok ? DONE_ICON : COPY_ICON;
+      b.classList.toggle("copied", ok);
+      b.title = ok ? "Copied" : "Copy failed: select the text instead";
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.innerHTML = COPY_ICON; b.classList.remove("copied"); b.title = "Copy seed"; }, 1500);
+    }, true);
+    const withCopy = (html) => html.replace(/seed (-?[0-9][0-9., e-]*[0-9])/g, (m, seed) => "seed " + seedLine(seed));
+    const show = (ev, pin) => {
+      const p = ev.points[0];
+      if (!p || !p.customdata || (pinned && !pin)) return;
+      pinned = pin;
+      const full = Array.isArray(p.customdata) ? p.customdata[1] : p.customdata;
+      el("hoverbox").innerHTML = withCopy(full) + (pin ? '<br><span class="pinned">pinned: click another point to change</span>' : "");
+    };
+    let hooked = false;
+
+    // the key
+    function swatch(t) {
+      const shape = t.dim === "region" ? "border-radius:50%" : t.dim === "point" ? "transform:rotate(45deg) scale(0.85)" : t.dim === "line" ? "height:4px;vertical-align:3px" : "";
+      return `<span class="sw" style="background:${color(t)};${shape}"></span>`;
+    }
+    const pending = (s) => `<span class="locus">${s}</span>`;
+    function buildKey() {
+      const dimOf = Object.fromEntries(D.types.map((t) => [t.id, t.dim]));
+      const bounds = (t) => !t.bounds || !t.bounds.length ? pending(t.dim === "point" ? "none (a point)" : "—")
+        : DIMS.map(([d, name]) => [name, t.bounds.filter((b) => dimOf[b] === d)])
+            .filter(([, ids]) => ids.length).map(([name, ids]) => `<span class="locus">${name}:</span> ${ids.join(", ")}`).join("<br>");
+      const boundsCell = (t) => bounds(t) + (t.separates && t.separates.length
+        ? `<div class="separates"><span class="locus">separates:</span> ${t.separates.join(", ")}</div>` : "");
+      let html = `<thead><tr><th>ID</th><th class="num">Vertices</th><th>Shape</th><th>Counts and example seed</th><th>Where</th><th>Boundaries</th></tr></thead><tbody>`;
+      for (const [d, title] of DIMS) {
+        const rows = D.types.filter((t) => t.dim === d);
+        html += `<tr class="group"><td colspan="6"><h3>${title} · ${["three", "two", "one", "no"][["region", "wall", "line", "point"].indexOf(d)]} degree${d === "line" ? "" : "s"} of variation</h3></td></tr>`;
+        if (!rows.length) { html += `<tr><td colspan="6" class="pending">none</td></tr>`; continue; }
+        for (const t of rows) {
+          const counts = t.cells ? `cells ${t.cells}<br>faces ${t.faces}<br>edges ${t.edges}${t.valence ? `<br>valence ${t.valence}` : ""}<br><span class="locus">${t.example}:</span><br>${seedLine(t.seed)}<br>β ${t.beta}` : pending("no hull");
+          html += `<tr class="row" data-id="${t.id}"><td class="id">${swatch(t)}${t.id}</td><td class="num">${t.vertices || ""}</td><td>${t.name || pending("—")}</td>`
+            + `<td class="counts">${counts}</td><td class="where">${t.where}${t.locus ? `<br><span class="locus">${t.locus}</span>` : ""}${t.shared && t.shared.length ? `<br><span class="locus">also under ${t.shared.join(", ")}</span>` : ""}</td>`
+            + `<td class="bounds">${boundsCell(t)}</td></tr>`;
+        }
+      }
+      el("key").innerHTML = html + "</tbody>";
+      document.querySelectorAll("tr.row").forEach((tr) => tr.addEventListener("click", (e) => {
+        const id = tr.dataset.id;
+        if (e.ctrlKey || e.metaKey) { if (state.sel.has(id)) state.sel.delete(id); else state.sel.add(id); }
+        else state.sel = state.sel.size === 1 && state.sel.has(id) ? new Set() : new Set([id]);
+        syncRows(); render();
+      }));
+      const pick = el("facePick");
+      pick.innerHTML = '<option value="">— a mirror of the chamber —</option>';
+      D.domain.faces.forEach((f, k) => {
+        const o = document.createElement("option");
+        o.value = String(k); o.textContent = `${f.name}${f.ids && f.ids.length ? ` (${f.ids.join(", ")})` : ""}`;
+        pick.appendChild(o);
+      });
+    }
+    const syncRows = () => document.querySelectorAll("tr.row").forEach((r) => r.classList.toggle("active", state.sel.has(r.dataset.id)));
+    el("facePick").addEventListener("input", () => {
+      const f = D.domain.faces[Number(el("facePick").value)];
+      state.sel = new Set(el("facePick").value === "" || !f ? [] : f.ids || []);
+      syncRows(); render();
+    });
+
+    // (a map whose meshes came packed (build_page.py pack): each mesh's points as 16-bit steps across the map's box,
+    //  its triangles as 16- or 32-bit indices, both base64; unpacked once, in place)
+    function unpackMap(m) {
+      if (!m.packed) return m;
+      const { lo, span } = m.packed;
+      const bytes = (b64) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+      const one = (o) => {
+        if (o.v === undefined) return;
+        const q = new Uint16Array(bytes(o.v)), V = [];
+        for (let i = 0; i < q.length; i += 3) V.push([lo[0] + q[i] / 65535 * span[0], lo[1] + q[i + 1] / 65535 * span[1], lo[2] + q[i + 2] / 65535 * span[2]]);
+        const f = o.f32 ? new Uint32Array(bytes(o.f)) : new Uint16Array(bytes(o.f)), F = [];
+        for (let i = 0; i < f.length; i += 3) F.push([f[i], f[i + 1], f[i + 2]]);
+        o.verts = V; o.faces = F; delete o.v; delete o.f; delete o.f32;
+      };
+      (m.walls || []).forEach(one);
+      Object.values(m.shells || {}).forEach(one);
+      delete m.packed;
+      return m;
+    }
+    // a symmetry: its header, stats, notes, key and map
+    function load(key) {
+      if (!ALL.maps[key]) key = ALL.symmetries.find((g) => ALL.maps[g.key]).key;
+      if (ALL.maps[key].src) {                  // (a map in a file of its own beside the page: fetched once)
+        const src = ALL.maps[key].src;
+        el("lede").textContent = "Loading this map\u2026";
+        fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then((m) => { ALL.maps[key] = m; load(key); })
+          .catch(() => { el("lede").textContent = "This map could not be loaded (" + src + ")."; });
+        return;
+      }
+      D = unpackMap(ALL.maps[key]);
+      byId = Object.fromEntries(D.types.map((t) => [t.id, t]));
+      state.sel = new Set(); pinned = false;
+      document.querySelectorAll(".symbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
+      el("eyebrow").textContent = D.eyebrow;
+      el("title").textContent = D.title;
+      el("lede").textContent = D.lede;
+      document.title = D.title;
+      const nDim = (d) => D.types.filter((t) => t.dim === d).length;
+      el("stats").innerHTML = [`order ${D.order}`, D.domainChip, `${D.types.length} shapes`]
+        .concat(DIMS.map(([d, name]) => `${nDim(d)} ${name}`)).map((s) => `<span class="chip">${s}</span>`).join("");
+      el("notes").innerHTML = D.notes.map((n) => `<div class="panel${n.status ? " status" : ""}"><h2>${n.title}</h2><ul>${n.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+      el("foldBox").style.display = D.fold || D.axes ? "" : "none";
+      if (D.fold) el("foldLabel").textContent = D.fold.label || "the swap's axis and fold";
+      else if (D.axes) el("foldLabel").textContent = "the half-turns' axes (each folds a face onto itself)";
+      el("hoverbox").textContent = HOVER0;
+      buildKey();
+      render().then(() => {
+        if (hooked) return;
+        hooked = true;
+        // (a click pins the point under the cursor: the point last hovered, on a press and release without a drag; the
+        //  3D view's own click only comes when it redraws while the button is down, which it may not)
+        let lastHover = null, downAt = null;
+        plot.on("plotly_hover", (ev) => { lastHover = ev; show(ev, false); });
+        plot.on("plotly_unhover", () => { lastHover = null; });
+        plot.on("plotly_click", (ev) => show(ev, true));
+        plot.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+        plot.addEventListener("pointerup", (e) => {
+          if (downAt && lastHover && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 5) show(lastHover, true);
+          downAt = null;
+        });
+        plot.on("plotly_relayout", (e) => { const c = e && e["scene.camera"]; if (c) camera = JSON.parse(JSON.stringify(c)); });
+      });
+    }
+    const fromHash = () => load(location.hash.replace("#", "") || ALL.symmetries[0].key);
+    window.addEventListener("hashchange", fromHash);
+    ["showRegions", "showWalls", "showLines", "showPoints", "showFaces", "showFold"].forEach((id) => el(id).addEventListener("input", render));
+    // (a change of the plot's size, the window's or the page's own (an embedding frame resized): redrawn whole, so the
+    //  surfaces are taken out of the picking again; Plotly's own resizing is off, since it rebuilds the picking
+    //  after this and leaves the surfaces catching the cursor in front of the seeds)
+    let resizeTimer = null, lastSize = "";
+    { const r = plot.getBoundingClientRect(); lastSize = Math.round(r.width) + "x" + Math.round(r.height); }
+    const onResize = () => {
+      const r = plot.getBoundingClientRect(), sz = Math.round(r.width) + "x" + Math.round(r.height);
+      if (sz === lastSize) return;
+      lastSize = sz;
+      clearTimeout(resizeTimer);
+      // (resized to its box: a redraw alone keeps the old size, since nothing in the drawing changed; then the surfaces
+      //  are taken out of the picking again, which the resize rebuilds)
+      resizeTimer = setTimeout(() => {
+        liveCamera();
+        // (then drawn again whole: a new data revision makes Plotly rebuild every trace, and with them the picking, as
+        //  a click in the list does; a redraw with nothing changed leaves the picking as the resize left it)
+        Plotly.Plots.resize(plot).then(() => { dataRev++; return render(); });
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(plot);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    fromHash();
+  }
+})();
+// When shown inside the web app's tab, grow the frame to the whole page so only the app scrolls.
+(() => {
+  let frame = null;
+  try {
+    frame = window.frameElement;
+    if (!frame || !window.parent.document.querySelector('[data-testid="stApp"], .stApp')) return;
+  } catch (e) { return; }
+  document.documentElement.classList.add("embedded");
+  document.documentElement.style.overflowY = "hidden";
+  const fit = () => {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(frame.offsetHeight - h) > 1) { frame.style.height = h + "px"; frame.setAttribute("height", h); }
+  };
+  new ResizeObserver(fit).observe(document.body);
+  window.addEventListener("load", fit);
+  fit();
+})();
+</script>

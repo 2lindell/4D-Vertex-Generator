@@ -1120,6 +1120,8 @@ D4_TITLE = "D4 Symmetry Domain"
 D4_PAGE = Path(__file__).parent / "assets" / "d4_domain.html"
 F4_TITLE = "F4 Symmetry Domain"
 F4_PAGE = Path(__file__).parent / "assets" / "f4_domain.html"
+H4_TITLE = "H4 Symmetry Domain"
+H4_PAGE = Path(__file__).parent / "assets" / "h4_domain.html"
 SITE = "https://2lindell.github.io/4D-Vertex-Generator/"
 
 
@@ -1631,9 +1633,17 @@ def render_d4_tab() -> None:
 def render_f4_tab() -> None:
     render_page_tab(
         F4_PAGE,
-        "The F4 symmetries (icoic [3,4,3], contic [[3,4,3]], kiicoic [3,4,3]+, icopyritic [3,4,3+] and toxitic "
-        "[3+,4,3+]; kicontic, iocontic and oxitic to come) mapped over the F4 chamber: choose a symmetry for its "
-        "shapes, and paste a seed into Generate's Coordinates mode with the same symmetry.",
+        "The F4 symmetries (icoic [3,4,3], contic [[3,4,3]], kiicoic [3,4,3]+, kicontic [[3,4,3]]+, iocontic "
+        "[[3,4,3]+], icopyritic [3,4,3+], toxitic [3+,4,3+] and oxitic [[3+,4,3+]]) mapped over the F4 chamber: choose "
+        "a symmetry for its shapes, and paste a seed into Generate's Coordinates mode with the same symmetry.",
+    )
+
+
+def render_h4_tab() -> None:
+    render_page_tab(
+        H4_PAGE,
+        "The H4 symmetries (hyic [5,3,3] and kihyic [5,3,3]+; ixitic and ixoic to come) mapped over the H4 chamber: "
+        "choose a symmetry for its shapes, and paste a seed into Generate's Coordinates mode with the same symmetry.",
     )
 
 
@@ -1712,10 +1722,9 @@ def render_polytwister_tab() -> None:
     )
 
 
-generate_tab, analyze_tab, domain_tab, oct_tab, a4_tab, b4_tab, d4_tab, f4_tab, nonconvex_tab, polytwister_tab = st.tabs(
-    ["Generate", "Analyze a 4OFF file", DOMAIN_TITLE, OCT_TITLE, A4_TITLE, B4_TITLE, D4_TITLE, F4_TITLE, NONCONVEX_TITLE,
-     POLYTWISTER_TITLE]
-)
+generate_tab, analyze_tab, domain_tab, oct_tab, a4_tab, b4_tab, d4_tab, f4_tab, h4_tab, nonconvex_tab, polytwister_tab = (
+    st.tabs(["Generate", "Analyze a 4OFF file", DOMAIN_TITLE, OCT_TITLE, A4_TITLE, B4_TITLE, D4_TITLE, F4_TITLE, H4_TITLE,
+             NONCONVEX_TITLE, POLYTWISTER_TITLE]))
 with generate_tab:
     render_generate_tab()
 with analyze_tab:
@@ -1732,6 +1741,8 @@ with d4_tab:
     render_d4_tab()
 with f4_tab:
     render_f4_tab()
+with h4_tab:
+    render_h4_tab()
 with nonconvex_tab:
     render_nonconvex_tab()
 with polytwister_tab:
