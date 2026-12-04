@@ -68,9 +68,13 @@ TAGS = None                                   # (per surface, its chambers of th
 HEAD = 'ring r=0,(b1,b2,b3,b4),dp; option(redSB); LIB "primdec.lib";\n'
 
 
+ROOT, ROOTVAL, MINPOLY = sp.sqrt(2), 2 ** 0.5, "s^2-2"   # (the field's square root s; set from the spec)
+
+
 def set_spec(sp_):
-    global VARS, EXTRA, NVAR, KEEP, HEAD, L, TAGS
+    global VARS, EXTRA, NVAR, KEEP, HEAD, L, TAGS, ROOT, ROOTVAL, MINPOLY
     VARS, NVAR, KEEP, L = sp_.vars, sp_.nvar, sp_.keep_point, sp_.L
+    ROOT, ROOTVAL, MINPOLY = sp_.root, sp_.rootval, sp_.minpoly
     TAGS = None if sp_.tags is None else [set(x) for x in sp_.tags]
     EXTRA = ("," + sp_.extra) if sp_.extra else ""
     HEAD = f'ring r=0,({VARS}),dp; option(redSB); LIB "primdec.lib";\n'
@@ -106,7 +110,7 @@ def shadow_pair(p, q, i, j, log=print):
     two minutes), or else its top-dimensional radical part taken (equidimMax, radical): the curve over an irreducible
     factor, one curve when a generic point of the factor lifts to one common point. Each written over Q with s."""
     import subprocess as _sp
-    PR = 'ring r=(0,s),(b1,b2,b3,b4),dp; minpoly=s^2-2; option(redSB); LIB "primdec.lib";'
+    PR = f'ring r=(0,s),(b1,b2,b3,b4),dp; minpoly={MINPOLY}; option(redSB); LIB "primdec.lib";'
     body = [PR, f"poly p = {p}; poly q = {q};", "list F; int c; int e; poly R;",
             'for(e=1;e<=2;e++){ if(e==1){R=resultant(p,q,b4);} else {R=resultant(p,q,b1);} F=factorize(R); '
             'for(c=1;c<=size(F[1]);c++){ if(deg(F[1][c])>0){ print("F "+string(cleardenom(F[1][c]))); } } }']

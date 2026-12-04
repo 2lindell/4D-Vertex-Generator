@@ -292,7 +292,7 @@ __TYPE_CSS__
         }
       }
       // example seeds: every shape in each of its pieces (walls, lines: the most even seed; regions: the central seed)
-      for (const [d, size, sym] of [["region", 10, "circle"], ["wall", 7, "circle"], ["line", 7, "circle"], ["point", 8, "diamond"]]) {
+      for (const [d, size, sym] of (noSeeds ? [] : [["region", 10, "circle"], ["wall", 7, "circle"], ["line", 7, "circle"], ["point", 8, "diamond"]])) {
         const ex = D.examples.filter((p) => byId[p.id] && byId[p.id].dim === d && visibleFor(p.id) && el(dimBox[d]).checked);
         if (!ex.length) continue;
         out.push({ type: "scatter3d", mode: "markers", name: `${d} seeds`,
@@ -312,6 +312,7 @@ __TYPE_CSS__
     //  symmetry changes)
     let camera = null;
     let dataRev = 0;                    // (raised to make a redraw rebuild every trace)
+    let noSeeds = false;                // (the first draw of a map leaves the seeds out)
     function layout() {
       const hidden = { visible: false, showbackground: false };
       const V = D.domain.verts, lo = [0, 1, 2].map((a) => Math.min(...V.map((v) => v[a]))), hi = [0, 1, 2].map((a) => Math.max(...V.map((v) => v[a])));
@@ -334,11 +335,9 @@ __TYPE_CSS__
         // (it never draws into the picking buffer, so it cannot hide what lies behind it, whenever the scene
         //  rebuilds its picking; and it is out of the pick slots)
         if (!t.mesh._noPick) { t.mesh.drawPick = () => {}; t.mesh.pick = () => null; t.mesh._noPick = true; changed = true; }
-        if (t.mesh.pickSlots) { t.mesh.pickSlots = 0; changed = true; }
+        if (t.mesh.pickSlots) { t.mesh.pickSlots = 0; sc.glplot.remove(t.mesh); sc.glplot.add(t.mesh); changed = true; }
       }
-      // (the scene gives each object its picking ids when it is added: every object added again, in order, once the
-      //  surfaces are out, so the lines and seeds get ids that pick (the surfaces held the first ones before))
-      if (changed) for (const o of sc.glplot.objects.slice()) { sc.glplot.remove(o); sc.glplot.add(o); }
+
     };
     let unpickHooked = false;
     const liveCamera = () => {           // (the view as it is now, read from the scene itself: a turn or zoom the
@@ -349,7 +348,9 @@ __TYPE_CSS__
         if (c && c.eye) camera = JSON.parse(JSON.stringify(c));
       } catch (e) { /* (no scene yet) */ }
     };
-    const render = () => (liveCamera(), Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false })).then(() => {
+    // (a new data revision on every draw: with one set, Plotly redraws the data only when it changes, so a selection
+    //  would leave the last one's markers standing)
+    const render = () => (liveCamera(), dataRev++, Plotly.react(plot, traces(), layout(), { displaylogo: false, responsive: false })).then(() => {
       if (!unpickHooked) {
         unpickHooked = true;
         plot.on("plotly_afterplot", unpick);
@@ -491,7 +492,10 @@ __TYPE_CSS__
       else if (D.axes) el("foldLabel").textContent = "the half-turns' axes (each folds a face onto itself)";
       el("hoverbox").textContent = HOVER0;
       buildKey();
-      render().then(() => {
+      // (drawn first without the seeds, then with them: the seeds' objects are made after the surfaces are out of
+      //  the scene's picking, so they pick from the start (made together, the surfaces held the picking before them))
+      noSeeds = true;
+      render().then(() => { noSeeds = false; return render(); }).then(() => {
         if (hooked) return;
         hooked = true;
         // (a click pins the point under the cursor: the point last hovered, on a press and release without a drag; the
@@ -527,7 +531,7 @@ __TYPE_CSS__
         liveCamera();
         // (then drawn again whole: a new data revision makes Plotly rebuild every trace, and with them the picking, as
         //  a click in the list does; a redraw with nothing changed leaves the picking as the resize left it)
-        Plotly.Plots.resize(plot).then(() => { dataRev++; return render(); });
+        Plotly.Plots.resize(plot).then(render);
       }, 150);
     };
     window.addEventListener("resize", onResize);

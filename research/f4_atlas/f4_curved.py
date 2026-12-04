@@ -185,6 +185,7 @@ def build(group):
     # walls and the regions' shells
     walls, shells_tri, sep, mirrors = [], defaultdict(list), defaultdict(set), defaultdict(set)
     wallT = {}                          # (a wall piece's points in T coordinates, exact, for its seed)
+    wallSrc = {}                        # (the exact face (and copy) each drawn piece comes from)
     if DOM:                             # (each wall triangle beside the regions read just off it: f4_pieceread)
         from a4_dbview import region_lookup, triangle_sides
         import sympy as sp_
@@ -243,6 +244,7 @@ def build(group):
                     walls.append({"id": t["id"], "verts": [list(VV[v]) for v in used],
                                   "faces": [[re_[v] for v in f_] for f_ in fs]})
                     wallT[len(walls) - 1] = np.asarray([Vt[v] for v in used], float)
+                    wallSrc[len(walls) - 1] = (id(F_), None)
                     if len(sd) == 2 and sd[0] == sd[1]:
                         continue        # (a wall inside one region: no part of its boundary)
                     for r in sd:
@@ -357,6 +359,7 @@ def build(group):
                         used = sorted({v for f_ in fs for v in f_})
                         re_ = {v: i for i, v in enumerate(used)}
                         wallT[len(walls)] = np.asarray([Vc[v] for v in used], float)
+                        wallSrc[len(walls)] = (id(F_), (tuple(g), fi_))
                         walls.append({"id": t["id"], "verts": chartv([Vc[v] for v in used]),
                                       "faces": [[re_[v] for v in f_] for f_ in fs]})
                         h_[0].append(np.asarray(walls[-1]["verts"], float))
@@ -480,7 +483,7 @@ def build(group):
                                                     chart=lambda Y: np.array([chart(y) for y in np.atleast_2d(Y)]))
                 if k in Tk and Tk[k]["dim"] == "region"]
         # (a wall's markers: one in the middle of each piece of it as drawn, from the drawn pieces themselves)
-        cand += [(Tk[k], tuple(y)) for k, y in wall_seeds(walls, wallT, {t["id"]: t["key"] for t in types})]
+        cand += [(Tk[k], tuple(y)) for k, y in wall_seeds(walls, wallT, {t["id"]: t["key"] for t in types}, wallSrc)]
         # (a line's markers: one at the middle of each of its curves as drawn in the domain (its arcs joined end to
         #  end), so every copy of it in the domain has one; each moved onto the exact arc there, so its seed is a
         #  point of the line itself)
@@ -1041,17 +1044,19 @@ def fill_bounds(d, near=1e-4):
 
 
 
-def wall_seeds(walls, wallT, key_of, join=2e-5, seam=1e-5):
+def wall_seeds(walls, wallT, key_of, src=None, join=2e-5, seam=1e-5):
     """A point in the middle of each piece of each wall as drawn: the wall's drawn pieces joined where they touch
     (the exact parts it is drawn from meet along curves), and in each the drawn point farthest from the piece's edge
     (its seams left out), given in T coordinates (exact, so it reads its wall). -> [(key, point)]."""
     from scipy.spatial import cKDTree
     out = []
+    # (a piece: the drawn parts of one face of the exact map (and one copy of it), joined where they touch; a wall's
+    #  faces are its pieces, so a wall met by another wall or a fold shows a seed on each side)
     by = defaultdict(list)
     for wi, w in enumerate(walls):
         if wi in wallT and w["faces"]:
-            by[w["id"]].append(wi)
-    for wid, wis in by.items():
+            by[(w["id"], (src or {}).get(wi))].append(wi)
+    for (wid, _), wis in by.items():
         Vs = [np.asarray(walls[wi]["verts"], float).reshape(-1, 3) for wi in wis]
         Fs = [np.asarray(walls[wi]["faces"], int).reshape(-1, 3) for wi in wis]
         allV = np.vstack(Vs)

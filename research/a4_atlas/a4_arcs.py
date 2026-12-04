@@ -77,7 +77,7 @@ class Curve:
         # (each generator as its terms: every monomial evaluated once from the powers of b, then the generators and
         #  their derivatives one sparse product each; on the largest ideals far faster than lambdified expressions)
         s_ = sp.Symbol("s")
-        r2 = np.sqrt(2.0)
+        r2 = AC.ROOTVAL                                     # (the field's square root: sqrt2 or sqrt5)
         mons, F, J = {}, [], []
         ng = 0
         for g in ideal.split(","):
@@ -169,7 +169,7 @@ def level_points_numeric(C, levels, n=300):
         found = []
         for i, j in zip(*np.nonzero(loc & np.isfinite(R))):
             y, ok = C.correct(Y[:, i, j].copy(), tn, p0)
-            z = [complex(w) for w in y] + ([complex(np.sqrt(2))] if AC.NVAR == 5 else [])
+            z = [complex(w) for w in y] + ([complex(AC.ROOTVAL)] if AC.NVAR == 5 else [])
             if ok and AC.keep(z) and all(np.linalg.norm(y - q) > 1e-9 for q in found):
                 found.append(y)
         pts += found
@@ -228,7 +228,7 @@ def follow(C, x, d, known, max_steps=200000):
 def is_line(cur):
     """The curve a line: two independent forms of degree 1 in b among its ideal's generators (over Q(sqrt2) the
     reduced basis, s a variable, holds such a line's quadrics without s too, as 2*b1^2 - 4*b1*b3 + b3^2)."""
-    gs = [sp.expand(sp.sympify(g.replace("^", "**"), locals={"s": sp.sqrt(2)})) for g in cur["ideal"].split(",")]
+    gs = [sp.expand(sp.sympify(g.replace("^", "**"), locals={"s": AC.ROOT})) for g in cur["ideal"].split(",")]
     lin = [[float(sp.Poly(g, *B).coeff_monomial(b)) for b in B] for g in gs
            if g.free_symbols & set(B) and sp.Poly(g, *B).total_degree() == 1]
     return len(lin) >= 2 and np.linalg.matrix_rank(np.array(lin), tol=1e-9) >= 2

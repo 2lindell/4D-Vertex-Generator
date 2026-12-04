@@ -47,6 +47,10 @@ class Spec:
     syms = None                     # (the domain's symmetries for the curves, as permutations of b; default [perm])
     tags = None                     # (per surface, the chambers of the domain it matters in; None: everywhere)
     M = np.eye(4)                   # (beta = M b: the domain's coordinates to the chamber's betas)
+    # (the field's square root, as s in Singular: sqrt2 for F4, sqrt5 for H4; minpoly is s's equation)
+    root = sp.sqrt(2)
+    rootval = 2 ** 0.5
+    minpoly = "s^2-2"
 
     # surfaces: names and sympy expressions in B (sqrt(2) allowed)
     names = []
@@ -64,13 +68,13 @@ class Spec:
     def poly_str(self, e):
         """The polynomial for Singular: its denominators cleared (Singular reads b^3/2 as b^(3/2)), sqrt(2) as s."""
         S_ = sp.Symbol("s")
-        e = sp.expand(sp.expand(e).subs(sp.sqrt(2), S_))
+        e = sp.expand(sp.expand(e).subs(self.root, S_))
         den = sp.ilcm(*[sp.fraction(c)[1] for c in sp.Poly(e, *B, S_).coeffs()] + [1])
         e = sp.expand(e * den)
         return sp.sstr(e).replace("**", "^")
 
     def sympify(self, text):
-        return sp.sympify(text.replace("^", "**"), locals={"s": sp.sqrt(2)})
+        return sp.sympify(text.replace("^", "**"), locals={"s": self.root})
 
 
 def a4_spec(group):
@@ -383,12 +387,68 @@ def oxitic_shapes(W):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ H4
+HY = os.path.join(ROOT, "hyic_atlas")
+H4_GROUPS = {f"ixitic{i}": f"ix{i}" for i in range(10)}
+
+
+def h4_spec(group):
+    """An ixitic sheet (hyic_atlas/group.py, HYIC_SUB = ix<i>): the H4 chamber C itself (b = beta), read under the
+    sheet's conjugate g_i^-1 E g_i, so the chamber stands for the chamber g_i C of ixitic's ten (the sphere modulo
+    ixitic). Its surfaces: the four mirrors and the sheet's walls (snub_map_ix<i>.json, completed by
+    ixitic_surfaces.py), each factored over Q(sqrt5). No swap (H4 has no diagram symmetry)."""
+    sub = H4_GROUPS[group]
+    sp_ = Spec()
+    sp_.group, sp_.sub = group, sub
+    sp_.vars, sp_.extra, sp_.nvar = "b1,b2,b3,b4,s", "s^2-5", 5
+    sp_.root, sp_.rootval, sp_.minpoly = sp.sqrt(5), 5 ** 0.5, "s^2-5"
+    sp_.perm, sp_.syms, sp_.tags = None, [], None
+    sp_.L, sp_.LV = "b1+b4", np.array([1.0, 0.0, 0.0, 1.0])
+    sp_.M = np.eye(4)
+    names, exprs = [f"b{k + 1}" for k in range(4)], list(B)
+    data = json.load(open(os.path.join(HY, f"snub_map_{sub}.json")))
+    for text in data["surfaces"]:
+        e = sp.expand(sp.sympify(text, locals={f"b{k + 1}": B[k] for k in range(4)}))
+        if not (e.free_symbols & set(B)):
+            continue
+        for fac, _ in sp.factor_list(sp.Poly(e, *B, extension=sp.sqrt(5)))[1]:
+            fac = sp.expand(fac.as_expr())
+            if not fac.free_symbols & set(B):
+                continue
+            if any(same_surface(fac, g) for g in exprs):
+                continue
+            names.append(f"{sub}: {sp.sstr(fac)[:60]}")
+            exprs.append(fac)
+    sp_.names, sp_.exprs = names, exprs
+
+    def classify(points, tol=1e-7):
+        betas = [list(map(float, np.asarray(p, float) / np.sum(p))) for p in points]
+        code = ("import json, sys, numpy as np\nimport group as G\nP = json.loads(sys.stdin.read())\n"
+                f"print(json.dumps([G.label(np.asarray(p, float), {tol})[1] for p in P]))")
+        from concurrent.futures import ThreadPoolExecutor
+
+        def run(chunk):
+            r = subprocess.run([sys.executable, "-c", code], input=json.dumps(chunk), capture_output=True, text=True,
+                               cwd=HY, env={**os.environ, "HYIC_SUB": sub}, check=True)
+            return json.loads(r.stdout)
+        if not betas:
+            return []
+        k = max(1, -(-len(betas) // 4))
+        chunks = [betas[i:i + k] for i in range(0, len(betas), k)]
+        with ThreadPoolExecutor(4) as ex:
+            parts = list(ex.map(run, chunks))
+        return [x for p in parts for x in p]
+    sp_.classify = classify
+    return sp_
+
+
 _CACHE = {}
 
 
 def get(group):
     if group not in _CACHE:
-        _CACHE[group] = f4_spec(group) if group in F4_GROUPS else a4_spec(group)
+        _CACHE[group] = (f4_spec(group) if group in F4_GROUPS else h4_spec(group) if group in H4_GROUPS
+                         else a4_spec(group))
     return _CACHE[group]
 
 
