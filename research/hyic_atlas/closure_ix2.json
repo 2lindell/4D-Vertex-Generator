@@ -3,9 +3,9 @@
  "sheet": "ix2",
  "regions": 9,
  "walks": 864,
- "changes": 603,
- "on_no_surface": 5,
+ "changes": 518,
+ "on_no_surface": 0,
+ "no_surface_points": [],
  "new_regions": {},
- "new_wall_shapes": {},
- "rechecked": "3 new regions from the bisection's last label; 0 confirmed by the point just beyond the wall"
+ "new_wall_shapes": {}
 }
