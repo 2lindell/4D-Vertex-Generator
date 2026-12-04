@@ -184,6 +184,7 @@ def build(group):
     T = {t["key"]: t for t in types}
     # walls and the regions' shells
     walls, shells_tri, sep, mirrors = [], defaultdict(list), defaultdict(set), defaultdict(set)
+    wallT = {}                          # (a wall piece's points in T coordinates, exact, for its seed)
     if DOM:                             # (each wall triangle beside the regions read just off it: f4_pieceread)
         from a4_dbview import region_lookup, triangle_sides
         import sympy as sp_
@@ -241,6 +242,7 @@ def build(group):
                     re_ = {v: i for i, v in enumerate(used)}
                     walls.append({"id": t["id"], "verts": [list(VV[v]) for v in used],
                                   "faces": [[re_[v] for v in f_] for f_ in fs]})
+                    wallT[len(walls) - 1] = np.asarray([Vt[v] for v in used], float)
                     if len(sd) == 2 and sd[0] == sd[1]:
                         continue        # (a wall inside one region: no part of its boundary)
                     for r in sd:
@@ -262,6 +264,7 @@ def build(group):
                 if not ff or ar < 1e-6:
                     continue            # (a sliver of no area, along an edge of the domain: no wall there)
                 walls.append({"id": t["id"], "verts": vv, "faces": ff})
+                wallT[len(walls) - 1] = np.asarray([Vt[v] for v in used], float)
                 if len(sd) == 2 and sd[0] == sd[1]:
                     continue            # (a wall inside one region: no part of its boundary)
                 for r in sd:
@@ -353,6 +356,7 @@ def build(group):
                             continue    # (a sliver of no area)
                         used = sorted({v for f_ in fs for v in f_})
                         re_ = {v: i for i, v in enumerate(used)}
+                        wallT[len(walls)] = np.asarray([Vc[v] for v in used], float)
                         walls.append({"id": t["id"], "verts": chartv([Vc[v] for v in used]),
                                       "faces": [[re_[v] for v in f_] for f_ in fs]})
                         h_[0].append(np.asarray(walls[-1]["verts"], float))
@@ -474,7 +478,9 @@ def build(group):
         Tk = {t["key"]: t for t in types}
         cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM,
                                                     chart=lambda Y: np.array([chart(y) for y in np.atleast_2d(Y)]))
-                if k in Tk and Tk[k]["dim"] != "line"]
+                if k in Tk and Tk[k]["dim"] == "region"]
+        # (a wall's markers: one in the middle of each piece of it as drawn, from the drawn pieces themselves)
+        cand += [(Tk[k], tuple(y)) for k, y in wall_seeds(walls, wallT, {t["id"]: t["key"] for t in types})]
         # (a line's markers: one at the middle of each of its curves as drawn in the domain (its arcs joined end to
         #  end), so every copy of it in the domain has one; each moved onto the exact arc there, so its seed is a
         #  point of the line itself)
@@ -570,6 +576,13 @@ def build(group):
                           "ids": []} for k in range(4)]}
     order_ = {"region": 0, "wall": 1, "line": 2, "point": 3}
     types.sort(key=lambda t: (order_[t["dim"]], -(t.get("vertices") or 0), t["id"]))
+    seen_ex, uniq_ex = set(), []        # (a shape's marker once at each spot: a corner point is found more than once)
+    for e in examples:
+        k_ = (e["id"], tuple(np.round(e["q"], 4)))
+        if k_ not in seen_ex:
+            seen_ex.add(k_)
+            uniq_ex.append(e)
+    examples = uniq_ex
     out = {"group": group, "order": order, "domain": dom, "types": types, "walls": walls, "lines": lines,
            "edges": edges, "points": points, "examples": examples, "shells": shells, "exact": True,
            "unlisted": sum(unl.values())}
@@ -1026,6 +1039,70 @@ def fill_bounds(d, near=1e-4):
             t["separates"] = sorted(sep[t["id"]] | set(t.get("separates") or []))
     return d
 
+
+
+def wall_seeds(walls, wallT, key_of, join=2e-5, seam=1e-5):
+    """A point in the middle of each piece of each wall as drawn: the wall's drawn pieces joined where they touch
+    (the exact parts it is drawn from meet along curves), and in each the drawn point farthest from the piece's edge
+    (its seams left out), given in T coordinates (exact, so it reads its wall). -> [(key, point)]."""
+    from scipy.spatial import cKDTree
+    out = []
+    by = defaultdict(list)
+    for wi, w in enumerate(walls):
+        if wi in wallT and w["faces"]:
+            by[w["id"]].append(wi)
+    for wid, wis in by.items():
+        Vs = [np.asarray(walls[wi]["verts"], float).reshape(-1, 3) for wi in wis]
+        Fs = [np.asarray(walls[wi]["faces"], int).reshape(-1, 3) for wi in wis]
+        allV = np.vstack(Vs)
+        owner = np.concatenate([np.full(len(V), k) for k, V in enumerate(Vs)])
+        par = list(range(len(wis)))
+
+        def rt(x):
+            while par[x] != x:
+                par[x] = par[par[x]]
+                x = par[x]
+            return x
+        for a, b in cKDTree(allV).query_pairs(join):
+            if owner[a] != owner[b]:
+                par[rt(owner[a])] = rt(owner[b])
+        comps = defaultdict(list)
+        for k in range(len(wis)):
+            comps[rt(k)].append(k)
+        for ks in comps.values():
+            V = np.vstack([Vs[k] for k in ks])
+            T_ = np.vstack([wallT[wis[k]] for k in ks])
+            F, o = [], 0
+            for k in ks:
+                F.append(Fs[k] + o)
+                o += len(Vs[k])
+            F = np.vstack(F)
+            ar = (np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1) / 2).sum()
+            if ar < 1e-5:
+                continue                # (a piece too small to mark)
+            # (each piece's own edge, less the seams where it meets another piece of this one)
+            rim = []
+            for k in ks:
+                cnt = Counter()
+                for f in Fs[k]:
+                    for i in range(3):
+                        cnt[tuple(sorted((int(f[i]), int(f[(i + 1) % 3]))))] += 1
+                E = [e for e, c in cnt.items() if c == 1]
+                if not E:
+                    continue
+                mids = np.array([(Vs[k][a] + Vs[k][b]) / 2 for a, b in E])
+                on_other = np.zeros(len(E), bool)
+                for j in ks:
+                    if j != k:
+                        on_other |= shell_dist(Vs[j], Fs[j], mids) < seam
+                for (a, b), x in zip(E, on_other):
+                    if not x:
+                        rim += [Vs[k][a] + (Vs[k][b] - Vs[k][a]) * t for t in np.linspace(0, 1, 5)]
+            if not rim:
+                continue
+            d, _ = cKDTree(np.array(rim)).query(V)
+            out.append((key_of[wid], T_[int(np.argmax(d))]))
+    return out
 
 
 def join_runs(runs, tol=1e-5, stop=()):

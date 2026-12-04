@@ -83,7 +83,9 @@ def seed_text(beta):
 
 def beta_text(beta):
     b = np.asarray(beta, float)
-    b = b / b.sum()
+    # (scaled to sum 1; where some are negative (a seed outside the positive chamber, as in oxitic's domain) the sum
+    #  can be near 0, so then scaled by the sum of their sizes)
+    b = b / b.sum() if (b >= -1e-12).all() else b / np.abs(b).sum()
     return "(" + ", ".join(f"{v:.4f}" for v in b) + ")"
 
 
