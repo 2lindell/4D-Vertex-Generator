@@ -266,7 +266,7 @@ __TYPE_CSS__
         const ol = (D.outlines || {})[id];
         if (!ol || !byId[id] || !["wall", "region"].includes(byId[id].dim)) continue;
         const byLine = {};
-        for (const s of ol) (byLine[s.line] ||= []).push(s.pts);
+        for (const s of ol) (byLine[s.line] ||= []).push(s.pts || D.lines[s.arc].pts);   // (an outline arc may name a line arc by its index)
         for (const [lid, segs] of Object.entries(byLine)) {
           const lt = byId[lid];
           const tr = lid && lt
@@ -416,6 +416,25 @@ __TYPE_CSS__
       syncRows(); render();
     });
 
+    // (a map whose meshes came packed (build_page.py pack): each mesh's points as 16-bit steps across the map's box,
+    //  its triangles as 16- or 32-bit indices, both base64; unpacked once, in place)
+    function unpackMap(m) {
+      if (!m.packed) return m;
+      const { lo, span } = m.packed;
+      const bytes = (b64) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+      const one = (o) => {
+        if (o.v === undefined) return;
+        const q = new Uint16Array(bytes(o.v)), V = [];
+        for (let i = 0; i < q.length; i += 3) V.push([lo[0] + q[i] / 65535 * span[0], lo[1] + q[i + 1] / 65535 * span[1], lo[2] + q[i + 2] / 65535 * span[2]]);
+        const f = o.f32 ? new Uint32Array(bytes(o.f)) : new Uint16Array(bytes(o.f)), F = [];
+        for (let i = 0; i < f.length; i += 3) F.push([f[i], f[i + 1], f[i + 2]]);
+        o.verts = V; o.faces = F; delete o.v; delete o.f; delete o.f32;
+      };
+      (m.walls || []).forEach(one);
+      Object.values(m.shells || {}).forEach(one);
+      delete m.packed;
+      return m;
+    }
     // a symmetry: its header, stats, notes, key and map
     function load(key) {
       if (!ALL.maps[key]) key = ALL.symmetries.find((g) => ALL.maps[g.key]).key;
@@ -427,7 +446,7 @@ __TYPE_CSS__
           .catch(() => { el("lede").textContent = "This map could not be loaded (" + src + ")."; });
         return;
       }
-      D = ALL.maps[key];
+      D = unpackMap(ALL.maps[key]);
       byId = Object.fromEntries(D.types.map((t) => [t.id, t]));
       state.sel = new Set(); pinned = false;
       document.querySelectorAll(".symbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));

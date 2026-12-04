@@ -491,6 +491,31 @@ def compact(d, nd):
         walk(d.get(k))
 
 
+def pack(d):
+    """The map's meshes (walls, shells) packed: each mesh's points as 16-bit steps across the map's box and its
+    triangles as 16- or 32-bit indices, both base64 (a point lands within 2e-5 of where it was, far below a pixel).
+    The page unpacks them when the map is loaded (a4_template.html, unpackMap)."""
+    import base64
+    meshes = [w for w in d.get("walls", [])] + [sh for sh in d.get("shells", {}).values()]
+    allv = [q for m in meshes for q in m.get("verts", [])]
+    if not allv:
+        return
+    A = np.asarray(allv, float)
+    lo, hi = A.min(0), A.max(0)
+    span = np.where(hi - lo > 0, hi - lo, 1.0)
+    for m in meshes:
+        V = np.asarray(m.get("verts", []), float).reshape(-1, 3)
+        F = np.asarray(m.get("faces", []), np.int64).reshape(-1, 3)
+        q = np.round((V - lo) / span * 65535).astype("<u2")
+        m["v"] = base64.b64encode(q.tobytes()).decode()
+        wide = len(V) > 65535
+        m["f"] = base64.b64encode(F.astype("<u4" if wide else "<u2").tobytes()).decode()
+        if wide:
+            m["f32"] = 1
+        del m["verts"], m["faces"]
+    d["packed"] = {"lo": [float(x) for x in lo], "span": [float(x) for x in span]}
+
+
 def main(fam="a4"):
     FAM = FAMILIES[fam]
     syms = FAM["symmetries"]
@@ -534,6 +559,8 @@ def main(fam="a4"):
                     t["name"] = NEW_OXITIC[t["key"]]
         if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
             compact(d, int(os.environ["PAGE_DIGITS"]))
+        if g in os.environ.get("PAGE_PACK", "").split(","):   # (meshes packed in binary: a much smaller page)
+            pack(d)
         maps[g] = d
     ids = {g: {t["id"] for t in d["types"]} for g, d in maps.items()}
     names = {s["key"]: s["name"] for s in syms}

@@ -56,6 +56,9 @@ def frame(Mb):
 BETA_OF_B = {"oxitic": ["β2", "β1 + β2", "β3", "β3 + β4"]}
 
 
+FILL_FACES = False      # (fill each region's part of the domain's faces: closes the shells, for testing)
+
+
 def build(group):
     import a4_walls as W
     import exactspec
@@ -109,6 +112,9 @@ def build(group):
         for k in read_labels(X, LAB, group, {sg["key"] for sg in X["segments"] if sg.get("key")} |
                              {k for k, v in dim.items() if v == "line"}):
             dim[k] = "line"             # (a line the atlas did not have: a shape of the map's own)
+    if DOM:
+        nsplit = split_at_walls(X, SP, {k for k, v in dim.items() if v == "line"})
+        print(f"  {group}: {nsplit} line arcs split where a wall crosses them", flush=True)
     # every key the map holds, with a point of it (to read its signature) and its kind where the atlas names none
     rep, kind_seen = {}, defaultdict(set)
     for F_ in X["faces"]:
@@ -233,7 +239,7 @@ def build(group):
                         sep[t["key"]].add(T[r]["id"])
                         if not on_face:
                             shells_tri[r].append(len(walls) - 1)
-        if on_face and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
+        if on_face and not DOM and F_["sides"][0] in T and T[F_["sides"][0]]["dim"] == "region":
             shells_tri[F_["sides"][0]].append(mesh)
     if DOM:                             # (the folds have no faces of the map: each region's part of them; on a
         #                                    mirror, the parts no wall of the map covers, where a region runs up to it)
@@ -254,8 +260,8 @@ def build(group):
             return out
         caps = defaultdict(list)
         for sf, _, lp in DOM.FACES:
-            if sf is None:                  # (a fold is no edge of a region: it goes on past it, turned; left unfilled)
-                continue
+            if FILL_FACES is False:         # (no face of the domain is an edge of a region: it goes on past it, turned
+                continue                    #  at a fold, mirrored at a mirror; left open)
             cov = cover_at
             for r, tl in cut_caps(group, DOM, lp, covered=cov).items():
                 caps[r] += tl
@@ -340,22 +346,41 @@ def build(group):
         Tk = {t["key"]: t for t in types}
         cand = [(Tk[k], tuple(y)) for k, y in centres(group, X, {k for k, t in Tk.items() if t["dim"] == "line"}, DOM)
                 if k in Tk and Tk[k]["dim"] != "line"]
-        # (a line's marker: the middle of one of its arcs whose own reading (f4_arcread.py) is the line, the one
-        #  farthest from the folds, so the seed there makes the line itself)
-        rp = os.path.join(HERE, "exact", f"f4_arcread_{group}.pkl")
-        RD = pickle.load(open(rp, "rb")) if os.path.exists(rp) else {}
-        best = {}
-        for i, kk in RD.items():
-            if kk in Tk and Tk[kk]["dim"] == "line":
-                Q = np.asarray(X["segments"][i]["pts"], float)
-                y0 = Q[len(Q) // 2] / Q[len(Q) // 2].sum()
-                for g in DOM.GENS:          # (the arc where the data are, or its image in the domain)
-                    y = y0[g]
-                    if DOM.inside(y) and (len(DOM.GENS) == 1 or y0[1] - y0[3] >= -1e-12):
-                        dep = min(h(y) for h in DOM.CUTS)
-                        if dep > best.get(kk, (-1, None))[0]:
-                            best[kk] = (dep, y)
-        cand += [(Tk[kk], tuple(y)) for kk, (_, y) in best.items()]
+        # (a line's markers: one at the middle of each of its curves as drawn in the domain (its arcs joined end to
+        #  end), so every copy of it in the domain has one; each moved onto the exact arc there, so its seed is a
+        #  point of the line itself)
+        Pb = F4M.RI @ Mb
+
+        def chart_rows(Y):
+            S_ = np.clip(Y, 0, None) @ Pb.T
+            return (S_ / (S_ @ C)[:, None]) @ F.T
+        for t in types:
+            if t["dim"] != "line":
+                continue
+            Y = []
+            for sg in X["segments"]:
+                if sg.get("key") == t["key"]:
+                    Q = np.asarray(sg["pts"], float)
+                    Q = Q / Q.sum(1, keepdims=True)
+                    for g in DOM.GENS:
+                        Y.append(Q[:, g])
+            if not Y:
+                continue
+            Y = np.vstack(Y)
+            Y = Y[DOM.inside_rows(Y)] if hasattr(DOM, "inside_rows") else Y
+            if not len(Y):
+                continue
+            from scipy.spatial import cKDTree
+            tree = cKDTree(chart_rows(Y))
+            for cv in join_runs([{"line": t["id"], "pts": ln["pts"]} for ln in lines if ln["id"] == t["id"]]):
+                P_ = np.asarray(cv["pts"], float)
+                cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))]
+                if cum[-1] < 1e-4:
+                    continue
+                j = min(max(int(np.searchsorted(cum, cum[-1] / 2)), 1), len(P_) - 1)
+                u = (cum[-1] / 2 - cum[j - 1]) / max(cum[j] - cum[j - 1], 1e-30)
+                _, k = tree.query(P_[j - 1] + (P_[j] - P_[j - 1]) * u)
+                cand.append((t, tuple(Y[k])))
         ncen = len(cand)
         have = {t["id"] for t, _ in cand}
         cand += [(t, tuple(y)) for t in types if t["id"] not in have for x in seeds.get(t["id"].split("_")[0], [])
@@ -421,7 +446,7 @@ def build(group):
     # region's, the arcs where its shell turns from one surface, or one wall, to another. Each arc named by the line
     # the seed solve grew along it, else drawn as walls meeting. The chamber's own edges are left to the frame.
     ssp = DP(f"a4_seedsolve_{group}.pkl")
-    if os.path.exists(ssp):
+    if os.path.exists(ssp) and not DOM:     # (in a domain: shells_outlines, below)
         SS = pickle.load(open(ssp, "rb"))
         if os.path.exists(DP(f"a4_signmap_{group}.pkl")):   # (exact wall sides, f4_signmap)
             SS["side_key"] = {**SS["side_key"], **pickle.load(open(DP(f"a4_signmap_{group}.pkl"), "rb"))["side_key"]}
@@ -479,7 +504,7 @@ def build(group):
             ol[t_["id"]] = keep
         out["outlines"] = ol
     if DOM:                             # (outlines from the drawn surfaces themselves: shells_outlines)
-        out["outlines"] = shells_outlines(out)
+        out["outlines"] = shells_outlines(out, reader=exact_reader(group))
     path = os.environ.get("F4_OUT") or os.path.join(HERE, f"f4_map_{group}.json")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes ({dict(Counter(t['dim'] for t in types))}), {len(walls)} wall pieces, "
@@ -589,6 +614,170 @@ def read_labels(X, DOM, group, line_keys):
     return found
 
 
+def exact_reader(group, eps=1e-4, ndir=24):
+    """reader(chart points) -> for each point, the set of region keys read exactly in a small ball about it (the points
+    of T: across a mirror the ball's other half is its own mirror image, read on this side). From the chart back to T
+    (the chart is a central projection of b), each sample carried into A by the half-turn swap, where the data are."""
+    import exactspec
+    from a4_dbview import region_lookup
+    Mb = np.asarray(exactspec.get(group).M, float)
+    C, F = frame(Mb)
+    A = np.vstack([F, C])
+    L = F4M.RI @ Mb
+    look = region_lookup(group)
+    D = np.random.default_rng(0).normal(size=(ndir, 4))
+    D -= D.mean(1, keepdims=True)
+    D /= np.linalg.norm(D, axis=1, keepdims=True)
+
+    def to_b(P):
+        y = np.linalg.solve(A, np.vstack([P.T, np.ones(len(P))])).T
+        bb = np.linalg.solve(L, y.T).T
+        return bb / bb.sum(1, keepdims=True)
+
+    def reader(P, tang=None, nring=72):
+        """With tang (the line's direction at each point, in the chart): read on a ring of nring points about the line,
+        in the plane across it, so a thin wedge of a region beside the line is not missed."""
+        P = np.atleast_2d(np.asarray(P, float))
+        b = to_b(P)
+        if tang is None:
+            Dk = np.broadcast_to(D, (len(P), ndir, 4))
+        else:
+            t = to_b(P + 1e-4 * np.asarray(tang, float)) - b
+            t -= t.mean(1, keepdims=True)
+            t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-30)
+            # (two directions across the line, in the plane sum = 0 of the tangent space)
+            u = np.ones(4) / 2
+            basis = []
+            for p_, t_ in zip(b, t):
+                M = np.vstack([u, t_, np.eye(4)])
+                Qm, _ = np.linalg.qr(M.T)
+                basis.append(Qm[:, 2:4].T)
+            basis = np.array(basis)
+            ang = 2 * np.pi * np.arange(nring) / nring
+            Dk = np.cos(ang)[None, :, None] * basis[:, None, 0] + np.sin(ang)[None, :, None] * basis[:, None, 1]
+        n = Dk.shape[1]
+        Q = (b[:, None, :] + eps * Dk).reshape(-1, 4)
+        ok = (Q >= 0).all(1)
+        Q = np.where((Q[:, 1] >= Q[:, 3])[:, None], Q, Q[:, [2, 3, 0, 1]])
+        Qc = np.clip(Q, 0, None)
+        R = look(Qc / Qc.sum(1, keepdims=True))
+        out = [set() for _ in range(len(P))]
+        for k, (r, o) in enumerate(zip(R, ok)):
+            if o and r is not None:
+                out[k // n].add(r)
+        return out
+    return reader
+
+
+def split_at_walls(X, SP, line_keys, tol=1e-5):
+    """Split every line arc of X where a wall of the map crosses it inside the arc (a crossing the pieces did not keep
+    as a point), so each arc runs between points where something meets it and the regions beside it do not change
+    along it. The crossing is solved on the arc's chord (bisection on the wall's surface), kept where it lies on a
+    wall face of that surface (within tol), and added to X's points."""
+    import sympy as sp_
+    import exactspec
+    from scipy.spatial import cKDTree
+    fm = defaultdict(list)
+    for F_ in X["faces"]:
+        V = np.asarray(F_["mesh"]["verts"], float)
+        Fa = np.asarray(F_["mesh"]["faces"], int).reshape(-1, 3)
+        if len(Fa):
+            fm[F_["surface"]].append((V, Fa, cKDTree(V[Fa].mean(1))))
+    fns = {k: sp_.lambdify([exactspec.B], SP.exprs[k], "numpy") for k in fm}
+    pts = [np.asarray(p, float) for p in X["points"]]
+    new, nsplit = [], 0
+    for sg in X["segments"]:
+        if sg.get("key") not in line_keys or len(sg["pts"]) < 4:
+            new.append(sg)
+            continue
+        Q = np.asarray(sg["pts"], float)
+        cuts = []
+        for k, fs in fm.items():
+            if k in sg["on"]:
+                continue
+            w = np.asarray(fns[k](Q.T), float)
+            sc = np.abs(w).max()
+            if sc < 1e-7:
+                continue                    # (the arc lies on this surface)
+            for j in range(1, len(w) - 2):
+                if not (w[j] * w[j + 1] < 0 and min(abs(w[j - 1]), abs(w[j + 2])) > 1e-4 * sc):
+                    continue
+                a, b = 0.0, 1.0             # (bisection on the chord Q[j] .. Q[j+1])
+                fa = w[j]
+                for _ in range(60):
+                    m = (a + b) / 2
+                    fmv = float(fns[k](Q[j] + m * (Q[j + 1] - Q[j])))
+                    if fa * fmv <= 0:
+                        b = m
+                    else:
+                        a, fa = m, fmv
+                c = Q[j] + (a + b) / 2 * (Q[j + 1] - Q[j])
+                d_ = np.inf
+                for V, Fa, tr in fs:
+                    _, idx = tr.query(c, k=min(16, len(Fa)))
+                    t = Fa[np.atleast_1d(idx)]
+                    d_ = min(d_, _pt_tri(np.repeat(c[None], len(t), 0), V[t[:, 0]], V[t[:, 1]], V[t[:, 2]]).min())
+                if d_ < tol:
+                    cuts.append((j + (a + b) / 2, c, k))
+        if not cuts:
+            new.append(sg)
+            continue
+        cuts.sort(key=lambda x: x[0])
+        nsplit += 1
+        ends, pieces, cur, last = [sg["ends"][0]], [], [Q[0]], 0
+        for pos, c, k in cuts:
+            j = int(pos)
+            cur += list(Q[last + 1:j + 1]) + [c]
+            pieces.append(cur)
+            pts.append(c)
+            ends.append(len(pts) - 1)
+            cur, last = [c], j
+        cur += list(Q[last + 1:])
+        pieces.append(cur)
+        ends.append(sg["ends"][1])
+        for n_, pc in enumerate(pieces):
+            if len(pc) >= 2:
+                new.append({**sg, "pts": [list(p) for p in pc], "ends": (ends[n_], ends[n_ + 1]),
+                            "split_from": sg.get("split_from", id(sg))})
+    X["segments"] = new
+    X["points"] = pts
+    return nsplit
+
+
+def join_runs(runs, tol=1e-5):
+    """Polylines {"line", "pts"} of the same line joined where an end of one meets an end of another."""
+    out = []
+    by = defaultdict(list)
+    for r in runs:
+        by[r["line"]].append([list(p) for p in r["pts"]])
+    for lid, ps in by.items():
+        ps = [p for p in ps if len(p) >= 2]
+        changed = True
+        while changed:
+            changed = False
+            for i in range(len(ps)):
+                for j in range(len(ps)):
+                    if i == j or ps[i] is None or ps[j] is None:
+                        continue
+                    a, b = ps[i], ps[j]
+                    near = lambda u, v: np.linalg.norm(np.subtract(u, v)) < tol   # noqa: E731
+                    if near(a[-1], b[0]):
+                        ps[i] = a + b[1:]
+                    elif near(a[-1], b[-1]):
+                        ps[i] = a + b[::-1][1:]
+                    elif near(a[0], b[-1]):
+                        ps[i] = b + a[1:]
+                    elif near(a[0], b[0]):
+                        ps[i] = b[::-1] + a[1:]
+                    else:
+                        continue
+                    ps[j] = None
+                    changed = True
+            ps = [p for p in ps if p is not None]
+        out += [{"line": lid, "pts": p} for p in ps]
+    return out
+
+
 def _pt_tri(p, A, B, C):
     """Distance from each point p[i] to triangle (A[i], B[i], C[i])."""
     ab, ac = B - A, C - A
@@ -623,7 +812,7 @@ def shell_dist(V, F, P, k=24):
     return best
 
 
-def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
+def shells_outlines(d, near=3e-4, touch=1e-3, min_run=6e-3, reader=None):
     """Each wall's and region's outline, from the map's own drawing (chart coordinates): a wall's, the edge of all its
     drawn surface; a region's, the curves where its boundary turns from one wall to another (an edge two of its
     boundary's wall pieces of different walls share) or where one of its walls meets a face of the domain. Each
@@ -715,66 +904,100 @@ def shells_outlines(d, near=3e-4, touch=1e-3, min_run=4e-3):
                 e = tuple(sorted((tuple(np.round(V[f[i]], 5)), tuple(np.round(V[f[(i + 1) % 3]], 5)))))
                 if e[0] != e[1]:
                     by_wall[w["id"]][e] += 1
-    in_fold = set()
+    # (a wall: the edge of its drawn surface; where it runs into a face of the domain it goes on past it (turned at a
+    #  fold, mirrored at a mirror), so that is no edge of it, unless the wall lies in that face)
+    in_face = defaultdict(set)
     for w in walls:
         V = np.asarray(w["verts"], float).reshape(-1, 3)
         for f in w["faces"]:
-            if any(all(abs((V[q] - planes[i][0]) @ planes[i][1]) < 2e-4 for q in f) for i in folds):
-                in_fold.add(w["id"])
-                break
+            for i, (a_, n_) in enumerate(planes):
+                if all(abs((V[q] - a_) @ n_) < 2e-4 for q in f):
+                    in_face[w["id"]].add(i)
     for wid, cnt in by_wall.items():
-        es = [e for e, c in cnt.items() if c == 1]
-        es = [e for e in es if len(set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1])))) < 2]
-        if wid not in in_fold:
-            es = [e for e in es if not (set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1]))) & folds)]
-        #   (a wall that runs into a fold goes on past it, turned: its edge there is no edge of it; a wall lying in
-        #    the fold keeps its edges)
+        es = []
+        for e, c in cnt.items():
+            if c != 1:
+                continue
+            common = set(on_planes(np.asarray(e[0]))) & set(on_planes(np.asarray(e[1])))
+            if common - in_face[wid]:
+                continue
+            es.append(e)
         ol[wid] = chain([(e, label(e)) for e in es])
-    # (a region: every named line that lies on its boundary, drawn as far as it lies there, read from the line's own
-    #  drawn points against the region's drawn boundary; plus, dashed, where its boundary turns from one wall to
-    #  another with no named line there)
+    # (a region: every named line along which the region itself is met, read exactly in a small ball about each point
+    #  of the line (reader), drawn as far as it is met there; else, from the drawing, how far the line lies on the
+    #  region's drawn boundary. Plus, dashed, where two different walls of its boundary meet with no named line there.
+    #  Faces of the domain are never edges of a region: it goes on past them)
+    lineQ = []
+    for ln in d["lines"]:
+        P = np.asarray(ln["pts"], float)
+        if len(P) < 2:
+            lineQ.append(None)
+            continue
+        Q = [P[0]]
+        for a_, b_ in zip(P[:-1], P[1:]):
+            k = max(1, int(np.ceil(np.linalg.norm(b_ - a_) / 2e-3)))
+            Q += [a_ + (b_ - a_) * t for t in np.arange(1, k + 1) / k]
+        lineQ.append(np.array(Q))
+    # (which regions each arc borders: the arcs are the exact map's, between their known ends, and the regions beside
+    #  an arc do not change along it; read across it at five points inside it, the region taken where most read it)
+    beside = None
+    if reader is not None:
+        Qs, Ts, idx = [], [], []
+        for li, ln in enumerate(d["lines"]):
+            P = np.asarray(ln["pts"], float)
+            if len(P) < 2:
+                continue
+            cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+            if cum[-1] < 1e-6:
+                continue
+            for t in cum[-1] * np.array([.1, .3, .5, .7, .9]):
+                j = min(max(int(np.searchsorted(cum, t)), 1), len(P) - 1)
+                u = (t - cum[j - 1]) / max(cum[j] - cum[j - 1], 1e-30)
+                Qs.append(P[j - 1] + (P[j] - P[j - 1]) * u)
+                Ts.append(P[j] - P[j - 1])
+                idx.append(li)
+        rs = reader(np.array(Qs), np.array(Ts), nring=360)
+        key_id = {t["key"]: t["id"] for t in d["types"]}
+        cnt = defaultdict(Counter)
+        for li, r in zip(idx, rs):
+            for k in r:
+                cnt[li][key_id.get(k, k)] += 1
+        beside = {li: {r for r, c in cc.items() if c >= 3} for li, cc in cnt.items()}
     for rid, sh in d["shells"].items():
-        SV, SF = [np.asarray(sh["verts"], float).reshape(-1, 3)], [np.asarray(sh["faces"], int).reshape(-1, 3)]
-        o = len(SV[0])
-        for wi in sh["walls"]:
-            w = walls[wi]
-            SV.append(np.asarray(w["verts"], float).reshape(-1, 3))
-            SF.append(np.asarray(w["faces"], int).reshape(-1, 3) + o)
-            o += len(SV[-1])
-        SV, SF = np.vstack(SV), np.vstack(SF)
         out = []
-        if len(SF):
-            for ln in d["lines"]:
-                P = np.asarray(ln["pts"], float)
-                if len(P) < 2:
+        if beside is not None:
+            for li, ln in enumerate(d["lines"]):
+                if rid in beside.get(li, ()):
+                    out.append({"line": ln["id"], "arc": li})   # (the whole arc: drawn from d["lines"][li])
+        else:
+            SV, SF = [np.asarray(sh["verts"], float).reshape(-1, 3)], [np.asarray(sh["faces"], int).reshape(-1, 3)]
+            o = len(SV[0])
+            for wi in sh["walls"]:
+                w = walls[wi]
+                SV.append(np.asarray(w["verts"], float).reshape(-1, 3))
+                SF.append(np.asarray(w["faces"], int).reshape(-1, 3) + o)
+                o += len(SV[-1])
+            SV, SF = np.vstack(SV), np.vstack(SF)
+            for ln, Q in zip(d["lines"], lineQ):
+                if Q is None or not len(SF):
                     continue
-                Q = [P[0]]
-                for a, b in zip(P[:-1], P[1:]):
-                    k = max(1, int(np.ceil(np.linalg.norm(b - a) / 2e-3)))
-                    Q += [a + (b - a) * t for t in np.arange(1, k + 1) / k]
-                Q = np.array(Q)
                 on = shell_dist(SV, SF, Q) < touch
                 run = []
                 for q, ok in zip(list(Q) + [None], list(on) + [False]):
                     if ok:
                         run.append(q)
                         continue
-                    if len(run) >= 2 and np.linalg.norm(np.diff(run, axis=0), axis=1).sum() > min_run:
+                    if len(run) >= 2:
                         out.append({"line": ln["id"], "pts": [list(np.round(p, 6)) for p in run]})
                     run = []
+            out = [r for r in join_runs(out) if np.linalg.norm(np.diff(r["pts"], axis=0), axis=1).sum() > min_run]
         own = defaultdict(set)
         for wi in sh["walls"]:
             for e in pe[wi]:
                 own[e].add(walls[wi]["id"])
         es = []
         for e, ws in own.items():
-            pa, pb = np.asarray(e[0]), np.asarray(e[1])
-            common = set(on_planes(pa)) & set(on_planes(pb))
-            if len(common) >= 2:
-                continue                # (the domain's own edge)
-            if common & folds and len(ws) < 2:
-                continue                # (a wall running into a fold: the region goes on past it, turned)
-            if (len(ws) >= 2 or common) and not label(e):
+            if len(ws) >= 2 and not label(e):
                 es.append((e, ""))
         ol[rid] = out + chain(es)
     return ol
