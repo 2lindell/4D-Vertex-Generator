@@ -302,8 +302,8 @@ def main():
                 head = f"({rn['full']}: a suggested rename by its series' order; listed as {rn['listed'][0]}, {rn['listed'][1]})."
                 label = rn["short"] if rn["short"] == rn["listed"][0] else f"{rn['short']} ({rn['listed'][0]})"
             elif sug and len(sug) > 3:          # (renamed as one of a Greek series: the old name in parentheses)
-                head = (f"({sug[1]}: a suggested name, as one of a Greek series; listed as {sug[3]}, {sug[4]})."
-                        if full else f"({sug[1]}: a suggested name, as one of a Greek series; suggested earlier as "
+                head = (f"({sug[1]}: a suggested rename by its series' order; listed as {sug[3]}, {sug[4]})."
+                        if full else f"({sug[1]}: a suggested name by its series' order; suggested earlier as "
                                      f"{sug[3]}, {sug[4]}; {label} in the atlas).")
                 label = f"{sug[0]} ({sug[3]})"
             else:

@@ -124,8 +124,69 @@ GREEK = [("Alpha", "a"), ("Beta", "be"), ("Gamma", "ga"), ("Delta", "de"), ("Eps
          ("Eta", "he"), ("Theta", "the"), ("Iota", "i"), ("Kappa", "ka"), ("Lambda", "la"), ("Mu", "mu"), ("Nu", "nu"),
          ("Xi", "xi"), ("Omicron", "o"), ("Pi", "pi"), ("Rho", "rho"), ("Sigma", "sig"), ("Tau", "ta"),
          ("Upsilon", "u"), ("Phi", "phi"), ("Chi", "chi"), ("Psi", "psi"), ("Omega", "ome")]
-SIZES = ("Small", "Medial", "Great")
-SIZE_P = {"Small": "s", "Medial": "m", "Great": "g"}
+SIZES = ("Small", "Medial", "Great", "Grand")
+SIZE_P = {"Small": "s", "Medial": "m", "Great": "g", "Grand": "g"}
+
+
+def series_words(n):
+    """The words for a series of n, in the naming rule's order: none for one alone, Small and Great for two, Small,
+    Medial and Great for three, Small, Medial, Great and Grand for four (as the oxitic list's Stitosbetic,
+    Mitatosbitac, Gitatosbitac, Gatatosbitac), Greek letters past four. -> [(full word, prefix)]."""
+    if n <= 4:
+        w = [[""], ["Small", "Great"], ["Small", "Medial", "Great"], list(SIZES)][n - 1]
+        return [(x, SIZE_P.get(x, "")) for x in w]
+    out = []
+    for i in range(n):
+        g, p = GREEK[i % 24]
+        c = i // 24 + 1
+        out.append((g + (f"-{c}" if c > 1 else ""), p + (str(c) if c > 1 else "")))
+    return out
+
+
+VAL = {"trigonic": 3, "tetragonic": 4, "pentagonic": 5, "hexagonic": 6, "heptagonic": 7, "octagonic": 8,
+       "enneagonic": 9, "decagonic": 10, "hendecagonic": 11, "dodecagonic": 12}
+
+
+def efig(d):
+    """The edges at a vertex, by how many faces meet at each, largest first (describe.py's edge orbits)."""
+    out = []
+    for kind, sizes in d["edges"].items():
+        v = VAL.get(kind) or int(kind.split("-")[0])
+        for n in sizes:
+            out += [v] * (2 * n // d["vertices"])
+    return sorted(out, reverse=True)
+
+
+def parse_efig(t):
+    """The list's edge figure ("66778 12,444,3^8": digits one valence each, a spaced number one valence, ^ a count)
+    -> valences, largest first; None when the list leaves it uncertain (?) or unreadable."""
+    t = t.strip()
+    if not t or "?" in t or "(" in t:
+        return None
+    out = []
+    for part in t.split(","):
+        part = part.strip()
+        if "^" in part:
+            b, c = part.split("^")
+            if not b.strip().isdigit() or not c.strip().isdigit():
+                return None
+            out += [int(b)] * int(c)
+            continue
+        toks = part.split()
+        if not toks or not all(x.isdigit() for x in toks):
+            return None
+        out += [int(c) for c in toks[0]] + [int(x) for x in toks[1:]]
+    return sorted(out, reverse=True)
+
+
+def listed_rows():
+    """The list's named entries with their edge figures: [(name, full name, valences or None)]."""
+    out = []
+    for line in open(os.path.join(HERE, "ixoic_list.txt")):
+        c = line.rstrip("\n").split("\t")
+        if len(c) > 4 and c[2].strip().lower() == "ixoic" and c[0].strip():
+            out.append((c[0].strip(), c[1].strip(), parse_efig(c[4])))
+    return out
 
 
 def series(n, same):
@@ -164,7 +225,7 @@ def small_words(ids, listed, also=()):
     return out
 
 
-def abbr(word, prefix, mod, base, extra=""):
+def abbr(word, prefix, mod, base, extra="", four=False):
     """Short name: the series prefix, Pyramidal / Bipyramidal (py, by), the modifier and the stem, in the list's
     spellings (Sidwesbited, Sagpodwsbited, Sagypsobted, Awosbited; Adwebosid, Apybosid, Sawbosid)."""
     stem = STEM[base][1]
@@ -181,7 +242,9 @@ def abbr(word, prefix, mod, base, extra=""):
     if m.endswith("we") and stem == "bituted":
         stem = "btuted"                         # (Sidwabtuted: Disphenoidal before Bitruncato-)
         m = m[:-2] + "a"
-    if word in SIZES and m:
+    if four and word in ("Great", "Grand"):
+        prefix += "i" if word == "Great" else "a"       # (a series of four: Great Gi-, Grand Ga-, as Gitatosbitac)
+    elif word in SIZES and m:
         prefix += "i" if m.startswith("d") else "a"     # (Sidwesbited, Sagypsobted, Sabgypsobted)
     elif word in SIZES:
         prefix += "a"
@@ -238,7 +301,8 @@ def main():
     out, rep = {}, []
     full_of = {n: f for n, f in L}
     gkey = {" ".join(x for x in (EXTRA[g[2]][0] if g[2] else "", g[0], STEM[g[1]][0]) if x).lower(): g for g in groups}
-    listed_in = {}                              # (list shapes in a series that now has new shapes: lettered with it)
+    listed_in = {}                              # (list shapes in their series, ordered with it)
+    matched_names = {x["name"] for k, v in named.items() if k in D for x in v}
     for k, v in named.items():
         if k not in D:
             continue
@@ -249,61 +313,92 @@ def main():
                 groups[g].append((k, D[k], W))
                 listed_in[k] = x
                 break
+    # (the list's entries the atlas has not matched: they keep their places in their series, ordered by the list's
+    #  own edge figures)
+    ghosts = {}
+    for n_, f_, ef in listed_rows():
+        g = gkey.get(norm(f_))
+        if g and n_ not in matched_names and ef:
+            ghosts.setdefault(g, {}).setdefault(n_, (n_, f_, ef))
+    for g in ghosts:
+        groups.setdefault(g, [])
+    renames = []
     for (mod, base, ex), G in sorted(groups.items(), key=lambda x: (STEM[x[0][1]][0], x[0][0], x[0][2])):
         stem_full = " ".join(x for x in (EXTRA[ex][0] if ex else "", mod, STEM[base][0]) if x)
-        G.sort(key=lambda x: (ORD.get(x[0], (9, 0)), x[0]))
-        nl = sum(x[0] in listed_in for x in G)
-        greek = len(G) > 3                      # (Greek letters only past three; else Small / Medial / Great)
-        cand = iter(series(len(G) + 48, [True]))
-        sw = {} if greek else small_words([x[0] for x in G], {x[0]: (lambda f: f.split()[0] if f.split()[0] in SIZES
-                                                                     else "")(listed_in[x[0]]["full"] or
-                                                                              full_of.get(listed_in[x[0]]["name"], ""))
-                                                              for x in G if x[0] in listed_in},
-                                                             [f.split()[0] for _, f in L if norm(f) == stem_full.lower()])
+        # (members: atlas shapes, then the list's unmatched entries; each by the naming rule: edges at a vertex, then
+        #  the largest edge valences in turn, smallest first; a tie keeps the list's order, then the atlas's)
+        M = []
         for k, d, W in G:
-            if not greek and k in listed_in:
-                continue                        # (a listed shape in a short series keeps its name)
-            if not greek:
-                word, prefix = sw[k]
-                short = abbr(word, prefix, mod, base, ex)
-                if short.lower() in taken_short:
-                    short += "'"
-            else:
-                for word, prefix in cand:       # (a letter whose short name the list already has is skipped:
-                    short = abbr(word, prefix, mod, base, ex)   #  Gamma Gyroprismatic would be Great's Gagypsobted)
-                    if short.lower() not in taken_short:
-                        break
+            lw = ""
+            if k in listed_in:
+                lf = listed_in[k]["full"] or full_of.get(listed_in[k]["name"], "")
+                lw = lf.split()[0] if lf.split() and lf.split()[0] in SIZES else ""
+            M.append({"k": k, "d": d, "W": W, "e": efig(d), "lw": lw, "ghost": False})
+        for n_, f_, ef in ghosts.get((mod, base, ex), {}).values():
+            M.append({"k": None, "name": n_, "full": f_, "e": ef, "ghost": True,
+                      "lw": f_.split()[0] if f_.split()[0] in SIZES else ""})
+        M.sort(key=lambda m: (len(m["e"]), tuple(m["e"]), SIZES.index(m["lw"]) if m["lw"] else 9,
+                              ORD.get(m["k"], (9, 0)), m["k"] or ""))
+        n = len(M)
+        words_ = series_words(n)
+        nl = sum(m["ghost"] or m["k"] in listed_in for m in M)
+        own = {(listed_in[m["k"]]["name"] if m["k"] in listed_in else m.get("name", "")).lower() for m in M}
+        order_txt = ", ".join(
+            (f"{w} " if w else "") + (listed_in[m["k"]]["name"] if m["k"] in listed_in else m["name"] if m["ghost"]
+                                      else (AN.get(m["k"]) or m["k"]).replace("ixoic_", "").replace("_", " "))
+            + f" ({len(m['e'])}: {', '.join(map(str, m['e'][:3]))})" for m, (w, _) in zip(M, words_))
+        how = ("lettered Alpha, Beta, ..." if n > 4 else "Small, Medial, Great and Grand (Great written Gi-, Grand Ga-, as "
+               "the oxitic list names a series of four)" if n == 4 else "Small, Medial and Great" if n == 3
+               else "Small and Great" if n == 2 else "no size word")
+        series_txt = (f"the {stem_full} 240 series: {n} shape{'s' if n > 1 else ''}"
+                      + (f" ({nl} of them on the list)" if nl else "") + f", so {how}, ordered by the naming rule as "
+                      "the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): "
+                      + order_txt)
+        for m, (word, prefix) in zip(M, words_):
+            short = abbr(word, prefix, mod, base, ex, four=n == 4)
+            if short.lower() in taken_short and short.lower() not in own:
+                short += "'"                    # (a name the list gives a shape of another series)
             full = " ".join(x for x in (word, stem_full) if x) + " 240"
-            taken_short.add(short.lower())
-            cells = ", ".join(f"{w} x{n}" if n > 1 else w for w, n in sorted(W.items()) if n)
-            series_txt = (f"{len(G)} shapes read this way" + (f" ({nl} of them on the list)" if nl else "") +
-                          (", lettered Alpha, Beta, ... in the atlas's order (regions, walls, lines, points), the list's "
-                           "own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their "
-                           "series grew" if greek else ", Small, Medial and Great in the atlas's order (Greek letters "
-                           "only for more than three), the list's own names kept"))
+            if m["ghost"]:
+                if short.lower() != m["name"].lower():
+                    renames.append((m["name"], m["full"], short, full))
+                continue
+            k, d, W = m["k"], m["d"], m["W"]
+            cells = ", ".join(f"{w} x{c}" if c > 1 else w for w, c in sorted(W.items()) if c)
             if k in listed_in:
                 x = listed_in[k]
-                why = (f"Listed as {x['name']} ({x['full'] or full_of.get(x['name'], '')}); {series_txt}.")
+                if short.lower() == x["name"].lower():
+                    continue                    # (a listed shape its series' order names as the list does)
+                why = (f"Suggested rename: listed as {x['name']} ({x['full'] or full_of.get(x['name'], '')}); "
+                       f"{series_txt}.")
             else:
                 why = (f"Suggested from the list's own names: {STEM[base][0].lower()} for its 240 "
                        f"{'cells of the kind Stetbituted has' if base == 'stet cells' else base}"
                        + (f", {mod.lower()} as in {MOD[mod][1]}" if mod else "")
                        + (f", {EXTRA[ex][0].lower()} for its {ex} (py, by: as the kidecaic Apybosid and Abybosid)"
                           if ex else "")
-                       + (f"; {series_txt}" if len(G) > 1 else "") + f". Cells: {cells}.")
+                       + (f"; {series_txt}" if n > 1 else "") + f". Cells: {cells}.")
+            taken_short.add(short.lower())
             out[k] = {"short": short, "full": full, "why": why, "vertices": d["vertices"], "kind": d["kind"],
-                      "atlas_name": AN.get(k)}
+                      "atlas_name": AN.get(k), "edges": m["e"]}
             if k in listed_in:
                 out[k]["listed"] = listed_in[k]["name"]
                 out[k]["listed_full"] = listed_in[k]["full"] or full_of.get(listed_in[k]["name"], "")
+                renames.append((out[k]["listed"], out[k]["listed_full"], short, full))
             rep.append(f"| {short}{' (' + out[k]['listed'] + ')' if k in listed_in else ''} | {full} | "
-                       f"{AN.get(k, '')} | {k} | {d['kind']} | {d['vertices']} | {cells} |")
+                       f"{AN.get(k, '')} | {k} | {d['kind']} | {d['vertices']} | {len(m['e'])}: "
+                       f"{','.join(map(str, m['e']))} | {cells} |")
     json.dump({"_about": __doc__.strip().split("\n\n")[0], "suggested": out,
+               "list_renames": [{"listed": a_, "listed_full": b_, "short": c_, "full": d_} for a_, b_, c_, d_ in renames],
                "not_named": [{"key": k, "vertices": v, "cell_240": b} for k, v, b in skipped]},
               open(os.path.join(HERE, "ixoic_suggested.json"), "w"), indent=1)
     md = ["# Suggested names for unnamed ixoic shapes", "", __doc__.strip().split("\n\n")[1], "",
-          "| suggested | full name | atlas name | atlas key | kind | vertices | cells (list words, orbits) |",
-          "|---|---|---|---|---|---|---|"] + rep
+          "| suggested | full name | atlas name | atlas key | kind | vertices | edges at a vertex | cells (list words, orbits) |",
+          "|---|---|---|---|---|---|---|---|"] + rep
+    if renames:
+        md += ["", "## Listed names the series order gives otherwise (suggested renames)", "",
+               "| listed | listed full name | by the order | full name |", "|---|---|---|---|"]
+        md += [f"| {a_} | {b_} | {c_} | {d_} |" for a_, b_, c_, d_ in renames]
     if skipped:
         md += ["", "Left unnamed (no list entry has their 240 cell): " +
                "; ".join(f"{k} ({v} vertices, 240 {b})" for k, v, b in skipped) + "."]
@@ -484,5 +579,4 @@ def ixitic_main():
 
 
 if __name__ == "__main__":
-    main()
-    ixitic_main()
+    main()          # (ixitic_main's names are superseded by the curated ixitic_suggested.json: not rerun)
