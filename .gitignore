@@ -249,3 +249,6 @@ research/f4_atlas/exact/f4_facepoints_*.pkl
 research/f4_atlas/exact/*.pre_chamberarcs.pkl
 research/f4_atlas/exact/*.pre_outerloops.pkl
 research/f4_atlas/exact/f4_arcreads_*.pkl
+
+# ixitic: per-sheet reading caches rewritten while a run goes (the finished map is committed: exact/ixitic_exact.*)
+research/h4_atlas/exact/ixitic_reads_*.pkl
