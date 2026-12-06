@@ -96,6 +96,14 @@ def sheet_map(i):
                 continue                                # (beyond the chamber: the glued sheet's)
             v = np.array([float(f(y)) for f in fns])
             sig = tuple(int(np.sign(v[m])) for m in range(len(MIRRORS), nS))
+            # (the point the piece is read at: as far in as 1e-3 while it keeps the piece's signs. Read 2e-6 from a
+            #  wall the polychoron is so nearly the wall's that the hull can merge its nearly flat faces: the reading
+            #  slips to the shape across the wall)
+            for t in (1e-3, 3e-4, 1e-4, 3e-5, 1e-5):
+                z = x + sgn * t * n
+                if (z >= 0).all() and tuple(int(np.sign(float(fns[m](z)))) for m in range(len(MIRRORS), nS)) == sig:
+                    y = z
+                    break
             sides[(fi, sd)] = (sig, y)
     # (pieces: by their signs; each read at up to two side points on different faces)
     by_piece = defaultdict(list)

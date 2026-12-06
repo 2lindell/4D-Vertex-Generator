@@ -7,9 +7,10 @@
   4,
   5,
   7,
-  8
+  8,
+  9
  ],
- "region volumes": 21,
+ "region volumes": 31,
  "regions": {
   "270d63cd9ba9": 4,
   "85edaf59db32": 1,
@@ -19,29 +20,46 @@
   "5efe53c04ebf": 1,
   "d243a1e80043": 2,
   "9fbf16135e07": 1,
-  "11c376e3c804": 1,
-  "2da1ce87ceec": 1,
+  "11c376e3c804": 2,
+  "2da1ce87ceec": 2,
   "eaa102928f4e": 1,
-  "6c15c7832948": 1,
-  "93a4dac332aa": 1
+  "6c15c7832948": 2,
+  "93a4dac332aa": 2,
+  "fedadc7c63f7": 2,
+  "64c1a0c2067c": 2,
+  "c27ea776ba1c": 2
  },
  "walls": {
-  "cb91436c3354": 16,
+  "cb91436c3354": 20,
   "2e644f68b084": 36,
   "a23bc1d1c3b5": 4,
   "177447212efe": 29,
   "2d204abb7643": 27,
   "50b35e15fd85": 12,
-  "d0c143c7e8a3": 7,
-  "abf2453f3aa8": 7,
+  "d0c143c7e8a3": 9,
+  "abf2453f3aa8": 9,
   "1ca8c88a3c09": 18,
-  "a783fa88caa2": 6,
-  "9e9eb2b34b24": 1,
-  "2f7458953f46": 12,
-  "fa7859e5dc42": 1,
-  "153231fd77ef": 2,
-  "6b893c9304f5": 40
+  "a783fa88caa2": 15,
+  "9e9eb2b34b24": 13,
+  "2f7458953f46": 18,
+  "fa7859e5dc42": 3,
+  "153231fd77ef": 9,
+  "6b893c9304f5": 48,
+  "41ab2de5065a": 10,
+  "fb85b4ae4690": 15,
+  "ce1564d83d55": 4,
+  "c867a73cc28f": 5,
+  "9124f944860a": 3
  },
- "checks": {},
- "check counts": {}
+ "checks": {
+  "pieces read as two shapes (sheet: count)": [
+   [
+    9,
+    1
+   ]
+  ]
+ },
+ "check counts": {
+  "pieces read as two shapes (sheet: count)": 1
+ }
 }
