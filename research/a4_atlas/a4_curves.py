@@ -233,8 +233,9 @@ def curves(polys, log=print):
                 log(f"  pair {bad}: no decomposition within the limits")
             else:
                 cache["pairs"][f"{i},{j}"] = r
-            if (k + 1) % 200 == 0:
-                log(f"  pairs: {k + 1}/{len(jobs)}")
+            if (k + 1) % 10 == 0:                   # (kept often: a large sheet's pairs take hours)
+                if (k + 1) % 50 == 0:
+                    log(f"  pairs: {k + 1}/{len(jobs)}")
                 if cache_path:
                     json.dump(cache, open(cache_path, "w"))
     # (a pair not decomposed is the swap image of another: its curves are that pair's, carried by the swap exactly)
