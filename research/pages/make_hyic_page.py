@@ -139,6 +139,8 @@ def entries():
     X = keep
     for nm_, g in IS["suggested"].items():
         SUGGESTED[nm_] = (g["short"], g["full"], g["why"])
+    for nm_, (short, full_, why) in IS.get("series_fit", {}).items():
+        NOTE_ADD.setdefault(nm_, []).append(f"In its series, lettered by the naming rule, it is {full_} ({short}): {why}.")
     S.append(("Ixitics", "ixitic", f"Ixitic symmetry {para['Ixitic']} It has index 10 in hyic, so its domain is ten "
               "copies of the hyic chamber (ten sheets), each mapped by curved walls; the mirrors are seams between "
               "sheets. Below: its regions (three degrees of variation), walls (two), lines (one) and tehi.",
