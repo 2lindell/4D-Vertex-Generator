@@ -1,5 +1,7 @@
 {
- "surfaces": [],
+ "surfaces": [
+  "b1 - b3"
+ ],
  "samples": 800,
  "shapes read": {
   "9a30fe29eb7c": 800

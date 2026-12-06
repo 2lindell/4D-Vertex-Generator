@@ -1,8 +1,8 @@
 """The viewer map of a symmetry drawn on one tetrahedron (viewer = "single"), from the package's own exact map
 (GUIDE 2-3), in the layout ../a4_atlas/build_page.py reads (<out_dir>/<name>_map.json).
 
-  * the chart: the domain as a regular tetrahedron, b / sum(b) barycentric (b is linear in x = W b, so mirrors and
-    other great spheres are planes);
+  * the chart: the gnomonic chart at the domain's circumcentre (Chart: true proportions, mirrors flat), the face
+    opposite the last corner level and that corner up;
   * walls: every face symmap.sphere found to be a wall, meshed inside its exact loop (a4_faces.tri_face: no point added
     on the rim, inner points put on the surface); a wall's pieces are its faces' meshes joined where they share rim
     points; its sides are the regions sphere read beside it;
@@ -44,17 +44,32 @@ def r(v):
 
 
 class Chart:
-    """The domain drawn as a regular tetrahedron: b / sum(b) as barycentric coordinates of its corners. The map is
-    projective in x (b is linear in x), so every great sphere, a mirror among them, is a flat plane here, as in the
-    gnomonic chart; but a domain whose corners are far from even (the polyhedral prisms': three corners at h = 0
-    close together, the fourth at the pole) is not drawn as a sliver."""
+    """The domain as it is on the 3-sphere: the gnomonic chart at its circumcentre (the point at one distance from
+    its four corners), so mirrors and every great sphere are flat planes and the tetrahedron keeps its true proportions
+    as nearly as a flat chart can. Turned so that the face opposite corner `apex` (for the prism groups, the prism
+    mirror h = 0, its corners the base polyhedron's axes) lies level and the apex points up: a [p,3,2] chamber is a tall
+    tetrahedron over the [p,3] triangle, narrower the larger p is."""
 
-    def __init__(self, Wf, size=0.47):
-        self.V = size * np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], float) / np.sqrt(3)
+    def __init__(self, Wf, size=0.47, apex=3):
+        U = Wf / np.linalg.norm(Wf, axis=0)
+        c = np.linalg.solve(U.T, np.ones(4))
+        c /= np.linalg.norm(c)
+        z = U[:, apex] - (U[:, apex] @ c) * c
+        z /= np.linalg.norm(z)
+        o = next(k for k in range(4) if k != apex)
+        x = U[:, o] - (U[:, o] @ c) * c - (U[:, o] @ z) * z
+        x /= np.linalg.norm(x)
+        y = np.linalg.svd(np.vstack([c, z, x]))[2][-1]
+        if np.linalg.det(np.vstack([x, y, z, c])) < 0:
+            y = -y
+        self.W, self.c, self.F = Wf, c, np.vstack([x, y, z])
+        P = np.array([self.F @ (U[:, k] / (U[:, k] @ c)) for k in range(4)])
+        self.mid = (P.max(0) + P.min(0)) / 2
+        self.s = size / np.abs(P - self.mid).max()
 
     def __call__(self, b):
-        b = np.asarray(b, float)
-        return (b / b.sum()) @ self.V
+        X = self.W @ np.asarray(b, float)
+        return self.s * (self.F @ (X / (X @ self.c)) - self.mid)
 
 
 def build(S):
@@ -113,7 +128,7 @@ def build(S):
         V, T = res
         walls[rf].append((fi, np.asarray(V, float), np.asarray(T, int), (ra, rb)))
     wall_out, shells = [], defaultdict(lambda: {"verts": [], "faces": [], "edges": []})
-    pieces = {}
+    pieces, wall_pieces = {}, {}
     for key, parts in walls.items():
         verts, tris, off = [], [], 0
         par = list(range(len(parts)))                  # (pieces: faces joined where they share an arc,
@@ -128,6 +143,10 @@ def build(S):
                 if len(rims[a] & rims[b_]) >= 2:
                     par[find(a)] = find(b_)
         pieces[key] = len({find(a) for a in range(len(parts))})
+        comps = defaultdict(list)
+        for a in range(len(parts)):
+            comps[find(a)].append(parts[a][0])
+        wall_pieces[key] = list(comps.values())
         for fi, V, T, sides in parts:
             verts += [r(chart(v)) for v in V]
             tris += (T + off).tolist()
@@ -174,23 +193,54 @@ def build(S):
         surf = {faces[fi]["surface"] for (_i, fi, rf, _a, _b) in X["walls"] if rf == key}
         return sorted({ident[k] for k, sgs in line_arcs.items() if any(set(sg["on"]) & surf for sg in sgs)})
 
-    def seed_of(key):
+    # (one seed in every piece, GUIDE 3.5: a region's in each of its volumes, at the sample farthest from the
+    #  domain's faces and the walls' surfaces that still reads it; a wall's at the deepest point of each piece's
+    #  largest face; a line's at the middle of each arc; a point at itself)
+    from .polytope import domain_samples
+    inner = list(range(4, len(SP.exprs)))
+    fns = [sp.lambdify([exactspec.B], SP.exprs[k], "numpy") for k in inner]
+    gfs = [[sp.lambdify([exactspec.B], sp.diff(SP.exprs[k], v), "numpy") for v in exactspec.B] for k in inner]
+    samples = domain_samples(4000, 7)
+    piece_vol = {p: n for n, v in enumerate(X["volumes"]) for _i, p in v["pieces"]}
+
+    def depth(b):
+        d = (M @ b) / np.abs(M @ b).sum()
+        out = d.min()
+        for f, g in zip(fns, gfs):
+            gv = np.array([float(t(b)) for t in g])
+            out = min(out, abs(float(f(b))) / max(np.linalg.norm(gv), 1e-12))
+        return out
+
+    def seeds_of(key):
         if kind[key] == "region":
-            b = 1.0 / np.diag(M)
-            return b / b.sum()
+            best = {}
+            for b in samples:
+                sig = tuple(int(np.sign(float(f(b)))) for f in fns)
+                v = piece_vol.get(sh["pid"].get(sig))
+                if v is None or X["volumes"][v]["key"] != key:
+                    continue
+                best.setdefault(v, []).append((depth(b), tuple(b)))
+            out = []
+            for v, cand in sorted(best.items()):
+                for _d, b in sorted(cand, reverse=True)[:20]:
+                    if G.describe(np.array(b), 1e-7) and G.describe(np.array(b), 1e-7)["key"] == key:
+                        out.append(np.array(b))
+                        break
+            return out
         if kind[key] == "wall":
-            best = max((fi for (_i, fi, rf, _a, _b) in X["walls"] if rf == key),
-                       key=lambda fi: len(faces[fi]["loop"]))
-            return np.asarray(sh["pts"][best], float)
+            return [np.asarray(sh["pts"][max(comp, key=lambda fi: len(faces[fi]["loop"]))], float)
+                    for comp in wall_pieces[key]]
         if kind[key] == "line":
-            p = np.asarray(line_arcs[key][0]["pts"], float)
-            return p[len(p) // 2]
-        return np.asarray(ARC["points"][int(next(pi for pi, k in preads.items() if k == key))], float)
+            return [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg in line_arcs[key]]
+        return [np.asarray(ARC["points"][int(pi)], float) for pi, k in preads.items() if k == key]
 
     types, examples = [], []
     order = {"region": 0, "wall": 1, "line": 2, "point": 3}
     for key in sorted(kind, key=lambda k: (order[kind[k]], ident[k])):
-        b = seed_of(key)
+        bs = seeds_of(key)
+        if not bs:
+            raise ValueError(f"no seed of {ident[key]} found in the domain")
+        b = bs[0]
         info = G.describe(b, 1e-7)
         if info is None or info["key"] != key:
             raise ValueError(f"the seed of {ident[key]} does not read its shape")
@@ -209,9 +259,9 @@ def build(S):
         else:
             bounds, sep = [], []
         mir = mirrors_of(key)
-        npieces = pieces.get(key, len(line_arcs.get(key, [])) or 1)
+        npieces = len(bs)
         dims = {"region": 3, "wall": 2, "line": 1, "point": 0}[kind[key]]
-        example = {"region": "central seed (equal distances to the four mirrors)",
+        example = {"region": "the seed deepest in its piece (farthest from the mirrors and walls)",
                    "wall": "the deepest point of its face", "line": "the middle of its arc",
                    "point": "the point"}[kind[key]]
         val = defaultdict(int)
@@ -231,7 +281,10 @@ def build(S):
             "separates": sep, "example": example,
             "where": kind[key] + (f" ({npieces} pieces)" if npieces > 1 else ""),
             "listed": atlas[key].get("listed", True)})
-        examples.append({"id": ident[key], "q": r(chart(b)), "beta": beta_text(b), "seed": seed_text(b)})
+        for b_ in bs:
+            if G.describe(b_, 1e-7)["key"] != key:
+                raise ValueError(f"a seed of {ident[key]} does not read its shape")
+            examples.append({"id": ident[key], "q": r(chart(b_)), "beta": beta_text(b_), "seed": seed_text(b_)})
 
     # ---------------------------------------------------------------- the domain
     corners = np.eye(4)

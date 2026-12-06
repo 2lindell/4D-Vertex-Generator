@@ -71,12 +71,16 @@ _PP = [("dopic", "Dopic", "[5,3,2]", 240), ("prodopic", "Prodopic", "[[5,3]+,2]"
        ("tepic", "Tepic", "[3,3,2]", 48), ("protepic", "Protepic", "[[3,3]+,2]", 24),
        ("kitepic", "Kitepic", "[3,3,2]+", 24), ("tetappic", "Tetappic", "[3,3⩫2]", 48),
        ("protetapic", "Protetapic", "[[3,3]⩫2]", 24), ("kitetapic", "Kitetapic", "[3,3⩫2]+", 24)]
+_PP_BASE = {k: ("[5,3,2]", 240) if k.endswith("dopic") else
+            ("[3,3,2]", 48) if k in ("tepic", "protepic", "kitepic", "tetappic", "protetapic", "kitetapic") else
+            ("[4,3,2]", 96) for k, *_ in _PP}
 FAMILIES["prism"] = {"title": "Polyhedral Prism Symmetry Domain", "out": "prism_domain.html", "dir": PRISM,
                      "path": lambda key: os.path.join(PRISM, f"{key}_map.json"), "chamber": "polyhedral prism",
                      "symmetries": [{"key": k, "name": n, "bracket": b, "order": o,
-                                     "chamber": "[5,3,2]" if k.endswith("dopic") else "[4,3,2]",
-                                     "chip": "chamber = " + {1: "1 domain", 2: "½ domain", 4: "¼ domain"}[
-                                         (240 if k.endswith("dopic") else 96) // o]}
+                                     "chamber": _PP_BASE[k][0],
+                                     "chip": _PP_BASE[k][0] + " chamber = " + {1: "1 domain", 2: "½ domain"}[
+                                         _PP_BASE[k][1] // o]
+                                     + (" (shown twice: mirrored in x₃ = 0)" if _PP_BASE[k][0] == "[3,3,2]" else "")}
                                     for k, n, b, o in _PP]}
 # (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
 CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
@@ -288,7 +292,8 @@ def notes_prism(g, d, syms):
     m = d[g]
     s = next(x for x in syms if x["key"] == g)
     dop = g.endswith("dopic")
-    full = "[5,3,2]" if dop else "[4,3,2]"
+    full = s["chamber"]
+    tet = full == "[3,3,2]"
     by = lambda dim: [t for t in m["types"] if t["dim"] == dim]   # noqa: E731
     name = lambda t: f"{t['id'].capitalize()}"                    # noqa: E731
     region = by("region")
@@ -297,12 +302,15 @@ def notes_prism(g, d, syms):
     dom = [f"{s['name']} symmetry {s['bracket']}, order {s['order']}, is {PRISM_GROUP[g]}: a 3D polyhedral group on "
            "(x₁, x₂, x₃) and the prism mirror z, h → −h, on the fourth coordinate (for the alterprism and antiprism "
            "groups, the elements of the second set come with z).",
-           f"It is a normal subgroup of the reflection group {full}, so seeds that {full} maps to each other make "
-           f"congruent polychora (the same one turned, or its mirror image), and the map is drawn on the {full} "
-           "chamber, as the A4 page draws kipennic on the A4 chamber. The chamber's corners are the "
-           + ("3-fold, 2-fold and 5-fold axes" if dop else "3-fold, 2-fold and 4-fold axes")
-           + " at h = 0 (β₁, β₂, β₃) and the prism axis (β₄); its face β₄ = 0 is the prism mirror, where every "
-           "polychoron is flat.",
+           f"The reflection group {full} maps it to itself, so seeds that {full} maps to each other make congruent "
+           f"polychora (the same one turned, or its mirror image), and the map is drawn on the {full} chamber, as the "
+           "A4 page draws kipennic on the A4 chamber. The chamber is a tall tetrahedron: its base, the prism mirror "
+           "h = 0 (β₄ = 0), is the [" + full[1] + ",3] triangle between the "
+           + ("3-fold, 2-fold and 5-fold" if dop else "two 3-fold axes and the 2-fold" if tet else
+              "3-fold, 2-fold and 4-fold") + " axes (β₁, β₂, β₃), where every polychoron is flat; its apex is the "
+           "prism axis (β₄), a quarter turn of the 3-sphere above every point of the base."
+           + (" Oh maps the group to itself as well: its mirror x₃ = 0 cuts the chamber in two halves with congruent "
+              "polychora, so each shape shows twice, mirrored in that plane." if tet else ""),
            "Inside, every seed makes " + ", ".join(f"<b>{name(t)}</b> ({t['name']}: {t['vertices']} vertices, cells "
                                                   f"{t['cells']})" for t in region) + ". "
            + ("On the mirrors: " + "; ".join(f"{name(t)} on {t['locus'][3:]}" for t in walls) + ". " if walls else "")
@@ -318,13 +326,18 @@ def notes_prism(g, d, syms):
            + (" over Q(√5)" if dop else " over Q") + ") and checked to cut the chamber into one-shape cells at 800 "
            "seeds; then the exact curves, arcs and faces, the faces read at their deepest points, walls and regions "
            "by pieces, lines and points from the arcs and the map's points (research/prism_atlas/exact).",
-           "No surface inside the chamber is a wall: every candidate keeps one sign there"
-           + (", but for one in " + s["name"] + " that crosses the chamber with the same polychoron on both sides and "
-              "on it" if g in ("prodopic", "kidopic") else "")
-           + ". So the map is the chamber's faces and edges, each read exactly; the walls lie in the mirrors.",
-           "The chamber is drawn as a regular tetrahedron, a seed at its b coordinates (β₁/c₁, …, β₄/c₄ with c_k corner "
-           "k's distance to mirror k) taken as barycentric: b is linear in the seed, so mirrors and every other great "
-           "sphere are flat planes, as in a gnomonic chart, without the prism axis's corner stretching it to a sliver.",
+           ("The one wall inside the chamber lies in the plane x₃ = 0: there the alterprism's two halves line up and "
+            "it becomes a prism (Pyripe). Every other wall lies in a mirror."
+            if any(not t["mirrors"] for t in walls) else
+            "No surface inside the chamber is a wall"
+            + (": one candidate crosses it with the same polychoron on both sides and on it"
+               if g in ("prodopic", "kidopic") else
+               ": the plane x₃ = 0 has the same polychoron on both sides and on it" if tet else "")
+            + ". So the map is the chamber's faces and edges, each read exactly; the walls lie in the mirrors."),
+           "The chamber is drawn in the gnomonic chart of the 3-sphere at its circumcentre (the point at one distance "
+           "from its four corners): mirrors are flat planes and the tetrahedron keeps its true proportions, the base "
+           "level and the prism axis up. The larger the base's p, the smaller its triangle and the taller the "
+           "tetrahedron looks.",
            "β are a seed's distances to the four mirrors of " + full + ", scaled to sum to 1. The seed is in the "
            f"generator's basis for its symmetry, <code>{m.get('generator') or g}</code> (the Prismatic family): paste "
            "it into the Coordinates mode, or use the Fundamental chamber mode with these β."]

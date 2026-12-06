@@ -86,7 +86,9 @@ The rest of the code lives in `research/a4_atlas/` (the shared exact steps and t
    - **A normal subgroup of a reflection group F is drawn on F's chamber.** Seeds that F maps to each other then
      give congruent polytopes (the same one turned, or its mirror image), so the chamber holds every shape once and
      needs no gluing; every face is a mirror of F. The A4 page does this for kipennic, and the prism page for all 14
-     polyhedral prism groups ([5,3,2] and [4,3,2], with the [3,3,2] groups on the [4,3,2] chamber). Check that the
+     polyhedral prism groups, each on its base's chamber ([5,3,2], [4,3,2] or [3,3,2]). A group that a larger
+     group also maps to itself shows each shape more than once (the [3,3,2] groups, mirrored in Oh's plane x3 = 0).
+     Draw it on its own base's chamber all the same, and say so on the page. Check that the
      group is normal in F before relying on it.
    - Prefer a domain that keeps each shape in as few pieces as possible. Tatbitutic falling into three pieces was a
      sign of a poor choice.
@@ -269,10 +271,13 @@ grid. (The old swirlprism meshes were grid-grown and came out speckled, with pat
 
 ## 3. Drawing: walls, cuts, lines and region boundaries
 
-**The chart.** The A4 and F4 maps use the gnomonic chart at the domain's centre. A domain whose corners are far from
-even (the prism groups': three corners at h = 0 close together, the fourth at the pole) comes out as a sliver there.
-`single.py` draws the domain as a regular tetrahedron with b / sum b as barycentric coordinates instead. b is linear
-in the seed, so mirrors and every other great sphere are still flat planes.
+**The chart.** Draw the domain as it is on the 3-sphere: the gnomonic chart, so mirrors and every great sphere are
+flat planes. `single.py` centres it at the domain's circumcentre (the point at one distance from its four corners),
+which keeps the tetrahedron's true proportions as nearly as a flat chart can, and turns it so that one face lies level
+with the opposite corner up. A [p,3,2] chamber is then a tall tetrahedron: its base is the [p,3] triangle at h = 0 and
+its apex is the prism axis, a quarter turn above every point of the base. The larger p is, the smaller the base and
+the taller it looks. Don't replace the true shape with a regular tetrahedron to make it easier to read: the shape is
+part of what the page shows. (A chart centred on the corners' mean showed the prism chambers edge-on, as slivers.)
 
 The viewer map is built by `symmap/single.py` (any one-tetrahedron domain defined in the package),
 `f4_curved.py` (F4) or `a4_snub.py` / `a4_map.py` (A4),

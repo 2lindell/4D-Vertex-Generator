@@ -170,14 +170,12 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("b4_prismatic_octahedral_chiral", "Kicupic [4,3,2]+ (snub cube antiprism)"),
             ("pyripic", "Pyripic [4,3+,2] (pyritohedral prisms)"),
             ("pyrapic", "Pyrapic [4,(3,2)+] (pyritohedral antiprisms)"),
-            ("tepic", "Tepic [3,3,2] (tetrahedral prisms)"),
+            ("b4_prismatic_tetrahedral", "Tepic [3,3,2] (tetrahedral prisms)"),
             ("protepic", "Protepic [[3,3]+,2] (snub tetrahedral prism)"),
-            ("kitepic", "Kitepic [3,3,2]+ (snub tetrahedral antiprism)"),
+            ("b4_prismatic_tetrahedral_chiral", "Kitepic [3,3,2]+ (snub tetrahedral antiprism)"),
             ("tetappic", "Tetappic [3,3⩫2] (tetrahedral alterprisms)"),
             ("protetapic", "Protetapic [[3,3]⩫2] (snub tetrahedral gyroprism)"),
             ("kitetapic", "Kitetapic [3,3⩫2]+ (snub tetrahedral alterprism)"),
-            ("b4_prismatic_tetrahedral", "Tepic [3,3,2] in its own [3,3,2] basis"),
-            ("b4_prismatic_tetrahedral_chiral", "Kitepic [3,3,2]+ in its own [3,3,2] basis"),
         ),
     ),
     "h4_tubical": ("Tubical groups (swirl)", ()),
@@ -199,8 +197,8 @@ CHAMBER_CANDIDATES: dict[str, tuple[str, ...]] = {
     "d4": ("d4",),
     "f4": ("f4",),
     "h4": ("h4", "h4_icosian"),
-    # (the [5,3,2] chamber for the dopic groups; the [4,3,2] chamber for the cupic ones, the tepic ones among them;
-    #  the [3,3,2] chamber for the two tetrahedral groups in their own basis)
+    # (each group's own base chamber: [5,3,2] for the dopic groups, [4,3,2] for the cupic and pyritic ones, [3,3,2]
+    #  for the tetrahedral ones)
     "prism": ("h4_prismatic", "b4_prismatic_octahedral", "b4_prismatic_tetrahedral"),
 }
 

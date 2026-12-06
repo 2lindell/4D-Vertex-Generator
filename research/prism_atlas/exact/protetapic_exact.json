@@ -7,18 +7,22 @@
   "dbc73f5a073e": 1
  },
  "walls": {
-  "49458994bd75": 1,
-  "0c14ec248429": 1
+  "49458994bd75": 2,
+  "0c14ec248429": 2
  },
  "checks": {
   "faces of the map's edge reading nothing (flat or degenerate there)": [
    [
     0,
-    3
+    4
+   ],
+   [
+    0,
+    5
    ]
   ]
  },
  "check counts": {
-  "faces of the map's edge reading nothing (flat or degenerate there)": 1
+  "faces of the map's edge reading nothing (flat or degenerate there)": 2
  }
 }

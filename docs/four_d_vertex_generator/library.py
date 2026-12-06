@@ -513,21 +513,19 @@ def _h4_ionic_generators() -> list[np.ndarray]:
     ]
 
 
-# The polyhedral prism groups of [4,3,2] by the community's names, each {(g, 1): g in K1} u {(g, z): g in K2} with K1 a
-# 3D polyhedral group on the first three coordinates, z the prism mirror on the fourth, and K2 = K1 (prisms) or a coset
+# The polyhedral prism groups by the community's names, each {(g, 1): g in K1} u {(g, z): g in K2} with K1 a 3D
+# polyhedral group on the first three coordinates, z the prism mirror on the fourth, and K2 = K1 (prisms) or a coset
 # of K1 in a larger polyhedral group (alterprisms and antiprisms). Built on signed permutations of (x1, x2, x3) and
-# carried to the [4,3,2] Coxeter basis of b4_prismatic_octahedral, so they share its chamber (they are all normal in
-# [4,3,2], so its chamber is a shape domain for each of them).
-POLYHEDRAL_PRISM_GROUPS: dict[str, tuple[str, str, int]] = {
-    "procupic": ("O", "O", 48),          # [[4,3]+,2]: snub cube prism
-    "pyripic": ("Th", "Th", 48),         # [4,3+,2]: pyritosnub cube prism
-    "pyrapic": ("Th", "Oh-Th", 48),      # [4,(3,2)+]: pyritosnub alterprism
-    "tepic": ("Td", "Td", 48),           # [3,3,2] (b4_prismatic_tetrahedral's group, in the [4,3,2] basis)
-    "kitepic": ("T", "Td-T", 24),        # [3,3,2]+ (b4_prismatic_tetrahedral_chiral's, in the [4,3,2] basis)
-    "protepic": ("T", "T", 24),          # [[3,3]+,2]: snub tetrahedral prism
-    "tetappic": ("Td", "Oh-Td", 48),     # [3,3⩫2]: tetrahedral antiprism's
-    "protetapic": ("T", "O-T", 24),      # [[3,3]⩫2]: snub tetrahedral gyroprism
-    "kitetapic": ("T", "Th-T", 24),      # [3,3⩫2]+: snub tetrahedral alterprism
+# carried to the Coxeter basis of their base's reflection group, [4,3,2] (b4_prismatic_octahedral) or [3,3,2]
+# (b4_prismatic_tetrahedral), so they share its chamber (each is normalised by it, so the chamber is a shape domain).
+POLYHEDRAL_PRISM_GROUPS: dict[str, tuple[str, str, int, int]] = {
+    "procupic": ("O", "O", 48, 4),          # [[4,3]+,2]: snub cube prism
+    "pyripic": ("Th", "Th", 48, 4),         # [4,3+,2]: pyritosnub cube prism
+    "pyrapic": ("Th", "Oh-Th", 48, 4),      # [4,(3,2)+]: pyritosnub alterprism
+    "protepic": ("T", "T", 24, 3),          # [[3,3]+,2]: snub tetrahedral prism
+    "tetappic": ("Td", "Oh-Td", 48, 3),     # [3,3⩫2]: tetrahedral antiprism's
+    "protetapic": ("T", "O-T", 24, 3),      # [[3,3]⩫2]: snub tetrahedral gyroprism
+    "kitetapic": ("T", "Th-T", 24, 3),      # [3,3⩫2]+: snub tetrahedral alterprism
 }
 
 
@@ -567,7 +565,7 @@ def _polyhedral_3d(name: str) -> list[np.ndarray]:
 
 
 def _polyhedral_prism_generators(name: str) -> list[np.ndarray]:
-    k1, k2, order = POLYHEDRAL_PRISM_GROUPS[name]
+    k1, k2, order, base = POLYHEDRAL_PRISM_GROUPS[name]
     elements = []
     for part, sign in ((k1, 1.0), (k2, -1.0)):
         for g in _polyhedral_3d(part):
@@ -575,15 +573,18 @@ def _polyhedral_prism_generators(name: str) -> list[np.ndarray]:
             m[:3, :3] = g
             m[3, 3] = sign
             elements.append(m)
-    # The [4,3,2] chamber's mirrors in these coordinates (a-4-b-3-c, d the prism mirror), carried onto the Coxeter
-    # basis's simple roots by the orthogonal map Q with Q n_k = r_k.
+    # The base chamber's mirrors in these coordinates (a-p-b-3-c, d the prism mirror): for [4,3,2] x3 = 0, x2 = x3,
+    # x1 = x2; for [3,3,2] x2 = x3, x1 = x2, x2 = -x3. Carried onto the Coxeter basis's simple roots by the orthogonal
+    # map Q with Q n_k = r_k.
     s = 1.0 / np.sqrt(2.0)
-    normals = np.array([[0.0, 0.0, 1.0, 0.0], [0.0, s, -s, 0.0], [s, -s, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]])
-    roots = _coxeter_roots(((0, 1, 4), (1, 2, 3), (2, 3, 2)))
+    normals = (np.array([[0.0, 0.0, 1.0, 0.0], [0.0, s, -s, 0.0], [s, -s, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]])
+               if base == 4 else
+               np.array([[0.0, s, -s, 0.0], [s, -s, 0.0, 0.0], [0.0, s, s, 0.0], [0.0, 0.0, 0.0, 1.0]]))
+    roots = _coxeter_roots(((0, 1, base), (1, 2, 3), (2, 3, 2)))
     roots = roots / np.linalg.norm(roots, axis=1)[:, None]
     q = roots.T @ np.linalg.inv(normals.T)
     if not np.allclose(q @ q.T, np.eye(4), atol=1e-9):
-        raise RuntimeError("the [4,3,2] chamber does not match the Coxeter basis")
+        raise RuntimeError(f"the [{base},3,2] chamber does not match the Coxeter basis")
     elements = [q @ m @ q.T for m in elements]
     # A small generating set: elements added while they enlarge the group generated so far.
     gens: list[np.ndarray] = []
@@ -663,7 +664,7 @@ def fundamental_chamber_roots(name: str) -> np.ndarray | None:
         "b4_prismatic_octahedral": ((0, 1, 4), (1, 2, 3), (2, 3, 2)),
         "b4_prismatic_tetrahedral": ((0, 1, 3), (1, 2, 3), (2, 3, 2)),
         "h4_prismatic": ((0, 1, 5), (1, 2, 3), (2, 3, 2)),
-        **{prism: ((0, 1, 4), (1, 2, 3), (2, 3, 2)) for prism in POLYHEDRAL_PRISM_GROUPS},
+        **{prism: ((0, 1, spec[3]), (1, 2, 3), (2, 3, 2)) for prism, spec in POLYHEDRAL_PRISM_GROUPS.items()},
     }
     normalized_name = name.strip().lower()
     if normalized_name == "hyperoctahedral":
@@ -727,6 +728,8 @@ SYMMETRY_ALIASES: dict[str, str] = {
     "prodopic": "h4_ionic",
     "cupic": "b4_prismatic_octahedral",
     "kicupic": "b4_prismatic_octahedral_chiral",
+    "tepic": "b4_prismatic_tetrahedral",
+    "kitepic": "b4_prismatic_tetrahedral_chiral",
 }
 
 PAGE_SYMMETRY_NAMES = (

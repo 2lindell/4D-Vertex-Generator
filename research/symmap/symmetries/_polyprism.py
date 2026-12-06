@@ -10,14 +10,18 @@ antiprisms):
   tepic    Td x {1,z}      protepic  T x {1,z}       kitepic    T x 1 u (Td - T) x z
   tetappic Td x 1 u (Oh - Td) x z    protetapic T x 1 u (O - T) x z    kitetapic  T x 1 u (Th - T) x z
 
-The domain (GUIDE 0): every one of them is normal in its family's reflection group F ([5,3,2] or [4,3,2]), so the
-seeds x and f x (f in F) give congruent polytopes (mirror images, or the same one turned) and the map is drawn on F's
-chamber, as the A4 page draws kipennic on the A4 chamber ("chamber = 1/2 domain"). One tetrahedron, no gluing: every
-face of the domain is a mirror of F.
+The domain (GUIDE 0): each is drawn on the chamber of its base's reflection group F: [5,3,2] (dopic, prodopic,
+kidopic), [4,3,2] (cupic, procupic, kicupic, pyripic, pyrapic) or [3,3,2] (tepic, protepic, kitepic, tetappic,
+protetapic, kitetapic). F normalises the group, so seeds x and f x (f in F) give congruent polytopes and F's chamber
+holds every shape. For the [3,3,2] groups Oh normalises them too: the chamber's plane x3 = 0 (an Oh mirror, no Td
+one) maps it onto itself with congruent shapes on either side, so each shape shows twice, mirrored across that
+plane. One tetrahedron, no gluing: every face of the domain is a mirror of F.
 
 The chamber's corners (W's columns, x = W b), so that b_k = 0 is mirror k of the diagram a-p-b-3-c-2-d:
   [4,3,2]: (1,1,1,0) (the 3-fold axis), (1,1,0,0) (2-fold), (1,0,0,0) (4-fold), (0,0,0,1) (the prism axis);
-  [5,3,2]: (1,0,phi^2,0) (3-fold), (0,0,1,0) (2-fold), (0,1,phi,0) (5-fold), (0,0,0,1).
+  [5,3,2]: (1,0,phi^2,0) (3-fold), (0,0,1,0) (2-fold), (0,1,phi,0) (5-fold), (0,0,0,1);
+  [3,3,2]: (1,1,-1,0) (3-fold), (1,0,0,0) (2-fold), (1,1,1,0) (3-fold), (0,0,0,1): the mirrors x2 = x3, x1 = x2 and
+           x2 = -x3, the tetrahedral chamber x1 >= x2 >= |x3|.
 beta_k (the distance to mirror k) is b_k times corner k's distance to mirror k: M is diagonal.
 """
 from __future__ import annotations
@@ -43,12 +47,12 @@ GROUPS = {   # name: (family, K1, K2, bracket, order, the list's name)
     "kicupic": ("cupic", "O", "Oh-O", "[4,3,2]+", 48, "Kicupic"),
     "pyripic": ("cupic", "Th", "Th", "[4,3+,2]", 48, "Pyripic"),
     "pyrapic": ("cupic", "Th", "Oh-Th", "[4,(3,2)+]", 48, "Pyrapic"),
-    "tepic": ("cupic", "Td", "Td", "[3,3,2]", 48, "Tepic"),
-    "protepic": ("cupic", "T", "T", "[[3,3]+,2]", 24, "Protepic"),
-    "kitepic": ("cupic", "T", "Td-T", "[3,3,2]+", 24, "Kitepic"),
-    "tetappic": ("cupic", "Td", "Oh-Td", "[3,3⩫2]", 48, "Tetappic"),
-    "protetapic": ("cupic", "T", "O-T", "[[3,3]⩫2]", 24, "Protetapic"),
-    "kitetapic": ("cupic", "T", "Th-T", "[3,3⩫2]+", 24, "Kitetapic"),
+    "tepic": ("tepic", "Td", "Td", "[3,3,2]", 48, "Tepic"),
+    "protepic": ("tepic", "T", "T", "[[3,3]+,2]", 24, "Protepic"),
+    "kitepic": ("tepic", "T", "Td-T", "[3,3,2]+", 24, "Kitepic"),
+    "tetappic": ("tepic", "Td", "Oh-Td", "[3,3⩫2]", 48, "Tetappic"),
+    "protetapic": ("tepic", "T", "O-T", "[[3,3]⩫2]", 24, "Protetapic"),
+    "kitetapic": ("tepic", "T", "Th-T", "[3,3⩫2]+", 24, "Kitetapic"),
 }
 
 
@@ -126,6 +130,8 @@ def elements(name):
 
 
 def corners(fam):
+    if fam == "tepic":
+        return sp.Matrix([[1, 1, -1, 0], [1, 0, 0, 0], [1, 1, 1, 0], [0, 0, 0, 1]]).T
     if fam == "cupic":
         return sp.Matrix([[1, 1, 1, 0], [1, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]]).T
     return sp.Matrix([[1, 0, PHI ** 2, 0], [0, 0, 1, 0], [0, 1, PHI, 0], [0, 0, 0, 1]]).T
@@ -149,7 +155,7 @@ def generator_basis(fam):
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(RESEARCH), "src"))
     from four_d_vertex_generator.library import _coxeter_roots
-    R = _coxeter_roots(((0, 1, 5 if fam == "dopic" else 4), (1, 2, 3), (2, 3, 2)))
+    R = _coxeter_roots(((0, 1, {"dopic": 5, "cupic": 4, "tepic": 3}[fam]), (1, 2, 3), (2, 3, 2)))
     R = R / np.linalg.norm(R, axis=1)[:, None]
     Q = R.T @ np.linalg.inv(mirrors(fam).T)
     assert np.allclose(Q @ Q.T, np.eye(4), atol=1e-9)
@@ -192,7 +198,8 @@ def make(name):
         return json.load(open(p))["shapes"] if os.path.exists(p) else []
 
     gen = {"dopic": "h4_prismatic", "prodopic": "h4_ionic", "kidopic": "h4_prismatic_chiral",
-           "cupic": "b4_prismatic_octahedral", "kicupic": "b4_prismatic_octahedral_chiral"}.get(name, name)
+           "cupic": "b4_prismatic_octahedral", "kicupic": "b4_prismatic_octahedral_chiral",
+           "tepic": "b4_prismatic_tetrahedral", "kitepic": "b4_prismatic_tetrahedral_chiral"}.get(name, name)
     return Symmetry(name=name, generator=gen, seed_basis=generator_basis(fam).tolist(), family="prism", field="sqrt5" if fam == "dopic" else "Q", sheets=[f"pp_{name}"],
                     glue={}, out_dir=OUT, surfaces=surfaces, classify=classify, shapes=shapes, M=M.tolist(),
                     perm=None, syms=[], viewer="single", group=lambda: group(name),
@@ -230,15 +237,40 @@ NOT_LISTED = {("pyrapic", "Sircope"), ("kitetapic", "Pyripe")}
 
 
 def write_shapes(name):
-    """<out_dir>/<name>_shapes.json: each named shape's seed (b), its key read there, its list kind."""
+    """<out_dir>/<name>_shapes.json: each named shape's seed (b), its key read there, its list kind. The shapes are
+    placed by PLACES / NAMES on the [5,3,2] and [4,3,2] chambers; on the [3,3,2] chamber they are named by key from
+    prism_atlas/known_keys.json (the same groups' shapes as first found on the [4,3,2] chamber: a shape's key depends
+    on its group, not on the chamber it is drawn on), read at the centre, the faces' and edges' middles and on the
+    plane x3 = 0."""
     G = group(name)
     out = []
-    for place, nm in NAMES[name].items():
-        b = PLACES[place]
-        info = G.describe(b, 1e-7)
-        kind = "region" if place == "region" else "wall" if place.startswith("face") else "line"
-        out.append({"name": nm, "key": info["key"], "kind": kind, "seed": b, "sheet": 0, "place": place,
-                    "listed": (name, nm) not in NOT_LISTED})
+    if GROUPS[name][0] != "tepic":
+        for place, nm in NAMES[name].items():
+            b = PLACES[place]
+            info = G.describe(b, 1e-7)
+            kind = "region" if place == "region" else "wall" if place.startswith("face") else "line"
+            out.append({"name": nm, "key": info["key"], "kind": kind, "seed": b, "sheet": 0, "place": place,
+                        "listed": (name, nm) not in NOT_LISTED})
+    else:
+        known = json.load(open(os.path.join(RESEARCH, "prism_atlas", "known_keys.json")))[name]
+        e = np.eye(4)
+        pts = [("region", np.array([1, 1, 2, 2]) / 6), ("wall", np.ones(4) / 4)]
+        pts += [("wall", (np.ones(4) - e[k]) / 3) for k in range(3)]
+        pts += [("line", (e[k] + e[3]) / 2) for k in range(3)]
+        W = np.array(corners("tepic").evalf(20), float)
+        # (the plane x3 = 0 inside: b1 = b3; its middle, and its edge with the pole)
+        pts += [("wall", np.array([1, 1, 1, 1.5]) / 4.5), ("line", np.array([1, 0, 1, 2]) / 4)]
+        seen = set()
+        for kind, b in pts:
+            info = G.describe(b, 1e-7)
+            if info is None or info["key"] in seen:
+                continue
+            k = info["key"]
+            if k not in known:
+                raise ValueError(f"{name}: a shape at {b.round(3).tolist()} not found on the [4,3,2] chamber: {k}")
+            seen.add(k)
+            out.append({"name": known[k]["name"], "key": k, "kind": kind, "seed": b.tolist(), "sheet": 0,
+                        "listed": known[k]["listed"]})
     os.makedirs(OUT, exist_ok=True)
     json.dump({"shapes": out}, open(os.path.join(OUT, f"{name}_shapes.json"), "w"), indent=1)
     return out
