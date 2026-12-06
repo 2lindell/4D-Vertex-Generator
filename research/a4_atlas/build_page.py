@@ -20,6 +20,8 @@ from place_colors import DARK, LIGHT, _oklch_to_hex  # noqa: E402  (the Symmetry
 import a4_map as M  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "f4_atlas"))
 import f4_map as F4M  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "pages"))
+from symmetry_list import same_as  # noqa: E402  (each shape's name under its full symmetry)
 
 # (every A4 symmetry: the ones not mapped yet are listed, greyed)
 SYMMETRIES = [
@@ -62,8 +64,6 @@ FAMILIES["h4"] = {"title": "H4 Symmetry Domain", "out": "h4_domain.html", "dir":
                                  {"key": "ixitic", "name": "Ixitic", "bracket": "5[3+,4,3+]", "order": 1440},
                                  {"key": "ixoic", "name": "Ixoic", "bracket": "5[[3+,4,3+]]", "order": 2880}]}
 # (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
-NEW_OXITIC = {"96fc94118810": "Biotosbitac: Bipyramidic Octahedral Transitional Omnisnub Bitetrahedral 48 (suggested name)",
-              "3398d34513d3": "Otatosbitac: Octahedral Triangular Transitional Omnisnub Bitetrahedral 48 (suggested name)"}
 CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
          "iodecaic": "chamber = 1 domain", "kidecaic": "chamber = 1 domain",
          "tessic": "chamber = 1 domain", "kitessic": "chamber = ½ domain", "tessipyritic": "chamber = ½ domain",
@@ -85,9 +85,11 @@ OXITIC_COMMON = [
     "a vertex (research/pages/oxitic_match.py).",
     "<b>Curves in a mirror.</b> Tetabertetic, totabertetic and tatbitutic are curves in a mirror, each between two of "
     "the mirror's walls, drawn as lines.",
-    "<b>Two lines no list has.</b> Biotosbitac (where the bipyramidic sheet crosses the octahedral transitional one) and "
-    "Otatosbitac (where the octahedral and triangular transitional sheets cross): suggested names, for the community "
-    "to confirm (research/oxitic_new_lines.md).",
+    "<b>Two lines the exact map found.</b> Gatawosbitac (where the bipyramidic sheet crosses the octahedral transitional "
+    "one) and Awtotisbetic (where the octahedral and triangular transitional sheets cross), as the list of 2026-12-06 "
+    "names them (matched by their edge profiles).",
+    "<b>Names under the full symmetry.</b> A shape that is a higher symmetry's polychoron carries that name too: "
+    "sabertetic = sabric, tetosbitac = snoc.",
     "So the map has 19 regions, 30 walls, 13 lines and 4 points."]
 
 
@@ -609,10 +611,6 @@ def main(fam="a4"):
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
         if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
             d["outlines"] = outlines(d)
-        if g in ("oxitic", "oxitic_full"):      # (the two lines the exact map found, by their suggested names)
-            for t in d["types"]:
-                if t["key"] in NEW_OXITIC:
-                    t["name"] = NEW_OXITIC[t["key"]]
         if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
             compact(d, int(os.environ["PAGE_DIGITS"]))
         if g in os.environ.get("PAGE_PACK", "").split(","):   # (meshes packed in binary: a much smaller page)
@@ -625,6 +623,9 @@ def main(fam="a4"):
                       else notes_h4(g, maps, syms) if fam == "h4" else notes_b4d4(g, maps, syms))
         for t in d["types"]:
             t["shared"] = [names[h] for h in maps if h != g and t["id"] in ids[h]]
+            sa = same_as(t["id"])               # (its name under the full symmetry, from the community's list)
+            if sa and sa["id"] != t["id"]:
+                t["same"] = sa
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
                 f"{{ {' '.join(dark)} }} }}\n:root[data-theme=\"dark\"] {{ {' '.join(dark)} }}")
     out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])

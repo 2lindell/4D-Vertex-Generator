@@ -1,0 +1,126 @@
+{
+ "_about": "oxitic map ids and names from the community's list (symmetry_list.txt, 2026-12-06), matched by oxitic_match.py on vertex counts and edge profiles; the two lines the exact map found matched by their edge profiles",
+ "rename": {
+  "b577195e5701": [
+   "Zosbitic",
+   "Zeta Omnisnub Bitetrahedral 48"
+  ],
+  "fdec102036a1": [
+   "Alaposbitac",
+   "Alpha Antipodial Omnisnub Bitetrahedral 48"
+  ],
+  "a2f01eef519b": [
+   "Adwosbitac",
+   "Alpha Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "51ee8ceff001": [
+   "Baposbitac",
+   "Beta Antipodial Omnisnub Bitetrahedral 48"
+  ],
+  "a54766660444": [
+   "Epaposbitac",
+   "Epsilon Antipodial Omnisnub Bitetrahedral 48"
+  ],
+  "64745339a7a1": [
+   "Daposbitac",
+   "Delta Antipodial Omnisnub Bitetrahedral 48"
+  ],
+  "0e9339f3a320": [
+   "Dosbitic",
+   "Delta Omnisnub Bitetrahedral 48"
+  ],
+  "9e2bb739cd87": [
+   "Bosbitic",
+   "Beta Omnisnub Bitetrahedral 48"
+  ],
+  "17848f9c0c98": [
+   "Edwosbitac",
+   "Epsilon Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "e910898ef869": [
+   "Gaposbitac",
+   "Gamma Antipodial Omnisnub Bitetrahedral 48"
+  ],
+  "2a7c00d22f50": [
+   "Dedwosbitac",
+   "Delta Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "63f47ecab99a": [
+   "Bedwosbitac",
+   "Beta Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "58e2526402eb": [
+   "Gadwosbitac",
+   "Gamma Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "a4b56b4de6ce": [
+   "Hedwosbitac",
+   "Eta Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "1f09ced335b9": [
+   "Thedwosbitac",
+   "Theta Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "4546bbe66243": [
+   "Gosbitic",
+   "Gamma Omnisnub Bitetrahedral 48"
+  ],
+  "dfc58323d987": [
+   "Zedwosbitac",
+   "Zeta Disphenoidal Omnisnub Bitetrahedral 48"
+  ],
+  "25be69714f79": [
+   "Eposbitic",
+   "Epsilon Omnisnub Bitetrahedral 48"
+  ],
+  "22386f50729d": [
+   "Alosbitic",
+   "Alpha omnisnub Bitetrahedral 48"
+  ],
+  "dc7e7a842ea3": [
+   "Bebiostbitac",
+   "Beta Bipyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "c3f24045ca31": [
+   "Gabiostbitac",
+   "Gamma Bipyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "b723efbea090": [
+   "Zepyosbitac",
+   "Zeta Pyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "64e209745c78": [
+   "Abiostbitac",
+   "Alpha Bipyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "b8c25a009132": [
+   "Ebiostbitac",
+   "Epsilon Bipyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "74748c41c6c4": [
+   "Gigwosbitic",
+   "Great Gyrowedged Omnisnub Bitetrahedral 48"
+  ],
+  "0eb4d05eb752": [
+   "Depyosbitac",
+   "Delta Pyramidic Omnisnub Bitetrahedral 48"
+  ],
+  "a4043696cfa4": [
+   "Megwosbitic",
+   "Medial Gyrowedged Omnisnub Bitetrahedral 48"
+  ],
+  "a02e136d42e8": [
+   "Stawosbitac",
+   "Small Transitional Antiwedged Omnisnub Bitetrahedral 48"
+  ],
+  "3398d34513d3": [
+   "Awtotisbetic",
+   "Antiwedged Triangular Transitional Omnisnub Bitetrahedral 48"
+  ],
+  "96fc94118810": [
+   "Gatawosbitac",
+   "Great Transitional Antiwedged Omnisnub Bitetrahedral 48"
+  ]
+ },
+ "by_key": true
+}

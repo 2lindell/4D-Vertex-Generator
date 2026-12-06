@@ -33,7 +33,7 @@ h3 { font-size: 0.8rem; margin: 0; font-weight: 600; letter-spacing: 0.06em; tex
 p { margin: 0; max-width: 72ch; }
 .lede { color: var(--muted); }
 .eyebrow { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; align-content: start; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font-family: var(--font-data); font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); font-variant-numeric: tabular-nums; }
 .controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; font-size: 0.9rem; }
@@ -70,6 +70,11 @@ th { font-weight: 600; color: var(--muted); font-size: 0.78rem; letter-spacing: 
 tr.group td { border-top: none; padding-top: 18px; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-data); }
 td.id { white-space: nowrap; font-weight: 600; }
+td.id .same, .shape-same { color: var(--s1); font-weight: 600; }
+td.id .same { display: block; margin: 2px 0 0 20px; font-size: 0.95em; }
+td.shape { min-width: 9rem; }
+.shape-same { display: block; margin-top: 3px; font-size: 0.92em; }
+.shape-same .locus { font-weight: 400; }
 .seedline { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--ink); }
 .seedline .seedtext { overflow-wrap: anywhere; }
 .copy { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: -3px;
@@ -176,6 +181,8 @@ td.pending { color: var(--faint); font-style: italic; }
     let D = null, byId = {}, state = { sel: new Set() }, pinned = false;
     const color = (t) => css(t.color);
     const label = (t) => t.id;
+    // (the same polychoron's name under its full symmetry, from the community's list: "sabertetic = sabric")
+    const sameAs = (t) => (t && t.same ? ` = ${t.same.id}` : "");
     const visibleFor = (id) => !state.sel.size || state.sel.has(id);
 
     // the symmetry buttons (a symmetry still to be mapped is listed, greyed)
@@ -250,7 +257,7 @@ td.pending { color: var(--faint); font-style: italic; }
         (lineArcs[s.id] ||= []).push(s.pts);
       }
       for (const [id, arcs] of Object.entries(lineArcs)) {
-        const t = byId[id], txt = `${label(t)}${t.name ? " · " + t.name : ""}`;
+        const t = byId[id], txt = `${label(t)}${sameAs(t)}${t.name ? " · " + t.name : ""}`;
         const tr = lines(arcs, label(t), { color: color(t), width: 6 });
         tr.hoverinfo = "text"; tr.text = tr.x.map(() => txt);
         out.push(tr);
@@ -299,7 +306,7 @@ td.pending { color: var(--faint); font-style: italic; }
         if (!ex.length) continue;
         out.push({ type: "scatter3d", mode: "markers", name: `${d} seeds`,
           x: ex.map((p) => p.q[0]), y: ex.map((p) => p.q[1]), z: ex.map((p) => p.q[2]),
-          customdata: ex.map((p) => `${p.id}${byId[p.id].name ? " · " + byId[p.id].name : ""}<br>β ${p.beta}<br>${byId[p.id].example}<br>seed ${p.seed}`),
+          customdata: ex.map((p) => `${p.id}${sameAs(byId[p.id])}${byId[p.id].name ? " · " + byId[p.id].name : ""}<br>β ${p.beta}<br>${byId[p.id].example}<br>seed ${p.seed}`),
           marker: { size, symbol: sym, color: ex.map((p) => color(byId[p.id])), line: { color: ink, width: 1.5 } },
           hovertemplate: "%{customdata}<extra></extra>" });
       }
@@ -420,7 +427,7 @@ td.pending { color: var(--faint); font-style: italic; }
         if (!rows.length) { html += `<tr><td colspan="6" class="pending">none</td></tr>`; continue; }
         for (const t of rows) {
           const counts = t.cells ? `cells ${t.cells}<br>faces ${t.faces}<br>edges ${t.edges}${t.valence ? `<br>valence ${t.valence}` : ""}<br><span class="locus">${t.example}:</span><br>${seedLine(t.seed)}<br>β ${t.beta}` : pending("no hull");
-          html += `<tr class="row" data-id="${t.id}"><td class="id">${swatch(t)}${t.id}</td><td class="num">${t.vertices || ""}</td><td>${t.name || pending("—")}</td>`
+          html += `<tr class="row" data-id="${t.id}"><td class="id">${swatch(t)}${t.id}${t.same ? `<span class="same" title="the same polychoron under its full symmetry">= ${t.same.id}</span>` : ""}</td><td class="num">${t.vertices || ""}</td><td class="shape">${t.name || pending("—")}${t.same ? `<span class="shape-same">same as ${t.same.id}${t.same.name ? ` · ${t.same.name}` : ""}${t.same.symmetry ? ` <span class="locus">(${t.same.symmetry})</span>` : ""}</span>` : ""}</td>`
             + `<td class="counts">${counts}</td><td class="where">${t.where}${t.locus ? `<br><span class="locus">${t.locus}</span>` : ""}${t.shared && t.shared.length ? `<br><span class="locus">also under ${t.shared.join(", ")}</span>` : ""}</td>`
             + `<td class="bounds">${boundsCell(t)}</td></tr>`;
         }
