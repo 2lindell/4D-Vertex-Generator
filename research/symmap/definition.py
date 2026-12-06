@@ -26,6 +26,11 @@ Fields
   perm, syms  the domain's symmetries as permutations of b (perm: the swap; None: none), for the curves and checks
   tags        per surface, the chambers of the domain it matters in (None: everywhere)
   shapes      function() -> the atlas's shapes: [{"name", "key", "kind", "seed" (beta), "sheet"}]
+  group       () -> a symmap.polytope.Group (the group's exact elements and the seed map x = W b), for a symmetry
+              whose surfaces and classifier the package finds itself (`python -m symmap <name> surfaces`)
+  generator   the generator's name for the group (named_symmetry), when it has it
+  seed_basis  the orthogonal map from the domain's coordinates x to the generator's basis for that group: the page's
+              seeds are given there, so they paste into its Coordinates mode (None: x itself)
   viewer      how the viewer map is built: "f4_curved" (domain maps of one tetrahedron), "a4" (a4_map / a4_snub),
               "sheets" (symmap.view, for glued sheets)
 """
@@ -60,6 +65,9 @@ class Symmetry:
     shapes: Callable = None
     viewer: str = "sheets"
     notes: str = ""
+    group: Callable = None
+    generator: str = None
+    seed_basis: list = None
 
     def __post_init__(self):
         if not self.sheets:

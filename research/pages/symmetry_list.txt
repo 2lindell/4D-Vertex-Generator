@@ -305,3 +305,51 @@ Mestuthi	Medial Snub Truncatotetrahedral 120	Ixitic	1440	8,4^6,333	5,444,3^9	Mon
 Mastethi	Medial Snub Tetrahedral Transitional 120	Ixitic	1440	4^7,3^4	544,3^8	Monic		120 snits, 120 gysnits		720x2 disphs		1440 disphs
 Sisbethi	Small Snub Bitetrahedral 120	Ixitic	1440	55668,44,3^4	55,44,3^12	Monic		120x2 snits	480 trigypos	720x2 phydows		1440x2 irr. tets							ixi-1440-3
 Gisbethi	Great Snub Bitetrahedral 120	Ixitic		55,4^4,3^10	445568,3^6			120x2 snits	480x2 trigypos			1440x2 irr. tets							ixi-1440-6
+Dopic		[5,3,2]
+Ipe	Icosahedral Prism	Dopic	24	5,3^5	5,3^5	Peppyric	1	2 ikes		20 trips					Kidopic, Prodopic, Pyripic, Protepic
+Dope	Dodecahedral Prism	Dopic	40	3333	3333	Trippyric	1	2 does	12 pips						Kidopic, Prodopic
+Iddip	Icosidodecahedral Prism	Dopic	60	4,3^4	4,3^4	Rectpyric	1	2 ids	12 pips	20 trips					Kidopic, Prodopic
+Tiddip	Truncated Dodecahedral Prism	Dopic	120	3333	3333	Dyadic	2	2 tids	12 dipips	20 trips					Kidopic, Prodopic
+Tipe	Truncated Icosahedral Prism	Dopic	120	3333	3333	Dyadic	2	2 tis	12 pips	20 ditrips					Kidopic, Prodopic
+Sriddip	Small Rhombicosidodecahedral Prism	Dopic	120	4,3^4	4,3^4	Dyadic	2	2 srids	12 pips	20 trips	30 bricks				Kidopic, Prodopic
+Griddip	Great Rhombicosidodecahedral Prism	Dopic	240	3333	3333	Monic	3	2 grids	12 dipips	20 ditrips	30 bricks
+Prodopic		[[5,3]+,2]
+Sniddip	Snub Dodecahedral Prism	Prodopic	120	5,3^5	5,3^5	Monic	3	2 snids	12 pips	20 trips		60 skewedges
+Kidopic		[5,3,2]+
+Sniddap	Snub Dodecahedral Antiprism	Kidopic	120	4444,3^4	544,3^5	Monic	3	2 snids	12 pegyps	20 trigyps	30 rhodows		120 irr. tets
+Cupic		[4,3,2]
+Ope	Octahedral Prism	Cupic	12	4,3^4	4,3^4	Squippyric	1	2 octs		8 trips					Kicupic, Procupic, Pyripic, Pyrapic, Tepic, Kitepic, Protepic, Tetappic, Kitetappic, Protetappic, 3-appippic, 3-proprismippic
+Cupe	Cubic Prism	Cupic	16	3333	3333	Trippyric	1	2 cubes	6 squips						Tes
+Cope	Cuboctahedral Prism	Cupic	24	4,3^4	4,3^4	Rectpyric	1	2 coes	6 squips	8 trips					Kicupic, Procupic, Pyripic, Pyrapic, Tepic, Kitepic, Protepic, Tetappic, Kitetappic, Protetappic
+Ticcup	Truncated Cube Prism	Cupic	48	3333	3333	Dyadic	2	2 tics	6 dettips	8 trips					Kicupic, Procupic, Pyripic, Pyrapic
+Tope	Truncated Octahedral Prism	Cupic	48	3333	3333	Dyadic	2	2 toes	6 squips	8 ditrips					Kicupic, Procupic, Tepic, Tetappic
+Sircope	Small Rhombicuboctahedral Prism	Cupic	48	4,3^4	4,3^4	Dyadic	2	2 sircoes	6 squips	8 trips	12 bricks				Kicupic, Procupic, Pyripic
+Gircope	Great Rhombicuboctahedral Prism	Cupic	96	3333	3333	Monic	3	2 gircoes	6 dettips	8 ditrips	12 bricks
+Procupic		[[4,3],2+]
+Sniccup	Snub Cube Prism	Procupic	48	5,3^5	5,3^5	Monic	3	2 snics	6 squips	8 trips		24 skewwedges
+Kicupic		[4,3,2]+
+Sniccap	Snub Cube Antiprism	Kicupic	48	4444,3^4	544,3^5	Monic	3	2 snics	6 squigyps	8 trigyps	12 rhodows		48 irr. tets
+Pyripic		[4,3+,2]
+Pyripe	Pyritic Icosahedron Prism	Pyripic	24	5,3^5	5,3^5	Dyadic	2	2 pyrikes		8 trips	12 wedges				Ipe
+Pysniccup	Pyritosnubc Cube Prism	Pyripic	48	4,3^4	4,3^4	Monic	3	2 pysnics	6 bricks	8 trips	12 rectas				Sircope
+Pyrapic		[4,[3,2]+]
+Pikap	Pyritic Icosahedron Antiprism	Pyrapic	24	4444,3^4	544,3^5	Dyadic	2	2 pyrikes	6 tedows	8 trigyps		24 scalene tets			Kitepic
+Pysna	Pyritosnub Alterprism	Pyrapic	48	44,3^4	44,3^4	Monic	3	2 pysnics	6 rectas	8 trigyps		24 skewedges
+Tepic		[3,3,2]
+Tepe	Tetrahedral Prism	Tepic	8	3333	3333	Trippyric	1	2 tets	4 trips						Kitepic, Protepic, 2-appippic, 2-kiprismippic
+Tuttip	Truncated Tetrahedral Prism	Tepic	24	3333	3333	Dyadic	2	2 tuts	4 trips, 4 ditrips						Kitepic, Protepic
+Ratettip	Rhombitetratetrahedral Prism	Tepic	24	4,3^4	4,3^4	Dyadic	2	2 ratets	4+4 trips	6 bricks					Cope
+Gratettip	Great Rhombitetratetrahedral Prism	Tepic	48	3333	3333	Monic	3	2 gratets	4+4 ditrips	6 bricks					Tope
+Protepic		[[3,3]+,2]
+Snittip	Snub Tetrahedral prism	Protepic	24	5,3^5	5,3^5	Monic	3	2 snits	4+4 trips		12 skewedges				Ipe
+Kitepic		[3,3,2]+
+Snittap	Snub Tetrahedral Antiprism	Kitepic	24	4444,3^4	544,3^5	Monic	3	2 snits	4+4 trigyps	6 rhodows		24 irr. tets			Pikap
+Tetappic		[3,3⩫2]
+Tetap	Tetrahedral Antiprism	Tetapic	8	4^6	3^8	Trippyric	1	2 tets	8 tripies	6 tedows					Hex
+Tutcup	Truncated Tetrahedral Cupoliprism	Tetapic	24	4,3^4	4,3^4	Dyadic	2	2 tuts	8 tricus	6 tedows					Protetapic, Kitetapic
+Rateta	Rhombitetratetrahedral Alterprism	Tetapic	24	4,3^4	4,3^4	Dyadic	2	2 ratets	8 tripos	6 rectas					Cope
+Grateta	Great Rhombitetratetrahedral Alterprism	Tetapic	48	3333	3333	Monic	3	2 gratets	8 ditras	6 rectas					Tope
+Protetapic		[[3,3]⩫2]
+Snitgyp	Snub Tetrahedral Gyroprism	Protetapic	24	4444,3^4	544,3^5	Monic	3	2 snits	8 trigypos	6 tedows		24 irr. tets			Pikap
+Kitetapic		[3,3⩫2]+
+Snita	Snub Tetrahedral Alterprism	Kitetapic	24	6,4^4,3^4	544,3^7	Monic	3	2 snits	8 trigypos	6 rhodows	12 phydows	24 irr. tets

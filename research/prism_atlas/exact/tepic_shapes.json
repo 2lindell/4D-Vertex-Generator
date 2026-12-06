@@ -1,0 +1,74 @@
+{
+ "shapes": [
+  {
+   "name": "Gratettip",
+   "key": "cc33852cfa1d",
+   "kind": "region",
+   "seed": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "sheet": 0,
+   "place": "region",
+   "listed": true
+  },
+  {
+   "name": "Tuttip",
+   "key": "dd9798ec317c",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face1",
+   "listed": true
+  },
+  {
+   "name": "Ratettip",
+   "key": "affdf96cb7f5",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face2",
+   "listed": true
+  },
+  {
+   "name": "Ope",
+   "key": "de28d8ddd015",
+   "kind": "line",
+   "seed": [
+    0,
+    0,
+    0.5,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line2",
+   "listed": true
+  },
+  {
+   "name": "Tepe",
+   "key": "21c3950b3ff1",
+   "kind": "line",
+   "seed": [
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line0",
+   "listed": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"polys": ["b1", "b2", "b3", "b4"], "curves": [{"ideal": "b1,b2,s^2-5", "on": [0, 1]}, {"ideal": "b1,b3,s^2-5", "on": [0, 2]}, {"ideal": "b1,b4,s^2-5", "on": [0, 3]}, {"ideal": "b2,b3,s^2-5", "on": [1, 2]}, {"ideal": "b2,b4,s^2-5", "on": [1, 3]}, {"ideal": "b3,b4,s^2-5", "on": [2, 3]}], "edges_out": true}

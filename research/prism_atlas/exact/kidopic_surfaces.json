@@ -1,0 +1,10 @@
+{
+ "surfaces": [
+  "b1*b2 - sqrt(5)*b1*b3 - b1*b3 + b2**2/2"
+ ],
+ "samples": 800,
+ "shapes read": {
+  "5e42254a9193": 800
+ },
+ "cells with two shapes": []
+}

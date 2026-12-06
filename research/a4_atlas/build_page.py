@@ -63,6 +63,21 @@ FAMILIES["h4"] = {"title": "H4 Symmetry Domain", "out": "h4_domain.html", "dir":
                                  {"key": "kihyic", "name": "Kihyic", "bracket": "[5,3,3]+", "order": 7200},
                                  {"key": "ixitic", "name": "Ixitic", "bracket": "5[3+,4,3+]", "order": 1440},
                                  {"key": "ixoic", "name": "Ixoic", "bracket": "5[[3+,4,3+]]", "order": 2880}]}
+PRISM = os.path.join(ROOT, "prism_atlas", "exact")
+_PP = [("dopic", "Dopic", "[5,3,2]", 240), ("prodopic", "Prodopic", "[[5,3]+,2]", 120),
+       ("kidopic", "Kidopic", "[5,3,2]+", 120), ("cupic", "Cupic", "[4,3,2]", 96),
+       ("procupic", "Procupic", "[[4,3]+,2]", 48), ("kicupic", "Kicupic", "[4,3,2]+", 48),
+       ("pyripic", "Pyripic", "[4,3+,2]", 48), ("pyrapic", "Pyrapic", "[4,(3,2)+]", 48),
+       ("tepic", "Tepic", "[3,3,2]", 48), ("protepic", "Protepic", "[[3,3]+,2]", 24),
+       ("kitepic", "Kitepic", "[3,3,2]+", 24), ("tetappic", "Tetappic", "[3,3⩫2]", 48),
+       ("protetapic", "Protetapic", "[[3,3]⩫2]", 24), ("kitetapic", "Kitetapic", "[3,3⩫2]+", 24)]
+FAMILIES["prism"] = {"title": "Polyhedral Prism Symmetry Domain", "out": "prism_domain.html", "dir": PRISM,
+                     "path": lambda key: os.path.join(PRISM, f"{key}_map.json"), "chamber": "polyhedral prism",
+                     "symmetries": [{"key": k, "name": n, "bracket": b, "order": o,
+                                     "chamber": "[5,3,2]" if k.endswith("dopic") else "[4,3,2]",
+                                     "chip": "chamber = " + {1: "1 domain", 2: "½ domain", 4: "¼ domain"}[
+                                         (240 if k.endswith("dopic") else 96) // o]}
+                                    for k, n, b, o in _PP]}
 # (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
 CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
          "iodecaic": "chamber = 1 domain", "kidecaic": "chamber = 1 domain",
@@ -259,6 +274,71 @@ def notes_b4d4(g, d, syms):
             "or line lies between."]},
         {"title": "Status", "status": True, "items": [
             "<b>Mapped:</b> " + ", ".join(f"{s['name']} {s['bracket']}" for s in syms if s["key"] in d) + "."]},
+    ]
+
+
+PRISM_GROUP = {   # (each group as {(g, 1): g in K1} u {(g, z): g in K2}; z: h -> -h)
+    "dopic": "Ih × {1, z}", "prodopic": "I × {1, z}", "kidopic": "I × 1 ∪ (Ih − I) × z",
+    "cupic": "Oh × {1, z}", "procupic": "O × {1, z}", "kicupic": "O × 1 ∪ (Oh − O) × z",
+    "pyripic": "Th × {1, z}", "pyrapic": "Th × 1 ∪ (Oh − Th) × z", "tepic": "Td × {1, z}",
+    "protepic": "T × {1, z}", "kitepic": "T × 1 ∪ (Td − T) × z", "tetappic": "Td × 1 ∪ (Oh − Td) × z",
+    "protetapic": "T × 1 ∪ (O − T) × z", "kitetapic": "T × 1 ∪ (Th − T) × z"}
+def notes_prism(g, d, syms):
+    """The polyhedral prism page's notes, from the map itself (symmap.single)."""
+    m = d[g]
+    s = next(x for x in syms if x["key"] == g)
+    dop = g.endswith("dopic")
+    full = "[5,3,2]" if dop else "[4,3,2]"
+    by = lambda dim: [t for t in m["types"] if t["dim"] == dim]   # noqa: E731
+    name = lambda t: f"{t['id'].capitalize()}"                    # noqa: E731
+    region = by("region")
+    walls, lines = by("wall"), by("line")
+    unlisted = [t for t in m["types"] if not t.get("listed", True)]
+    dom = [f"{s['name']} symmetry {s['bracket']}, order {s['order']}, is {PRISM_GROUP[g]}: a 3D polyhedral group on "
+           "(x₁, x₂, x₃) and the prism mirror z, h → −h, on the fourth coordinate (for the alterprism and antiprism "
+           "groups, the elements of the second set come with z).",
+           f"It is a normal subgroup of the reflection group {full}, so seeds that {full} maps to each other make "
+           f"congruent polychora (the same one turned, or its mirror image), and the map is drawn on the {full} "
+           "chamber, as the A4 page draws kipennic on the A4 chamber. The chamber's corners are the "
+           + ("3-fold, 2-fold and 5-fold axes" if dop else "3-fold, 2-fold and 4-fold axes")
+           + " at h = 0 (β₁, β₂, β₃) and the prism axis (β₄); its face β₄ = 0 is the prism mirror, where every "
+           "polychoron is flat.",
+           "Inside, every seed makes " + ", ".join(f"<b>{name(t)}</b> ({t['name']}: {t['vertices']} vertices, cells "
+                                                  f"{t['cells']})" for t in region) + ". "
+           + ("On the mirrors: " + "; ".join(f"{name(t)} on {t['locus'][3:]}" for t in walls) + ". " if walls else "")
+           + ("On the edges from the prism axis: " + ", ".join(name(t) for t in lines) + "." if lines else "")]
+    if unlisted:
+        dom.append("Found on the map but not given under this symmetry in the list: "
+                   + ", ".join(f"{name(t)} ({t['locus'][3:]})" for t in unlisted)
+                   + ". The polytope there is that shape; the list's column of subsymmetries may want this symmetry "
+                     "added.")
+    how = ["Built with the symmap package (research/DOMAIN_VIEWER_GUIDE.md): the walls' candidate surfaces from the "
+           "group itself (every pair of neighbouring cells becoming one hyperplane, a determinant of five orbit points "
+           "in b, factored exactly"
+           + (" over Q(√5)" if dop else " over Q") + ") and checked to cut the chamber into one-shape cells at 800 "
+           "seeds; then the exact curves, arcs and faces, the faces read at their deepest points, walls and regions "
+           "by pieces, lines and points from the arcs and the map's points (research/prism_atlas/exact).",
+           "No surface inside the chamber is a wall: every candidate keeps one sign there"
+           + (", but for one in " + s["name"] + " that crosses the chamber with the same polychoron on both sides and "
+              "on it" if g in ("prodopic", "kidopic") else "")
+           + ". So the map is the chamber's faces and edges, each read exactly; the walls lie in the mirrors.",
+           "The chamber is drawn as a regular tetrahedron, a seed at its b coordinates (β₁/c₁, …, β₄/c₄ with c_k corner "
+           "k's distance to mirror k) taken as barycentric: b is linear in the seed, so mirrors and every other great "
+           "sphere are flat planes, as in a gnomonic chart, without the prism axis's corner stretching it to a sliver.",
+           "β are a seed's distances to the four mirrors of " + full + ", scaled to sum to 1. The seed is in the "
+           f"generator's basis for its symmetry, <code>{m.get('generator') or g}</code> (the Prismatic family): paste "
+           "it into the Coordinates mode, or use the Fundamental chamber mode with these β."]
+    return [
+        {"title": "The domain", "items": dom},
+        {"title": "How the map was made", "items": how},
+        {"title": "Names and markers", "items": [
+            "Shapes are named from the community's list (pages/symmetry_list.txt); a shape that is another one under a "
+            "larger symmetry shows that name in its badge.",
+            "Lightness shows dimension: regions lightest, walls darker, lines darker still.",
+            "Markers: the region at the seed of equal β, each wall at its face's deepest point, each line at its "
+            "arc's middle; every one read again and found to make its shape."]},
+        {"title": "Status", "status": True, "items": [
+            "<b>Mapped:</b> " + ", ".join(f"{x['name']} {x['bracket']}" for x in syms if x["key"] in d) + "."]},
     ]
 
 
@@ -581,7 +661,8 @@ def main(fam="a4"):
     if os.environ.get("PAGE_ONLY"):
         syms = [s for s in syms if s["key"] in os.environ["PAGE_ONLY"].split(",")]
     for s in syms:
-        path = os.environ.get(f"MAP_{s['key'].upper()}") or os.path.join(FAM["dir"], f"{FAM['prefix']}_{s['key']}.json")
+        path = os.environ.get(f"MAP_{s['key'].upper()}") or (FAM["path"](s["key"]) if "path" in FAM else
+                                                             os.path.join(FAM["dir"], f"{FAM['prefix']}_{s['key']}.json"))
         if not os.path.exists(path):
             continue
         d = json.load(open(path))
@@ -595,7 +676,7 @@ def main(fam="a4"):
                 dark.append(f"--ty-{g}-{t['id']}: {_oklch_to_hex(*DARK[DIM_N[dim]], h)};")
         for k, f in enumerate(d["domain"]["faces"]):
             f["ids"] = [t["id"] for t in d["types"] if k in t.get("mirrors", [])]
-        ch = FAM["chamber"]
+        ch = s.get("chamber", FAM["chamber"])
         d.update(key=g, title=f"{FAM['title']} · {s['name']}",
                  eyebrow=f"{ch} · {s['name'].lower()} {s['bracket']} · order {d['order']}",
                  lede=f"A map of every isogonal polychoron the {s['name'].lower()} group {s['bracket']} produces from a "
@@ -603,7 +684,7 @@ def main(fam="a4"):
                       f"{d['order']} images make."
                       + (f" Choose another {ch} symmetry above to see its map on the same chamber." if len(syms) > 1
                          else ""),
-                 domainChip=CHIPS[g])
+                 domainChip=CHIPS.get(g) or s.get("chip", ""))
         if g in ("decaic", "contic"):
             half = lambda b: (F4M if fam == "f4" else M).chart(np.asarray(b, float))
             d["fold"] = {"axis": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 1, 0]))],
@@ -619,7 +700,7 @@ def main(fam="a4"):
     ids = {g: {t["id"] for t in d["types"]} for g, d in maps.items()}
     names = {s["key"]: s["name"] for s in syms}
     for g, d in maps.items():                   # (the family's other symmetries whose maps have the same polychoron)
-        d["notes"] = (notes(g, maps) if fam == "a4" else notes_f4(g, maps, syms) if fam == "f4"
+        d["notes"] = (notes(g, maps) if fam == "a4" else notes_prism(g, maps, syms) if fam == "prism" else notes_f4(g, maps, syms) if fam == "f4"
                       else notes_h4(g, maps, syms) if fam == "h4" else notes_b4d4(g, maps, syms))
         for t in d["types"]:
             t["shared"] = [names[h] for h in maps if h != g and t["id"] in ids[h]]

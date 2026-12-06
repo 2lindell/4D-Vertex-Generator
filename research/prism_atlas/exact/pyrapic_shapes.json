@@ -1,0 +1,102 @@
+{
+ "shapes": [
+  {
+   "name": "Pysna",
+   "key": "325833366785",
+   "kind": "region",
+   "seed": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "sheet": 0,
+   "place": "region",
+   "listed": true
+  },
+  {
+   "name": "Pikap",
+   "key": "b54d598b9198",
+   "kind": "wall",
+   "seed": [
+    0,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face0",
+   "listed": true
+  },
+  {
+   "name": "Sircope",
+   "key": "4c685c84fa55",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face1",
+   "listed": false
+  },
+  {
+   "name": "Ticcup",
+   "key": "29c2569c903b",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face2",
+   "listed": true
+  },
+  {
+   "name": "Ope",
+   "key": "245730365e17",
+   "kind": "line",
+   "seed": [
+    0,
+    0,
+    0.5,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line2",
+   "listed": true
+  },
+  {
+   "name": "Cope",
+   "key": "4cca37744778",
+   "kind": "line",
+   "seed": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line1",
+   "listed": true
+  },
+  {
+   "name": "Cupe",
+   "key": "616e7c704f40",
+   "kind": "line",
+   "seed": [
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line0",
+   "listed": true
+  }
+ ]
+}

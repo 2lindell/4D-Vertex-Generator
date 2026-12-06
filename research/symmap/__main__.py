@@ -2,6 +2,8 @@
 
     python -m symmap list                         the symmetries defined
     python -m symmap <name> check                 the definition's own consistency (the glue table)
+    python -m symmap <name> surfaces              the walls' candidate surfaces from the group itself, and the check
+                                                  that they cut the domain into one-shape cells (symmap.polytope)
     python -m symmap <name> status                each sheet's exact steps: done or not, curve pairs done
     python -m symmap <name> exact [sheets]        curves, arcs, faces per sheet (resumable; GUIDE 1.2-1.5)
     python -m symmap <name> sphere [sheets]       pieces, readings, walls, regions, gluing, checks (GUIDE 1.6-1.7)
@@ -44,6 +46,9 @@ def main(argv):
     sheets = [int(a) for a in argv[2:]] or None
     if cmd == "check":
         print(S.check() or "the definition is consistent")
+    elif cmd == "surfaces":
+        from .polytope import find_surfaces
+        find_surfaces(S)
     elif cmd == "status":
         for i, st in steps.status(S).items():
             print(f"sheet {i} ({S.sheets[i]}): " + ", ".join(f"{k} {'done' if v is True else 'not done' if v is False else v}"

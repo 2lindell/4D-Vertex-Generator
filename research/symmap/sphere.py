@@ -8,6 +8,8 @@ the gluing across the sheets' faces, the checks by the symmetry, then the lines 
   * readings: each face once, at its deepest point; each piece at side points on two different faces (they must
     agree: a piece is one region; a point that reads nothing is skipped, not counted);
   * walls: a face whose reading is not its pieces' region; a face that is no wall joins its two pieces;
+  * the map's edge: a face of the domain with no glue entry is a mirror; it is a wall where it reads other than the
+    region beside it (the walls of a mirror group lie in its mirrors), and reads nothing where the polytope is flat;
   * gluing: a face of sheet i on the domain's face k is, by the definition's glue table, the face of sheet j on its
     face k2 holding the point A y. The check by the symmetry: that face reads the same shape. The gluing: the pieces
     inside the two sheets there join unless the face is a wall. A domain face with no glue entry is the map's edge;
@@ -199,8 +201,15 @@ def main(S, sheets=None):
             if k not in FACES:
                 continue
             g = S.glue.get((i, k))
-            if g is None:
-                continue                                # (the map's edge: a mirror of the group itself)
+            if g is None:                               # (the map's edge: a mirror of the domain's group. A wall can
+                a = next((p for p in (s["side_piece"].get((fi, 0)), s["side_piece"].get((fi, 1)))   # lie in it:
+                          if p is not None), None)      # a face reading other than the region beside it)
+                ra, rf = s["region"].get(a), s["freads"][fi]
+                if rf is None:
+                    report["faces of the map's edge reading nothing (flat or degenerate there)"].append((i, fi))
+                elif rf != ra:
+                    walls.append((i, fi, rf, ra, None))
+                continue
             j, k2, A = g
             if j not in T:
                 continue

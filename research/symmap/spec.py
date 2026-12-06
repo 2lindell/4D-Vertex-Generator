@@ -27,7 +27,7 @@ if A4 not in sys.path:
 
 def factor(e, B, d=None):
     """The factors of a polynomial over Q (d None) or Q(sqrt d), by Singular's factorize (sympy's factoring over an
-    extension can take hours on a quartic). Checked: their product is the polynomial up to a constant, exactly.
+    extension can take hours on a quartic). Checked: their product, each to its multiplicity, is the polynomial up to a constant, exactly.
     -> the factors as sympy text (sqrt(d) for s)."""
     s_ = sp.Symbol("s")
     root = sp.sqrt(d) if d else None
@@ -37,8 +37,8 @@ def factor(e, B, d=None):
     txt = sp.sstr(P.as_expr()).replace("**", "^")
     ring = (f"ring r = (0,s),({','.join(map(str, B))}),dp; minpoly = s^2-{d};" if d else
             f"ring r = 0,({','.join(map(str, B))}),dp;")
-    code = (f"{ring}\npoly f = {txt};\nlist L = factorize(f, 1);\nint i; for (i = 1; i <= size(L[1]); i++) "
-            "{ print(L[1][i]); print(\"@@\"); }\nquit;\n")
+    code = (f"{ring}\npoly f = {txt};\nlist L = factorize(f);\nint i; for (i = 1; i <= size(L[1]); i++) "
+            "{ print(L[1][i]); print(\"##\"); print(L[2][i]); print(\"@@\"); }\nquit;\n")
     with tempfile.NamedTemporaryFile("w", suffix=".sing", delete=False) as fh:
         fh.write(code)
     try:
@@ -48,16 +48,18 @@ def factor(e, B, d=None):
     if "? " in out or "error" in out:
         raise ValueError(f"Singular could not factor {txt[:80]}: {out[:300]}")
     loc = {str(b): b for b in B} | ({"s": root} if d else {})
-    facs = []
+    facs, mult = [], []
     for chunk in out.split("@@"):
-        t = chunk.strip().replace("^", "**")
-        if t:
-            f = sp.expand(sp.sympify(t, locals=loc))
-            if f.free_symbols & set(B):
-                facs.append(sp.sstr(f))
+        if not chunk.strip():
+            continue
+        t, m = chunk.split("##")
+        f = sp.expand(sp.sympify(t.strip().replace("^", "**"), locals=loc))
+        if f.free_symbols & set(B):
+            facs.append(sp.sstr(f))
+            mult.append(int(m.strip()))
     ext = {"extension": root} if d else {}
     Pe = sp.Poly(sp.expand(e), *B, **ext)
-    Pp = sp.Poly(sp.expand(sp.Mul(*[sp.sympify(f, locals=loc) for f in facs])), *B, **ext)
+    Pp = sp.Poly(sp.expand(sp.Mul(*[sp.sympify(f, locals=loc) ** m for f, m in zip(facs, mult)])), *B, **ext)
     m = Pe.monoms()[0]
     c = sp.radsimp(Pe.coeff_monomial(m) / Pp.coeff_monomial(m)) if Pp.coeff_monomial(m) != 0 else None
     if c is None or not (Pe - Pp * c).is_zero:

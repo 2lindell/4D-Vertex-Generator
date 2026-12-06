@@ -24,6 +24,7 @@ Run from `research/`:
 ```bash
 python -m symmap list                        # the symmetries defined
 python -m symmap <name> check                # the definition's glue table: every face glued back
+python -m symmap <name> surfaces             # §1.1 from the group itself: candidate walls, and the completeness check
 python -m symmap <name> status               # each sheet's exact steps, and curve pairs done
 python -m symmap <name> exact [sheets]       # §1.2-1.5: curves, arcs, faces per sheet; resumable
 python -m symmap <name> sphere [sheets]      # §1.6-1.7: pieces, readings, walls, regions, gluing, checks
@@ -37,14 +38,19 @@ python -m symmap <name> all [sheets]         # exact, sphere, lines, points and 
 | Module | What it does | Guide |
 |---|---|---|
 | `definition.py` | `Symmetry`, `load`, `owner`, the glue-table check | §0 |
+| `polytope.py` | any group's classifier (orbit, hull, arrangement key: the same keys as the hyic and contic atlases); the walls' candidate surfaces from the group, exactly; the sign-cell completeness check | §1.1 |
 | `spec.py` | each sheet's spec; factoring over Q or Q(√d) by Singular, checked by multiplying back | §1.1 |
 | `hooks.py` | answers `exactspec.get` and `datapath.DP` for defined symmetries | §1.1 |
 | `steps.py` | curves, arcs and faces per sheet, each as its own process, with logs in `<out_dir>/logs`; skips what is done | §1.2-1.5 |
 | `sphere.py` | pieces by sign, readings, walls, regions, gluing by the glue table (any point map), checks, lines, points, kinds | §1.6-1.7 |
+| `single.py` | the viewer map of a one-tetrahedron domain from the package's own exact map (`viewer = "single"`) | §2-3 |
 | `view.py` | the viewer map, by the definition's `viewer`; the page | §2-3, §5 |
 
 What is still in the older scripts:
 
+- **The viewer for one tetrahedron** is `symmap/single.py` (`viewer = "single"`), first used for the polyhedral
+  prism symmetries (`symmetries/_polyprism.py`, page `assets/prism_domain.html`). A symmetry with a `group` in its
+  definition needs nothing else: the package finds its surfaces and classifier itself.
 - **The viewer for glued sheets** (`viewer = "sheets"`) is not written yet. It is the next part, built for ixitic
   from `symmap.sphere`'s results. Single-tetrahedron domains use `f4_atlas/f4_curved.py`, which does everything in
   §2-3, and the A4 maps use `a4_atlas/a4_map.py` and `a4_snub.py`.
@@ -77,6 +83,11 @@ The rest of the code lives in `research/a4_atlas/` (the shared exact steps and t
    - Where the fundamental domain needs more than one chamber, use a larger tetrahedron that holds all of it. Oxitic
      uses `T = C u r1 C u r4 C u r1 r4 C`, with `b = (beta2, beta1 + beta2, beta3, beta3 + beta4)`; see `exactspec.py`.
    - Chiral pairs do not both need to be in it, so a smaller domain is fine.
+   - **A normal subgroup of a reflection group F is drawn on F's chamber.** Seeds that F maps to each other then
+     give congruent polytopes (the same one turned, or its mirror image), so the chamber holds every shape once and
+     needs no gluing; every face is a mirror of F. The A4 page does this for kipennic, and the prism page for all 14
+     polyhedral prism groups ([5,3,2] and [4,3,2], with the [3,3,2] groups on the [4,3,2] chamber). Check that the
+     group is normal in F before relying on it.
    - Prefer a domain that keeps each shape in as few pieces as possible. Tatbitutic falling into three pieces was a
      sign of a poor choice.
    - The 3-sphere map holds everything whichever domain is chosen. The domain only decides which copy of each piece
@@ -111,6 +122,14 @@ to its family's atlas.
   exactly, with `Poly(..., extension=sqrt5)` and one leading coefficient (`exactspec.factor_q5`).
 - Merge duplicate surfaces: sympy's `cancel` with √2 left equal surfaces looking different (`same_surface`).
 - Add the swap images of the surfaces, or the swap check fails for lack of them (kicontic).
+- **Count multiplicities when checking a factorisation.** `spec.factor` once multiplied each factor back only once, so
+  `b1^2 b3 b4` failed its own check. Singular's `factorize(f)` (not `factorize(f, 1)`) gives the multiplicities.
+- **A new symmetry's surfaces from its group** (`python -m symmap <name> surfaces`, `polytope.py`): at sample seeds,
+  for every pair of neighbouring cells of the hull (one at vertex 0), the determinant of five orbit points saying
+  the two lie in one hyperplane, as a polynomial in b, factored exactly. Keep a factor that changes sign in the
+  domain. Then check at hundreds more seeds, near the faces too, that each sign cell reads one shape; a cell with two
+  shapes means a surface is missing. A candidate can cross the domain without being a wall (prodopic, kidopic): the
+  exact steps find that, so keep it rather than guess.
 
 ### 1.2 Curves (`a4_curves.py`)
 
@@ -180,6 +199,10 @@ This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
 - **Region.** A region is a union-find component of pieces joined across faces that are not walls.
   - Join with confidence ordering, and refuse a join that contradicts another; one wrong join merged the whole map.
   - Use the live face list of the current domain. Faces read in an earlier domain leaked regions together.
+- **Walls in the map's edge.** A face of the domain with no glue entry is a mirror. It is a wall where it reads other
+  than the region beside it: a mirror group's walls all lie in its mirrors. `sphere.py` once skipped those faces, so a
+  reflection group's map had no walls at all. A mirror face that reads nothing is where the polytope is flat (the
+  prism mirror h = 0).
 - **Line.** A line is an arc whose reading at its middle is no region's or wall's shape (`ixitic_exact.py arcs`).
 - **Point.** A point is a map point whose reading is no region's, wall's or line's shape
   (`ixitic_exact.py points`).
@@ -246,7 +269,13 @@ grid. (The old swirlprism meshes were grid-grown and came out speckled, with pat
 
 ## 3. Drawing: walls, cuts, lines and region boundaries
 
-The viewer map is built by `f4_curved.py` (F4, and the model for new families) or `a4_snub.py` / `a4_map.py` (A4),
+**The chart.** The A4 and F4 maps use the gnomonic chart at the domain's centre. A domain whose corners are far from
+even (the prism groups': three corners at h = 0 close together, the fourth at the pole) comes out as a sliver there.
+`single.py` draws the domain as a regular tetrahedron with b / sum b as barycentric coordinates instead. b is linear
+in the seed, so mirrors and every other great sphere are still flat planes.
+
+The viewer map is built by `symmap/single.py` (any one-tetrahedron domain defined in the package),
+`f4_curved.py` (F4) or `a4_snub.py` / `a4_map.py` (A4),
 in the layout `a4_atlas/build_page.py` reads. The page template is `a4_atlas/a4_template.html`.
 
 ### 3.1 Walls
@@ -333,7 +362,13 @@ lists.
 
 ## 4. Names
 
-- **Names come from the community list**, `research/pages/symmetry_list.txt`, read by `symmetry_list.py`.
+- **Names come from the community list**, `research/pages/symmetry_list.txt`, read by `symmetry_list.py`. Add a new
+  family's list there first, in the same columns; fix rows whose columns are swapped, so they parse.
+- **Seeds in the generator's basis.** A definition can give the generator's name for its group (`generator`) and the
+  map from its coordinates to the generator's basis (`seed_basis`). The page's seeds are then given in that basis.
+  Check every example seed in the generator's own group: its vertex and cell counts must be its shape's. If the
+  generator lacks the group, add it to `library.py` in the same basis as its family's chamber, and check it equals
+  the definition's group element by element.
   - Column 15 is either a full shape's subsymmetries, or, for a subsymmetric shape, the name of the same shape under
     its full symmetry.
   - Show that name prominently: the `t.same` badge on domain viewers, and `name_badge` on list pages. Don't use a
@@ -407,7 +442,8 @@ lists.
 1. Conceptual map: the shape counts, the symmetry elements, and the expected points, lines, walls and regions (§0).
 2. Domain, a single tetrahedron (or the sheets and their glue table), and the seed coordinates (§0).
 3. Definition `symmap/symmetries/<name>.py`: the surfaces, field, domain map, symmetries, classifier, shapes and glue
-   table. Run `python -m symmap <name> check` (§1.1).
+   table; or a `group` (its exact elements and x = W b) and `python -m symmap <name> surfaces`, which finds the
+   surfaces and checks them. Run `python -m symmap <name> check` (§1.1).
 4. `python -m symmap <name> exact`: curves, points, arcs and faces, cached and resumable (§1.2–1.5).
 5. `python -m symmap <name> sphere`, then `lines` and `points`: pieces by sign, walls, regions, lines and points,
    read at deepest points (§1.6).

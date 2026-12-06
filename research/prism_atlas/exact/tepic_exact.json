@@ -1,0 +1,24 @@
+{
+ "sheets": [
+  0
+ ],
+ "region volumes": 1,
+ "regions": {
+  "cc33852cfa1d": 1
+ },
+ "walls": {
+  "dd9798ec317c": 1,
+  "affdf96cb7f5": 1
+ },
+ "checks": {
+  "faces of the map's edge reading nothing (flat or degenerate there)": [
+   [
+    0,
+    3
+   ]
+  ]
+ },
+ "check counts": {
+  "faces of the map's edge reading nothing (flat or degenerate there)": 1
+ }
+}

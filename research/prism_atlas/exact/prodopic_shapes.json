@@ -1,0 +1,102 @@
+{
+ "shapes": [
+  {
+   "name": "Sniddip",
+   "key": "52a5f6267190",
+   "kind": "region",
+   "seed": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "sheet": 0,
+   "place": "region",
+   "listed": true
+  },
+  {
+   "name": "Tipe",
+   "key": "0296739a35a4",
+   "kind": "wall",
+   "seed": [
+    0,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face0",
+   "listed": true
+  },
+  {
+   "name": "Sriddip",
+   "key": "0202a858fce8",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0,
+    0.3333333333333333,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face1",
+   "listed": true
+  },
+  {
+   "name": "Tiddip",
+   "key": "7b382498c1dc",
+   "kind": "wall",
+   "seed": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0,
+    0.3333333333333333
+   ],
+   "sheet": 0,
+   "place": "face2",
+   "listed": true
+  },
+  {
+   "name": "Ipe",
+   "key": "d539f96f8def",
+   "kind": "line",
+   "seed": [
+    0,
+    0,
+    0.5,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line2",
+   "listed": true
+  },
+  {
+   "name": "Iddip",
+   "key": "8b7303f5bbf9",
+   "kind": "line",
+   "seed": [
+    0,
+    0.5,
+    0,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line1",
+   "listed": true
+  },
+  {
+   "name": "Dope",
+   "key": "cd841c4cb4c7",
+   "kind": "line",
+   "seed": [
+    0.5,
+    0,
+    0,
+    0.5
+   ],
+   "sheet": 0,
+   "place": "line0",
+   "listed": true
+  }
+ ]
+}
