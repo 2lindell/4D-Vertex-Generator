@@ -12,9 +12,9 @@ import group as G
 
 BY_SUPPORT = {(1, 0, 0, 0): "hex", (0, 1, 0, 0): "ico", (0, 0, 1, 0): "rit", (0, 0, 0, 1): "tes",
               (1, 1, 0, 0): "thex", (1, 0, 1, 0): "rico", (1, 0, 0, 1): "sidpith", (0, 1, 1, 0): "tah",
-              (0, 1, 0, 1): "srit", (0, 0, 1, 1): "tat", (1, 1, 1, 0): "tico", (1, 1, 0, 1): "proh",
-              (1, 0, 1, 1): "prit", (0, 1, 1, 1): "grit", (1, 1, 1, 1): "gidpith"}
-LIST_DEGREES = {"tes": 0, "tat": 1, "srit": 1, "grit": 2, "sidpith": 1, "prit": 2, "proh": 2, "gidpith": 3, "hex": 0,
+              (0, 1, 0, 1): "srit", (0, 0, 1, 1): "tat", (1, 1, 1, 0): "tico", (1, 1, 0, 1): "prit",
+              (1, 0, 1, 1): "proh", (0, 1, 1, 1): "grit", (1, 1, 1, 1): "gidpith"}
+LIST_DEGREES = {"tes": 0, "tat": 1, "srit": 1, "grit": 2, "sidpith": 1, "proh": 2, "prit": 2, "gidpith": 3, "hex": 0,
                 "thex": 1, "rit": 0, "tah": 1, "ico": 0, "rico": 1, "tico": 2}
 
 

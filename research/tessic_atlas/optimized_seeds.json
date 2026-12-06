@@ -130,7 +130,7 @@
    ]
   },
   {
-   "name": "proh",
+   "name": "prit",
    "kind": "wall",
    "degrees": 2,
    "locus": [],
@@ -183,7 +183,7 @@
    "off_R": 1.0,
    "seconds": 1.0,
    "piece": 0,
-   "off": "optimized_off/tessic/proh_192v_80c_opt.off",
+   "off": "optimized_off/tessic/prit_192v_80c_opt.off",
    "vertices": 192,
    "cells": 80,
    "seed_vector": [
@@ -194,7 +194,7 @@
    ]
   },
   {
-   "name": "prit",
+   "name": "proh",
    "kind": "wall",
    "degrees": 2,
    "locus": [],
@@ -247,7 +247,7 @@
    "off_R": 1.0,
    "seconds": 1.0,
    "piece": 0,
-   "off": "optimized_off/tessic/prit_192v_80c_opt.off",
+   "off": "optimized_off/tessic/proh_192v_80c_opt.off",
    "vertices": 192,
    "cells": 80,
    "seed_vector": [

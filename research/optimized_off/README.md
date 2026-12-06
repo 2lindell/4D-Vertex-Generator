@@ -168,8 +168,8 @@ Folders (tessic family: seed vectors in R^4, the B4 frame, vertices the signed p
 |---|---|---|---|---|---|---|---|
 | gidpith | region (3) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.25, 0.25, 0.25, 0.25] | same | gidpith_384v_80c_opt.off |
 | tico | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.3333333333, 0.3333333333, 0.3333333333, 0.0] | same | tico_192v_48c_opt.off |
-| proh | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.3333333333, 0.3333333333, 0.0, 0.3333333333] | same | proh_192v_80c_opt.off |
-| prit | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.3333333333, 0.0, 0.3333333333, 0.3333333333] | same | prit_192v_80c_opt.off |
+| prit | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.3333333333, 0.3333333333, 0.0, 0.3333333333] | same | prit_192v_80c_opt.off |
+| proh | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.3333333333, 0.0, 0.3333333333, 0.3333333333] | same | proh_192v_80c_opt.off |
 | grit | wall (2) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.0, 0.3333333333, 0.3333333333, 0.3333333333] | same | grit_192v_56c_opt.off |
 | thex | line (1) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.5, 0.5, 0.0, 0.0] | same | thex_48v_24c_opt.off |
 | sidpith | line (1) | 1.000000 | 1.0000000000 | uniform: every edge the same length (R = 1), the seed kept | [0.5, 0.0, 0.0, 0.5] | same | sidpith_64v_80c_opt.off |

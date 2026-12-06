@@ -60,6 +60,9 @@ html.embedded .explore .tablewrap { max-height: 760px; }
   .explore #key th, .explore #key td { padding-right: 8px; }
   .explore > .viewer { position: sticky; top: 12px; height: min(calc(100vh - 24px), 960px); display: flex; flex-direction: column; }
   .explore #plot { flex: 1 1 auto; height: auto; min-height: 280px; }
+  /* (the hover text keeps one height, scrolling when longer: were it to grow or shrink with each hover, the plot
+     beside it in this fixed-height column would resize and redraw, and the view would jump) */
+  .explore #hoverbox { flex: 0 0 auto; height: 11em; overflow-y: auto; margin-bottom: 0; }
   .explore .tablewrap { max-height: min(calc(100vh - 200px), 780px); min-height: 300px; overflow: auto; overscroll-behavior: contain;
     border-top: 1px solid var(--rule); }
   .explore .tablewrap thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); border-top: none;

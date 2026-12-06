@@ -227,7 +227,7 @@ def notes_b4d4(g, d, syms):
         dom = ["Tessic symmetry [4,3,3] is the tesseract's full symmetry group, order 384: the B4 reflection group. "
                "Its chamber, the tetrahedron between four mirrors, is one fundamental domain: 1/384 of the 3-sphere.",
                "A seed's 384 images are the vertices of the Wythoffian polychoron of its ringed nodes: gidpith inside, "
-               "grit, prit, proh and tico on the faces, thex, sidpith, tat, rico, tah and srit on the edges, hex, ico, "
+               "grit, proh, prit and tico on the faces, thex, sidpith, tat, rico, tah and srit on the edges, hex, ico, "
                "rit and tes at the corners.", flat, chart, seeds]
     elif g == "kitessic":
         dom = ["Kitessic symmetry [4,3,3]+ is the rotation half of tessic, order 192. Its fundamental domain is two "
@@ -243,7 +243,7 @@ def notes_b4d4(g, d, syms):
                "On the mirror β4 = 0 a seed makes sadi, the snub disicosatetrachoron (96 vertices, 2 degrees), where "
                "tessic has tico; inside, pysnet, the pyritosnub tesseract (192 vertices: 8 pyritosnub cubes, 16 snits, 24 "
                "rectangular trapezoprisms, 32 trips and 96 skew wedges). The other faces carry tessic's polychora: "
-               "their tessipyritic orbit is the whole tessic one (proh's cells only fall in other classes here, so the "
+               "their tessipyritic orbit is the whole tessic one (prit's cells only fall in other classes here, so the "
                "classifier tells it apart until it is named by its vertices).", flat, chart, seeds]
     else:
         ki = g == "kidemitessic"
