@@ -348,8 +348,13 @@ def notes_prism(g, d, syms):
             "Shapes are named from the community's list (pages/symmetry_list.txt); a shape that is another one under a "
             "larger symmetry shows that name in its badge.",
             "Lightness shows dimension: regions lightest, walls darker, lines darker still.",
-            "Markers: the region at the seed of equal β, each wall at its face's deepest point, each line at its "
-            "arc's middle; every one read again and found to make its shape."]},
+            "Markers: every shape is marked in each of its pieces at a uniform point of the main symmetry of its "
+            "chamber (Dopic, Cupic or Tepic): its Wythoffian seeds, equal β on the ringed mirrors and 0 on the others, "
+            "where every edge has one length. Every symmetry on the chamber uses those same points, so a shape keeps "
+            "its seed from one symmetry to the next (Sircope's is the same point under Cupic, Procupic, Kicupic and "
+            "Pyrapic). Only where no uniform point lies in a piece is the marker the piece's deepest point (Snita's "
+            "two pieces: Pyripe's wall runs through the uniform point). Every marker is read again and makes its "
+            "shape."]},
         {"title": "Status", "status": True, "items": [
             "<b>Mapped:</b> " + ", ".join(f"{x['name']} {x['bracket']}" for x in syms if x["key"] in d) + "."]},
     ]

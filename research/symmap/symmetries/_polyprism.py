@@ -200,7 +200,19 @@ def make(name):
     gen = {"dopic": "h4_prismatic", "prodopic": "h4_ionic", "kidopic": "h4_prismatic_chiral",
            "cupic": "b4_prismatic_octahedral", "kicupic": "b4_prismatic_octahedral_chiral",
            "tepic": "b4_prismatic_tetrahedral", "kitepic": "b4_prismatic_tetrahedral_chiral"}.get(name, name)
-    return Symmetry(name=name, generator=gen, seed_basis=generator_basis(fam).tolist(), family="prism", field="sqrt5" if fam == "dopic" else "Q", sheets=[f"pp_{name}"],
+    def seed_points():
+        """The main symmetry's uniform points: for each set of ringed mirrors (the prism mirror d always, else the
+        polytope is flat), beta = 1 on them and 0 on the others: every edge of the Wythoffian polytope then has the
+        same length (2 beta with unit mirror normals)."""
+        out = []
+        for ring in itertools.product((0, 1), repeat=3):
+            if any(ring):
+                beta = np.array([*ring, 1.0])
+                out.append(((beta / np.diag(M)).tolist(), "".join("abc"[k] for k in range(3) if ring[k]) + "d"))
+        return out
+
+    main = {"dopic": "Dopic", "cupic": "Cupic", "tepic": "Tepic"}[fam]
+    return Symmetry(name=name, generator=gen, seed_points=seed_points, seed_points_name=main, seed_basis=generator_basis(fam).tolist(), family="prism", field="sqrt5" if fam == "dopic" else "Q", sheets=[f"pp_{name}"],
                     glue={}, out_dir=OUT, surfaces=surfaces, classify=classify, shapes=shapes, M=M.tolist(),
                     perm=None, syms=[], viewer="single", group=lambda: group(name),
                     notes=f"{GROUPS[name][5]} {GROUPS[name][3]}, order {GROUPS[name][4]}, on the {fam} chamber")

@@ -342,6 +342,18 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
 
 ### 3.5 Seeds (markers)
 
+**Uniform points first.** Put every marker at a uniform point of the main symmetry of its chamber: the reflection
+group whose chamber is drawn (pennic, tessic, icoic, hyic; dopic, cupic, tepic for the prisms). Its uniform points are
+its Wythoffian seeds: β equal on the ringed mirrors and 0 on the others, so every edge has one length. Check that
+before using them: the hull at each has a single edge length. Every subsymmetry drawn on the same chamber uses
+**the same points**, so a shape keeps its seed from one symmetry to the next, and a subsymmetry's own shapes (its
+snubs, alterprisms and so on) are marked at the main symmetry's uniform point in their piece. In each piece of a shape,
+take a uniform point lying in that piece and reading its shape. Only where none does (a wall of the subsymmetry runs
+through it: kitetapic's Pyripe wall splits Snita at its uniform point) fall back to the rules below, and say on the
+page which markers those are. A definition gives these points as `seed_points` (symmap.single uses them).
+
+Where no uniform point lies in a piece:
+
 - **Regions**: the point farthest from both the neighbouring regions and the domain's faces, so the marker sits in
   the middle of the part that shows.
 - **Walls**: one per piece (§3.1), at the point farthest from the piece's edges as drawn. Merge the mesh's repeated

@@ -28,6 +28,9 @@ Fields
   shapes      function() -> the atlas's shapes: [{"name", "key", "kind", "seed" (beta), "sheet"}]
   group       () -> a symmap.polytope.Group (the group's exact elements and the seed map x = W b), for a symmetry
               whose surfaces and classifier the package finds itself (`python -m symmap <name> surfaces`)
+  seed_points () -> [(b, label)]: the points markers are put at where one lies in a shape's piece: the uniform points
+              of the main symmetry drawn on the same chamber (its Wythoffian seeds, equal beta on the ringed mirrors),
+              the same for every symmetry on that chamber (GUIDE 3.5); seed_points_name: that symmetry's name
   generator   the generator's name for the group (named_symmetry), when it has it
   seed_basis  the orthogonal map from the domain's coordinates x to the generator's basis for that group: the page's
               seeds are given there, so they paste into its Coordinates mode (None: x itself)
@@ -67,6 +70,8 @@ class Symmetry:
     notes: str = ""
     group: Callable = None
     generator: str = None
+    seed_points: Callable = None
+    seed_points_name: str = None
     seed_basis: list = None
 
     def __post_init__(self):

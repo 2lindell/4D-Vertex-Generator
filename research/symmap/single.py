@@ -19,6 +19,7 @@
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import pickle
@@ -211,7 +212,8 @@ def build(S):
             out = min(out, abs(float(f(b))) / max(np.linalg.norm(gv), 1e-12))
         return out
 
-    def seeds_of(key):
+    def deep_seeds(key):
+        """[(piece, b)]: the deepest point of every piece."""
         if kind[key] == "region":
             best = {}
             for b in samples:
@@ -221,18 +223,71 @@ def build(S):
                     continue
                 best.setdefault(v, []).append((depth(b), tuple(b)))
             out = []
-            for v, cand in sorted(best.items()):
-                for _d, b in sorted(cand, reverse=True)[:20]:
+            for v in sorted({piece_vol[p] for p in piece_vol if X["volumes"][piece_vol[p]]["key"] == key}):
+                for _d, b in sorted(best.get(v, []), reverse=True)[:20]:
                     if G.describe(np.array(b), 1e-7) and G.describe(np.array(b), 1e-7)["key"] == key:
-                        out.append(np.array(b))
+                        out.append((v, np.array(b)))
                         break
+                else:
+                    out.append((v, None))
             return out
         if kind[key] == "wall":
-            return [np.asarray(sh["pts"][max(comp, key=lambda fi: len(faces[fi]["loop"]))], float)
-                    for comp in wall_pieces[key]]
+            return [(n, np.asarray(sh["pts"][max(comp, key=lambda fi: len(faces[fi]["loop"]))], float))
+                    for n, comp in enumerate(wall_pieces[key])]
         if kind[key] == "line":
-            return [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg in line_arcs[key]]
-        return [np.asarray(ARC["points"][int(pi)], float) for pi, k in preads.items() if k == key]
+            return [(n, np.asarray(sg["pts"], float)[len(sg["pts"]) // 2]) for n, sg in enumerate(line_arcs[key])]
+        return [(n, np.asarray(ARC["points"][int(pi)], float))
+                for n, pi in enumerate(pi for pi, k in preads.items() if k == key)]
+
+    # (GUIDE 3.5: every marker at a uniform point of the main symmetry where one lies in the piece: the definition's
+    #  seed_points, the same chamber points for every symmetry drawn on that chamber; else the piece's deepest point)
+    uniform = [np.asarray(b, float) / np.sum(b) for b, _lab in (S.seed_points() if S.seed_points else [])]
+    ureads = {i: G.describe(b, 1e-7) for i, b in enumerate(uniform)}
+    all_fns = [sp.lambdify([exactspec.B], e, "numpy") for e in SP.exprs]
+
+    def piece_of(key, b):
+        if kind[key] == "region":
+            sig = [int(np.sign(float(f(b)))) if abs(float(f(b))) > 1e-12 else 0 for f in fns]
+            vols = set()                                # (on a surface that is no wall there: the pieces either side)
+            for fill in itertools.product((1, -1), repeat=sig.count(0)):
+                it = iter(fill)
+                v = piece_vol.get(sh["pid"].get(tuple(t if t else next(it) for t in sig)))
+                if v is not None:
+                    vols.add(v)
+            return vols.pop() if len(vols) == 1 else None
+        if kind[key] == "wall":
+            on = [n for n, comp in enumerate(wall_pieces[key])
+                  if any(abs(float(all_fns[faces[fi]["surface"]](b))) < 1e-10 for fi in comp)]
+            return min(on, key=lambda n: min(np.linalg.norm(np.asarray(faces[fi]["loop"], float) - b, axis=1).min()
+                                            for fi in wall_pieces[key][n])) if on else None
+        if kind[key] == "line":
+            def to_arc(P):
+                A, Bq = P[:-1], P[1:]
+                t = np.clip(np.einsum("ij,ij->i", b - A, Bq - A) / np.maximum(np.einsum("ij,ij->i", Bq - A, Bq - A),
+                                                                               1e-30), 0, 1)
+                return np.linalg.norm(A + t[:, None] * (Bq - A) - b, axis=1).min()
+            d = [to_arc(np.asarray(sg["pts"], float)) for sg in line_arcs[key]]
+            return int(np.argmin(d)) if min(d) < 1e-6 else None
+        return None
+
+    seed_how = {}
+
+    def seeds_of(key):
+        got = {}
+        for i, b in enumerate(uniform):
+            if ureads[i] is not None and ureads[i]["key"] == key:
+                pc = piece_of(key, b)
+                if pc is not None and pc not in got:
+                    got[pc] = b
+        out, n_uni = [], 0
+        for pc, b in deep_seeds(key):
+            if pc in got:
+                out.append(got[pc])
+                n_uni += 1
+            elif b is not None:
+                out.append(b)
+        seed_how[key] = (n_uni, len(out))
+        return out
 
     types, examples = [], []
     order = {"region": 0, "wall": 1, "line": 2, "point": 3}
@@ -261,9 +316,14 @@ def build(S):
         mir = mirrors_of(key)
         npieces = len(bs)
         dims = {"region": 3, "wall": 2, "line": 1, "point": 0}[kind[key]]
-        example = {"region": "the seed deepest in its piece (farthest from the mirrors and walls)",
-                   "wall": "the deepest point of its face", "line": "the middle of its arc",
-                   "point": "the point"}[kind[key]]
+        deep_txt = {"region": "the seed deepest in its piece (farthest from the mirrors and walls)",
+                    "wall": "the deepest point of its face", "line": "the middle of its arc",
+                    "point": "the point"}[kind[key]]
+        nu, nall = seed_how[key]
+        main = S.seed_points_name or "the main symmetry"
+        example = (f"{main}'s uniform point (equal β on its ringed mirrors)" if nu == nall else
+                   deep_txt if nu == 0 else
+                   f"{main}'s uniform point; in {nall - nu} of its {nall} pieces, where none lies, {deep_txt}")
         val = defaultdict(int)
         for n_, v_ in info["edges"]:
             val[v_] += n_
