@@ -205,6 +205,17 @@ This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
   than the region beside it: a mirror group's walls all lie in its mirrors. `sphere.py` once skipped those faces, so a
   reflection group's map had no walls at all. A mirror face that reads nothing is where the polytope is flat (the
   prism mirror h = 0).
+- **Degenerate (flat) shapes.** A face, arc or point reading nothing may be a seed whose images span fewer than
+  four dimensions: on a prism mirror a polyhedron, at a prism axis a dyad. Read those again as what they span
+  (`polytope.flat_describe`), with the same rule for kinds: a flat shape of the faces; one of the arcs where it
+  differs from the faces'; one of the points where it differs from both. Never count them with the polychora. Name
+  them as Bowers names the 3D isogonals (polytope.net/hedrondude/sym3.htm):
+  - the symmetry: doic, kidoic, cubic, kicubic, pyritic, tettic or kitettic, from the group the 4D symmetry induces on
+    the flat 3-space. It can be larger than either half of the group: kidopic's base is grid (doic), because its
+    two halves together are all of Ih at h = 0;
+  - the polyhedron: grid, snid, tid, ti, srid, ike, doe, id, girco, snic, tic, toe, sirco, co, oct, cube, tet, tut;
+  - its variant under a smaller symmetry where Bowers gives one: gratet and ratet (tettic), pyritic ike and pysnic
+    (pyritic), snit (kitettic). The plain name shows as "the toe, isogonal under tettic symmetry".
 - **Line.** A line is an arc whose reading at its middle is no region's or wall's shape (`ixitic_exact.py arcs`).
 - **Point.** A point is a map point whose reading is no region's, wall's or line's shape
   (`ixitic_exact.py points`).
@@ -339,6 +350,12 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
 - **Draw the dashed half-turn axes and the grey frame edges only where no line lies along them.** Drawn on top, their
   gaps made straight lines (sebtic, bimtec) look broken.
 - Draw the fold faces' and axes' dashed styles distinctly from the edge dashes (template lines 216–228).
+
+### 3.4b Degenerate (flat) shapes
+
+Draw them apart from the polychora: a "degenerate (flat)" group in the key, below the points; its own checkbox,
+shown only when the map has any; faces muted (low opacity), lines dotted, markers open diamonds, swatches dashed.
+Each entry gives the polyhedron's faces, its 3D symmetry and where it lies (`symmap/single.py`, `a4_template.html`).
 
 ### 3.5 Seeds (markers)
 

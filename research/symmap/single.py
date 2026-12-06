@@ -9,6 +9,8 @@
   * shells: a region's shell is the wall faces with the region on one side (never a face of the domain as such);
   * lines: the arcs reading a line shape, each stored once; points: the map points reading a point shape;
   * edges: the arcs where two walls meet with no named line there (drawn dashed);
+  * degenerate (flat) shapes: the faces, arcs and points reading no polychoron, read as the polyhedron or dyad their
+    orbit spans (polytope.flat_describe), shown apart (dim "flat") and never counted among the polychora;
   * types: each shape's name from the definition's atlas (shapes()) and the community list, its hull read at its seed;
     bounds and separates from the map's geometry (GUIDE 3.6);
   * seeds: a region's at the domain's centre point of equal betas (the deepest point when the region fills the
@@ -345,6 +347,71 @@ def build(S):
             if G.describe(b_, 1e-7)["key"] != key:
                 raise ValueError(f"a seed of {ident[key]} does not read its shape")
             examples.append({"id": ident[key], "q": r(chart(b_)), "beta": beta_text(b_), "seed": seed_text(b_)})
+
+    # ---------------------------------------------------------------- degenerate (flat) shapes
+    # (seeds making no polychoron: faces, arcs and points of the map reading nothing, read again as the polyhedron or
+    #  dyad their orbit spans (polytope.flat_describe). Kinds as for the polychora: a flat shape of the faces; one
+    #  of the arcs that no face has; one of the points that no face or arc has)
+    flat_faces = defaultdict(list)
+    for fi in sorted(sh["pts"]):
+        if sh["freads"].get(fi) is None:
+            d = G.flat_describe(np.asarray(sh["pts"][fi], float))
+            if d:
+                flat_faces[d["key"]].append((fi, d))
+    flat_arcs = defaultdict(list)
+    for ai, k in areads.items():
+        if k is None:
+            sg = segs[int(ai)]
+            d = G.flat_describe(np.asarray(sg["pts"], float)[len(sg["pts"]) // 2])
+            if d and d["key"] not in flat_faces:
+                flat_arcs[d["key"]].append((sg, d))
+    flat_pts = defaultdict(list)
+    for pi, k in preads.items():
+        if k is None:
+            b = np.asarray(ARC["points"][int(pi)], float)
+            d = G.flat_describe(b)
+            if d and d["key"] not in flat_faces and d["key"] not in flat_arcs:
+                flat_pts[d["key"]].append((b, d))
+    flat_ids = {}
+    for group, fdim in ((flat_faces, 2), (flat_arcs, 1), (flat_pts, 0)):
+        for key, items in group.items():
+            d = items[0][1]
+            fid = d["id"] if d["id"] not in ident.values() and d["id"] not in flat_ids.values() else d["id"] + "-" + \
+                {2: "f", 1: "e", 0: "p"}[fdim]
+            flat_ids[key] = fid
+            if fdim == 2:
+                verts, tris, off, seeds = [], [], 0, []
+                for fi, _d in items:
+                    F = faces[fi]
+                    res = AF.tri_face(surfs[F["surface"]], [np.asarray(F["loop"], float)], True)
+                    if res is None:
+                        raise ValueError(f"the flat face {fi} did not mesh")
+                    V, T = res
+                    verts += [r(chart(v)) for v in V]
+                    tris += (np.asarray(T, int) + off).tolist()
+                    off += len(V)
+                    seeds.append(np.asarray(sh["pts"][fi], float))
+                wall_out.append({"id": fid, "verts": verts, "faces": tris})
+                where = "the prism mirror's face" if len(items) == 1 else f"{len(items)} faces of the map"
+            elif fdim == 1:
+                for sg, _d in items:
+                    lines_out.append({"id": fid, "pts": [r(chart(p)) for p in np.asarray(sg["pts"], float)]})
+                seeds = [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg, _d in items]
+                where = "an edge of the map" if len(items) == 1 else f"{len(items)} edges of the map"
+            else:
+                seeds = [b for b, _d in items]
+                where = "a point of the map" if len(items) == 1 else f"{len(items)} points of the map"
+            for b_ in seeds:
+                examples.append({"id": fid, "q": r(chart(b_)), "beta": beta_text(b_), "seed": seed_text(b_)})
+            what = {3: "a polyhedron", 1: "a dyad (two points)"}.get(d["dim"], "flat")
+            types.append({
+                "id": fid, "name": d["name"], "dim": "flat", "flatDim": fdim, "group": "flat", "key": key,
+                "sig": d["signature"], "vertices": d["vertices"], "cells": None, "flatFaces": d["faces"],
+                "flatSymmetry": d["symmetry"], "flatSame": d.get("same"),
+                "seed": seed_text(seeds[0]), "beta": beta_text(seeds[0]), "pieces": len(seeds), "degrees": fdim,
+                "locus": "", "symbol": "diamond", "mirrors": [], "bounds": [], "separates": [],
+                "example": {2: "the deepest point of its face", 1: "the middle of its arc", 0: "the point"}[fdim],
+                "where": f"flat: {what} ({d['symmetry']} symmetry), on {where}", "listed": True})
 
     # ---------------------------------------------------------------- the domain
     corners = np.eye(4)

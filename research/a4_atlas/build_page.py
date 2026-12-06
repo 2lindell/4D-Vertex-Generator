@@ -348,6 +348,12 @@ def notes_prism(g, d, syms):
             "Shapes are named from the community's list (pages/symmetry_list.txt); a shape that is another one under a "
             "larger symmetry shows that name in its badge.",
             "Lightness shows dimension: regions lightest, walls darker, lines darker still.",
+            "Degenerate (flat): seeds whose images make no polychoron, listed apart and never counted with the "
+            "polychora. On the prism mirror β₄ = 0 the images make a polyhedron (named as Bowers names the 3D isogonals, "
+            "polytope.net/hedrondude/sym3.htm, with its 3D symmetry: doic, kidoic, cubic, kicubic, pyritic, tettic or "
+            "kitettic); at the prism axis, the corner β₄, a dyad. The face, its edges and its corners are read as the "
+            "map is: a flat shape of the face, of an edge where it differs from the face's, of a point where it differs "
+            "from both. Drawn muted and dashed; hide them with the 'degenerate (flat)' box.",
             "Markers: every shape is marked in each of its pieces at a uniform point of the main symmetry of its "
             "chamber (Dopic, Cupic or Tepic): its Wythoffian seeds, equal β on the ringed mirrors and 0 on the others, "
             "where every edge has one length. Every symmetry on the chamber uses those same points, so a shape keeps "
@@ -685,13 +691,14 @@ def main(fam="a4"):
             continue
         d = json.load(open(path))
         g = s["key"]
-        for dim in DIM_N:
+        for dim in [*DIM_N, "flat"]:
             members = [t for t in d["types"] if t["dim"] == dim]
             for k, t in enumerate(members):
                 h = 25 + 360 * k / max(len(members), 1)
                 t["color"] = f"--ty-{g}-{t['id']}"
-                light.append(f"--ty-{g}-{t['id']}: {_oklch_to_hex(*LIGHT[DIM_N[dim]], h)};")
-                dark.append(f"--ty-{g}-{t['id']}: {_oklch_to_hex(*DARK[DIM_N[dim]], h)};")
+                n = DIM_N[dim] if dim != "flat" else t.get("flatDim", 0)   # (a flat shape: its locus's lightness)
+                light.append(f"--ty-{g}-{t['id']}: {_oklch_to_hex(*LIGHT[n], h)};")
+                dark.append(f"--ty-{g}-{t['id']}: {_oklch_to_hex(*DARK[n], h)};")
         for k, f in enumerate(d["domain"]["faces"]):
             f["ids"] = [t["id"] for t in d["types"] if k in t.get("mirrors", [])]
         ch = s.get("chamber", FAM["chamber"])

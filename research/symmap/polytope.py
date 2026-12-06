@@ -331,3 +331,90 @@ def find_surfaces(S, n_rows=24, n_check=600, seed=0, log=print):
     log(f"{len(surfs)} surfaces; {len(chk)} check samples read {dict(Counter(keys))}; "
         f"sign cells with two shapes: {len(bad) or 'none'}")
     return out
+
+
+# ------------------------------------------------------------------------------------------------ degenerate (flat)
+# A seed whose orbit spans fewer than four dimensions makes no polychoron: on the prism mirror h = 0 a polyhedron, at
+# the prism axis a dyad. They are read here, named as Bowers names the 3D isogonals (polytope.net/hedrondude/sym3.htm),
+# and shown on the maps as degenerate, apart from the polychora.
+POLYHEDRA = {   # (vertices, ((face size, count), ...)) -> (short name, full name)
+    (120, ((4, 30), (6, 20), (10, 12))): ("grid", "Great Rhombicosidodecahedron"),
+    (60, ((3, 80), (5, 12))): ("snid", "Snub Dodecahedron"),
+    (60, ((3, 20), (10, 12))): ("tid", "Truncated Dodecahedron"),
+    (60, ((5, 12), (6, 20))): ("ti", "Truncated Icosahedron"),
+    (60, ((3, 20), (4, 30), (5, 12))): ("srid", "Small Rhombicosidodecahedron"),
+    (12, ((3, 20),)): ("ike", "Icosahedron"),
+    (20, ((5, 12),)): ("doe", "Dodecahedron"),
+    (30, ((3, 20), (5, 12))): ("id", "Icosidodecahedron"),
+    (48, ((4, 12), (6, 8), (8, 6))): ("girco", "Great Rhombicuboctahedron"),
+    (24, ((3, 32), (4, 6))): ("snic", "Snub Cube"),
+    (24, ((3, 8), (8, 6))): ("tic", "Truncated Cube"),
+    (24, ((4, 6), (6, 8))): ("toe", "Truncated Octahedron"),
+    (24, ((3, 8), (4, 18))): ("sirco", "Small Rhombicuboctahedron"),
+    (12, ((3, 8), (4, 6))): ("co", "Cuboctahedron"),
+    (6, ((3, 8),)): ("oct", "Octahedron"),
+    (8, ((4, 6),)): ("cube", "Cube"),
+    (4, ((3, 4),)): ("tet", "Tetrahedron"),
+    (12, ((3, 4), (6, 4))): ("tut", "Truncated Tetrahedron"),
+}
+# (Bowers's variants: the same polyhedron isogonal under a smaller symmetry, with its own name)
+VARIANTS = {("toe", "tettic"): ("gratet", "Great Rhombitetratetrahedron"),
+            ("co", "tettic"): ("ratet", "Rhombitetratetrahedron"),
+            ("co", "kitettic"): ("ratet", "Rhombitetratetrahedron"),
+            ("ike", "pyritic"): ("pyrike", "Pyritic Icosahedron"),
+            ("ike", "kitettic"): ("snit", "Snub Tetrahedron"),
+            ("sirco", "pyritic"): ("pysnic", "Pyritosnub Cube")}
+
+
+def symmetry_3d(blocks):
+    """Bowers's name of a 3D polyhedral group from its elements (3 x 3)."""
+    n = len({tuple(np.round(m, 6).ravel()) for m in blocks})
+    chiral = all(np.linalg.det(m) > 0 for m in blocks)
+    inv = any(np.allclose(m, -np.eye(3)) for m in blocks)
+    return {120: "doic", 60: "kidoic", 48: "cubic", 12: "kitettic"}.get(n) or (
+        ("kicubic" if chiral else "pyritic" if inv else "tettic") if n == 24 else f"order {n}")
+
+
+def _flat_describe(self, b, tol=1e-9):
+    """A seed making no polychoron: its orbit's span (a polyhedron, a polygon, a dyad) read and named, or None where
+    the orbit spans 4 dimensions (a polychoron: describe) or nothing can be read."""
+    from collections import Counter
+    from scipy.spatial import ConvexHull
+    V, _idx = self.orbit(b)
+    U, sv, Wt = np.linalg.svd(V, full_matrices=False)
+    r = int((sv > 1e-9 * sv[0]).sum())
+    if r >= 4:
+        return None
+    if len(V) == 2:
+        return {"dim": 1, "vertices": 2, "id": "dyad", "name": "Dyad", "faces": "", "symmetry": "dyadic",
+                "key": "flat-dyad", "signature": "2: dyad"}
+    if r != 3:
+        return None
+    B3 = Wt[:3]                                         # (the orbit's 3-space)
+    P = V @ B3.T
+    H = ConvexHull(P)
+    planes = {}
+    for s, eq in zip(H.simplices, H.equations):
+        k = tuple(np.round(eq / np.abs(eq).max(), 7))
+        planes.setdefault(k, set()).update(int(v) for v in s)
+    faces = [sorted(f) for f in planes.values()]
+    sizes = tuple(sorted(Counter(len(f) for f in faces).items()))
+    blocks = []
+    for g in self.Ef:                                   # (the group acting on that 3-space)
+        m = B3 @ g @ B3.T
+        if np.allclose(B3 @ g @ (np.eye(4) - B3.T @ B3), 0, atol=1e-9):
+            blocks.append(m)
+    sym = symmetry_3d(blocks)
+    base = POLYHEDRA.get((len(V), sizes))
+    at0 = sorted(len(f) for f in faces if 0 in f)
+    key = "flat-" + hashlib.sha1(f"{len(V)}|{sizes}|{at0}|{sym}".encode()).hexdigest()[:10]
+    if base is None:
+        sid, full = f"flat{len(V)}", f"a {len(V)}-vertex polyhedron"
+    else:
+        sid, full = VARIANTS.get((base[0], sym), base)
+    return {"dim": 3, "vertices": len(V), "id": sid, "name": full, "same": base[0] if base and sid != base[0] else None,
+            "faces": " + ".join(f"{n}×{s}g" for s, n in sizes), "symmetry": sym, "key": key,
+            "signature": f"{len(V)}: flat {sid} ({sym})"}
+
+
+Group.flat_describe = _flat_describe
