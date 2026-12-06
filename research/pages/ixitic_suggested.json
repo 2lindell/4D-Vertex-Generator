@@ -1,183 +1,175 @@
 {
- "_about": "Suggested names for the ixitic atlas's unnamed shapes (ixoic_suggest.py), keyed by atlas name.",
+ "_about": "Suggested names for the atlas's ixitic shapes the list (symmetry_list.txt, 2026-12-06) does not name, built as the list builds its own: an ixoic twin's name with 240 made Dis120 (-dy); otherwise a Tetrahedral 120 name (-thi) by its cells, a series of more than three lettered Alpha, Beta, ... (naming_rules.md). Listed names are kept as they are.",
+ "matched": {
+  "ixitic_region_08": [
+   "Gisbethi",
+   "its vertex figure (two pentagons, four squares, ten triangles: 55,4^4,3^10) is the list's Gisbethi's, whose two figure columns look swapped (and its edge column 445568,3^6 a 3^8 short: the vertex figure needs 56 = 8+6+5+5+4+4+3x8)"
+  ],
+  "sisbethi_or_unnamed_2": [
+   "Sisbethi",
+   "of the two atlas regions with Sisbethi's vertex figure (55,44,3^12) and dualcell, this one's edges (8, 6, 5, 5, 4, 4, 4, 3x6) share ten of the list's eleven (55668,44,3^4, which sums to 50 where its vertex figure needs 54); the other (8, 6, 4x7, 3x4) shares eight"
+  ]
+ },
+ "duplicates": {
+  "sestuthi": [
+   "stotathi",
+   "the same polychoron as stotathi (one key), found again on sheet 7; not the list's Sestuthi"
+  ]
+ },
  "suggested": {
-  "sagypsobtady": {
-   "listed": "Sagypsobtady",
-   "listed_full": "Small Gyroprismatic Snub Bitetrahedral Dis120",
-   "short": "Phigypsobtady",
-   "full": "Phi Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 01f5277e9331 (the same polychoron), suggested Phigypsobted (Phi Gyroprismatic Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "ixitic_region_12": {
-   "listed": "Gagypsobtady",
-   "listed_full": "Great Gyroprismatic Snub Bitetrahedral Dis120",
-   "earlier_suggestion": true,
-   "short": "Psigypsobtady",
-   "full": "Psi Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 7880b9e5cd1a (the same polychoron), suggested Psigypsobted (Psi Gyroprismatic Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "magypsobtady": {
-   "listed": "Magypsobtady",
-   "listed_full": "Medial Gyroprismatic Snub Bitetrahedral Dis120",
-   "short": "Chigypsobtady",
-   "full": "Chi Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 85a06f9fec4f (the same polychoron), suggested Chigypsobted (Chi Gyroprismatic Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "ixitic_region_23": {
-   "short": "Omegypsobtady",
-   "full": "Omega Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 612fa060af7c (the same polychoron), suggested Omegypsobted (Omega Gyroprismatic Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "awosbitdy": {
-   "listed": "Awosbitdy",
-   "listed_full": "Antiwedged Snub bitetrahedral Dis120",
-   "short": "Ta3wsbitdy",
-   "full": "Tau-3 Antiwedged Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 9700535b0ae7 (the same polychoron), suggested Ta3wsbited (Tau-3 Antiwedged Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "ixitic_line_01": {
-   "listed": "Regposbitdy",
-   "listed_full": "Rectangular Gyroprismatic Snub Bitetrahedral Dis120",
-   "earlier_suggestion": true,
-   "short": "Laregposbitdy",
-   "full": "Lambda Rectangular Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested from its ixoic twin 1e8454f185ca (the same polychoron), suggested Laregposbited (Lambda Rectangular Gyroprismatic Snub Bitetrahedral 240): the list names each ixoic snub bitetrahedral 240 that is also ixitic with a twin Dis120 (Sagypsobted / Sagypsobtady, Gypsobted / Gypsobtady, Awosbited / Awosbitdy, ...)."
-  },
-  "sisbethi_or_unnamed_1": {
-   "short": "Asbethi",
-   "full": "Alpha Snub Bitetrahedral 120",
-   "why": "Listed as Sisbethi (Small Snub Bitetrahedral 120) (or unnamed: not settled); 9 shapes read as snub bitetrahedral 120 (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew.",
-   "listed": "Sisbethi",
-   "listed_full": "Small Snub Bitetrahedral 120"
-  },
-  "sisbethi_or_unnamed_2": {
-   "short": "Besbethi",
-   "full": "Beta Snub Bitetrahedral 120",
-   "why": "Listed as Sisbethi (Small Snub Bitetrahedral 120) (or unnamed: not settled); 9 shapes read as snub bitetrahedral 120 (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew.",
-   "listed": "Sisbethi",
-   "listed_full": "Small Snub Bitetrahedral 120"
-  },
   "ixitic_region_16": {
-   "short": "Gasbethi",
-   "full": "Gamma Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x3, phydows x2, snits x2, trigypos."
-  },
-  "ixitic_region_17": {
    "short": "Desbethi",
    "full": "Delta Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x3, phydows x2, snits x2, trigypos."
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 15, largest edge 8.",
+   "confidence": "medium"
   },
-  "ixitic_region_18": {
+  "ixitic_region_17": {
    "short": "Esbethi",
    "full": "Epsilon Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x3, phydows x3, snits x2, trigypos."
-  },
-  "ixitic_region_19": {
-   "short": "Zesbethi",
-   "full": "Zeta Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x3, phydows x3, snits x2, trigypos."
-  },
-  "ixitic_region_20": {
-   "short": "Hesbethi",
-   "full": "Eta Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x4, phydows x3, snits x2, trigypos."
-  },
-  "ixitic_region_21": {
-   "short": "Thesbethi",
-   "full": "Theta Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x4, phydows x3, snits x2, trigypos."
-  },
-  "ixitic_region_22": {
-   "short": "Isbethi",
-   "full": "Iota Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits; 9 shapes read this way (2 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: irr. tets x5, phydows x3, snits x2, trigypos."
-  },
-  "ixitic_wall_03": {
-   "short": "Sapysbethi",
-   "full": "Small Pyramidal Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, pyramidal for its square pyramids; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: phydows, snits x2, square pyramids, trigypos."
-  },
-  "ixitic_wall_12": {
-   "short": "Mapysbethi",
-   "full": "Medial Pyramidal Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, pyramidal for its square pyramids; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: irr. tets, phydows x2, snits x2, square pyramids, trigypos."
-  },
-  "ixitic_wall_15": {
-   "short": "Gapysbethi",
-   "full": "Great Pyramidal Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, pyramidal for its square pyramids; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: irr. tets x2, phydows x2, snits x2, square pyramids, trigypos."
-  },
-  "ixitic_wall_14": {
-   "short": "Bysbethi",
-   "full": "Bipyramidal Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, bipyramidal for its triangular bipyramids. Cells: irr. tets x2, phydows x3, snits x2, triangular bipyramids, trigypos."
-  },
-  "mestuthi": {
-   "short": "Astuthi",
-   "full": "Alpha Snub Truncatotetrahedral 120",
-   "why": "Listed as Mestuthi (Medial Snub Truncatotetrahedral 120); 4 shapes read as snub truncatotetrahedral 120 (3 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew.",
-   "listed": "Mestuthi",
-   "listed_full": "Medial Snub Truncatotetrahedral 120"
-  },
-  "gastuthi": {
-   "short": "Bestuthi",
-   "full": "Beta Snub Truncatotetrahedral 120",
-   "why": "Listed as Gastuthi (Great Snub Truncatotetrahedral 120); 4 shapes read as snub truncatotetrahedral 120 (3 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew.",
-   "listed": "Gastuthi",
-   "listed_full": "Great Snub Truncatotetrahedral 120"
-  },
-  "sestuthi": {
-   "short": "Destuthi",
-   "full": "Delta Snub Truncatotetrahedral 120",
-   "why": "Listed as Sestuthi (Small Snub Truncatotetrahedral 120); 4 shapes read as snub truncatotetrahedral 120 (3 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew.",
-   "listed": "Sestuthi",
-   "listed_full": "Small Snub Truncatotetrahedral 120"
-  },
-  "ixitic_wall_13": {
-   "short": "Estuthi",
-   "full": "Epsilon Snub Truncatotetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub truncatotetrahedral for its 120 snits and tuts; 4 shapes read this way (3 of them on the list), lettered Alpha, Beta, ... in the atlas's order, the list's own names included, as the kidecaic Sabosid and Mebosid became Abosid and Bebosid when their series grew. Cells: gytricus, irr. tets x2, phydows x3, snits, tuts."
-  },
-  "ixitic_wall_10": {
-   "short": "Pystuthi",
-   "full": "Pyramidal Snub Truncatotetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub truncatotetrahedral for its 120 snits and tuts, pyramidal for its square pyramids. Cells: gytricus, phydows x2, snits, square pyramids, tuts."
-  },
-  "ixitic_wall_08": {
-   "short": "Awosbethi",
-   "full": "Antiwedged Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, antiwedged for its cells as in the list. Cells: hexflanges, irr. tets, snits x2, trigypos, trips."
-  },
-  "ixitic_wall_04": {
-   "short": "Pyawosbethi",
-   "full": "Pyramidal Antiwedged Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, antiwedged for its cells as in the list, pyramidal for its square pyramids. Cells: hexflanges, snits x2, square pyramids, trigypos."
-  },
-  "ixitic_region_08": {
-   "short": "Sagypsbethi",
-   "full": "Small Gyropodial Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, gyropodial for its cells as in the list; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: irr. tets x2, phydows, snits x2, trigypos x2."
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 15, largest edges 10, 5.",
+   "confidence": "medium"
   },
   "ixitic_region_11": {
-   "short": "Magypsbethi",
-   "full": "Medial Gyropodial Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, gyropodial for its cells as in the list; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: irr. tets x2, phydows x2, snits x2, trigypos x2."
+   "short": "Zesbethi",
+   "full": "Zeta Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series (two orbits of trigypos, as Gisbethi): dualcell 15, largest edges 10, 6.",
+   "confidence": "medium"
   },
-  "ixitic_wall_09": {
-   "short": "Gagypsbethi",
-   "full": "Great Gyropodial Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, gyropodial for its cells as in the list; 3 shapes read this way, Small, Medial and Great in the atlas's order (Greek letters only for more than three), the list's own names kept. Cells: irr. tets, phydows, snits x2, trigypos x2."
+  "ixitic_region_18": {
+   "short": "Hesbethi",
+   "full": "Eta Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 16, largest edges 8 and three 6s.",
+   "confidence": "medium"
+  },
+  "ixitic_region_19": {
+   "short": "Thesbethi",
+   "full": "Theta Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 16, largest edges 8 and four 6s.",
+   "confidence": "medium"
+  },
+  "ixitic_region_21": {
+   "short": "Isbethi",
+   "full": "Iota Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 18, largest edges 12, 6.",
+   "confidence": "medium"
+  },
+  "ixitic_region_20": {
+   "short": "Kasbethi",
+   "full": "Kappa Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 18, largest edges 12, 7.",
+   "confidence": "medium"
+  },
+  "ixitic_region_22": {
+   "short": "Lasbethi",
+   "full": "Lambda Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 20.",
+   "confidence": "medium"
+  },
+  "ixitic_wall_03": {
+   "short": "Apysbethi",
+   "full": "Alpha Pyramidic Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Pyramidic Snub Bitetrahedral 120 series (square pyramids beside the snits and trigypos, as the oxitic Apyosbitac, Bepyosbitac, ... have trapyrs); four shapes, so lettered by the naming rule: dualcell 11.",
+   "confidence": "medium"
+  },
+  "ixitic_wall_04": {
+   "short": "Bepysbethi",
+   "full": "Beta Pyramidic Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Pyramidic Snub Bitetrahedral 120 series (square pyramids beside the snits and trigypos, as the oxitic Apyosbitac, Bepyosbitac, ... have trapyrs); four shapes, so lettered by the naming rule: dualcell 12 (its tets phyllic disphenoids).",
+   "confidence": "medium"
+  },
+  "ixitic_wall_12": {
+   "short": "Gapysbethi",
+   "full": "Gamma Pyramidic Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Pyramidic Snub Bitetrahedral 120 series (square pyramids beside the snits and trigypos, as the oxitic Apyosbitac, Bepyosbitac, ... have trapyrs); four shapes, so lettered by the naming rule: dualcell 14.",
+   "confidence": "medium"
+  },
+  "ixitic_wall_15": {
+   "short": "Depysbethi",
+   "full": "Delta Pyramidic Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Pyramidic Snub Bitetrahedral 120 series (square pyramids beside the snits and trigypos, as the oxitic Apyosbitac, Bepyosbitac, ... have trapyrs); four shapes, so lettered by the naming rule: dualcell 16.",
+   "confidence": "medium"
   },
   "ixitic_wall_11": {
    "short": "Pyprisbethi",
-   "full": "Pyramidal Prismatic Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, prismatic for its cells as in the list, pyramidal for its square pyramids. Cells: irr. tets, phydows x2, snits x2, square pyramids, trips."
+   "full": "Pyramidic Prismatic Snub Bitetrahedral 120",
+   "why": "Suggested name (low confidence): square pyramids and 480 trips beside the snits and trigypos; the only one with both.",
+   "confidence": "low"
+  },
+  "ixitic_wall_08": {
+   "short": "Prisbethi",
+   "full": "Prismatic Snub Bitetrahedral 120",
+   "why": "Suggested name (low confidence): 480 trips (and phyllic disphenoids) beside the snits and trigypos; the only one with trips alone.",
+   "confidence": "low"
+  },
+  "ixitic_wall_14": {
+   "short": "Bipysbethi",
+   "full": "Bipyramidic Snub Bitetrahedral 120",
+   "why": "Suggested name (low confidence): 1440 triangular bipyramids beside the snits and trigypos (the oxitic Bipyramidic series, Abiostbitac, ..., has the like).",
+   "confidence": "low"
+  },
+  "ixitic_wall_09": {
+   "short": "Gypsbethi",
+   "full": "Gyroprismatic Snub Bitetrahedral 120",
+   "why": "Suggested name (low confidence): a second orbit of trigypos, 720 of them, beside the snits and 480 trigypos; it has no ixoic twin, so no Dis120 name.",
+   "confidence": "low"
   },
   "ixitic_wall_05": {
-   "short": "Petsbethi",
-   "full": "Prismatic Transitional Snub Bitetrahedral 120",
-   "why": "Suggested from the ixitic list's own names: snub bitetrahedral for its 120 snits and snits, prismatic transitional for its cells as in the list. Cells: irr. tets, phydows, retrips, snits x2."
+   "short": "Tatsbethi",
+   "full": "Triangular Transitional Snub Bitetrahedral 120",
+   "why": "Suggested name (low confidence): 480 eleven-faced cells (9 vertices, 8 triangles and 3 squares) beside the two orbits of snits, as the oxitic Triangular Transitional shapes (Gitatosbitac, ...) have their tribaps.",
+   "confidence": "low"
+  },
+  "ixitic_wall_13": {
+   "short": "Grastuthi",
+   "full": "Grand Snub Truncatotetrahedral 120",
+   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series' fourth (snits, tuts and 480 gytricus: Sestuthi, Mestuthi, Gastuthi); it has Gastuthi's cells and dualcell (14) with one 6-valent edge where Gastuthi has two, as the oxitic Gatatosbitac (Grand) is Gitatosbitac's (Great) sibling.",
+   "confidence": "medium"
+  },
+  "ixitic_wall_10": {
+   "short": "Pystuthi",
+   "full": "Pyramidic Snub Truncatotetrahedral 120",
+   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series' cells (snits, tuts, gytricus) with 1440 square pyramids.",
+   "confidence": "medium"
+  },
+  "ixitic_region_12": {
+   "short": "Gagypsobtady",
+   "full": "Great Gyroprismatic Snub Bitetrahedral Dis120",
+   "why": "Suggested name (high confidence): the same polychoron as the ixoic list's Gagypsobted (its twin in the atlas); the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy). The ixoic list does not yet mark Gagypsobted as ixitic too.",
+   "confidence": "high"
+  },
+  "ixitic_line_01": {
+   "short": "Regposbitdy",
+   "full": "Rectangular Gyroprismatic Snub Bitetrahedral Dis120",
+   "why": "Suggested name (high confidence): the same polychoron as the ixoic list's Regposbitad; the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy).",
+   "confidence": "high"
+  },
+  "ixitic_wall_01": {
+   "short": "Tetsobtady",
+   "full": "Tetrahedral Transitional Snub Bitetrahedral Dis120",
+   "why": "Suggested name (high confidence): it becomes the ixoic list's Tetsobted where its two orbits of 120 etuts become equal; the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy).",
+   "confidence": "high"
+  },
+  "ixitic_region_23": {
+   "short": "Gragypsobtady",
+   "full": "Grand Gyroprismatic Snub Bitetrahedral Dis120",
+   "why": "Suggested name (low confidence): it has Magypsobtady's cells and edges exactly but is another polychoron; its ixoic twin (612fa060af7c) is unnamed, so the pair would be Gragypsobted / Gragypsobtady, Grand as the oxitic list names a sibling (Gatatosbitac beside Gitatosbitac).",
+   "confidence": "low"
+  },
+  "ixitic_region_24": {
+   "short": "Asbethi",
+   "full": "Alpha Snub Bitetrahedral 120",
+   "why": "Suggested name (medium confidence): one of the Snub Bitetrahedral 120 series (two orbits of 120 snits, 480 trigypos, irregular tets: the list's Sisbethi and Gisbethi); eleven shapes, so lettered Alpha, Beta, ... by the naming rule (dualcell faces, then the largest edges), with Sisbethi and Gisbethi in their places (Beta and Gamma) should the community letter the whole series: dualcell 13 with largest edges 8, 6, 4 (Sisbethi's are 8, 6, 5).",
+   "confidence": "medium"
   }
  },
- "not_named": []
+ "not_found": {
+  "Sestuthi": "120 snits, 120 tuts, 480 gytricus, 480 trigyps, 720 disphs (edges 64,3^8): no atlas shape has these",
+  "Sastithi": "120 snits, 120 gysnits, 720x2 disphs, 1440 irr. tets (edges 4^6,3^5): no atlas shape has these"
+ },
+ "relabel": {
+  "sisbethi_or_unnamed_1": [
+   "ixitic_region_24",
+   "the other atlas region with Sisbethi's vertex figure and dualcell (see Sisbethi), not the list's"
+  ]
+ }
 }

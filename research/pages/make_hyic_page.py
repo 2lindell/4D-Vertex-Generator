@@ -118,14 +118,27 @@ def entries():
                 CROSS[t["name"]] = len(t["locus"])
         except FileNotFoundError:
             pass
-    try:                                        # (suggested names for the rest: ixoic_suggest.py; hand ones first)
-        for nm_, g in json.load(open(os.path.join(HERE, "ixitic_suggested.json")))["suggested"].items():
-            if "listed" in g:                   # (a listed or earlier name, now one of a Greek series)
-                SUGGESTED[nm_] = (g["short"], g["full"], g["why"], g["listed"], g["listed_full"])
-            else:
-                SUGGESTED.setdefault(nm_, (g["short"], g["full"], g["why"]))
-    except FileNotFoundError:
-        pass
+    # (ixitic_suggested.json: the list's names matched to atlas shapes the earlier matching left open, atlas entries that
+    #  are one polychoron found on two sheets, and suggested names for the rest, built as the list builds its own)
+    IS = json.load(open(os.path.join(HERE, "ixitic_suggested.json")))
+    keep = []
+    for r in X:
+        nm_ = r["name"]
+        if nm_ in IS.get("duplicates", {}):
+            NOTE_ADD.setdefault(IS["duplicates"][nm_][0], []).append(
+                f"It is found on two sheets ({r['sheet'].lstrip('ix')} too); the atlas had the second as {nm_}.")
+            continue
+        if nm_ in IS.get("matched", {}):
+            name, why = IS["matched"][nm_]
+            NOTE_ADD.setdefault(name.lower(), []).append(f"Matched to the list's {name}: {why}.")
+            r = {**r, "name": name.lower()}
+        elif nm_ in IS.get("relabel", {}):
+            name, why = IS["relabel"][nm_]
+            r = {**r, "name": name}
+        keep.append(r)
+    X = keep
+    for nm_, g in IS["suggested"].items():
+        SUGGESTED[nm_] = (g["short"], g["full"], g["why"])
     S.append(("Ixitics", "ixitic", f"Ixitic symmetry {para['Ixitic']} It has index 10 in hyic, so its domain is ten "
               "copies of the hyic chamber (ten sheets), each mapped by curved walls; the mirrors are seams between "
               "sheets. Below: its regions (three degrees of variation), walls (two), lines (one) and tehi.",
@@ -155,6 +168,8 @@ def entries():
 
 
 from suggested_names import RELATED, SUGGESTED  # noqa: E402
+
+NOTE_ADD = {}  # (ixitic: name -> notes on how the list's name was matched to it)
 
 CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
 KEY = {}    # (ixoic: name -> atlas key, for the cached descriptions in ixoic_described.json)
@@ -240,7 +255,9 @@ def main():
                 body += f" The list also names it {' and '.join(ALSO[KEY[name], b])}: the same shape."
             if name in RELATED:
                 body += " " + RELATED[name]
-            sug = SUGGESTED.get(name)
+            for t_ in NOTE_ADD.get(name, []):
+                body += " " + t_
+            sug = SUGGESTED.get(name) if group != "ixitic" or not full else None
             if sug:
                 body += " " + sug[2]
             if b in nts:
