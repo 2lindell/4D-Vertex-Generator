@@ -257,5 +257,35 @@ def main(sheets):
           f"checks: {out['check counts'] or 'all passed'}")
 
 
+def arc_reads(sheets):
+    """Each sheet's arcs (a4_arcs) read once, at the traced point in the middle of each: an arc whose reading is no
+    region's or wall's shape of the map is a line's (exact/ixitic_arcs.json: sheet -> arc -> key)."""
+    import exactspec
+    out = {}
+    path = os.path.join(OUT, "ixitic_arcs.json")
+    try:
+        out = json.load(open(path))
+    except (FileNotFoundError, ValueError):
+        pass
+    for i in sheets:
+        if str(i) in out:
+            continue
+        X = pickle.load(open(os.path.join(A4, f"a4_arcs_ixitic{i}.pkl"), "rb"))
+        R = Reader(i, exactspec.get(f"ixitic{i}"))
+        mids = [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg in X["segments"]]
+        keys = R.read(mids)
+        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        json.dump(out, open(path, "w"), indent=0)
+        print(f"sheet {i}: {len(keys)} arcs read, {len(set(keys))} shapes", flush=True)
+    E = json.load(open(os.path.join(OUT, "ixitic_exact.json")))
+    known = set(E["regions"]) | set(E["walls"])
+    lines = Counter(k for d in out.values() for k in d.values() if k is not None and k not in known)
+    print(f"line shapes (arcs reading no region's or wall's shape): {dict(lines)}; unread arcs: "
+          f"{sum(k is None for d in out.values() for k in d.values())}")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["arcs"]:
+        arc_reads([int(a) for a in sys.argv[2:]] or list(range(10)))
+        raise SystemExit
     main([int(a) for a in sys.argv[1:]] or list(range(10)))
