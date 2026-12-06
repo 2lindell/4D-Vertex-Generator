@@ -1,5 +1,7 @@
 # A4 symmetry domain viewer
 
+How to build a viewer for a new symmetry, with every lesson learned: `../DOMAIN_VIEWER_GUIDE.md`.
+
 One page (`../../assets/a4_domain.html`, the app's "A4 Symmetry Domain" tab) for the A4 symmetries, laid out like the
 swirl atlases' Symmetry Domain pages: choose a symmetry and its map of the A4 chamber (the tetrahedron between the
 four mirrors of [3,3,3]) is drawn, with its key of regions, walls, lines and points.

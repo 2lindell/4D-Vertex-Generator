@@ -1,0 +1,365 @@
+# Building a symmetry-domain viewer page
+
+How to build the Symmetry Domain viewer (the A4, B4/D4, F4 and H4 domain pages) for a new symmetry. It records the
+pipeline as it stands and every mistake made on the way, so none is made twice. The order matters: **the exact map
+on the 3-sphere comes first, and it is checked; meshing and drawing come after, and they only draw what the exact map
+already says.** Nothing on the page is decided by sampling, by a grid, or by how a mesh happens to look.
+
+Code lives in `research/a4_atlas/` (the shared exact pipeline and the page builder), `research/f4_atlas/` (domains of
+several chambers, sign pieces, the 3-sphere database, the viewer map builder `f4_curved.py`), `research/h4_atlas/`
+(sheets glued on the 3-sphere: `ixitic_exact.py`) and `research/swirlprism_atlas/` (where the method was first worked
+out: `DOMAIN_PLAN.md`, `domain_view.py`). Each script's docstring says what it reads and writes.
+
+---
+
+## 0. Before any computation: the conceptual map
+
+1. **Count what the symmetry must have.** From the group and its subgroups, work out the shapes there must be and
+   how many vertices each has. A shape's kind follows from the number of free parameters of its seed: region (3),
+   wall (2), line (1), point (0). The base group's own elements (the Wythoffian faces of the chamber for a mirror
+   subgroup, the shapes of the larger symmetry on its mirrors) are always there; add those first.
+2. **Sketch the map from the symmetry alone.** Points where the symmetry elements meet, then the lines and curves
+   between them, then the walls between those, then the regions. No numbers are needed. The calculations must then
+   reproduce this map. A count that disagrees means the computation is wrong, not the sketch.
+3. **Choose the domain.**
+   - It is one cohesive cell, a single tetrahedron of coordinates `b1..b4 >= 0`, summing to 1. Never two pieces side
+     by side.
+   - Where the fundamental domain needs more than one chamber, use a larger tetrahedron that holds all of it. Oxitic
+     uses `T = C u r1 C u r4 C u r1 r4 C`, with `b = (beta2, beta1 + beta2, beta3, beta3 + beta4)`; see `exactspec.py`.
+   - Chiral pairs do not both need to be in it, so a smaller domain is fine.
+   - Prefer a domain that keeps each shape in as few pieces as possible. Tatbitutic falling into three pieces was a
+     sign of a poor choice.
+   - The 3-sphere map holds everything whichever domain is chosen. The domain only decides which copy of each piece
+     is drawn.
+4. **Where the group is not inside a chamber's group** (ixitic: index 10 in H4), the domain is several chambers, each
+   a *sheet*. Sheet i is the chamber C under `g_i^-1 E g_i`, and the sheets are glued along their mirrors by a fixed
+   table: mirror k of sheet i is glued to sheet `sigma[k][i]` at the same point
+   (`hyic_atlas/ixitic_sheet_glue.json`). Every `sigma_k` is a fixed-point-free involution: check that first.
+5. **Get the seeds' coordinates right.** A seed is `beta`, the distances to the mirrors. The generator's Coordinates
+   mode takes `s = R^-1 beta`, with R the simple roots of the generator's chamber. Every example seed is pasted back
+   into the generator and must give its shape's vertex and cell counts (`f4_atlas/check_seeds.py`). **Never change a
+   seed without the user's confirmation.**
+
+---
+
+## 1. The exact map (no drawing yet)
+
+Everything here is exact: computer algebra (Singular) over the right field, with points solved to 30 digits. No probe
+votes, no grids, no "nearest shape". The steps are shared (`a4_atlas`); `datapath.DP` puts each symmetry's files next
+to its family's atlas.
+
+### 1.1 Surfaces (`exactspec.py`)
+
+- The walls' surfaces in the domain's `b` coordinates, the four domain faces first (`b_k = 0`), the field, the swap or
+  other symmetries of the domain, and how a point is classified.
+- Fields: A4 over Q, F4 over Q(√2), H4 over Q(√5). Singular gets the root as an extra variable `s` with `s^2 - 2`
+  (or `s^2 - 5`) in every ideal, and only the right sign of `s` is kept.
+- **Clear denominators before handing polynomials to Singular.** It silently dropped surfaces written as `^3/2`, and it
+  rejects `b^2*s/2`. Errors from Singular must raise, never pass silently.
+- **Factor over the extension field with Singular, not sympy.** Use `factorize` in `ring (0,s)` with `minpoly s^2-5`.
+  Sympy hung for hours on one H4 sheet. Check every factorisation by multiplying the factors back and comparing
+  exactly, with `Poly(..., extension=sqrt5)` and one leading coefficient (`exactspec.factor_q5`).
+- Merge duplicate surfaces: sympy's `cancel` with √2 left equal surfaces looking different (`same_surface`).
+- Add the swap images of the surfaces, or the swap check fails for lack of them (kicontic).
+
+### 1.2 Curves (`a4_curves.py`)
+
+- Take every pair of surfaces. The prime components of the ideal `(S, T)` come from Singular's `minAssChar`
+  (characteristic sets), within a minute, else from `minAssGTZ`, within ten.
+- Each component is kept as its reduced Groebner basis, so a curve found from several pairs is recognised exactly.
+- A curve's surfaces are every surface whose polynomial reduces to 0 modulo its ideal.
+- **A pair that neither method finishes**: take the swap image of a finished pair, or decompose by shadows
+  (`shadow_pair`), or lift (`LIFT`). A pair that nothing finishes is reported, never left out.
+- **Long runs.** A large sheet has hundreds of pairs, and some take minutes each.
+  - Run each pair as its own job with a timeout; batch jobs stalled for half an hour.
+  - Save the pair cache after every finished pair, whatever order it finishes in (`as_completed`). Saving in order let
+    one slow pair hold back all the others' saving, and a killed run lost them.
+  - A background job stops at 2 hours: restart it, and it carries on from the cache.
+  - Kill orphaned Singular processes (parent PID 1) after stopping a run.
+  - Cap memory (`ulimit -v`) on the big steps. The critical-point minors once took 12 GB.
+
+### 1.3 Points (`a4_curves.py`)
+
+- On each curve, find where every surface not containing it crosses it.
+- Also find its critical points for a generic linear function L: these are its singular points, plus a point on every
+  closed loop.
+- Solve each to 30 digits, and keep the real ones in the domain.
+- A curve has a real stretch in the domain only if it has such a point.
+
+### 1.4 Arcs (`a4_arcs.py`)
+
+- The known points cut each curve into arcs, and L is monotone along each arc.
+- A level `L = c` between two consecutive known values crosses every arc spanning it. The curve's points on that
+  level give a smooth point inside every arc.
+- From each such point, trace both ways, Newton-corrected onto the curve's own equations. No step goes more than a
+  third of the way to the nearest known point, so none is passed. Stop on arrival at a known point, within 1e-10.
+- **Every arc ends exactly on an exact point.** These are the "clear endpoints" everything later snaps to.
+- Merge points within 1e-12. Deduplicate arcs found from two levels by comparing three points, within 5e-5; a 1e-6
+  tolerance was too tight.
+- Where an arc and its swap image disagree, replace the worse-traced side by the exact image of the other
+  (`a4_swapfix.py`). A trace can run past a hub and come back as a loop, or follow a neighbouring branch 1e-4 off.
+- Known trouble spots:
+  - singular points, like `(0, 1/2, 1/2, 0)` (snap rule);
+  - traces stopping 1e-4 short of a corner (lower `SING`);
+  - lines over Q(√2) misread as having no arcs (the `is_line` bug: 0 arcs and no error, so check the arc count of
+    every curve).
+
+### 1.5 Faces (`a4_exactmap.py`, `a4_faces.faces_on`, `a4_outerloops.py`)
+
+- On each surface, walk the arcs' graph with the face on the left. Every face is bounded by exact loops: every corner
+  an exact point, every edge an exact arc.
+- A loop that runs against the surface's normal is an outer loop, not a face (`a4_outerloops.py`):
+  - one along the domain's planes is the patch's outer edge, and is dropped;
+  - one inside a true face is that face's hole;
+  - the first rule tried (making patch-edge loops holes) made things worse.
+- **Each face is read once, at its deepest point**: the sample point farthest from its own loop, tested to lie inside
+  the loop (`a4_facepoint.py`). A sample point beside the face reads the wrong shape.
+
+### 1.6 Pieces by sign, walls and regions (`f4_signmap.py`, `ixitic_exact.py`, `a4_walls.py`)
+
+This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
+
+- **Piece.** A piece of the arrangement is the set of points with one sign on every surface of its chamber. Each side
+  of a face is a piece, named exactly by the signs at the face's deepest point. Use the side points at `EPS = 2e-6`,
+  along the surface's gradient in the slice `sum b = 1`.
+- **Reading a piece.** Read it at two side points, each moved up to 1e-3 inside while the piece's signs still hold.
+  Near-flat hull faces gave wrong readings 3e-6 from a wall. The two readings must agree. Skip a point that reads
+  nothing, rather than counting it as a second shape.
+- **Wall.** A face is a wall when its reading differs from its pieces' region. Walls are solved together until nothing
+  changes. A curve is an edge only where another wall is actually there (`a4_walls.py`).
+- **Region.** A region is a union-find component of pieces joined across faces that are not walls.
+  - Join with confidence ordering, and refuse a join that contradicts another; one wrong join merged the whole map.
+  - Use the live face list of the current domain. Faces read in an earlier domain leaked regions together.
+- **Line.** A line is an arc whose reading at its middle is no region's or wall's shape (`ixitic_exact.py arcs`).
+- **Point.** A point is a map point whose reading is no region's, wall's or line's shape
+  (`ixitic_exact.py points`).
+- **Seed solve.** Alternatively, grow every shape from its atlas seed over the exact graph (`a4_seedsolve.py`): walls
+  across curves where no other wall comes in, regions across faces that are no wall, lines along their own curve.
+  Report what no seed reaches, and what two seeds claim; never guess.
+
+### 1.7 Gluing on the 3-sphere and the symmetry checks (`f4_sphere.py`, `f4_atlasdb.py`, `ixitic_exact.py`)
+
+- **Glue across the domain's boundary.** Carry the point just outside each boundary face back into the domain by the
+  group element that does so, and find its piece there by its signs.
+  - Region volumes join across boundary faces that are no wall.
+  - A wall on the boundary (a mirror's wall) gets its second region from beyond it.
+- **Sheets.** Glue by reading, not by matching outlines. The sheets cut their faces differently, and loop matching
+  gave 84 false mismatches. For each mirror face, find the face of the glued sheet that contains its point
+  (`in_mirror_face`), check that both read the same shape, and join the pieces.
+- **Checks.** All of these must pass before anything is drawn. A failure is reported and its cause fixed; the data is
+  never patched to hide it.
+  - Every face has a region on both sides. Every outline closes: no edge point of odd degree on any surface.
+  - An edge of a wall on surface k along surface m lies on a wall of m too: the walls hit each other there.
+  - The symmetry carries every wall piece onto a wall piece of the same shape, and every face onto a face of the same
+    shape. The swap maps every curve onto a curve.
+  - A boundary face that is no wall has the same region on both sides.
+  - Every line piece on an outline ends on a point or on another curve.
+  - Every arc is exact: on all its surfaces to 1e-7.
+  - Every region, wall, line and point the conceptual map expects is found, and nothing else. An unexpected shape is
+    either new (describe it and suggest a name) or a mistake.
+- **Red flag.** A wall or region carrying on across a named line is wrong, unless it is a mirror copy. Check by
+  reading shapes on a circle round the line: each point should read the same shape as the point opposite it.
+- **A shape's kind comes from the map, not from the atlas.**
+  - A seed lying on a mirror (a seam between sheets) can make what the atlas called a region a wall, found on the
+    seam only with other shapes on both sides. This happened for stotathi, mestuthi, misrethi, giserthi, gastuthi and
+    sestuthi.
+  - A seed on a mirror and a wall at once can make a "wall" a line.
+  - A whole atlas "wall" can be a mirror curve.
+
+---
+
+## 2. Meshing
+
+Meshes are made only from the exact faces of step 1, never by marching cubes or tetrahedra, and never by growing a
+grid. (The old swirlprism meshes were grid-grown and came out speckled, with patched corners.)
+
+- **One face, one mesh, inside its own exact loop** (`a4_pieces.triangulate`, `a4_faces.tri_face`):
+  1. Lay the loop flat across the surface's mean normal, the plane through the loop's centre square to it.
+  2. Triangulate inside it with Shewchuk's `triangle`, options `pYq20a<max area>`: `Y` adds no point on the rim, and
+     `q20` keeps every angle over 20°. If that fails, try `pYq25` with four times the area; a flat face uses plain
+     `pY`. Holes are marked by a point inside each inner loop.
+  3. Move every inner vertex along the normal onto the exact surface (Newton).
+  4. If the flat loop crosses itself, or a triangle turns over, try other normals (sampled point normals, the best-fit
+     plane). Triangulate a pinched loop lobe by lobe.
+  5. Remove repeated points first: `triangle` segfaults on duplicates.
+- **The loop's points are the only rim vertices**, and they are the arcs' own traced points. So two faces sharing an
+  arc share exactly the same rim points, and there are no cracks and no overlaps between neighbouring faces.
+- A wall piece is its faces' meshes joined. A face too curved to lie flat is cut along an exact curve first.
+- A face lying in a cutting plane of the domain is kept whole (`+1e-12` in the clip test). Walls in a cutting plane
+  were otherwise kept or dropped at random.
+- Drop zero-area slivers along an edge of the domain. They wrongly listed walls as bordering regions.
+- When adding a wall's copy that lies in a face of the domain (a fold or mirror), skip only triangles that exactly
+  duplicate ones already drawn. A 0.002 "nearby" test cut a 1% band out of sigwosbitic and megwosbitic along sebtic.
+- Keep the wall meshes packed as binary in the page data (see §5).
+
+---
+
+## 3. Drawing: walls, cuts, lines and region boundaries
+
+The viewer map is built by `f4_curved.py` (F4, and the model for new families) or `a4_snub.py` / `a4_map.py` (A4),
+in the layout `a4_atlas/build_page.py` reads. The page template is `a4_atlas/a4_template.html`.
+
+### 3.1 Walls
+
+- Draw each wall from the exact pieces the data cut it into: each face is cut along every curve where another wall
+  crosses it. Do not split a wall triangle by triangle by which region is beside it; that made staircase edges next to
+  lines. Each part's two sides are the regions its own triangles read just off the true surface, by area.
+- A wall lying inside one region, with the same region on both sides, is still drawn as a wall, but it is no part of
+  that region's boundary (tetosbitac in alosbitic).
+- **Wall pieces as the user sees them.** A piece is what shows as one contiguous sheet: the wall's drawn parts joined
+  where they share a stretch of edge. A wall going on across another wall it meets is still one piece, but parts only
+  touching at a point are not joined. Copies lying in a mirror of the domain are more of the same sheet. Only copies
+  in a fold are kept apart: a contiguous piece has two parts only when they are mirror copies on the cell wall.
+  Expect at most 3 pieces of a wall in a domain (`f4_curved.wall_seeds`).
+
+### 3.2 A wall's outline: solid on named lines, dashed where walls meet
+
+Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284–297; swirlprism
+`domain_view.dashed_edge`).
+
+- **The edge of its drawn surface.** Take the triangle edges used once, over all its pieces together.
+- **Not along a face of the domain.** A wall going on past a face (turned at a fold, mirrored at a mirror) has no edge
+  there, unless the wall lies in that face (a real area of it, not a sliver along the edge).
+- **Not along a seam.** A seam between two pieces of the same wall is inside the wall. An edge whose middle lies on
+  another piece of the same wall is left out. Megwosbitic's "dotted curve with no wall" was such a seam.
+- **Plus every named line lying on the wall,** inside it as well as on its edge. Where the wall goes on across a line
+  as its own copy, the line is still an edge of each copy.
+- **Style.** Along a named line, draw solid, in that line's colour but thinner than the line itself (width 3). Along a
+  curve where walls meet, which is no shape, draw dashed in light grey (`--edge-open`; width 2). Dashed is used both
+  where the wall goes on across the other wall (a *cut*: two pieces of the wall share the edge) and where it ends
+  there.
+
+### 3.3 Region boundaries from wall pieces
+
+- **A region's shell** is the wall pieces with the region on one side. Each wall part's sides come from its own
+  triangles' readings, not from one record per wall section; wrong sides left boundaries missing or extending past.
+- **Faces of the domain are never a region's boundary.** Where a region carries on past a mirror or a fold, it is
+  open there: no fill on any face. A face shows only where a real wall lies in it (sabertetic, mabertetic and
+  gabertetic lie in β1 = 0; megwosbitic and sigwosbitic in the fold b2 = b4).
+- **Walls in a face.** A wall whose copy lies in a face of the domain is added, and assigned to the region beside it,
+  even where the domain's own data have none of it there. Megwosbitic was missing for exactly this reason.
+- **A region's outline**, shown when it is selected:
+  - Solid: every named line along which the region itself is met. Read across each whole arc at five points inside
+    it, with the region taken where at least three readings agree. Draw the whole arc end to end, or none of it.
+  - Count only readings inside the domain. A ball read on a domain edge reached the next chamber, and drew copies of
+    curves away from the region.
+  - Arcs must run between known ends: split a line arc wherever a wall crosses it (`split_at_walls`).
+  - Dashed: where two different walls of its shell meet with no named line there.
+  - Outlines refer to line arcs by index instead of repeating their points.
+
+### 3.4 Lines, points and the frame
+
+- Lines are the line-reading arcs, joined into runs at shared points. Each arc is stored once; storing it once per
+  copy made out-and-back traces.
+- Points are map points reading a point shape.
+- **Draw the dashed half-turn axes and the grey frame edges only where no line lies along them.** Drawn on top, their
+  gaps made straight lines (sebtic, bimtec) look broken.
+- Draw the fold faces' and axes' dashed styles distinctly from the edge dashes (template lines 216–228).
+
+### 3.5 Seeds (markers)
+
+- **Regions**: the point farthest from both the neighbouring regions and the domain's faces, so the marker sits in
+  the middle of the part that shows.
+- **Walls**: one per piece (§3.1), at the point farthest from the piece's edges as drawn. Merge the mesh's repeated
+  corners first; without that, one wall got 122 seeds.
+- **Lines**: one at the middle of each piece. A piece ends only where the curve ends or branches, or where it crosses
+  a half-turn axis into its own copy. Snap the marker onto the exact arc, so it reads as the line. Crossing another
+  line, or running along a face or an axis, does not cut a line.
+- **Points**: the map point.
+- Every marker is read again and kept only where it reads its shape. Every shape must have a marker inside the domain.
+
+### 3.6 The boundary column
+
+Fill it from the map's geometry, as the A4 pages do:
+
+- **Region**: its shell's walls, the named lines on its outline, and its points.
+- **Wall**: the named lines on its edge, and its points.
+- **Line**: its points.
+
+The F4 build once left this empty for every shape. Fill the "separates" note under each wall and line from the same
+lists.
+
+---
+
+## 4. Names
+
+- **Names come from the community list**, `research/pages/symmetry_list.txt`, read by `symmetry_list.py`.
+  - Column 15 is either a full shape's subsymmetries, or, for a subsymmetric shape, the name of the same shape under
+    its full symmetry.
+  - Show that name prominently: the `t.same` badge on domain viewers, and `name_badge` on list pages. Don't use a
+    sentence at the end of the entry.
+  - Keep naming history off the list pages.
+- **Renames** go through `pages/rename_maps.py`, keyed by shape key, not by the old name, so running them twice is
+  safe. Replace whole names only: `OXITIC = {` matched inside `TOXITIC = {` and damaged files.
+- **Suggested names for unnamed shapes**: build them as the list builds its own. The rules so far:
+  - **Series order**: by the number of faces of the dual cell (edges at a vertex), then by the largest edge
+    valences in turn, smallest first. Shapes with the same structure are consecutive.
+  - **Series words**: one shape alone takes no size word. Two take Small and Great; three, Small, Medial and Great.
+    Four take Small, Medial, Great and Grand, with Great written Gi- and Grand Ga-. Past four, use Greek letters:
+    A-, Be-, Ga-, De-, E-, Ze-, He-, The-…
+  - **Series splits (oxitic)**: antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex), disphenoidal
+    (17 or more) and pyramidic, each its own series. Check that a split fits the family's own list before using it:
+    the ixoic list's disphenoidals are defined by cells.
+  - **Twins**: a shape that is also isogonal under a related group takes that group's name in its own form (ixoic 240
+    → ixitic Dis120, written -dy).
+  - **Presentation**: show suggestions in the hyic format, with a tag, the full name, the reasoning and a confidence.
+    The community confirms them.
+- **Seeds and names never change without the user's confirmation.** Show comparisons before replacing a page.
+
+---
+
+## 5. The page
+
+- **Building.** `a4_atlas/build_page.py <family>` fills `a4_template.html` with every built map. `tools/build_pages.py`
+  copies the assets into `docs/` and adds the tab icon; copying by hand lost the icon once. The public site builds
+  from this branch, so a push publishes it.
+- **Size.**
+  - A page must stay under 16 MB. Pack the wall and shell meshes as binary, refer to line arcs by index, and round to
+    `PAGE_DIGITS`.
+  - Leave out heavy optional maps if the viewer gets slow; the oxitic full domain was dropped for that, and stays built
+    for later.
+  - Preview with `PAGE_ONLY` / `PAGE_OUT` and publish the preview as an artifact for the user. A 14 MB file does not
+    load in the app pane.
+- **Viewer behaviour**, all fixed in the template; keep them:
+  - Read the live camera from the scene before every redraw, so a click in the list never moves the view.
+  - Turn off Plotly's automatic resize and redraw fully after a size change. Otherwise the surfaces catch the cursor in
+    front of the seeds, and hover and click stop working until a new shape is picked.
+  - Use one camera for the whole page.
+  - Give the panel grid `minmax(0, 1fr)` columns. Without it the viewer pushed out of its box and the page scrolled
+    sideways on phones.
+  - Shape column about 9 rem.
+- **Check in a browser.** Before publishing, take screenshots (Playwright) of every changed shape selected, check the
+  console for errors, and measure rather than eyeball: coverage of each mirror face, region shares summing to 100%,
+  every region's sample points inside its own boundary and no other, no loose line ends, every shape with a marker.
+
+---
+
+## 6. Repository and environment
+
+- **Large files.** Never commit a file over 100 MB; store a large JSON gzipped, with a loader fallback (the oxitic
+  curves were 232 MB). Gitignore caches and reading pickles, such as `h4_atlas/exact/ixitic_reads_*.pkl` and
+  `f4_atlas/exact` big pickles.
+- **Commit everything else.** A stop hook refuses to end a turn with changes left uncommitted. Push to the session's
+  branch only.
+- **Setup after a container reset:** `python -m pip install -e . sympy mpmath triangle pillow networkx`,
+  `apt-get install singular`, and `LIB "primdec.lib"` for `sat` and the decompositions.
+- **Background jobs.**
+  - Run long steps as tracked background jobs, not detached `nohup`, so they show in the side pane. A tracked job
+    stops at 2 hours, so every step must resume from its caches.
+  - Never run two copies of a build at once; two once wrote to the same files.
+  - Make sure a script defines its helpers before `__main__`: a whole build twice ran to its very end and then failed.
+- **Report what was checked.** Say what is unverified, and correct a wrong claim as soon as it is found.
+
+---
+
+## Checklist for a new symmetry
+
+1. Conceptual map: the shape counts, the symmetry elements, and the expected points, lines, walls and regions (§0).
+2. Domain, a single tetrahedron (or the sheet table and its gluing), and the seed coordinates (§0).
+3. `exactspec` entry: the surfaces with cleared denominators, the field, the symmetries, and the factor check (§1.1).
+4. Curves, points, arcs, faces, outer loops and face points, each cached and resumable (§1.2–1.5).
+5. Pieces by sign, walls, regions, lines and points, read at deepest points (§1.6).
+6. Gluing on the 3-sphere, and every check passing; kinds taken from the map; unexpected shapes described (§1.7).
+7. Meshes inside exact loops; walls from exact parts; outlines, shells, seeds and boundaries (§2–3).
+8. Names from the list, with badges; suggestions in the hyic format; nothing renamed unconfirmed (§4).
+9. Preview, screenshots and measured checks, under 16 MB; the user's approval; then publish (§5).
