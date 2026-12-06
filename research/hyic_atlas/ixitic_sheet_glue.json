@@ -1,0 +1,53 @@
+{
+ "_about": "sheet i's mirror k (beta_k = 0) is glued to sheet sigma[k][i]: g_i r_k lies in ixitic g_j (ixitic_glue.py)",
+ "sigma": [
+  [
+   1,
+   0,
+   3,
+   2,
+   5,
+   4,
+   8,
+   9,
+   6,
+   7
+  ],
+  [
+   2,
+   4,
+   0,
+   6,
+   1,
+   9,
+   3,
+   8,
+   7,
+   5
+  ],
+  [
+   2,
+   3,
+   0,
+   1,
+   7,
+   9,
+   8,
+   4,
+   6,
+   5
+  ],
+  [
+   2,
+   3,
+   0,
+   1,
+   6,
+   8,
+   4,
+   9,
+   5,
+   7
+  ]
+ ]
+}

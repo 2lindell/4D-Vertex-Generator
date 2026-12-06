@@ -407,12 +407,25 @@ def h4_spec(group):
     sp_.M = np.eye(4)
     names, exprs = [f"b{k + 1}" for k in range(4)], list(B)
     data = json.load(open(os.path.join(HY, f"snub_map_{sub}.json")))
+    # (each surface's factors over Q(sqrt5), kept in exact/h4_factors_<sheet>.json: factoring a sheet's surfaces
+    #  takes minutes; a surface's text is its key, so a changed surface is factored again)
+    cpath = os.path.join(HERE, "exact", f"h4_factors_{sub}.json")
+    try:
+        cache = json.load(open(cpath))
+    except (FileNotFoundError, ValueError):
+        cache = {}
+    loc = {f"b{k + 1}": B[k] for k in range(4)}
     for text in data["surfaces"]:
-        e = sp.expand(sp.sympify(text, locals={f"b{k + 1}": B[k] for k in range(4)}))
+        e = sp.expand(sp.sympify(text, locals=loc))
         if not (e.free_symbols & set(B)):
             continue
-        for fac, _ in sp.factor_list(sp.Poly(e, *B, extension=sp.sqrt(5)))[1]:
-            fac = sp.expand(fac.as_expr())
+        if text not in cache:
+            cache[text] = [sp.sstr(sp.expand(f.as_expr()))
+                           for f, _ in sp.factor_list(sp.Poly(e, *B, extension=sp.sqrt(5)))[1]]
+            os.makedirs(os.path.dirname(cpath), exist_ok=True)
+            json.dump(cache, open(cpath, "w"), indent=0)
+        for ftext in cache[text]:
+            fac = sp.expand(sp.sympify(ftext, locals={**loc, "sqrt": sp.sqrt}))
             if not fac.free_symbols & set(B):
                 continue
             if any(same_surface(fac, g) for g in exprs):
