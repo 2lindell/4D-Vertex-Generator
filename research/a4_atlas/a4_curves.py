@@ -377,6 +377,7 @@ def points(polys, C, log=print, digits=30):
         # (with chambers: only the surfaces of the curve's own chambers cross it where it matters)
         jobs = [] if cur.get("crossings_known") else [(k, f"s{k}") for k in range(n) if k not in cur["on"] and
                                                       (TAGS is None or TAGS[k] & set(cur["tags"]))]
+        n_plain = len(body)             # (the script before the critical points' set-up)
         if not lin:
             # (L's critical points on the curve: first on the two lowest surfaces through it, one determinant
             #  det(grad p, grad q, grad L, 1) on the curve (its zeros there hold the curve's critical points, and
@@ -402,8 +403,8 @@ def points(polys, C, log=print, digits=30):
             #  of low degree; with the random combinations of the curve's own generators (degree up to 8 on the
             #  ixitic sheets) it reached degree 14 and some 300 solutions, which solve() did not finish in hours)
             jobs.append(("crit", "CR"))
-        def run(jobs_):
-            body_ = list(body)
+        def run(jobs_, plain=False):
+            body_ = list(body[:n_plain] if plain else body)
             for tag, expr in jobs_:
                 ex = expr if tag == "crit" else f"ideal({expr})"
                 body_.append(
@@ -438,7 +439,19 @@ def points(polys, C, log=print, digits=30):
         #  chamber, and its crossings with the other surfaces (the costly ones) are not needed)
         first = [jb for jb in jobs if jb[0] == "crit" or (isinstance(jb[0], int) and jb[0] < 4)]
         rest = [jb for jb in jobs if jb not in first]
-        pts, deg = run(first)
+        forced = False
+        try:
+            pts, deg = run(first)
+        except RuntimeError as e:
+            # (the critical points too costly (a curve along which its two surfaces touch, ixitic sheet 6): the
+            #  crossings alone, the curve taken to enter the chamber (its crossings are then all solved, so nothing
+            #  of it is lost but a closed piece inside the chamber crossing no surface), the critical points marked
+            #  degenerate as where L is constant on the curve)
+            if "timed out" not in str(e) or not any(jb[0] == "crit" for jb in first):
+                raise
+            log(f"  curve {c}: critical points not solved ({e}); crossings only")
+            pts, deg = run([jb for jb in first if jb[0] != "crit"], plain=True)
+            deg, forced = deg + ["W", "crit"], True
         if "W" in deg:
             # (L constant on a component: the generic L2's critical points only tell whether the curve enters)
             deg = [d for d in deg if d not in ("W", "crit")] + ["crit"]
@@ -446,6 +459,7 @@ def points(polys, C, log=print, digits=30):
             pts = [p_ for p_ in pts if p_["by"] != "crit"]
         else:
             enters = bool(pts) or bool(deg)
+        enters = enters or forced
         if enters or cur.get("crossings_known"):
             p2, d2 = run(rest)
             pts, deg = pts + p2, deg + [d for d in d2 if d != "W"]
