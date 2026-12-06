@@ -1,5 +1,5 @@
-"""Suggested names for the ixoic shapes the accepted list does not name (ixoic_suggested.json, and a report
-ixoic_suggested.md), built the way the list builds its own names.
+"""Suggested names for the ixoic shapes the accepted list does not name (a draft, ixoic_suggested_draft.json and
+ixoic_suggested_draft.md, held until the ixoic map is checked for completeness; the page reads ixoic_suggested.json), built the way the list builds its own names.
 
 The list names an ixoic shape from its cells: the 240-cell orbit gives the stem (snits: Snub Bitetrahedral, tuts:
 Bitruncatotetrahedral, octs: Bitetratetrahedral, ratets: Birhombitetratetrahedral, ...), the other cells give the
@@ -391,7 +391,7 @@ def main():
     json.dump({"_about": __doc__.strip().split("\n\n")[0], "suggested": out,
                "list_renames": [{"listed": a_, "listed_full": b_, "short": c_, "full": d_} for a_, b_, c_, d_ in renames],
                "not_named": [{"key": k, "vertices": v, "cell_240": b} for k, v, b in skipped]},
-              open(os.path.join(HERE, "ixoic_suggested.json"), "w"), indent=1)
+              open(os.path.join(HERE, "ixoic_suggested_draft.json"), "w"), indent=1)
     md = ["# Suggested names for unnamed ixoic shapes", "", __doc__.strip().split("\n\n")[1], "",
           "| suggested | full name | atlas name | atlas key | kind | vertices | edges at a vertex | cells (list words, orbits) |",
           "|---|---|---|---|---|---|---|---|"] + rep
@@ -402,7 +402,7 @@ def main():
     if skipped:
         md += ["", "Left unnamed (no list entry has their 240 cell): " +
                "; ".join(f"{k} ({v} vertices, 240 {b})" for k, v, b in skipped) + "."]
-    open(os.path.join(HERE, "ixoic_suggested.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(HERE, "ixoic_suggested_draft.md"), "w").write("\n".join(md) + "\n")
     print(f"{len(out)} suggested, {len(skipped)} left unnamed")
     for g, G in sorted(groups.items(), key=lambda x: -len(x[1])):
         print(f"  {len(G):4}  {' '.join(x for x in (EXTRA[g[2]][0] if g[2] else '', g[0], STEM[g[1]][0]) if x)}")
