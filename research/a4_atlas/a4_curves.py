@@ -172,7 +172,7 @@ def shadow_pair(p, q, i, j, log=print):
 def curves(polys, log=print):
     """Stage 1: every pair's components, deduplicated; each curve's surfaces."""
     n = len(polys)
-    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import ThreadPoolExecutor, as_completed
 
     import subprocess as _sp
     cache_path = PAIR_CACHE
@@ -225,19 +225,22 @@ def curves(polys, log=print):
         return "", (i, j)
     jobs = [(i, j) for i in range(n) for j in range(i + 1, n) if TAGS is None or TAGS[i] & TAGS[j]]
     outs, failed = [], []
+    # (each pair kept as soon as it is done, in any order: a slow pair holds up no other's saving)
     with ThreadPoolExecutor(4) as ex:
-        for k, ((i, j), (r, bad)) in enumerate(zip(jobs, ex.map(pair, jobs))):
-            outs.append(r)
+        futs, res = {ex.submit(pair, ij): ij for ij in jobs}, {}
+        for k, fu in enumerate(as_completed(futs)):
+            (i, j), (r, bad) = futs[fu], fu.result()
+            res[(i, j)] = r
             if bad:
                 failed.append(bad)
                 log(f"  pair {bad}: no decomposition within the limits")
             else:
                 cache["pairs"][f"{i},{j}"] = r
-            if (k + 1) % 10 == 0:                   # (kept often: a large sheet's pairs take hours)
-                if (k + 1) % 50 == 0:
-                    log(f"  pairs: {k + 1}/{len(jobs)}")
-                if cache_path:
-                    json.dump(cache, open(cache_path, "w"))
+            if (k + 1) % 50 == 0:
+                log(f"  pairs: {k + 1}/{len(jobs)}")
+            if cache_path and not bad:              # (kept at every pair: a large sheet's pairs take hours)
+                json.dump(cache, open(cache_path, "w"))
+    outs = [res[ij] for ij in jobs]                   # (in the pairs' order, as before: the curves' order is kept)
     # (a pair not decomposed is the swap image of another: its curves are that pair's, carried by the swap exactly)
     if failed and SYMS:
         still = []
