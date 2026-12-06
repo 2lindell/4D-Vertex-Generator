@@ -12,7 +12,23 @@ F4_DIR = os.path.join(os.path.dirname(HERE), "f4_atlas", "exact")
 F4_GROUPS = ("kicontic", "iocontic", "oxitic", "toxitic", "icopyritic", "kiicoic", "icoic", "contic")
 
 
+def _symmap_path(name):
+    """The file's place for a symmetry defined in ../symmap (its out_dir), else None."""
+    import sys
+    root = os.path.dirname(HERE)
+    try:
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from symmap.hooks import path_for
+    except ImportError:
+        return None
+    return path_for(name)
+
+
 def DP(name: str) -> str:
+    p = _symmap_path(name)
+    if p:
+        return p
     stem = name[3:] if name.startswith("a4_") else name
     parts = stem.replace(".", "_").split("_")
     if any(g in parts for g in F4_GROUPS):

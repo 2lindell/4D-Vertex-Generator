@@ -5,10 +5,60 @@ pipeline as it stands and every mistake made on the way, so none is made twice. 
 on the 3-sphere comes first, and it is checked; meshing and drawing come after, and they only draw what the exact map
 already says.** Nothing on the page is decided by sampling, by a grid, or by how a mesh happens to look.
 
-Code lives in `research/a4_atlas/` (the shared exact pipeline and the page builder), `research/f4_atlas/` (domains of
-several chambers, sign pieces, the 3-sphere database, the viewer map builder `f4_curved.py`), `research/h4_atlas/`
-(sheets glued on the 3-sphere: `ixitic_exact.py`) and `research/swirlprism_atlas/` (where the method was first worked
-out: `DOMAIN_PLAN.md`, `domain_view.py`). Each script's docstring says what it reads and writes.
+## The package: `research/symmap/`
+
+Every step is run through one package, for any symmetry. A symmetry is defined once, in
+`research/symmap/symmetries/<name>.py` (copy `_template.py`; `definition.py` lists every field):
+
+- the field (Q, Q(√2), Q(√5), ...);
+- its sheets, one exact-pipeline group name per tetrahedron, and the glue table joining their faces;
+- the walls' surfaces, the domain map `beta = M b` and the domain's symmetries;
+- how a point is read (its classifier), the atlas's shapes, the data folder, and the kind of viewer.
+
+Nothing in the pipeline tests a symmetry's name: whatever differs between symmetries is a field of the definition.
+The shared exact steps (`a4_atlas`) find a defined symmetry's spec and files through two hooks (`symmap/hooks.py`,
+asked first by `exactspec.get` and `datapath.DP`). Symmetries built before the package are unchanged by them.
+
+Run from `research/`:
+
+```bash
+python -m symmap list                        # the symmetries defined
+python -m symmap <name> check                # the definition's glue table: every face glued back
+python -m symmap <name> status               # each sheet's exact steps, and curve pairs done
+python -m symmap <name> exact [sheets]       # §1.2-1.5: curves, arcs, faces per sheet; resumable
+python -m symmap <name> sphere [sheets]      # §1.6-1.7: pieces, readings, walls, regions, gluing, checks
+python -m symmap <name> lines | points       # §1.6: the line and point shapes
+python -m symmap <name> kinds                # each shape's kind on the map, against the atlas's
+python -m symmap <name> view                 # §2-3: the viewer map
+python -m symmap <name> page                 # §5: the family's domain page, copied to docs
+python -m symmap <name> all [sheets]         # exact, sphere, lines, points and kinds in turn
+```
+
+| Module | What it does | Guide |
+|---|---|---|
+| `definition.py` | `Symmetry`, `load`, `owner`, the glue-table check | §0 |
+| `spec.py` | each sheet's spec; factoring over Q or Q(√d) by Singular, checked by multiplying back | §1.1 |
+| `hooks.py` | answers `exactspec.get` and `datapath.DP` for defined symmetries | §1.1 |
+| `steps.py` | curves, arcs and faces per sheet, each as its own process, with logs in `<out_dir>/logs`; skips what is done | §1.2-1.5 |
+| `sphere.py` | pieces by sign, readings, walls, regions, gluing by the glue table (any point map), checks, lines, points, kinds | §1.6-1.7 |
+| `view.py` | the viewer map, by the definition's `viewer`; the page | §2-3, §5 |
+
+What is still in the older scripts:
+
+- **The viewer for glued sheets** (`viewer = "sheets"`) is not written yet. It is the next part, built for ixitic
+  from `symmap.sphere`'s results. Single-tetrahedron domains use `f4_atlas/f4_curved.py`, which does everything in
+  §2-3, and the A4 maps use `a4_atlas/a4_map.py` and `a4_snub.py`.
+- **The A4 and F4 maps were read with older steps** of the same method: `a4_walls.py` / `a4_seedsolve.py` for
+  kidecaic and iodecaic, `f4_signmap.py` / `f4_sphere.py` / `f4_atlasdb.py` for oxitic. They are not defined in
+  the package; their pages are built as before.
+
+Ixitic is the first symmetry defined in the package (`symmetries/ixitic.py`). `h4_atlas/ixitic_exact.py` now only
+calls `symmap.sphere`, and the package gave exactly the earlier results on the nine finished sheets: the same region
+volumes, walls, lines, points and checks.
+
+The rest of the code lives in `research/a4_atlas/` (the shared exact steps and the page builder), `research/f4_atlas/`
+(single-domain viewer maps, `f4_curved.py`) and `research/swirlprism_atlas/` (where the method was first worked out:
+`DOMAIN_PLAN.md`, `domain_view.py`). Each script's docstring says what it reads and writes.
 
 ---
 
@@ -355,11 +405,15 @@ lists.
 ## Checklist for a new symmetry
 
 1. Conceptual map: the shape counts, the symmetry elements, and the expected points, lines, walls and regions (§0).
-2. Domain, a single tetrahedron (or the sheet table and its gluing), and the seed coordinates (§0).
-3. `exactspec` entry: the surfaces with cleared denominators, the field, the symmetries, and the factor check (§1.1).
-4. Curves, points, arcs, faces, outer loops and face points, each cached and resumable (§1.2–1.5).
-5. Pieces by sign, walls, regions, lines and points, read at deepest points (§1.6).
-6. Gluing on the 3-sphere, and every check passing; kinds taken from the map; unexpected shapes described (§1.7).
-7. Meshes inside exact loops; walls from exact parts; outlines, shells, seeds and boundaries (§2–3).
+2. Domain, a single tetrahedron (or the sheets and their glue table), and the seed coordinates (§0).
+3. Definition `symmap/symmetries/<name>.py`: the surfaces, field, domain map, symmetries, classifier, shapes and glue
+   table. Run `python -m symmap <name> check` (§1.1).
+4. `python -m symmap <name> exact`: curves, points, arcs and faces, cached and resumable (§1.2–1.5).
+5. `python -m symmap <name> sphere`, then `lines` and `points`: pieces by sign, walls, regions, lines and points,
+   read at deepest points (§1.6).
+6. Every check in the sphere report passing; `kinds` against the atlas; unexpected shapes described (§1.7).
+7. `python -m symmap <name> view`: meshes inside exact loops, walls from exact parts, outlines, shells, seeds and
+   boundaries (§2–3).
 8. Names from the list, with badges; suggestions in the hyic format; nothing renamed unconfirmed (§4).
-9. Preview, screenshots and measured checks, under 16 MB; the user's approval; then publish (§5).
+9. Preview, screenshots and measured checks, under 16 MB; the user's approval; then `python -m symmap <name> page`
+   (§5).

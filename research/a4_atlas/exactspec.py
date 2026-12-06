@@ -494,9 +494,21 @@ def h4_spec(group):
 _CACHE = {}
 
 
+def _symmap_spec(group):
+    """A symmetry defined in ../symmap (its sheets' specs built from the definition), else None."""
+    try:
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from symmap.hooks import spec_for_group
+    except ImportError:
+        return None
+    return spec_for_group(group)
+
+
 def get(group):
     if group not in _CACHE:
-        _CACHE[group] = (f4_spec(group) if group in F4_GROUPS else h4_spec(group) if group in H4_GROUPS
+        _CACHE[group] = _symmap_spec(group) or (
+            f4_spec(group) if group in F4_GROUPS else h4_spec(group) if group in H4_GROUPS
                          else a4_spec(group))
     return _CACHE[group]
 

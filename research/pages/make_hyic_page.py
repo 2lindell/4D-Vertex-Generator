@@ -187,37 +187,13 @@ from suggested_names import RELATED, SUGGESTED  # noqa: E402
 
 
 def exact_kinds():
-    """Ixitic: shape key -> its kind in the exact map (h4_atlas/exact: region volumes, walls, then the arcs' and the
-    points' readings that are neither), or {} before the map is built."""
-    E_ = os.path.join(ROOT, "h4_atlas", "exact")
-    try:
-        E = json.load(open(os.path.join(E_, "ixitic_exact.json")))
-        A = json.load(open(os.path.join(E_, "ixitic_arcs.json")))
-        Pt = json.load(open(os.path.join(E_, "ixitic_points.json")))
-    except FileNotFoundError:
-        return {}
-    out = {k: "point" for d in Pt.values() for k in d.values() if k}
-    out.update({k: "line" for d in A.values() for k in d.values() if k})
-    out.update({k: "wall" for k in E["walls"]})
-    out.update({k: "region" for k in E["regions"]})
-    return out
-
-NOTE_ADD = {}  # (ixitic: name -> notes on how the list's name was matched to it)
-RENAME = {}    # (ixitic: listed name -> the name its series' order gives it, suggested)
-
-CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
-KEY = {}    # (ixoic: name -> atlas key, for the cached descriptions in ixoic_described.json)
-ALSO = {}   # ((key, name) -> the other list names of the same shape)
-try:        # (ixoic: the targeted crossing search's confirmed shapes, key -> walls; hyic_atlas/ixoic_crossings.py)
-    XCROSS = {s["key"]: len(s["locus"]) for s in json.load(open(os.path.join(HY, "ixoic_crossings.json")))["shapes"]}
-except FileNotFoundError:
-    XCROSS = {}
-LINEQ = {}  # (ixitic, ixoic: each line's exact equations, (group, name) -> entry; hyic_atlas/ixoic_line_equations.py)
-for g_ in ("ixitic", "ixoic"):
-    try:
-        LINEQ.update({(g_, k): v for k, v in json.load(open(os.path.join(HY, f"{g_}_line_equations.json")))["lines"].items()})
-    except FileNotFoundError:
-        pass
+    """Ixitic: shape key -> its kind in the exact map (symmap.sphere.kinds: region volumes, walls, then the arcs' and
+    the points' readings that are neither), or {} before the map is built."""
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from symmap.definition import load
+    from symmap.sphere import kinds
+    return kinds(load("ixitic"))
 
 
 def main():

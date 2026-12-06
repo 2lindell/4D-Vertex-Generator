@@ -1,0 +1,335 @@
+"""The map on the 3-sphere from the sheets' exact faces (GUIDE 1.6-1.7): pieces by sign, readings, walls, regions,
+the gluing across the sheets' faces, the checks by the symmetry, then the lines (arcs) and points.
+
+  * pieces: on each sheet a piece of the arrangement is named by its signs on every surface but the domain's faces;
+    each side of a face is a piece, found at a side point EPS off the face's deepest point (a4_facepoint), then moved
+    in as far as 1e-3 while it keeps the piece's signs (read nearer, the hull can merge nearly flat faces and slip to
+    the shape across the wall);
+  * readings: each face once, at its deepest point; each piece at side points on two different faces (they must
+    agree: a piece is one region; a point that reads nothing is skipped, not counted);
+  * walls: a face whose reading is not its pieces' region; a face that is no wall joins its two pieces;
+  * gluing: a face of sheet i on the domain's face k is, by the definition's glue table, the face of sheet j on its
+    face k2 holding the point A y. The check by the symmetry: that face reads the same shape. The gluing: the pieces
+    inside the two sheets there join unless the face is a wall. A domain face with no glue entry is the map's edge;
+  * regions: the components of the pieces joined (union-find over every sheet), each one shape;
+  * lines: arcs read once at their middle reading no region's or wall's shape; points: map points reading no region's,
+    wall's or line's shape.
+
+    S = definition.load("ixitic"); main(S, sheets); arc_reads(S, sheets); point_reads(S, sheets); kinds(S)
+Results: <out_dir>/<name>_exact.json (counts and checks) and .pkl, <name>_arcs.json, <name>_points.json; readings
+cached in <name>_reads_<sheet>.pkl, so a stopped run goes on where it was.
+"""
+from __future__ import annotations
+
+import json
+import os
+import pickle
+import sys
+from collections import Counter, defaultdict
+
+import numpy as np
+import sympy as sp
+
+from .definition import RESEARCH
+
+A4 = os.path.join(RESEARCH, "a4_atlas")
+if A4 not in sys.path:
+    sys.path.insert(0, A4)
+from a4_facepoint import face_point  # noqa: E402
+
+FACES = (0, 1, 2, 3)    # (the domain's faces b_k = 0: the first four surfaces)
+EPS = 2e-6              # (a side point: this far off the face, along the surface's gradient in the slice sum b = 1)
+
+
+class Reader:
+    """Exact readings of one sheet, kept on disk (point rounded to 12 digits -> key)."""
+
+    def __init__(self, S, sheet, SP):
+        self.SP, self.path = SP, S.out(f"reads_{sheet}", "pkl")
+        try:
+            self.cache = pickle.load(open(self.path, "rb"))
+        except (FileNotFoundError, EOFError):
+            self.cache = {}
+
+    def read(self, pts):
+        keys = [tuple(np.round(np.asarray(p, float), 12)) for p in pts]
+        todo = sorted({k for k in keys if k not in self.cache})
+        for i in range(0, len(todo), 64):
+            chunk = todo[i:i + 64]
+            for k, r in zip(chunk, self.SP.classify([list(c) for c in chunk])):
+                self.cache[k] = r
+            os.makedirs(os.path.dirname(self.path), exist_ok=True)
+            pickle.dump(self.cache, open(self.path, "wb"))
+        return [self.cache[k] for k in keys]
+
+
+def _spec(S, i):
+    import exactspec
+    return exactspec.get(S.sheets[i])
+
+
+def _exactmap(S, i):
+    from datapath import DP
+    return pickle.load(open(DP(f"a4_exactmap_{S.sheets[i]}.pkl"), "rb"))
+
+
+def _arcs(S, i):
+    from datapath import DP
+    return pickle.load(open(DP(f"a4_arcs_{S.sheets[i]}.pkl"), "rb"))
+
+
+def sheet_map(S, i):
+    """One sheet: its faces, each face's reading and side pieces, each piece's region."""
+    import exactspec
+    SP = _spec(S, i)
+    B = exactspec.B
+    faces = _exactmap(S, i)["faces"]
+    nS = len(SP.exprs)
+    fns = [sp.lambdify([B], e, "numpy") for e in SP.exprs]
+    grads = [[sp.lambdify([B], sp.diff(e, b), "numpy") for b in B] for e in SP.exprs]
+    one = np.ones(4) / 2.0
+
+    def grad(k, y):
+        g = np.array([float(f(y)) for f in grads[k]])
+        return g - (g @ one) * one                      # (in the slice sum(b) = 1)
+
+    R = Reader(S, i, SP)
+    pts, sides = {}, {}
+    for fi, F in enumerate(faces):
+        k = F["surface"]
+        x = face_point(F, lambda y, k=k: grad(k, y))
+        if x is None:
+            continue
+        pts[fi] = x
+        n = grad(k, x)
+        n /= np.linalg.norm(n)
+        for sd, sgn in ((0, 1), (1, -1)):
+            y = x + sgn * EPS * n
+            if k in FACES and y[k] < 0:
+                continue                                # (beyond the domain: the glued sheet's)
+            v = np.array([float(f(y)) for f in fns])
+            sig = tuple(int(np.sign(v[m])) for m in range(len(FACES), nS))
+            for t in (1e-3, 3e-4, 1e-4, 3e-5, 1e-5):
+                z = x + sgn * t * n
+                if (z >= 0).all() and tuple(int(np.sign(float(fns[m](z)))) for m in range(len(FACES), nS)) == sig:
+                    y = z
+                    break
+            sides[(fi, sd)] = (sig, y)
+    by_piece = defaultdict(list)
+    for (fi, sd), (sig, y) in sides.items():
+        by_piece[sig].append((fi, y))
+    pieces = sorted(by_piece)
+    pid = {s: n for n, s in enumerate(pieces)}
+    preads = defaultdict(list)
+    for s in pieces:
+        tried = set()
+        for fi, y in by_piece[s]:
+            if fi in tried:
+                continue
+            tried.add(fi)
+            r = R.read([y])[0]
+            if r is not None:
+                preads[pid[s]].append(r)
+            if len(preads[pid[s]]) == 2:
+                break
+    fr = R.read([pts[fi] for fi in sorted(pts)])
+    unread = [pid[s] for s in pieces if not preads.get(pid[s])]
+    freads = dict(zip(sorted(pts), fr))
+    region = {p: Counter(rs).most_common(1)[0][0] for p, rs in preads.items()}
+    split = {p: rs for p, rs in preads.items() if len(set(rs)) > 1}
+    side_piece = {fs: pid[sig] for fs, (sig, _) in sides.items()}
+    return {"SP": SP, "R": R, "fns": fns, "pid": pid, "faces": faces, "pts": pts, "freads": freads,
+            "side_piece": side_piece, "region": region, "split": split, "unread": unread, "npieces": len(pieces),
+            "names": SP.names}
+
+
+def in_face(F, k, y):
+    """Is y (on the domain's face k) inside face F lying in that face? (two coordinates of the face's plane)"""
+    from a4_facepoint import _inside
+    keep = [m for m in range(4) if m != k][:2]
+    L = np.asarray(F["loop"], float)[:, keep]
+    if not _inside(L, np.asarray(y, float)[keep]):
+        return False
+    return not any(_inside(np.asarray(h, float)[:, keep], np.asarray(y, float)[keep]) for h in F.get("holes", []))
+
+
+def main(S, sheets=None):
+    sheets = list(range(len(S.sheets))) if sheets is None else list(sheets)
+    bad = S.check()
+    if bad:
+        raise ValueError("the definition's glue table: " + "; ".join(bad))
+    T = {}
+    for i in sheets:
+        T[i] = sheet_map(S, i)
+        s = T[i]
+        print(f"sheet {i}: {len(s['faces'])} faces, {s['npieces']} pieces, {len(set(s['region'].values()))} regions read"
+              + (f"; {len(s['split'])} pieces read as two shapes" if s["split"] else ""), flush=True)
+    report = defaultdict(list)
+    par = {}
+
+    def find(a):
+        par.setdefault(a, a)
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+
+    def union(a, b):
+        par[find(a)] = find(b)
+    walls = []                                          # (sheet, face, wall key, its two pieces' regions)
+    for i, s in T.items():
+        for p in s["region"]:
+            find((i, p))
+        for fi in s["pts"]:
+            k = s["faces"][fi]["surface"]
+            if k in FACES:
+                continue                                # (glued below)
+            a, b = s["side_piece"].get((fi, 0)), s["side_piece"].get((fi, 1))
+            if a is None or b is None:
+                report["inner faces without two sides"].append((i, fi))
+                continue
+            ra, rb, rf = s["region"].get(a), s["region"].get(b), s["freads"][fi]
+            if rf == ra == rb:
+                union((i, a), (i, b))
+            else:
+                walls.append((i, fi, rf, ra, rb))
+    for i, s in T.items():
+        for fi in s["pts"]:
+            k = s["faces"][fi]["surface"]
+            if k not in FACES:
+                continue
+            g = S.glue.get((i, k))
+            if g is None:
+                continue                                # (the map's edge: a mirror of the group itself)
+            j, k2, A = g
+            if j not in T:
+                continue
+            t = T[j]
+            y = s["pts"][fi] if A is None else np.asarray(A, float) @ s["pts"][fi]
+            host = [h for h in t["pts"] if t["faces"][h]["surface"] == k2 and in_face(t["faces"][h], k2, y)]
+            if len(host) != 1:
+                report["glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)"].append(
+                    (i, fi, k, j, len(host)))
+            elif t["freads"][host[0]] != s["freads"][fi]:
+                report["glued faces reading another shape (sheet, face, sheet, face)"].append((i, fi, j, host[0]))
+            n = -np.ones(4) / 3.0
+            n[k2] = 1.0                                 # (into sheet j, in the slice sum(b) = 1)
+            z = y + EPS * n / np.linalg.norm(n)
+            sig = tuple(int(np.sign(float(f(z)))) for f in t["fns"][len(FACES):])
+            b = t["pid"].get(sig)
+            a = next((p for p in (s["side_piece"].get((fi, 0)), s["side_piece"].get((fi, 1))) if p is not None), None)
+            if a is None or b is None:
+                report["glued faces with no piece found on a side (sheet, face, sheet)"].append((i, fi, j))
+                continue
+            ra, rb, rf = s["region"].get(a), t["region"].get(b), s["freads"][fi]
+            if rf == ra == rb:
+                union((i, a), (j, b))
+            else:
+                walls.append((i, fi, rf, ra, rb))
+    comps = defaultdict(list)
+    for node in list(par):
+        comps[find(node)].append(node)
+    vols = []
+    for nodes in comps.values():
+        keys = Counter(T[i]["region"][p] for i, p in nodes)
+        if len(keys) > 1:
+            report["region volumes reading two shapes"].append({k: n for k, n in keys.items()})
+        vols.append({"key": keys.most_common(1)[0][0], "pieces": [[int(i), int(p)] for i, p in nodes],
+                     "sheets": sorted({int(i) for i, _ in nodes})})
+    for i, s in T.items():
+        if s["unread"]:
+            report["pieces no reading reached (sheet: pieces)"].append((i, s["unread"]))
+        if s["split"]:
+            report["pieces read as two shapes (sheet: count)"].append((i, len(s["split"])))
+    wall_keys = Counter(w[2] for w in walls)
+    region_keys = Counter(v["key"] for v in vols)
+    out = {"sheets": sorted(T), "region volumes": len(vols), "regions": dict(region_keys),
+           "walls": {k: n for k, n in wall_keys.items()}, "checks": {k: v[:50] for k, v in report.items()},
+           "check counts": {k: len(v) for k, v in report.items()}}
+    os.makedirs(S.out_dir, exist_ok=True)
+    json.dump(out, open(S.out("exact"), "w"), indent=1, default=str)
+    pickle.dump({"volumes": vols, "walls": walls, "glue": S.glue,
+                 "sheets": {i: {k: v for k, v in s.items() if k not in ("SP", "R", "fns")} for i, s in T.items()}},
+                open(S.out("exact", "pkl"), "wb"))
+    print(f"{len(vols)} region volumes ({len(region_keys)} shapes), {len(walls)} wall faces ({len(wall_keys)} shapes); "
+          f"checks: {out['check counts'] or 'all passed'}")
+    return out
+
+
+def _known(S, with_lines=False):
+    E = json.load(open(S.out("exact")))
+    known = set(E["regions"]) | set(E["walls"])
+    if with_lines:
+        A = json.load(open(S.out("arcs")))
+        known |= {k for d in A.values() for k in d.values() if k}
+    return known
+
+
+def arc_reads(S, sheets=None):
+    """Each sheet's arcs read once, at the traced point in the middle of each: an arc reading no region's or wall's
+    shape of the map is a line's (<name>_arcs.json: sheet -> arc -> key)."""
+    sheets = list(range(len(S.sheets))) if sheets is None else list(sheets)
+    path = S.out("arcs")
+    try:
+        out = json.load(open(path))
+    except (FileNotFoundError, ValueError):
+        out = {}
+    for i in sheets:
+        if str(i) in out:
+            continue
+        X = _arcs(S, i)
+        R = Reader(S, i, _spec(S, i))
+        mids = [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg in X["segments"]]
+        keys = R.read(mids)
+        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        json.dump(out, open(path, "w"), indent=0)
+        print(f"sheet {i}: {len(keys)} arcs read, {len(set(keys))} shapes", flush=True)
+    known = _known(S)
+    lines = Counter(k for d in out.values() for k in d.values() if k is not None and k not in known)
+    print(f"line shapes (arcs reading no region's or wall's shape): {dict(lines)}; unread arcs: "
+          f"{sum(k is None for d in out.values() for k in d.values())}")
+    return lines
+
+
+def point_reads(S, sheets=None):
+    """Each sheet's points (where its arcs meet) read: a point reading no region's, wall's or line's shape is a point
+    shape (<name>_points.json: sheet -> point -> key)."""
+    sheets = list(range(len(S.sheets))) if sheets is None else list(sheets)
+    path = S.out("points")
+    try:
+        out = json.load(open(path))
+    except (FileNotFoundError, ValueError):
+        out = {}
+    for i in sheets:
+        if str(i) in out:
+            continue
+        X = _arcs(S, i)
+        R = Reader(S, i, _spec(S, i))
+        keys = R.read([np.asarray(q, float) for q in X["points"]])
+        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        json.dump(out, open(path, "w"), indent=0)
+        print(f"sheet {i}: {len(keys)} points read, {len(set(keys))} shapes", flush=True)
+    known = _known(S, with_lines=True)
+    pts = Counter(k for d in out.values() for k in d.values() if k is not None and k not in known)
+    print(f"point shapes (points reading no region's, wall's or line's shape): {dict(pts)}; unread points: "
+          f"{sum(k is None for d in out.values() for k in d.values())}")
+    return pts
+
+
+def kinds(S):
+    """Shape key -> its kind on the map (region, wall, line, point): what the map finds, which can differ from the
+    atlas's (a seed on a seam between sheets makes a wall of an atlas region). {} before the map is built."""
+    try:
+        E = json.load(open(S.out("exact")))
+    except FileNotFoundError:
+        return {}
+    out = {}
+    for what, kind in (("points", "point"), ("arcs", "line")):
+        try:
+            D = json.load(open(S.out(what)))
+        except FileNotFoundError:
+            continue
+        out.update({k: kind for d in D.values() for k in d.values() if k})
+    out.update({k: "wall" for k in E["walls"]})
+    out.update({k: "region" for k in E["regions"]})
+    return out
