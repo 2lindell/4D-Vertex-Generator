@@ -137,12 +137,27 @@ def entries():
             r = {**r, "name": name}
         keep.append(r)
     X = keep
+    # (the exact map, h4_atlas/ixitic_exact.py: each shape's kind there, where it differs from the atlas's)
+    EK = exact_kinds()
+    deg = {"region": 3, "wall": 2, "line": 1, "point": 0}
+    for n_, r in enumerate(X):
+        k = EK.get(r.get("key"))
+        if k and k != r["kind"]:
+            why = {("region", "wall"): "its seed lies on a mirror of the hyic chamber, a seam between sheets, and the "
+                                       "exact map finds the shape on that seam only, with other shapes on both sides",
+                   ("wall", "line"): "its seed lies on a mirror and a wall at once, and the exact map finds the shape "
+                                     "only along their meeting"}.get((r["kind"], k), "")
+            NOTE_ADD.setdefault(r["name"], []).append(
+                f"The atlas had it as a {r['kind']}; the exact map (curved walls over the golden field, every sheet "
+                f"glued to its neighbours) has it as a {k}" + (f": {why}." if why else "."))
+            X[n_] = {**r, "kind": k, "degrees": deg[k]}
     for nm_, g in IS["suggested"].items():
         SUGGESTED[nm_] = (g["short"], g["full"], g["why"])
     RENAME.update(IS.get("renames", {}))
     S.append(("Ixitics", "ixitic", f"Ixitic symmetry {para['Ixitic']} It has index 10 in hyic, so its domain is ten "
               "copies of the hyic chamber (ten sheets), each mapped by curved walls; the mirrors are seams between "
-              "sheets. Below: its regions (three degrees of variation), walls (two), lines (one) and tehi.",
+              "sheets. Below: its regions (three degrees of variation), walls (two), lines (one) and points, each as the exact "
+              "map of the ten sheets finds it.",
               [(r["name"], r["kind"], r["degrees"], r["seed"], r["sheet"]) for r in X]))
     sys.path.insert(0, HY)
     import ixitic_offs                          # (every ixoic shape, named as its .off files are)
@@ -169,6 +184,23 @@ def entries():
 
 
 from suggested_names import RELATED, SUGGESTED  # noqa: E402
+
+
+def exact_kinds():
+    """Ixitic: shape key -> its kind in the exact map (h4_atlas/exact: region volumes, walls, then the arcs' and the
+    points' readings that are neither), or {} before the map is built."""
+    E_ = os.path.join(ROOT, "h4_atlas", "exact")
+    try:
+        E = json.load(open(os.path.join(E_, "ixitic_exact.json")))
+        A = json.load(open(os.path.join(E_, "ixitic_arcs.json")))
+        Pt = json.load(open(os.path.join(E_, "ixitic_points.json")))
+    except FileNotFoundError:
+        return {}
+    out = {k: "point" for d in Pt.values() for k in d.values() if k}
+    out.update({k: "line" for d in A.values() for k in d.values() if k})
+    out.update({k: "wall" for k in E["walls"]})
+    out.update({k: "region" for k in E["regions"]})
+    return out
 
 NOTE_ADD = {}  # (ixitic: name -> notes on how the list's name was matched to it)
 RENAME = {}    # (ixitic: listed name -> the name its series' order gives it, suggested)

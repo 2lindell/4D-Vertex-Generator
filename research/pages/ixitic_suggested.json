@@ -10,12 +10,7 @@
    "of the two atlas regions with Sisbethi's vertex figure (55,44,3^12) and dualcell, this one's edges (8, 6, 5, 5, 4, 4, 4, 3x6) share ten of the list's eleven (55668,44,3^4, which sums to 50 where its vertex figure needs 54); the other (8, 6, 4x7, 3x4) shares eight"
   ]
  },
- "duplicates": {
-  "sestuthi": [
-   "stotathi",
-   "the same polychoron as stotathi (one key), found again on sheet 7; not the list's Sestuthi"
-  ]
- },
+ "duplicates": {},
  "suggested": {
   "ixitic_region_24": {
    "short": "Asbethi",
@@ -163,7 +158,6 @@
   }
  },
  "not_found": {
-  "Sestuthi": "120 snits, 120 tuts, 480 gytricus, 480 trigyps, 720 disphs (edges 64,3^8): no atlas shape has these",
   "Sastithi": "120 snits, 120 gysnits, 720x2 disphs, 1440 irr. tets (edges 4^6,3^5): no atlas shape has these"
  },
  "relabel": {
