@@ -139,8 +139,7 @@ def entries():
     X = keep
     for nm_, g in IS["suggested"].items():
         SUGGESTED[nm_] = (g["short"], g["full"], g["why"])
-    for nm_, (short, full_, why) in IS.get("series_fit", {}).items():
-        NOTE_ADD.setdefault(nm_, []).append(f"In its series, lettered by the naming rule, it is {full_} ({short}): {why}.")
+    RENAME.update(IS.get("renames", {}))
     S.append(("Ixitics", "ixitic", f"Ixitic symmetry {para['Ixitic']} It has index 10 in hyic, so its domain is ten "
               "copies of the hyic chamber (ten sheets), each mapped by curved walls; the mirrors are seams between "
               "sheets. Below: its regions (three degrees of variation), walls (two), lines (one) and tehi.",
@@ -172,6 +171,7 @@ def entries():
 from suggested_names import RELATED, SUGGESTED  # noqa: E402
 
 NOTE_ADD = {}  # (ixitic: name -> notes on how the list's name was matched to it)
+RENAME = {}    # (ixitic: listed name -> the name its series' order gives it, suggested)
 
 CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
 KEY = {}    # (ixoic: name -> atlas key, for the cached descriptions in ixoic_described.json)
@@ -264,7 +264,12 @@ def main():
                 body += " " + sug[2]
             if b in nts:
                 body += f" Note: {nts[b][len(b) + 2:] if nts[b].startswith(b) else nts[b]}".rstrip(".") + "."
-            if sug and len(sug) > 3:            # (renamed as one of a Greek series: the old name in parentheses)
+            rn = RENAME.get(name) if group == "ixitic" else None
+            if rn:                              # (a listed shape its series' order names otherwise: suggested rename)
+                body += " " + rn["why"]
+                head = f"({rn['full']}: a suggested rename by its series' order; listed as {rn['listed'][0]}, {rn['listed'][1]})."
+                label = rn["short"] if rn["short"] == rn["listed"][0] else f"{rn['short']} ({rn['listed'][0]})"
+            elif sug and len(sug) > 3:          # (renamed as one of a Greek series: the old name in parentheses)
                 head = (f"({sug[1]}: a suggested name, as one of a Greek series; listed as {sug[3]}, {sug[4]})."
                         if full else f"({sug[1]}: a suggested name, as one of a Greek series; suggested earlier as "
                                      f"{sug[3]}, {sug[4]}; {label} in the atlas).")
@@ -277,6 +282,7 @@ def main():
             beta = ", ".join(f"{v:.6f}" for v in seed)
             sheet = f" · sheet {sub.lstrip('ixo')}" if sub.startswith("ix") else ""
             tag = ((' <span class="tag">suggested name</span>' if sug else ' <span class="tag">new</span>') if unnamed
+                   else ' <span class="tag">suggested rename</span>' if rn
                    else ' <span class="tag">series name</span>' if sug and len(sug) > 3 else "")
             P.append(f'<article class="{"shape new" if unnamed else "shape"}"><h3>{html.escape(label)}{name_badge(label)}{tag}</h3>'
                      f'<p>{html.escape(head)} {html.escape(body)}</p><p class="data">β = ({beta}) · {d["n_cells"]} cells'

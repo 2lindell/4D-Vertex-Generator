@@ -1,5 +1,5 @@
 {
- "_about": "Suggested names for the atlas's ixitic shapes the list (symmetry_list.txt, 2026-12-06) does not name, built as the list builds its own: an ixoic twin's name with 240 made Dis120 (-dy); otherwise a Tetrahedral 120 name (-thi) by its cells, a series of more than three lettered Alpha, Beta, ... (naming_rules.md). Listed names are kept as they are. Series split and ordered as the oxitic list of 2026-12-06 does: Antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex) and Disphenoidal (17 or more), Pyramidic; lettered Alpha, Beta, ... over three, ordered by edges at a vertex, then the largest edge valences. series_fit: a listed shape's name in its series, lettered.",
+ "_about": "Suggested names for the atlas's ixitic shapes the list (symmetry_list.txt, 2026-12-06) does not name, built as the list builds its own: an ixoic twin's name with 240 made Dis120 (-dy); otherwise a Tetrahedral 120 name (-thi) by its cells, a series of more than three lettered Alpha, Beta, ... (naming_rules.md). Listed names are kept as they are. Series split and ordered as the oxitic list of 2026-12-06 does: Antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex) and Disphenoidal (17 or more), Pyramidic; Small, Medial, Great (and Grand, the fourth) up to four, lettered Alpha, Beta, ... over four, ordered by edges at a vertex, then the largest edge valences. renames: listed shapes the order names otherwise (the listed name kept beside).",
  "matched": {
   "ixitic_region_08": [
    "Gisbethi",
@@ -102,21 +102,21 @@
    "confidence": "medium"
   },
   "ixitic_wall_13": {
-   "short": "Gastuthi (Gamma)",
-   "full": "Gamma Snub Truncatotetrahedral 120",
-   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes with the list's Sestuthi, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sestuthi (10 edges), Beta Mestuthi (11), Gamma wall 13 (14: 8, 6, 5), Delta Gastuthi (14: 8, 6, 6). Lettered, Gamma's name is Gastuthi, the list's Great one's now: the list's Gastuthi would become Destuthi.",
+   "short": "Gistuthi",
+   "full": "Great Snub Truncatotetrahedral 120",
+   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes, so Small, Medial, Great and Grand as the oxitic list names a series of four (Stitosbetic, Mitatosbitac, Gitatosbitac, Gatatosbitac), ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sestuthi (10 edges), Medial Mestuthi (11), Great wall 13 (14: 8, 6, 5), Grand the listed Gastuthi (14: 8, 6, 6); Great written Gi-, Grand Ga-, as there.",
    "confidence": "medium"
   },
   "ixitic_region_23": {
-   "short": "Gagypsobtady (Gamma)",
-   "full": "Gamma Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (medium confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, so lettered with them): four shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sagypsobtady (11 edges), Beta Magypsobtady and Gamma region 23 (14, the same edges: either order), Delta region 12 (14: 8, 8), twin of the ixoic list's Gagypsobted (Great), which would become Degypsobted; its ixoic twin (612fa060af7c) is unnamed and would be Gagypsobted (Gamma).",
+   "short": "Gigypsobtady",
+   "full": "Great Gyroprismatic Snub Bitetrahedral Dis120",
+   "why": "Suggested name (medium confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-; its ixoic twin (612fa060af7c) is unnamed and would be Gigypsobted.",
    "confidence": "medium"
   },
   "ixitic_region_12": {
-   "short": "Degypsobtady",
-   "full": "Delta Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (high confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, so lettered with them): four shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sagypsobtady (11 edges), Beta Magypsobtady and Gamma region 23 (14, the same edges: either order), Delta region 12 (14: 8, 8), twin of the ixoic list's Gagypsobted (Great), which would become Degypsobted; unlettered it is Gagypsobtady, from its twin's listed name.",
+   "short": "Gagypsobtady",
+   "full": "Grand Gyroprismatic Snub Bitetrahedral Dis120",
+   "why": "Suggested name (high confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-.",
    "confidence": "high"
   },
   "ixitic_wall_10": {
@@ -172,36 +172,33 @@
    "the other atlas region with Sisbethi's vertex figure and dualcell (see Sisbethi), not the list's"
   ]
  },
- "series_fit": {
-  "sisbethi": [
-   "Besbethi",
-   "Beta Snub Bitetrahedral 120",
-   "the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24, Beta Sisbethi, Gamma region 16, Delta region 17, Epsilon region 18, Zeta region 19"
-  ],
-  "gisbethi": [
-   "Sapisbethi",
-   "Small Antipodial Snub Bitetrahedral 120",
-   "the Antipodial Snub Bitetrahedral 120 series (two orbits of 480 trigypos, as the oxitic Antipodial series, Alaposbitac ... Epaposbitac, has two of 192): two shapes, Small and Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Gisbethi, region 11"
-  ],
-  "mestuthi": [
-   "Bestuthi",
-   "Beta Snub Truncatotetrahedral 120",
-   "the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes with the list's Sestuthi, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sestuthi (10 edges), Beta Mestuthi (11), Gamma wall 13 (14: 8, 6, 5), Delta Gastuthi (14: 8, 6, 6). Lettered, Gamma's name is Gastuthi, the list's Great one's now: the list's Gastuthi would become Destuthi"
-  ],
-  "gastuthi": [
-   "Destuthi",
-   "Delta Snub Truncatotetrahedral 120",
-   "the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes with the list's Sestuthi, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sestuthi (10 edges), Beta Mestuthi (11), Gamma wall 13 (14: 8, 6, 5), Delta Gastuthi (14: 8, 6, 6). Lettered, Gamma's name is Gastuthi, the list's Great one's now: the list's Gastuthi would become Destuthi"
-  ],
-  "sagypsobtady": [
-   "Agypsobtady",
-   "Alpha Gyroprismatic Snub Bitetrahedral Dis120",
-   "the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, so lettered with them): four shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sagypsobtady (11 edges), Beta Magypsobtady and Gamma region 23 (14, the same edges: either order), Delta region 12 (14: 8, 8), twin of the ixoic list's Gagypsobted (Great), which would become Degypsobted"
-  ],
-  "magypsobtady": [
-   "Begypsobtady",
-   "Beta Gyroprismatic Snub Bitetrahedral Dis120",
-   "the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, so lettered with them): four shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha Sagypsobtady (11 edges), Beta Magypsobtady and Gamma region 23 (14, the same edges: either order), Delta region 12 (14: 8, 8), twin of the ixoic list's Gagypsobted (Great), which would become Degypsobted"
-  ]
+ "renames": {
+  "sisbethi": {
+   "short": "Besbethi",
+   "full": "Beta Snub Bitetrahedral 120",
+   "why": "Suggested rename (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24, Beta Sisbethi, Gamma region 16, Delta region 17, Epsilon region 18, Zeta region 19.",
+   "listed": [
+    "Sisbethi",
+    "Small Snub Bitetrahedral 120"
+   ]
+  },
+  "gisbethi": {
+   "short": "Sapisbethi",
+   "full": "Small Antipodial Snub Bitetrahedral 120",
+   "why": "Suggested rename (medium confidence): the Antipodial Snub Bitetrahedral 120 series (two orbits of 480 trigypos, as the oxitic Antipodial series, Alaposbitac ... Epaposbitac, has two of 192): two shapes, Small and Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Gisbethi, region 11.",
+   "listed": [
+    "Gisbethi",
+    "Great Snub Bitetrahedral 120"
+   ]
+  },
+  "gastuthi": {
+   "short": "Gastuthi",
+   "full": "Grand Snub Truncatotetrahedral 120",
+   "why": "Suggested rename (medium confidence): the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes, so Small, Medial, Great and Grand as the oxitic list names a series of four (Stitosbetic, Mitatosbitac, Gitatosbitac, Gatatosbitac), ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sestuthi (10 edges), Medial Mestuthi (11), Great wall 13 (14: 8, 6, 5), Grand the listed Gastuthi (14: 8, 6, 6); Great written Gi-, Grand Ga-, as there.",
+   "listed": [
+    "Gastuthi",
+    "Great Snub Truncatotetrahedral 120"
+   ]
+  }
  }
 }
