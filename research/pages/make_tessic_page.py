@@ -1,9 +1,8 @@
 """The 'Tessic Isogonals' page (tessic.html, and assets/tessic_isogonals.html for the public site).
 
-The named shapes keep the original page's text (tessic_source.txt, the image captions left out). The tessic atlas
-(research/tessic_atlas: tessic, kitessic, tessipyritic, demitessic, kidemitessic) found these 18 and no others, so no
-new entries are added; each entry gets the atlas's most even seed (R = longest / shortest edge) and its .off file, and
-the atlas's notes against the list (tessic_subgroups.md) are added where they apply.
+In the contic page's format (make_decaic_page.symmetry_page): one section per symmetry, the accepted list's entries for it
+(symmetry_list.txt) under their names there, each written from its polychoron at its B4 / D4 domain map seed, its vertex
+count checked against the list.
 
     python make_tessic_page.py
 """
@@ -17,92 +16,57 @@ from symmetry_list import name_badge  # noqa: E402  (a shape's name under its fu
 import json
 import os
 import re
+import sys
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 TES = os.path.join(ROOT, "tessic_atlas")
 
-# (the group each shape is listed under, and so whose atlas seed is shown)
-GROUP = {"snet": ("ki", "kitessic"), "pysnet": ("pyr", "tessipyritic"), "sadi": ("pyr", "tessipyritic")}
-NOTES = {
-    "tah": "The atlas finds tah isogonal under tessipyritic symmetry too: its tessic seed's stabilizer holds an odd "
-           "permutation, so the tessipyritic orbit is the whole tessic one.",
-    "thex": "Under demitessic symmetry the atlas finds thex with one degree of variance (on a line of the D4 chamber), "
-            "not two.",
-    "tico": "Tico cannot be kidemitessic (that group's order, 96, is less than its 192 vertices); under tessipyritic "
-            "symmetry its tessic seed gives sadi. Its cells are truncated octahedra (toes) and cubes.",
-    "snet": "The atlas counts its edges as 576 trigonic and 288 tetragonic (its verf -- two pentagons, two trapezoids "
-            "and four triangles -- has six three-face and three four-face corners).",
-}
+# (each symmetry: its section, the tessic atlas's subgroup for describe.py, its order; demitessic's from the D4 maps)
+SECTIONS = [("tessic", "Tessics", "full", 384), ("kitessic", "Kitessics", "ki", 192),
+            ("demitessic", "Demitessics", "demi", 192), ("kidemitessic", "Kidemitessics", "kidemi", 96),
+            ("tessipyritic", "Tessipyritics", "pyr", 192)]
 
 
-def seeds():
-    out = {}
-    for sub, f in (("full", "optimized_seeds.json"), ("ki", "optimized_seeds_ki.json"), ("pyr", "optimized_seeds_pyr.json")):
-        for s in json.load(open(os.path.join(TES, f)))["shapes"]:
-            out[(sub, s["name"])] = s
-    return out
+def map_seed(group, name):
+    """(beta, kind) of the list's shape on the B4 / D4 domain map of its symmetry: beta = R s (R the B4 simple roots,
+    whose mirrors are the atlas's); a D4 seed in the chamber's mirror image (beta_4 < 0) folded back by beta_4 -> -beta_4,
+    which normalizes D4 (congruent polychora)."""
+    from symmetry_list import same_as
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "..", "src"))
+    from four_d_vertex_generator.library import fundamental_chamber_roots
+    R = np.asarray(fundamental_chamber_roots("b4"), float)
+    m = json.load(open(os.path.join(ROOT, "b4d4_atlas", f"b4d4_map_{group}.json")))
+    T = {t["id"]: t for t in m["types"]}
+    sa = same_as(name)
+    for i in (name, sa and sa["id"]):
+        if i and i in T and T[i].get("seed"):
+            b = R @ np.array([float(x) for x in T[i]["seed"].split(",")])
+            if b[3] < -1e-12:
+                b[3] = -b[3]
+            b = np.where(np.abs(b) < 1e-11, 0.0, b)
+            return list(b / b.sum()), T[i]["dim"]
+    return None
 
 
 def main():
-    S = seeds()
-    raw = open(os.path.join(HERE, "tessic_source.txt")).read().split("\n")
-    head = raw[1]
-    secs, cur = [], None
-    for line in raw[2:]:
-        t = line.strip()
-        if not t or t.startswith("Back to") or re.search(r"(Net|Slices|Sections|Verf)$", t):
-            continue
-        m = re.match(r"([A-Z][a-z]+) - (.*)", t)
-        if m:
-            cur[2].append((m.group(1), m.group(2)))
-        elif cur is None or cur[1] is not None or len(t) < 30:
-            cur = [t, None, []]
-            secs.append(cur)
-        else:
-            cur[1] = t
-    total = sum(len(s[2]) for s in secs)
-    nav, parts = [], []
-    for title, sintro, entries in secs:
-        sid = title.lower().replace(" ", "-")
-        nav.append(f'<a href="#{sid}">{html.escape(title)} <span class="n">{len(entries)}</span></a>')
-        P = [f'<section id="{sid}"><h2>{html.escape(title)}</h2><p class="lede">{html.escape(sintro or "")}</p>']
-        from make_decaic_page import text_degrees
-        for name, body in sorted(entries, key=lambda nb: text_degrees(nb[1])):   # (by degrees of variation; stable)
-            n = name.lower()
-            sub, group = GROUP.get(n, ("full", "tessic"))
-            s = S.get((sub, n))
-            note = f' <span class="tag">atlas</span> {html.escape(NOTES[n])}' if n in NOTES else ""
-            data = ""
-            if s:
-                b = [0.0 if abs(v) < 1e-12 else v for v in (s.get("off_seed") or s["best"])]
-                R = s.get("off_R", s.get("R"))
-                data = (f'<p class="data">most even {group}: β = ({", ".join(f"{v:.6f}" for v in b)}) · R = {R:.6f}'
-                        f'<br>{html.escape(s.get("off", ""))}</p>')
-            P.append(f'<article class="shape"><h3>{html.escape(name)}{name_badge(name)}</h3><p>{html.escape(body)}{note}</p>{data}'
-                     '</article>')
-        P.append("</section>")
-        parts.append("\n".join(P))
-    note = ("The tessic atlas mapped all five tessic family groups (tessic, kitessic, tessipyritic, demitessic and "
-            "kidemitessic: plane arrangements, curved-wall maps, dense surveys of the edge zones and region closure "
-            "checks) and found exactly these 18 polychora, no others. The original descriptions are kept; each entry "
-            "adds the atlas's most even seed (β = distances to the four B4 mirrors, b1 the hexadecachoron's node and b4 "
-            "the tesseract's; R = longest / shortest edge) and its .off file, and notes marked atlas where it differs "
-            "from or adds to the list.")
-    tpl = open(os.path.join(HERE, "page_template.html")).read()
-    page = (tpl.replace("{{TITLE}}", "Tessic Isogonals").replace("{{INTRO}}", html.escape(head))
-            .replace("{{NOTE}}", html.escape(note)).replace("{{NAV}}", "\n".join(nav)).replace("{{SECTIONS}}", "\n".join(parts))
-            .replace("{{FOOTER}}", "Made by research/pages/make_tessic_page.py from the tessic atlas (research/tessic_atlas). "
-                     "Original text: the Tessic Isogonals page."))
-    open(os.path.join(HERE, "tessic.html"), "w").write(page)
-    i = page.index('<div class="wrap">')
-    standalone = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-                  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                  + page[:i].replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
-                  + "<style>body { margin: 0; }</style>\n</head>\n<body>\n" + page[i:] + "</body>\n</html>\n")
-    open(os.path.join(os.path.dirname(ROOT), "assets", "tessic_isogonals.html"), "w").write(standalone)
-    print(f"tessic.html: {total} shapes in {len(secs)} sections")
-
+    from make_decaic_page import symmetry_page
+    symmetry_page(
+        SECTIONS, map_seed, "TESSIC_SUB", "Tessic Isogonals",
+        "There are {total} isogonal polychora with one or more of the tessic family symmetries (B4 = [4,3,3], D4 = "
+        "[3^(1,1,1)] and the groups around them) listed below, by the symmetry under which each is isogonal, with the "
+        "list's name for it under that symmetry (and its name under its full symmetry beside it).",
+        "Every entry is written from the polychoron itself at the seed given (β = distances to the four B4 mirrors, b1 "
+        "the hexadecachoron's node and b4 the tesseract's; a seed of the B4 or D4 domain map): cells by orbit, vertices "
+        "with the dualcell's face count, edges by how many faces meet there, faces by shape. Each polychoron's vertex "
+        "count is checked against the list. Names and full names are from the accepted list.",
+        "Made by research/pages/make_tessic_page.py from the accepted list (research/pages/symmetry_list.txt) and the "
+        "B4 and D4 domain maps' seeds (research/b4d4_atlas).",
+        "tessic.html", "tessic_isogonals.html", "tessic",
+        lambda sub, kind: 1e-7 if (sub in ("ki", "kidemi", "pyr") and kind == "wall") else 1e-9,
+        reflections=("full", "demi"))
 
 if __name__ == "__main__":
     main()

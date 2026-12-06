@@ -32,9 +32,9 @@ ORDER_CELLS = ["gircoes", "sircoes", "snics", "tics", "gratets / toes", "snits",
                "square pyramids", "triangular bipyramids", "regular tets", "tetragonal disphenoids", "disphenoids", "irregular tets"]
 
 
-def describe(sub, items):
+def describe(sub, items, env="DECAIC_SUB"):
     r = subprocess.run([sys.executable, os.path.join(HERE, "describe.py"), json.dumps(items)], capture_output=True,
-                       text=True, env={**os.environ, "DECAIC_SUB": sub}, check=True)
+                       text=True, env={**os.environ, env: sub}, check=True)
     return json.loads(r.stdout)
 
 
@@ -105,7 +105,11 @@ def map_seed(group, name):
     return None
 
 
-def main():
+def symmetry_page(sections, seed_of, env, title, intro_all, note, footer, html_name, asset_name, family, tol_of,
+                  reflections=()):
+    """A list page in the contic page's format: one section per symmetry (sections: (group, title, sub, order)), the
+    list's entries for it (symmetry_list.txt), each written from its polychoron at seed_of(group, name) -> (beta, kind)
+    (describe.py, env = the atlas's subgroup variable), its vertex count checked against the list."""
     E = sl_entries()
     head = {}
     for line in open(os.path.join(HERE, "symmetry_list.txt"), encoding="utf-8"):
@@ -113,23 +117,23 @@ def main():
         if len(c) > 2 and c[0] and not c[1]:
             head[c[0].lower()] = c[2]
     nav, parts, total = [], [], 0
-    for group, title, sub, order in SECTIONS:
+    for group, title_, sub, order in sections:
         names = [k for k, e in E.items() if e["symmetry"].lower() == group]
         rows, items = [], []
         for k in names:
-            ms = map_seed(group, k)
+            ms = seed_of(group, k)
             if ms is None:
-                raise SystemExit(f"{group}: no seed for {k} on the A4 domain map")
+                raise SystemExit(f"{group}: no seed for {k} on its domain map")
             dof = int(next(c for c in [line_of(k)[7]] if c) or 0)
             kind = DIMS[dof]
             rows.append((k, ms[0], kind, dof))
-            items.append([k, ms[0], 1e-7 if (sub in ("ki", "io", "kipen") and kind == "wall") else 1e-9])
-        D = describe(sub, items)
-        sid = title.lower()
-        nav.append(f'<a href="#{sid}">{html.escape(title)} <span class="n">{len(rows)}</span></a>')
+            items.append([k, ms[0], tol_of(sub, kind)])
+        D = describe(sub, items, env)
+        sid = title_.lower()
+        nav.append(f'<a href="#{sid}">{html.escape(title_)} <span class="n">{len(rows)}</span></a>')
         intro = (f"{group.capitalize()} symmetry {head.get(group, '')} (order {order}): the polychora isogonal under it, "
                  "by the list's names for this symmetry.")
-        P = [f'<section id="{sid}"><h2>{html.escape(title)}</h2><p class="lede">{html.escape(intro)}</p>']
+        P = [f'<section id="{sid}"><h2>{html.escape(title_)}</h2><p class="lede">{html.escape(intro)}</p>']
         for k, beta, kind, dof in sorted(rows, key=lambda r: (r[3], D[r[0]]["vertices"])):
             d, e = D[k], E[k]
             # (the check: the polychoron at the seed has the list's vertex count)
@@ -140,7 +144,8 @@ def main():
                  f"{d['dualcell_faces']} faced dualcell. It has {edges_text(d['edges'])}. Its faces are "
                  f"{faces_text(d['faces'])}. It is isogonal under {group} symmetry with "
                  + ("no variations" if dof == 0 else f"{WORD[dof]} degree{'s' if dof > 1 else ''} of variation")
-                 + (" and is a transitional case" if kind == "wall" and dof == 2 and sub != "pen" else "") + ".")
+                 + (" and is a transitional case" if kind == "wall" and dof == 2 and sub not in reflections
+                    else "") + ".")
             b = ", ".join(f"{v:.6f}" for v in beta)
             P.append(f'<article class="shape"><h3>{html.escape(e["name"])}{name_badge(e["name"])}</h3>'
                      f'<p>({html.escape(e["full"])}). {html.escape(t)}</p>'
@@ -149,25 +154,34 @@ def main():
         P.append("</section>")
         parts.append("\n".join(P))
     tpl = open(os.path.join(HERE, "page_template.html")).read()
-    intro = (f"There are {total} isogonal polychora with one or more of the pennic family symmetries (A4 = [3,3,3] and "
-             "the groups around it) listed below, by the symmetry under which each is isogonal, with the list's name "
-             "for it under that symmetry (and its name under its full symmetry beside it).")
-    note = ("Every entry is written from the polychoron itself at the seed given (β = distances to the four A4 "
-            "mirrors, a seed of the A4 domain map): cells by orbit, vertices with the dualcell's face count, edges by "
-            "how many faces meet there, faces by shape. Each polychoron's vertex count is checked against the list. "
-            "Names and full names are from the accepted list.")
-    page = (tpl.replace("{{TITLE}}", "Pennic and Decaic Isogonals").replace("{{INTRO}}", html.escape(intro))
+    intro = intro_all.format(total=total)
+    page = (tpl.replace("{{TITLE}}", title).replace("{{INTRO}}", html.escape(intro))
             .replace("{{NOTE}}", html.escape(note)).replace("{{NAV}}", "\n".join(nav)).replace("{{SECTIONS}}", "\n".join(parts))
-            .replace("{{FOOTER}}", "Made by research/pages/make_decaic_page.py from the accepted list "
-                     "(research/pages/symmetry_list.txt) and the A4 domain maps' seeds (research/a4_atlas)."))
-    open(os.path.join(HERE, "decaic.html"), "w").write(page)
+            .replace("{{FOOTER}}", footer))
+    open(os.path.join(HERE, html_name), "w").write(page)
     i = page.index('<div class="wrap">')
     standalone = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                   + page[:i].replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
                   + "<style>body { margin: 0; }</style>\n</head>\n<body>\n" + page[i:] + "</body>\n</html>\n")
-    open(os.path.join(os.path.dirname(ROOT), "assets", "decaic_isogonals.html"), "w").write(standalone)
-    print(f"decaic.html: {total} shapes")
+    open(os.path.join(os.path.dirname(ROOT), "assets", asset_name), "w").write(standalone)
+    print(f"{html_name}: {total} shapes")
+
+
+def main():
+    symmetry_page(
+        SECTIONS, map_seed, "DECAIC_SUB", "Pennic and Decaic Isogonals",
+        "There are {total} isogonal polychora with one or more of the pennic family symmetries (A4 = [3,3,3] and the "
+        "groups around it) listed below, by the symmetry under which each is isogonal, with the list's name for it under "
+        "that symmetry (and its name under its full symmetry beside it).",
+        "Every entry is written from the polychoron itself at the seed given (β = distances to the four A4 mirrors, a "
+        "seed of the A4 domain map): cells by orbit, vertices with the dualcell's face count, edges by how many faces "
+        "meet there, faces by shape. Each polychoron's vertex count is checked against the list. Names and full names "
+        "are from the accepted list.",
+        "Made by research/pages/make_decaic_page.py from the accepted list (research/pages/symmetry_list.txt) and the "
+        "A4 domain maps' seeds (research/a4_atlas).",
+        "decaic.html", "decaic_isogonals.html", "pennic",
+        lambda sub, kind: 1e-7 if (sub in ("ki", "io", "kipen") and kind == "wall") else 1e-9, reflections=("pen",))
 
 
 def line_of(name):
