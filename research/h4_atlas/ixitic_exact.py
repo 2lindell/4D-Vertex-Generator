@@ -284,8 +284,38 @@ def arc_reads(sheets):
           f"{sum(k is None for d in out.values() for k in d.values())}")
 
 
+def point_reads(sheets):
+    """Each sheet's points (a4_arcs: where its arcs meet) read: a point whose reading is no region's, wall's or
+    line's shape is a point shape (exact/ixitic_points.json: sheet -> point -> key)."""
+    import exactspec
+    out = {}
+    path = os.path.join(OUT, "ixitic_points.json")
+    try:
+        out = json.load(open(path))
+    except (FileNotFoundError, ValueError):
+        pass
+    for i in sheets:
+        if str(i) in out:
+            continue
+        X = pickle.load(open(os.path.join(A4, f"a4_arcs_ixitic{i}.pkl"), "rb"))
+        R = Reader(i, exactspec.get(f"ixitic{i}"))
+        keys = R.read([np.asarray(q, float) for q in X["points"]])
+        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        json.dump(out, open(path, "w"), indent=0)
+        print(f"sheet {i}: {len(keys)} points read, {len(set(keys))} shapes", flush=True)
+    E = json.load(open(os.path.join(OUT, "ixitic_exact.json")))
+    A = json.load(open(os.path.join(OUT, "ixitic_arcs.json")))
+    known = set(E["regions"]) | set(E["walls"]) | {k for d in A.values() for k in d.values() if k}
+    pts = Counter(k for d in out.values() for k in d.values() if k is not None and k not in known)
+    print(f"point shapes (points reading no region's, wall's or line's shape): {dict(pts)}; unread points: "
+          f"{sum(k is None for d in out.values() for k in d.values())}")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["arcs"]:
         arc_reads([int(a) for a in sys.argv[2:]] or list(range(10)))
+        raise SystemExit
+    if sys.argv[1:2] == ["points"]:
+        point_reads([int(a) for a in sys.argv[2:]] or list(range(10)))
         raise SystemExit
     main([int(a) for a in sys.argv[1:]] or list(range(10)))
