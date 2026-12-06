@@ -1135,6 +1135,8 @@ F4_TITLE = "F4 Symmetry Domain"
 F4_PAGE = Path(__file__).parent / "assets" / "f4_domain.html"
 H4_TITLE = "H4 Symmetry Domain"
 H4_PAGE = Path(__file__).parent / "assets" / "h4_domain.html"
+PRISM_TITLE = "Prism Symmetry Domain"
+PRISM_PAGE = Path(__file__).parent / "assets" / "prism_domain.html"
 SITE = "https://2lindell.github.io/4D-Vertex-Generator/"
 
 
@@ -1660,6 +1662,16 @@ def render_h4_tab() -> None:
     )
 
 
+def render_prism_tab() -> None:
+    render_page_tab(
+        PRISM_PAGE,
+        "The polyhedral prism symmetries mapped over their base's chamber: dopic [5,3,2], prodopic and kidopic; cupic "
+        "[4,3,2], procupic, kicupic, pyripic and pyrapic; tepic [3,3,2], protepic, kitepic, tetappic, protetapic and "
+        "kitetapic. Choose a symmetry for its shapes, and paste a seed into Generate's Coordinates mode with the same "
+        "symmetry (the Polyhedral prismatic family).",
+    )
+
+
 def _project_4d(points: np.ndarray, xw: float, zw: float, distance: float) -> np.ndarray:
     pts = np.asarray(points, dtype=float).copy()
     for axis, angle in ((0, xw), (2, zw)):
@@ -1735,8 +1747,9 @@ def render_polytwister_tab() -> None:
     )
 
 
-generate_tab, analyze_tab, domain_tab, oct_tab, a4_tab, b4_tab, d4_tab, f4_tab, h4_tab, nonconvex_tab, polytwister_tab = (
-    st.tabs(["Generate", "Analyze a 4OFF file", DOMAIN_TITLE, OCT_TITLE, A4_TITLE, B4_TITLE, D4_TITLE, F4_TITLE, H4_TITLE,
+(generate_tab, analyze_tab, domain_tab, oct_tab, a4_tab, b4_tab, d4_tab, f4_tab, h4_tab, prism_tab, nonconvex_tab,
+ polytwister_tab) = (
+    st.tabs(["Generate", "Analyze a 4OFF file", DOMAIN_TITLE, OCT_TITLE, A4_TITLE, B4_TITLE, D4_TITLE, F4_TITLE, H4_TITLE, PRISM_TITLE,
              NONCONVEX_TITLE, POLYTWISTER_TITLE]))
 with generate_tab:
     render_generate_tab()
@@ -1756,6 +1769,8 @@ with f4_tab:
     render_f4_tab()
 with h4_tab:
     render_h4_tab()
+with prism_tab:
+    render_prism_tab()
 with nonconvex_tab:
     render_nonconvex_tab()
 with polytwister_tab:
