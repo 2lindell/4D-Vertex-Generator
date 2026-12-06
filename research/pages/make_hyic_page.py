@@ -12,6 +12,10 @@ related to. Shapes the list does not name are numbered as in the atlas (ixitic_o
 from __future__ import annotations
 
 import html
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from symmetry_list import name_badge  # noqa: E402  (a shape's name under its full symmetry, by its heading)
 import json
 import os
 import re
@@ -83,7 +87,8 @@ def related(col):
         return ""
     items = [x.strip() for x in col.split(",") if x.strip()]
     sy = [x for x in items if x.lower().endswith(SYMWORDS[0]) or any(w in x.lower() for w in SYMWORDS[1:])]
-    other = [x for x in items if x not in sy]
+    other = [x for x in items if x not in sy and len(items) > 1]   # (a single shape: its full-symmetry name, by the
+    #                                                                     heading's "= ex")
     t = ""
     if sy:
         t += (f" It is also isogonal under {', '.join(sy[:-1]) + ' and ' + sy[-1] if len(sy) > 1 else sy[0]} "
@@ -254,7 +259,7 @@ def main():
             sheet = f" · sheet {sub.lstrip('ixo')}" if sub.startswith("ix") else ""
             tag = ((' <span class="tag">suggested name</span>' if sug else ' <span class="tag">new</span>') if unnamed
                    else ' <span class="tag">series name</span>' if sug and len(sug) > 3 else "")
-            P.append(f'<article class="{"shape new" if unnamed else "shape"}"><h3>{html.escape(label)}{tag}</h3>'
+            P.append(f'<article class="{"shape new" if unnamed else "shape"}"><h3>{html.escape(label)}{name_badge(label)}{tag}</h3>'
                      f'<p>{html.escape(head)} {html.escape(body)}</p><p class="data">β = ({beta}) · {d["n_cells"]} cells'
                      f' · {kind}{sheet}</p></article>')
             total += 1

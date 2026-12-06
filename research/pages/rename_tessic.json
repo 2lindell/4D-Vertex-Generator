@@ -1,0 +1,17 @@
+{
+ "_about": "tessic map ids by the list of 2026-12-06 (its own names for the shapes of larger symmetries)",
+ "rename": {
+  "ico": [
+   "Rahex",
+   "Rectified Hexadecachoron"
+  ],
+  "rico": [
+   "Sirhex",
+   "Small Rhombated Hexadecachoron"
+  ],
+  "tico": [
+   "Girhex",
+   "Great Rhombated Hexadecachoron"
+  ]
+ }
+}

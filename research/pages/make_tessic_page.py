@@ -10,6 +10,10 @@ the atlas's notes against the list (tessic_subgroups.md) are added where they ap
 from __future__ import annotations
 
 import html
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from symmetry_list import name_badge  # noqa: E402  (a shape's name under its full symmetry, by its heading)
 import json
 import os
 import re
@@ -75,7 +79,7 @@ def main():
                 R = s.get("off_R", s.get("R"))
                 data = (f'<p class="data">most even {group}: β = ({", ".join(f"{v:.6f}" for v in b)}) · R = {R:.6f}'
                         f'<br>{html.escape(s.get("off", ""))}</p>')
-            P.append(f'<article class="shape"><h3>{html.escape(name)}</h3><p>{html.escape(body)}{note}</p>{data}'
+            P.append(f'<article class="shape"><h3>{html.escape(name)}{name_badge(name)}</h3><p>{html.escape(body)}{note}</p>{data}'
                      '</article>')
         P.append("</section>")
         parts.append("\n".join(P))

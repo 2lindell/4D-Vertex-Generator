@@ -1,0 +1,33 @@
+{
+ "_about": "demitessic map ids by the list of 2026-12-06 (its own names for the shapes of larger symmetries)",
+ "rename": {
+  "hex": [
+   "Het",
+   "Demitesseract"
+  ],
+  "ico": [
+   "Rahet",
+   "Rectified Demitesseract"
+  ],
+  "rit": [
+   "Sirhet",
+   "Small rhombated demitesserct"
+  ],
+  "thex": [
+   "Tahet",
+   "Truncated Demitesseract"
+  ],
+  "tah": [
+   "Girhet",
+   "Great Rhombated Demitesseract"
+  ],
+  "rico": [
+   "Pirhet",
+   "prismatorhombated Demitesseract"
+  ],
+  "tico": [
+   "Giphet",
+   "Great Prismated Demitesseract"
+  ]
+ }
+}

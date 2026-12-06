@@ -7,8 +7,19 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = {"kidecaic": [os.path.join(HERE, "..", "a4_atlas", "a4_map_kidecaic.json"),
-                      os.path.join(HERE, "..", "a4_atlas", "a4_map_kidecaic_exact.json")],
+                      os.path.join(HERE, "..", "a4_atlas", "a4_map_kidecaic_exact.json"),
+                     os.path.join(HERE, "..", "a4_atlas", "a4_map_iodecaic_exact.json")],
          "kicontic": [os.path.join(HERE, "..", "f4_atlas", "f4_map_kicontic.json")],
+         "pennic": [os.path.join(HERE, "..", "a4_atlas", "a4_map_pennic.json")],
+         "kipennic": [os.path.join(HERE, "..", "a4_atlas", "a4_map_kipennic.json")],
+         "decaics": [os.path.join(HERE, "..", "a4_atlas", "a4_map_decaic.json"), os.path.join(HERE, "..", "a4_atlas", "a4_map_kidecaic.json"), os.path.join(HERE, "..", "a4_atlas", "a4_map_iodecaic.json"),
+                     os.path.join(HERE, "..", "a4_atlas", "a4_map_kidecaic_exact.json"),
+                     os.path.join(HERE, "..", "a4_atlas", "a4_map_iodecaic_exact.json")],
+         "tessic": [os.path.join(HERE, "../b4d4_atlas", "b4d4_map_tessic.json")],
+         "kitessic": [os.path.join(HERE, "../b4d4_atlas", "b4d4_map_kitessic.json")],
+         "tessipyritic": [os.path.join(HERE, "../b4d4_atlas", "b4d4_map_tessipyritic.json")],
+         "demitessic": [os.path.join(HERE, "../b4d4_atlas", "b4d4_map_demitessic.json")],
+         "kidemitessic": [os.path.join(HERE, "../b4d4_atlas", "b4d4_map_kidemitessic.json")],
          "kiicoic": [os.path.join(HERE, "..", "f4_atlas", "f4_map_kiicoic.json")],
          "oxitic": [os.path.join(HERE, "..", "f4_atlas", "f4_map_oxitic.json"),
                     os.path.join(HERE, "..", "f4_atlas", "f4_map_oxitic_full.json")]}

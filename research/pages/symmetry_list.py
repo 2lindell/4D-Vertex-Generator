@@ -64,3 +64,39 @@ if __name__ == "__main__":
         if e["same"]:
             s = same_as(k)
             print(f"{e['symmetry']:12} {e['name']:14} = {s['id']} ({s['symmetry']}, {s['name']})")
+
+
+def same_badge(name):
+    """HTML for a list page's heading, next to the name: "= Sabric  Small Birhombato48 · Contic" (or "")."""
+    import html
+    s = same_as(name)
+    if not s:
+        return ""
+    E = _E
+    disp = E[s["id"]]["name"] if s["id"] in E else s["id"].capitalize()
+    rest = " · ".join(x for x in (s["name"], s["symmetry"].capitalize() if s["symmetry"] else "") if x)
+    return (f' <span class="same" title="the same polychoron, under its full symmetry">= {html.escape(disp)}'
+            + (f' <span class="same-full">{html.escape(rest)}</span>' if rest else "") + "</span>")
+
+
+def aliases(name):
+    """The shape's names under its subsymmetries, from the list: [(name, symmetry)] (deca -> [("Pup", "Pennic")])."""
+    global _E
+    if _E is None:
+        _E = entries()
+    n = str(name).lower()
+    return [(e["name"], e["symmetry"]) for e in _E.values() if e["same"] == n]
+
+
+def name_badge(name):
+    """A list page's heading mark: "= Sabric" for a subsymmetric shape, or its subsymmetric names for a full one."""
+    import html
+    b = same_badge(name)
+    if b:
+        return b
+    al = aliases(name)
+    if not al:
+        return ""
+    return (' <span class="same-alt" title="the same polychoron under a subsymmetry has its own name">'
+            + ", ".join(f"{html.escape(a)} <span class=\"same-full\">under {html.escape(s.capitalize())}</span>"
+                        for a, s in al) + "</span>")

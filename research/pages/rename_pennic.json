@@ -1,0 +1,17 @@
+{
+ "_about": "pennic (and kipennic) map ids by the list of 2026-12-06: the decaic shapes' pennic names",
+ "rename": {
+  "deca": [
+   "Pup",
+   "Pentapentachoron"
+  ],
+  "spid": [
+   "Sidpapup",
+   "Small disprismatopentapentachoron"
+  ],
+  "gippid": [
+   "Gidpapup",
+   "Great disprismatopentapentachoron"
+  ]
+ }
+}

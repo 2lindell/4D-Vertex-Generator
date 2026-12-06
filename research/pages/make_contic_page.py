@@ -12,6 +12,10 @@ Shapes the lists do not name are numbered as in the atlas.
 from __future__ import annotations
 
 import html
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from symmetry_list import name_badge  # noqa: E402  (a shape's name under its full symmetry, by its heading)
 import json
 import os
 import re
@@ -171,7 +175,7 @@ def also_text(also):
         return ""
     head, _, rest = also.partition(";")
     if head.startswith("a lower"):
-        return f" It is {head}."
+        return ""                               # (shown by the heading: "= sabric")
     items = [x.strip() for x in head.split(",")]
     if all(x.lower() in SYMS for x in items):
         sy = [x.lower() for x in items]
@@ -237,7 +241,7 @@ def main():
             if "_or_" in name and name not in CONTIC_RENAMED:     # (a pair the map has told apart is renamed)
                 body += (" Two (or three) atlas shapes fit this name's listed counts; which is which is not settled.")
             beta = ", ".join(f"{v:.6f}" for v in seed)
-            P.append(f'<article class="shape"><h3>{html.escape(label)}</h3><p>{html.escape(head[len(label) + 3:])} '
+            P.append(f'<article class="shape"><h3>{html.escape(label)}{name_badge(label)}</h3><p>{html.escape(head[len(label) + 3:])} '
                      f'{html.escape(body)}</p><p class="data">β = ({beta}) · {d["n_cells"]} cells · {kind}'
                      + (f" · {sub} sheet" if sub in ("oxb", "icpb") else "") + '</p></article>')
             total += 1

@@ -10,6 +10,10 @@ from __future__ import annotations
 
 import glob
 import html
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from symmetry_list import name_badge  # noqa: E402  (a shape's name under its full symmetry, by its heading)
 import json
 import os
 import re
@@ -86,7 +90,7 @@ def fmt_beta(b):
 def entry(title, text, data, new=True):
     tag = ' <span class="tag">new</span>' if new else ""
     cls = "shape new" if new else "shape"
-    return (f'<article class="{cls}"><h3>{html.escape(title)}{tag}</h3><p>{html.escape(text)}</p>'
+    return (f'<article class="{cls}"><h3>{html.escape(title)}{name_badge(title)}{tag}</h3><p>{html.escape(text)}</p>'
             f'<p class="data">{data}</p></article>')
 
 
