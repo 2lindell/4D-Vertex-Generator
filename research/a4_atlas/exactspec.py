@@ -392,6 +392,43 @@ HY = os.path.join(ROOT, "hyic_atlas")
 H4_GROUPS = {f"ixitic{i}": f"ix{i}" for i in range(10)}
 
 
+def factor_q5(e, B):
+    """The factors of a polynomial over Q(sqrt5), by Singular (factorize, the ring's minpoly s^2 - 5): sympy's factoring
+    over the extension can take hours on a quartic. -> the factors as sympy text (sqrt(5) for s)."""
+    import subprocess
+    import tempfile
+    s_ = sp.Symbol("s")
+    P = sp.Poly(sp.expand(e.subs(sp.sqrt(5), s_)), *B, s_, domain="QQ")
+    P = P.clear_denoms()[1]                 # (integer coefficients: Singular's parser trips on b^2*s/2 in this ring)
+    txt = sp.sstr(P.as_expr()).replace("**", "^")
+    code = (f"ring r = (0,s),({','.join(str(b) for b in B)}),dp; minpoly = s^2-5;\n"
+            f"poly f = {txt};\nlist L = factorize(f, 1);\nint i; for (i = 1; i <= size(L[1]); i++) {{ print(L[1][i]); "
+            "print(\"@@\"); }\nquit;\n")
+    with tempfile.NamedTemporaryFile("w", suffix=".sing", delete=False) as fh:
+        fh.write(code)
+    out = subprocess.run(["Singular", "-q", fh.name], capture_output=True, text=True, check=True).stdout
+    os.remove(fh.name)
+    if "? " in out or "error" in out:
+        raise ValueError(f"Singular could not factor {txt[:80]}: {out[:300]}")
+    loc = {str(b): b for b in B} | {"s": sp.sqrt(5)}
+    facs = []
+    for chunk in out.split("@@"):
+        t = chunk.strip().replace("^", "**")
+        if not t:
+            continue
+        f = sp.expand(sp.sympify(t, locals=loc))
+        if f.free_symbols & set(B):
+            facs.append(sp.sstr(f))
+    # (the check: the factors' product is the polynomial, up to a constant)
+    Pe = sp.Poly(sp.expand(e), *B, extension=sp.sqrt(5))
+    Pp = sp.Poly(sp.expand(sp.Mul(*[sp.sympify(f, locals=loc) for f in facs])), *B, extension=sp.sqrt(5))
+    m = Pe.monoms()[0]
+    c = sp.radsimp(Pe.coeff_monomial(m) / Pp.coeff_monomial(m)) if Pp.coeff_monomial(m) != 0 else None
+    if c is None or not (Pe - Pp * c).is_zero:
+        raise ValueError(f"Singular's factors of {txt[:80]} do not multiply back to it")
+    return facs
+
+
 def h4_spec(group):
     """An ixitic sheet (hyic_atlas/group.py, HYIC_SUB = ix<i>): the H4 chamber C itself (b = beta), read under the
     sheet's conjugate g_i^-1 E g_i, so the chamber stands for the chamber g_i C of ixitic's ten (the sphere modulo
@@ -420,8 +457,7 @@ def h4_spec(group):
         if not (e.free_symbols & set(B)):
             continue
         if text not in cache:
-            cache[text] = [sp.sstr(sp.expand(f.as_expr()))
-                           for f, _ in sp.factor_list(sp.Poly(e, *B, extension=sp.sqrt(5)))[1]]
+            cache[text] = factor_q5(e, B)
             os.makedirs(os.path.dirname(cpath), exist_ok=True)
             json.dump(cache, open(cpath, "w"), indent=0)
         for ftext in cache[text]:
