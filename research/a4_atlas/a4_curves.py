@@ -395,8 +395,12 @@ def points(polys, C, log=print, digits=30):
             body.append(f"poly g1; poly g2; int tries; J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
                         f"while(dim(J)>0 && tries<2){{ tries++; {comb} CR = det(JQ); "
                         f"J = std(G + CR + ideal(b1+b2+b3+b4-1)); }} "
-                        f"if(dim(J)>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ JQ[jj,3]=diff({L2},var(jj)); }} "
-                        f"{comb} CR = det(JQ); }}")
+                        f"if(dim(J)>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ {rows}; JQ[jj,3]=diff({L2},var(jj)); }} "
+                        f"CR = det(JQ); J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
+                        f"if(dim(J)>0){{ {comb} CR = det(JQ); }} }}")
+            # (the generic L2's critical points first on the two lowest surfaces through the curve: a determinant
+            #  of low degree; with the random combinations of the curve's own generators (degree up to 8 on the
+            #  ixitic sheets) it reached degree 14 and some 300 solutions, which solve() did not finish in hours)
             jobs.append(("crit", "CR"))
         def run(jobs_):
             body_ = list(body)
