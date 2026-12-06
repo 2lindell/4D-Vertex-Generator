@@ -408,7 +408,13 @@ def points(polys, C, log=print, digits=30):
                     f'for(i=1;i<=size(SOL);i++){{ string t="P {tag}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
                     f'print(t); }} kill R; setring r; def R; }} '
                     f'if(dim(J)>0){{ print("D {tag}"); }}')
-            out = sing("\n".join(body_))
+            # (A4_POINT_TIMEOUT: seconds for one curve's solve; past it the curve is reported as not solved and the
+            #  others go on, each saved as it finishes. Without it a few hard curves held every worker for hours)
+            lim = os.environ.get("A4_POINT_TIMEOUT")
+            try:
+                out = sing("\n".join(body_), timeout=float(lim) if lim else None)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError(f"timed out after {lim}s") from None
             pts_, deg_ = [], []
             for line in out.splitlines():
                 if line.startswith("P "):
