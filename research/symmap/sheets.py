@@ -292,7 +292,7 @@ def build(S):
     H, E = _h4()
     sigma = [[S.glue[(i, k)][0] for i in range(len(S.sheets))] for k in range(4)]
     C = H.sheet_cosets()
-    h, inner, big = embed(sigma, H.REFL, C, E, H.X)
+    h, inside, big = embed(sigma, H.REFL, C, E, H.X)
     n = len(S.sheets)
 
     def real(i, b):
@@ -354,7 +354,7 @@ def build(S):
     def inner_dup(i, fi):
         """a wall face on a mirror inside the domain is drawn from the lower sheet only (the other holds the same face)."""
         k = SH[i]["faces"][fi]["surface"]
-        return k < 4 and (i, k) in inner and sigma[k][i] < i
+        return k < 4 and (i, k) in inside and sigma[k][i] < i
 
     walls, unmeshed = defaultdict(list), []
     for (i, fi, rf, ra, rb) in X["walls"]:
@@ -556,7 +556,7 @@ def build(S):
     # ---------------------------------------------------------------- the domain
     # (one tetrahedron of ten chambers: its four corners, six edges and four faces; each face is made of chamber faces
     #  glued to chamber faces on other faces, named. Without one, every outer chamber face)
-    outer = [(i, k) for i in range(n) for k in range(4) if (i, k) not in inner]
+    outer = [(i, k) for i in range(n) for k in range(4) if (i, k) not in inside]
     if big:
         verts = [place(i, np.eye(4)[k]) for i, k in big]
         vlabels = [f"β{SUB[k]}" for _i, k in big]
@@ -602,7 +602,7 @@ def build(S):
                       "faces": dfaces},
            "types": types, "walls": wall_out, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
-           "sheets": {"inner": sorted([list(t) for t in inner]), "corners": [list(t) for t in big] if big else None},
+           "sheets": {"inner": sorted([list(t) for t in inside]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],
            "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
