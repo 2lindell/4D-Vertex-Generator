@@ -758,7 +758,7 @@ def build(S):
             P2, m_ = f["loop2"], len(f["loop2"])
             try:
                 T_ = _tr.triangulate({"vertices": P2, "segments": np.array([[a, (a + 1) % m_] for a in range(m_)],
-                                                                         np.int32)}, "pq20a0.0005")
+                                                                         np.int32)}, "p")
             except Exception:
                 unmeshed.append((i, ("mirror", k, j, c_), k, r0))
                 continue
