@@ -57,50 +57,97 @@ def _h4():
     return H, E
 
 
+def _place(tree, sigma, REFL, C, root=0):
+    """h_i walking the tree's glued mirrors from the root (h_root = its coset representative)."""
+    adj = defaultdict(list)
+    for a, b, k in tree:
+        adj[a].append((b, k))
+        adj[b].append((a, k))
+    h, q = {root: C[root]}, [root]
+    while q:
+        i = q.pop()
+        for j, k in adj[i]:
+            if j not in h:
+                h[j] = h[i] @ REFL[k]
+                q.append(j)
+    return h
+
+
 def embed(sigma, REFL, C, E, X):
-    """h_i for each sheet: a spanning tree of the glue graph walked from the root giving the most compact domain.
-    -> (h, tree edges {(i, k)}, root)."""
+    """h_i for each sheet, so that the ten chambers h_i C (h_i in ixitic g_i) make one tetrahedron: every spanning tree
+    of the glue graph is walked and the union tested (in a gnomonic chart its hull has four corners and the chambers'
+    volume). For ixitic one union does (86 of its 8192 trees give it). Without one, the most compact union.
+    -> (h, inner: the (sheet, mirror) pairs inside the union, corners: the tetrahedron's corners as (sheet, k))."""
+    import itertools
+    from scipy.spatial import ConvexHull
     n = len(C)
-    best = None
-    for root in range(n):
-        h = {root: C[root]}
-        tree = set()
-        q = deque([root])
-        while q:
-            i = q.popleft()
-            for k in range(4):
-                j = sigma[k][i]
-                if j not in h:
-                    h[j] = h[i] @ REFL[k]
-                    tree |= {(i, k), (j, k)}
-                    q.append(j)
-        cen = np.array([h[i] @ X @ np.ones(4) for i in range(n)])
-        cen /= np.linalg.norm(cen, axis=1)[:, None]
-        c = cen.sum(0) / np.linalg.norm(cen.sum(0))
-        spread = np.arccos(np.clip(cen @ c, -1, 1)).max()
+    edges = sorted({(min(i, sigma[k][i]), max(i, sigma[k][i]), k) for i in range(n) for k in range(4)})
+
+    def is_tree(es):
+        par = list(range(n))
+
+        def f(a):
+            while par[a] != a:
+                a = par[a]
+            return a
+        for a, b, _ in es:
+            ra, rb = f(a), f(b)
+            if ra == rb:
+                return False
+            par[ra] = rb
+        return True
+    best, tet = None, None
+    for es in itertools.combinations(edges, n - 1):
+        if not is_tree(es):
+            continue
+        h = _place(es, sigma, REFL, C)
+        P = np.array([h[i] @ X @ e for i in range(n) for e in np.eye(4)])
+        P /= np.linalg.norm(P, axis=1)[:, None]
+        c = P.mean(0) / np.linalg.norm(P.mean(0))
+        if (P @ c).min() <= 0.05:
+            continue
+        B = np.linalg.svd(np.outer(c, c))[0][:, 1:]
+        Q = (P / (P @ c)[:, None]) @ B
+        hull = ConvexHull(Q)
+        vol = sum(abs(np.linalg.det(Q[4 * i + 1:4 * i + 4] - Q[4 * i])) / 6 for i in range(n))
+        if len(hull.vertices) == 4 and abs(vol - hull.volume) < 1e-9 * max(1.0, vol):
+            tet = (h, [(int(v) // 4, int(v) % 4) for v in hull.vertices])
+            break
+        spread = np.arccos(np.clip(P @ c, -1, 1)).max()
         if best is None or spread < best[0]:
-            best = (spread, h, tree, root)
-    _, h, tree, root = best
+            best = (spread, h)
+    h, corners = tet if tet else (best[1], None)
     for i in range(n):                                  # (h_i in ixitic g_i: h_i g_i^-1 is an element of ixitic)
         t = h[i] @ C[i].T
         if np.abs(E - t).reshape(len(E), -1).max(1).min() > 1e-9:
             raise ValueError(f"sheet {i} placed outside its coset")
-    return h, tree, root
+    inner = {(i, k) for i in range(n) for k in range(4)
+             if np.abs(h[sigma[k][i]] - h[i] @ REFL[k]).max() < 1e-9}  # (its neighbour across k is in the union)
+    return h, inner, corners
 
 
 class Chart:
-    """The gnomonic chart at the domain's centre (the normalised sum of its chambers' corner directions)."""
+    """The gnomonic chart at the centre of the points P (rows): the circumcentre of the domain's four corners when it is
+    a tetrahedron (the point at one distance from them), the apex (the corner `up`) pointing up."""
 
-    def __init__(self, P, size=0.47):
+    def __init__(self, P, size=0.47, up=None):
         U = P / np.linalg.norm(P, axis=1)[:, None]
-        c = U.sum(0)
+        if len(U) == 4:
+            c = np.linalg.solve(U, np.ones(4))
+        else:
+            c = U.sum(0)
         c /= np.linalg.norm(c)
-        B_ = np.linalg.svd(np.outer(c, c))[0][:, 1:].T          # (three directions orthogonal to c)
-        self.c, self.F = c, B_
-        Q = np.array([self.F @ (u / (u @ c)) for u in U])
-        pc = Q - Q.mean(0)                                      # (the domain's long axis up)
-        ax = np.linalg.svd(pc, full_matrices=False)[2]
-        self.F = ax[[1, 2, 0]] @ self.F
+        if up is not None:
+            z = U[up] - (U[up] @ c) * c
+            z /= np.linalg.norm(z)
+            o = next(k for k in range(len(U)) if k != up)
+            x = U[o] - (U[o] @ c) * c - (U[o] @ z) * z
+            x /= np.linalg.norm(x)
+            y = np.linalg.svd(np.vstack([c, z, x]))[2][-1]
+            self.F = np.vstack([x, y, z])
+        else:
+            self.F = np.linalg.svd(np.outer(c, c))[0][:, 1:].T
+        self.c = c
         Q = np.array([self.F @ (u / (u @ c)) for u in U])
         self.mid = (Q.max(0) + Q.min(0)) / 2
         self.s = size / np.abs(Q - self.mid).max()
@@ -151,14 +198,16 @@ def untangle(L, short=12):
     return L
 
 
-def _overlays(H, E, h, chart, n_sheets, centre, res=46):
+def _overlays(H, E, h, chart, n_sheets, centre):
     """Two drawings the page can switch on: the ten H4 chambers (each sheet's edges, labelled), and the cut that
-    halves the domain. Ixoic's extra rotation n carries the domain onto itself (x -> tau x: n x folded into the H4
-    chamber C by the mirrors, the fold g naming its ixitic coset j, so tau x = h_j g^-1 n x); keeping the points of
-    the domain nearer its centre than their copy keeps each polychoron once and loses none. The cut, where
-    x . c = (tau x) . c, is flat in the chart piece by piece (a great sphere where tau is one map); it is drawn from a
-    grid by marching tetrahedra."""
-    from scipy.spatial import cKDTree
+    halves the domain, exactly. Ixoic's extra rotation n carries the domain onto itself: x -> tau x = h_j g^-1 n x,
+    where g C is the H4 chamber holding n x and j the ixitic coset of g. Keeping the points nearer the domain's centre
+    c than their copy keeps each polychoron once and loses none. On a piece of a sheet where tau is one rotation T
+    (the sheet's chamber h_i C met with n^-1 g C, a convex cone) the cut is the plane x . c = (T x) . c, so the cut is
+    the union of these planes' convex polygons in the pieces, each found by intersecting half-spaces (flat in the
+    gnomonic chart, as every great sphere is)."""
+    from scipy.optimize import linprog
+    from scipy.spatial import ConvexHull, cKDTree
     O = H._cached("ixoic", lambda: H._closure(H._ixitic_generators("ixoic")))
     tE = cKDTree(E.reshape(len(E), -1))
     n = next(o for o in O if tE.query(o.reshape(-1))[0] > 1e-9)
@@ -168,81 +217,68 @@ def _overlays(H, E, h, chart, n_sheets, centre, res=46):
     for j, g in enumerate(C):
         d, _ = tE.query((Hf @ g.T).reshape(len(Hf), -1))
         coset[d < 1e-9] = j
-    tH = cKDTree(Hf.reshape(len(Hf), -1))
     U = H.UNIT
-
-    def tau(x):
-        y = x @ n.T
-        g = np.repeat(np.eye(4)[None], len(y), 0)
-        for _ in range(200):
-            B = y @ U.T
-            neg = B < -1e-12
-            if not neg.any():
-                break
-            k = np.where(neg.any(1), neg.argmax(1), -1)
-            for m in range(4):
-                s_ = k == m
-                if s_.any():
-                    y[s_] -= 2 * (y[s_] @ U[m])[:, None] * U[m]
-                    g[s_] = g[s_] @ H.REFL[m]
-        j = coset[tH.query(g.reshape(len(g), -1))[1]]
-        return np.einsum("nij,nj->ni", np.array([h[t] for t in j]), y)
-
-    # (the chart inverted: chart y -> the point of the sphere)
-    def unchart(Y):
-        u = Y / chart.s + chart.mid
-        x = chart.c + u @ chart.F
-        return x / np.linalg.norm(x, axis=1)[:, None]
-    inv = [np.linalg.inv(h[i]) for i in range(n_sheets)]
-
-    def inside(x):
-        return np.any([((x @ inv[i].T) @ U.T >= -1e-9).all(1) for i in range(n_sheets)], 0)
-    corners = np.array([chart(h[i] @ H.X @ e) for i in range(n_sheets) for e in np.eye(4)])
-    lo, hi = corners.min(0) - 1e-3, corners.max(0) + 1e-3
-    ax = [np.linspace(lo[a], hi[a], res) for a in range(3)]
-    Y = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
-    x = unchart(Y)
-    ins = inside(x)
-    val = np.full(len(x), np.nan)
     c = centre / np.linalg.norm(centre)
-    tx = tau(x[ins])
-    val[ins] = x[ins] @ c - (tx / np.linalg.norm(tx, axis=1)[:, None]) @ c
-    val = val.reshape(res, res, res)
-    Yg = Y.reshape(res, res, res, 3)
-    KUHN = [(0, 1, 3, 7), (0, 1, 5, 7), (0, 2, 3, 7), (0, 2, 6, 7), (0, 4, 5, 7), (0, 4, 6, 7)]
-    off = np.array([[a, b, c_] for a in (0, 1) for b in (0, 1) for c_ in (0, 1)])
-    verts, tris = [], []
+    B = np.linalg.svd(np.outer(c, c))[0][:, 1:]        # (x = c + B y: a chart at c, for the half-spaces)
+    mid = H.X @ np.ones(4)
+    mid /= np.linalg.norm(mid)
+    rad = max(np.arccos(np.clip(mid @ (H.X[:, k] / np.linalg.norm(H.X[:, k])), -1, 1)) for k in range(4))
+    gmid = Hf @ mid
 
-    def cut(p, q, a, b):
-        t = a / (a - b)
-        return p + t * (q - p)
-    for I in range(res - 1):
-        for J in range(res - 1):
-            for K in range(res - 1):
-                cv = val[I:I + 2, J:J + 2, K:K + 2].reshape(-1)
-                if np.isnan(cv).any() or (cv > 0).all() or (cv < 0).all():
-                    continue
-                cp = np.array([Yg[I + o[0], J + o[1], K + o[2]] for o in off])
-                for tet in KUHN:
-                    v4, p4 = cv[list(tet)], cp[list(tet)]
-                    pos = [m for m in range(4) if v4[m] > 0]
-                    neg = [m for m in range(4) if v4[m] <= 0]
-                    if not pos or not neg:
-                        continue
-                    pts = [cut(p4[a], p4[b], v4[a], v4[b]) for a in pos for b in neg]
-                    o_ = len(verts)
-                    verts += [r(q) for q in pts]
-                    tris += [[o_, o_ + 1, o_ + 2]] if len(pts) == 3 else [[o_, o_ + 1, o_ + 3], [o_, o_ + 3, o_ + 2]]
-    # (the ten chambers: every edge of each, and its number at its centre)
+    def chebyshev(A, b):
+        """the centre and radius of the largest ball in {y: A y <= b} (radius <= 0: no interior)."""
+        nrm = np.linalg.norm(A, axis=1)
+        res = linprog(np.r_[np.zeros(A.shape[1]), -1], A_ub=np.c_[A, nrm], b_ub=b,
+                      bounds=[(None, None)] * A.shape[1] + [(0, 1)], method="highs")
+        return (res.x[:-1], res.x[-1]) if res.status == 0 else (None, 0.0)
+    polys, pieces = [], 0
+    for i in range(n_sheets):
+        K = U @ h[i].T                                  # (rows a: a . x >= 0 on the sheet's chamber)
+        cen = n @ h[i] @ mid
+        for gi in np.where(gmid @ cen > np.cos(2 * rad + 1e-6))[0]:
+            g = Hf[gi]
+            A4_ = np.vstack([K, U @ g.T @ n])           # (the piece: the chamber and n^-1 g C)
+            Ay, by = -(A4_ @ B), A4_ @ c                # (a . (c + B y) >= 0  ->  -(a B) y <= a . c)
+            y0, rr = chebyshev(Ay, by)
+            if rr <= 1e-10:
+                continue
+            pieces += 1
+            T = h[coset[gi]] @ g.T @ n
+            w = c - T.T @ c                             # (the cut: w . x = 0)
+            if np.linalg.norm(w) < 1e-12:
+                continue                                # (tau keeps c: the whole piece is on the cut, none here)
+            wy, w0 = w @ B, w @ c                       # (w . c + (w B) y = 0 in the chart)
+            p0 = -w0 * wy / (wy @ wy)
+            E2 = np.linalg.svd(wy[None])[2][1:].T       # (the plane: y = p0 + E2 s)
+            A2, b2 = Ay @ E2, by - Ay @ p0
+            s0, r2 = chebyshev(A2, b2)
+            if r2 <= 1e-10:
+                continue
+            from scipy.spatial import HalfspaceIntersection
+            V = HalfspaceIntersection(np.c_[A2, -b2], s0).intersections
+            V = V[ConvexHull(V).vertices]               # (in order round the polygon)
+            polys.append([c + B @ (p0 + E2 @ v) for v in V])
+    verts, tris = [], []
+    for P in polys:
+        o = len(verts)
+        verts += [r(chart(x)) for x in P]
+        tris += [[o, o + a, o + a + 1] for a in range(1, len(P) - 1)]
     cells, text = [], []
     for i in range(n_sheets):
-        P = [chart(h[i] @ H.X @ e) for e in np.eye(4)]
-        cells += [[r(P[a]), r(P[b])] for a in range(4) for b in range(a + 1, 4)]
+        Pc = [chart(h[i] @ H.X @ e) for e in np.eye(4)]
+        cells += [[r(Pc[a]), r(Pc[b])] for a in range(4) for b in range(a + 1, 4)]
         text.append({"q": r(chart(h[i] @ H.X @ np.ones(4))), "t": f"sheet {i}"})
+    seen = defaultdict(int)                             # (the cut's own edges: those of one polygon only)
+    key_ = lambda x: tuple(np.round(x, 7))              # noqa: E731
+    for P in polys:
+        for a in range(len(P)):
+            seen[frozenset((key_(P[a]), key_(P[(a + 1) % len(P)])))] += 1
+    outline = [[r(chart(P[a])), r(chart(P[(a + 1) % len(P)]))] for P in polys for a in range(len(P))
+               if seen[frozenset((key_(P[a]), key_(P[(a + 1) % len(P)])))] == 1]
+    print(f"  the cut: {len(polys)} polygons in {pieces} pieces of the sheets", flush=True)
     return [{"id": "cells", "label": "the ten H4 chambers (sheets)", "checked": False, "lines": cells, "text": text},
             {"id": "bisector", "label": "the cut halving the domain (Ixoic's extra rotation)", "checked": False,
-             "surface": {"verts": verts, "faces": tris}}]
-
+             "surface": {"verts": verts, "faces": tris}, "lines": outline}]
 
 def build(S):
     import a4_exact as AE
@@ -256,14 +292,17 @@ def build(S):
     H, E = _h4()
     sigma = [[S.glue[(i, k)][0] for i in range(len(S.sheets))] for k in range(4)]
     C = H.sheet_cosets()
-    h, tree, root = embed(sigma, H.REFL, C, E, H.X)
+    h, inner, big = embed(sigma, H.REFL, C, E, H.X)
     n = len(S.sheets)
 
     def real(i, b):
         return h[i] @ H.X @ np.asarray(b, float)
 
-    corners = np.array([real(i, e) for i in range(n) for e in np.eye(4)])
-    chart = Chart(corners)
+    if big:                                             # (one tetrahedron: its corners, the beta_1 corner up)
+        BIG = np.array([real(i, np.eye(4)[k]) for i, k in big])
+        chart = Chart(BIG, up=next((m for m, (_i, k) in enumerate(big) if k == 0), 0))
+    else:
+        chart = Chart(np.array([real(i, e) for i in range(n) for e in np.eye(4)]))
     place = lambda i, b: r(chart(real(i, b)))                   # noqa: E731
 
     # (the generator's ixitic, icosian form: x_generator = Cq^T x, from group.py's _ixitic_generators)
@@ -313,9 +352,9 @@ def build(S):
 
     # ---------------------------------------------------------------- walls
     def inner_dup(i, fi):
-        """a wall face on a tree mirror is drawn from the lower sheet only (the other sheet holds the same face)."""
+        """a wall face on a mirror inside the domain is drawn from the lower sheet only (the other holds the same face)."""
         k = SH[i]["faces"][fi]["surface"]
-        return k < 4 and (i, k) in tree and sigma[k][i] < i
+        return k < 4 and (i, k) in inner and sigma[k][i] < i
 
     walls, unmeshed = defaultdict(list), []
     for (i, fi, rf, ra, rb) in X["walls"]:
@@ -514,25 +553,47 @@ def build(S):
             examples.append({"id": nm, "q": place(i, b), "beta": beta_text(b) + f" · sheet {i}",
                              "seed": seed_text(i, b)})
 
-    # ---------------------------------------------------------------- the domain: ten tetrahedra, its outer faces
-    vkey, verts, vlabels = {}, [], []
+    # ---------------------------------------------------------------- the domain
+    # (one tetrahedron of ten chambers: its four corners, six edges and four faces; each face is made of chamber faces
+    #  glued to chamber faces on other faces, named. Without one, every outer chamber face)
+    outer = [(i, k) for i in range(n) for k in range(4) if (i, k) not in inner]
+    if big:
+        verts = [place(i, np.eye(4)[k]) for i, k in big]
+        vlabels = [f"β{SUB[k]}" for _i, k in big]
+        BIGn = BIG / np.linalg.norm(BIG, axis=1)[:, None]
 
-    def vid(i, k):
-        x = np.round(real(i, np.eye(4)[k]), 8)
-        t = tuple(x)
-        if t not in vkey:
-            vkey[t] = len(verts)
-            verts.append(place(i, np.eye(4)[k]))
-            vlabels.append(f"β{SUB[k]}")                 # (every corner is a copy of the chamber's corner k)
-        return vkey[t]
-    dfaces, dedges = [], set()
-    for i in range(n):
-        for k in range(4):
-            if (i, k) in tree:
-                continue
+        def face_of(i, k):                              # (the big face holding this chamber face: the corner it misses)
+            pts = [real(i, np.eye(4)[m]) for m in range(4) if m != k]
+            for f in range(4):
+                nf = np.linalg.svd(np.delete(BIGn, f, 0))[2][-1]
+                if all(abs(nf @ q) < 1e-9 for q in pts):
+                    return f
+            raise ValueError(f"sheet {i}'s mirror {k} lies on no face of the domain")
+        glued = defaultdict(set)
+        for i, k in outer:
+            glued[face_of(i, k)].add(face_of(sigma[k][i], k))
+        dfaces = []
+        for f in range(4):
+            loop = [m for m in range(4) if m != f]
+            to = sorted(glued[f])
+            dfaces.append({"loop": loop, "name": f"the face opposite corner {f + 1} ({vlabels[f]}): glued to "
+                           + (" and ".join(("itself" if t == f else f"the face opposite corner {t + 1}") for t in to)),
+                           "kind": "mirror", "ids": []})
+        dedges = {(a, b) for a in range(4) for b in range(a + 1, 4)}
+    else:
+        vkey, verts, vlabels = {}, [], []
+
+        def vid(i, k):
+            t = tuple(np.round(real(i, np.eye(4)[k]), 8))
+            if t not in vkey:
+                vkey[t] = len(verts)
+                verts.append(place(i, np.eye(4)[k]))
+                vlabels.append(f"β{SUB[k]}")
+            return vkey[t]
+        dfaces, dedges = [], set()
+        for i, k in outer:
             loop = [vid(i, m) for m in range(4) if m != k]
-            j = sigma[k][i]
-            dfaces.append({"loop": loop, "name": f"sheet {i}'s mirror β{SUB[k]} = 0, glued to sheet {j}'s",
+            dfaces.append({"loop": loop, "name": f"sheet {i}'s mirror β{SUB[k]} = 0, glued to sheet {sigma[k][i]}'s",
                            "kind": "mirror", "ids": []})
             for a in range(3):
                 dedges.add(tuple(sorted((loop[a], loop[(a + 1) % 3]))))
@@ -541,12 +602,12 @@ def build(S):
                       "faces": dfaces},
            "types": types, "walls": wall_out, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
-           "sheets": {"root": root, "tree": sorted([list(t) for t in tree])},
+           "sheets": {"inner": sorted([list(t) for t in inner]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],
            "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "
-          f"{len(dfaces)} outer faces; {len(unmeshed)} wall faces not meshed {unmeshed}; "
+          f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
           f"{os.path.getsize(path) // 1024} KB")
     return out
