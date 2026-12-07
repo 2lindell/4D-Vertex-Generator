@@ -110,6 +110,99 @@ class Chart:
         return self.s * (self.F @ (x / (x @ self.c)) - self.mid)
 
 
+def _overlays(H, E, h, chart, n_sheets, centre, res=46):
+    """Two drawings the page can switch on: the ten H4 chambers (each sheet's edges, labelled), and the cut that
+    halves the domain. Ixoic's extra rotation n carries the domain onto itself (x -> tau x: n x folded into the H4
+    chamber C by the mirrors, the fold g naming its ixitic coset j, so tau x = h_j g^-1 n x); keeping the points of
+    the domain nearer its centre than their copy keeps each polychoron once and loses none. The cut, where
+    x . c = (tau x) . c, is flat in the chart piece by piece (a great sphere where tau is one map); it is drawn from a
+    grid by marching tetrahedra."""
+    from scipy.spatial import cKDTree
+    O = H._cached("ixoic", lambda: H._closure(H._ixitic_generators("ixoic")))
+    tE = cKDTree(E.reshape(len(E), -1))
+    n = next(o for o in O if tE.query(o.reshape(-1))[0] > 1e-9)
+    Hf = H._cached("full", lambda: H._closure(H.REFL))
+    C = H.sheet_cosets()
+    coset = np.full(len(Hf), -1)
+    for j, g in enumerate(C):
+        d, _ = tE.query((Hf @ g.T).reshape(len(Hf), -1))
+        coset[d < 1e-9] = j
+    tH = cKDTree(Hf.reshape(len(Hf), -1))
+    U = H.UNIT
+
+    def tau(x):
+        y = x @ n.T
+        g = np.repeat(np.eye(4)[None], len(y), 0)
+        for _ in range(200):
+            B = y @ U.T
+            neg = B < -1e-12
+            if not neg.any():
+                break
+            k = np.where(neg.any(1), neg.argmax(1), -1)
+            for m in range(4):
+                s_ = k == m
+                if s_.any():
+                    y[s_] -= 2 * (y[s_] @ U[m])[:, None] * U[m]
+                    g[s_] = g[s_] @ H.REFL[m]
+        j = coset[tH.query(g.reshape(len(g), -1))[1]]
+        return np.einsum("nij,nj->ni", np.array([h[t] for t in j]), y)
+
+    # (the chart inverted: chart y -> the point of the sphere)
+    def unchart(Y):
+        u = Y / chart.s + chart.mid
+        x = chart.c + u @ chart.F
+        return x / np.linalg.norm(x, axis=1)[:, None]
+    inv = [np.linalg.inv(h[i]) for i in range(n_sheets)]
+
+    def inside(x):
+        return np.any([((x @ inv[i].T) @ U.T >= -1e-9).all(1) for i in range(n_sheets)], 0)
+    corners = np.array([chart(h[i] @ H.X @ e) for i in range(n_sheets) for e in np.eye(4)])
+    lo, hi = corners.min(0) - 1e-3, corners.max(0) + 1e-3
+    ax = [np.linspace(lo[a], hi[a], res) for a in range(3)]
+    Y = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
+    x = unchart(Y)
+    ins = inside(x)
+    val = np.full(len(x), np.nan)
+    c = centre / np.linalg.norm(centre)
+    tx = tau(x[ins])
+    val[ins] = x[ins] @ c - (tx / np.linalg.norm(tx, axis=1)[:, None]) @ c
+    val = val.reshape(res, res, res)
+    Yg = Y.reshape(res, res, res, 3)
+    KUHN = [(0, 1, 3, 7), (0, 1, 5, 7), (0, 2, 3, 7), (0, 2, 6, 7), (0, 4, 5, 7), (0, 4, 6, 7)]
+    off = np.array([[a, b, c_] for a in (0, 1) for b in (0, 1) for c_ in (0, 1)])
+    verts, tris = [], []
+
+    def cut(p, q, a, b):
+        t = a / (a - b)
+        return p + t * (q - p)
+    for I in range(res - 1):
+        for J in range(res - 1):
+            for K in range(res - 1):
+                cv = val[I:I + 2, J:J + 2, K:K + 2].reshape(-1)
+                if np.isnan(cv).any() or (cv > 0).all() or (cv < 0).all():
+                    continue
+                cp = np.array([Yg[I + o[0], J + o[1], K + o[2]] for o in off])
+                for tet in KUHN:
+                    v4, p4 = cv[list(tet)], cp[list(tet)]
+                    pos = [m for m in range(4) if v4[m] > 0]
+                    neg = [m for m in range(4) if v4[m] <= 0]
+                    if not pos or not neg:
+                        continue
+                    pts = [cut(p4[a], p4[b], v4[a], v4[b]) for a in pos for b in neg]
+                    o_ = len(verts)
+                    verts += [r(q) for q in pts]
+                    tris += [[o_, o_ + 1, o_ + 2]] if len(pts) == 3 else [[o_, o_ + 1, o_ + 3], [o_, o_ + 3, o_ + 2]]
+    # (the ten chambers: every edge of each, and its number at its centre)
+    cells, text = [], []
+    for i in range(n_sheets):
+        P = [chart(h[i] @ H.X @ e) for e in np.eye(4)]
+        cells += [[r(P[a]), r(P[b])] for a in range(4) for b in range(a + 1, 4)]
+        text.append({"q": r(chart(h[i] @ H.X @ np.ones(4))), "t": f"sheet {i}"})
+    return [{"id": "cells", "label": "the ten H4 chambers (sheets)", "checked": False, "lines": cells, "text": text},
+            {"id": "bisector", "label": "the cut halving the domain (Ixoic's extra rotation)", "checked": False,
+             "surface": {"verts": verts, "faces": tris}}]
+
+
 def build(S):
     import a4_exact as AE
     import a4_faces as AF
@@ -404,7 +497,8 @@ def build(S):
            "types": types, "walls": wall_out, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"root": root, "tree": sorted([list(t) for t in tree])},
-           "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed]}
+           "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],
+           "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "

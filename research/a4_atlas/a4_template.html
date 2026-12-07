@@ -145,6 +145,7 @@ __TYPE_CSS__
       <label id="flatBox" hidden><input id="showFlat" type="checkbox" checked> degenerate (flat)</label>
       <label><input id="showFaces" type="checkbox" checked> mirrors (the chamber's faces)</label>
       <label id="foldBox"><input id="showFold" type="checkbox" checked> <span id="foldLabel">the swap's axis and fold</span></label>
+      <span id="overlayBox" style="display:contents"></span>
     </div>
     <div id="plot" role="img" aria-label="3D map of the polychora produced by seeds in the __FAMILY__ chamber"></div>
     <p id="hoverbox"></p>
@@ -219,6 +220,20 @@ __TYPE_CSS__
       // (corner labels: beta = e_k, the corner opposite the mirror beta_k = 0's... the k-th node ringed alone)
       out.push({ type: "scatter3d", mode: "text", x: dom.verts.map((v) => v[0]), y: dom.verts.map((v) => v[1]), z: dom.verts.map((v) => v[2]),
         text: dom.verts.map((_, k) => (dom.labels ? dom.labels[k] : `β${k + 1}`)), textposition: "top center", textfont: { color: css("--muted"), size: 12 }, hoverinfo: "skip" });
+      for (const ov of D.overlays || []) {      // (a map's optional drawings, each with its own checkbox: overlayBox)
+        const box = document.getElementById("ov_" + ov.id);
+        if (!box || !box.checked) continue;
+        if (ov.lines && ov.lines.length) out.push(lines(ov.lines, ov.label, { color: css("--muted"), width: 2, dash: "dot" }, { hoverinfo: "skip" }));
+        if (ov.surface && ov.surface.faces.length) {
+          const P = ov.surface.verts, T = ov.surface.faces;
+          out.push({ type: "mesh3d", x: P.map((q) => q[0]), y: P.map((q) => q[1]), z: P.map((q) => q[2]),
+            i: T.map((t) => t[0]), j: T.map((t) => t[1]), k: T.map((t) => t[2]), color: css("--qaxis"), opacity: 0.35,
+            flatshading: true, name: ov.label, hoverinfo: "skip", meta: "nopick" });
+        }
+        if (ov.text && ov.text.length) out.push({ type: "scatter3d", mode: "text", x: ov.text.map((q) => q.q[0]),
+          y: ov.text.map((q) => q.q[1]), z: ov.text.map((q) => q.q[2]), text: ov.text.map((q) => q.t),
+          textfont: { color: css("--muted"), size: 11 }, hoverinfo: "skip", showlegend: false });
+      }
       if (D.inner && D.inner.length && el("showFaces").checked)   // (a face inside the domain, e.g. between two chambers)
         out.push(lines(D.inner.map((f) => f.pts), "inner faces", { color: css("--faint"), width: 2, dash: "dot" },
           { hoverinfo: "text", text: D.inner.flatMap((f) => [...f.pts.map(() => f.name), null]) }));
@@ -510,6 +525,9 @@ __TYPE_CSS__
       el("foldBox").style.display = D.fold || D.axes ? "" : "none";
       if (D.fold) el("foldLabel").textContent = D.fold.label || "the swap's axis and fold";
       else if (D.axes) el("foldLabel").textContent = "the half-turns' axes (each folds a face onto itself)";
+      el("overlayBox").innerHTML = (D.overlays || []).map((ov) =>
+        `<label><input id="ov_${ov.id}" type="checkbox"${ov.checked ? " checked" : ""}> ${ov.label}</label>`).join("");
+      for (const ov of D.overlays || []) el("ov_" + ov.id).addEventListener("input", render);
       el("hoverbox").textContent = HOVER0;
       buildKey();
       // (drawn first without the seeds, then with them: the seeds' objects are made after the surfaces are out of
