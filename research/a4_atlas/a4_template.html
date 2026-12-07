@@ -203,7 +203,31 @@ __TYPE_CSS__
 
     function traces() {
       const out = [], ink = css("--ink"), faint = css("--faint");
+      // (dashes of one length everywhere: a dashed curve cut into its own dashes, drawn solid. Plotly spreads its
+      //  dash pattern over each segment of a polyline, so thinned long curves got very long dashes)
+      const DASH = 0.012, GAP = 0.009;
+      const dashes = (segs) => {
+        const out = [];
+        for (const s of segs) {
+          let on = true, left = DASH, cur = [s[0]];
+          for (let n = 1; n < s.length; n++) {
+            let a = s[n - 1], b = s[n];
+            let len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+            while (len > left) {
+              const t = left / len, m = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])];
+              if (on) { cur.push(m); out.push(cur); } else cur = [m];
+              on = !on; left = on ? DASH : GAP; len -= Math.hypot(m[0] - a[0], m[1] - a[1], m[2] - a[2]); a = m;
+              if (on) cur = [m];
+            }
+            left -= len;
+            if (on) cur.push(b);
+          }
+          if (on && cur.length > 1) out.push(cur);
+        }
+        return out;
+      };
       const lines = (segs, name, line, extra = {}) => {
+        if (line && line.dash === "dash") { segs = dashes(segs); line = { ...line }; delete line.dash; }
         const x = [], y = [], z = [];
         for (const s of segs) { for (const p of s) { x.push(p[0]); y.push(p[1]); z.push(p[2]); } x.push(null); y.push(null); z.push(null); }
         return { type: "scatter3d", mode: "lines", x, y, z, name, line, hoverinfo: "skip", ...extra };

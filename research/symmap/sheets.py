@@ -473,7 +473,8 @@ def build(S):
                 o = len(S_["verts"])
                 S_["verts"] += P
                 S_["faces"] += (T + o).tolist()
-        wall_out.append({"id": ident[key], "verts": verts, "faces": tris})
+        if kind.get(key) != "region":                   # (a face reading a region's own shape between two regions
+            wall_out.append({"id": ident[key], "verts": verts, "faces": tris})   # is their boundary, no wall)
 
     # ---------------------------------------------------------------- lines, points, edges
     on_wall_surf = {i: defaultdict(set) for i in range(n)}
@@ -642,31 +643,105 @@ def build(S):
             examples.append({"id": nm, "q": place(i, b), "beta": beta_text(b) + f" · sheet {i}",
                              "seed": seed_text(i, b)})
 
-    # ---------------------------------------------------------------- outlines of the walls, from their exact arcs
-    # (a wall's edges: the arcs round its faces met once (an arc met twice, by two of its faces or by its faces on both
-    #  sheets of a mirror inside the domain, is inside it), each named by the line shape it reads, "" where walls only
-    #  meet; the page draws them when the wall is selected)
-    wall_outlines = {}
-    for key in {w[2] for w in X["walls"]}:
-        if key not in ident:
+    # ---------------------------------------------------------------- outlines, from the exact arcs
+    # (two faces share an edge where an arc of one runs along an arc of the other: the arc's middle within 1e-4 of the
+    #  other's traced curve; the two sheets of a mirror split the same curve at different points, so arcs are matched
+    #  by where they lie, not by their ends. A wall's outline: its arcs met by no other face of it (its edge), and
+    #  every arc of it reading a line shape (a named line lying on it, at its edge or across it). A region's: the
+    #  arcs where two different walls of its shell meet (dashed), and the line arcs on its shell (solid). Arcs on the
+    #  domain's outer faces are not edges: the shape goes on across the glue)
+    from scipy.spatial import cKDTree as _KD
+    drawn = [(i, fi, rf, near) for rf, parts in walls.items() for (i, fi, _V, _T, near) in parts]
+    fid = {(i, fi): n_ for n_, (i, fi, _rf, _nr) in enumerate(drawn)}
+    arcs_of, VP, VO = {}, [], []
+    for (i, fi, _rf, _nr) in drawn:
+        L_ = []
+        for a_, _fw in SH[i]["faces"][fi]["cycle"]:
+            P = np.array([real(i, q) for q in np.asarray(ARC[i]["segments"][a_]["pts"], float)])
+            P /= np.linalg.norm(P, axis=1)[:, None]
+            L_.append((a_, P))
+            for m_ in range(len(P) - 1):
+                VP.append((P[m_] + P[m_ + 1]) / 2)
+                VO.append((fid[(i, fi)], len(L_) - 1, m_))
+        arcs_of[(i, fi)] = L_
+    tree_ = _KD(np.array(VP))
+    if big:
+        BIGu = BIG / np.linalg.norm(BIG, axis=1)[:, None]
+        oplanes = [np.linalg.svd(np.delete(BIGu, f, 0))[2][-1] for f in range(4)]
+    else:
+        oplanes = []
+
+    def on_outer(x):
+        return any(abs(p_ @ x) < 1e-7 for p_ in oplanes)
+
+    def met_by(i, fi, P):
+        """the drawn faces (other than this one) one of whose arcs runs through this arc's middle."""
+        x = P[len(P) // 2]
+        out_ = set()
+        for j in tree_.query_ball_point(x, 0.05):
+            f2, l2, m_ = VO[j]
+            if f2 == fid[(i, fi)]:
+                continue
+            Q = arcs_of[drawn[f2][:2]][l2][1]
+            A_, B_ = Q[m_], Q[m_ + 1]
+            t = np.clip((x - A_) @ (B_ - A_) / max((B_ - A_) @ (B_ - A_), 1e-30), 0, 1)
+            if np.linalg.norm(A_ + t * (B_ - A_) - x) < 1e-4:
+                out_.add(f2)
+        return out_
+
+    def line_of(i, a_):
+        lk = areads[str(i)].get(str(a_))
+        return ident[lk] if kind.get(lk) == "line" else ""
+    outlines_out, open_edges = {}, {}
+    seen_line = defaultdict(set)
+    for key in walls:
+        if key not in ident or kind.get(key) == "region":
             continue
-        cnt, arc_at = defaultdict(int), {}
-        for (i, fi, rf, _a, _b) in X["walls"]:
-            if rf != key:
-                continue
-            for a_, _fw in SH[i]["faces"][fi]["cycle"]:
-                P = np.asarray(ARC[i]["segments"][a_]["pts"], float)
-                kk = tuple(np.round(real(i, P[len(P) // 2]), 7))
-                cnt[kk] += 1
-                arc_at.setdefault(kk, (i, a_, P))
+        mine = {fid[(i, fi)] for (i, fi, _V, _T, _n) in walls[key]}
         ol = []
-        for kk, c_ in cnt.items():
-            if c_ != 1:
-                continue
-            i, a_, P = arc_at[kk]
-            lk = areads[str(i)].get(str(a_))
-            ol.append({"line": ident[lk] if kind.get(lk) == "line" else "", "pts": [place(i, q) for q in P]})
-        wall_outlines[ident[key]] = ol
+        for (i, fi, _V, _T, _n) in walls[key]:
+            for a_, P in arcs_of[(i, fi)]:
+                ln = line_of(i, a_)
+                mk = tuple(np.round(P[len(P) // 2], 6))
+                if ln:
+                    if mk not in seen_line[key]:
+                        seen_line[key].add(mk)
+                        ol.append({"line": ln, "pts": [r(chart(q)) for q in P]})
+                    continue
+                if on_outer(P[len(P) // 2]) or (met_by(i, fi, P) & mine):
+                    continue
+                ol.append({"line": "", "pts": [r(chart(q)) for q in P]})
+        outlines_out[ident[key]] = ol
+    shell_faces = defaultdict(set)
+    for n_, (i, fi, rf, near) in enumerate(drawn):
+        for g in near:
+            if g in ident and kind.get(g) == "region":
+                shell_faces[g].add(n_)
+    for g, fs in shell_faces.items():
+        ol, seen_, opened = [], set(), 0
+        for n_ in fs:
+            i, fi, rf, _nr = drawn[n_]
+            for a_, P in arcs_of[(i, fi)]:
+                x = P[len(P) // 2]
+                mk = tuple(np.round(x, 6))
+                if mk in seen_:
+                    continue
+                ln = line_of(i, a_)
+                if on_outer(x) and not ln:
+                    continue
+                others = met_by(i, fi, P) & fs
+                if ln:
+                    seen_.add(mk)
+                    ol.append({"line": ln, "pts": [r(chart(q)) for q in P]})
+                elif not others:
+                    opened += 1                         # (an edge of the shell inside the domain: not closed there)
+                elif any(drawn[o][2] != rf for o in others):
+                    seen_.add(mk)
+                    ol.append({"line": "", "pts": [r(chart(q)) for q in P]})
+        outlines_out[ident[g]] = ol
+        open_edges[ident[g]] = opened
+    print("  regions' shells, edges left open inside the domain:",
+          {k: v for k, v in open_edges.items() if v} or "none", flush=True)
 
     # ---------------------------------------------------------------- the domain
     # (one tetrahedron of ten chambers: its four corners, six edges and four faces; each face is made of chamber faces
@@ -715,7 +790,7 @@ def build(S):
     out = {"group": S.name, "order": G.order,
            "domain": {"verts": verts, "labels": vlabels, "edges": [list(e) for e in sorted(dedges)],
                       "faces": dfaces},
-           "types": types, "walls": wall_out, "outlines": wall_outlines, "lines": lines_out, "points": points_out, "examples": examples,
+           "types": types, "walls": wall_out, "outlines": outlines_out, "open_edges": open_edges, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"inner": sorted([list(t) for t in inside]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],

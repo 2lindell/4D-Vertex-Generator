@@ -746,8 +746,9 @@ def main(fam="a4"):
                          "plane": [M.r5(half([1, 0, 0, 1])), M.r5(half([0, 1, 0, 0])), M.r5(half([0, 0, 1, 0]))]}
         if not d.get("outlines"):               # (the map's own, from its exact arcs, where it has them)
             d["outlines"] = outlines(d)
-        elif g == "ixitic":                     # (its walls' outlines exact (symmap.sheets); its regions' from meshes)
+        elif g == "ixitic":                     # (its walls' and regions' outlines exact, from symmap.sheets)
             d["outlines"] = {**outlines(d), **d["outlines"]}
+            d.pop("open_edges", None)
         if os.environ.get("PAGE_DIGITS"):       # (a smaller page: coordinates to fewer digits, polylines thinned)
             compact(d, int(os.environ["PAGE_DIGITS"]))
         if g in os.environ.get("PAGE_PACK", "").split(","):   # (meshes packed in binary: a much smaller page)
