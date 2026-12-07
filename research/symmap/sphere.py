@@ -191,9 +191,14 @@ def main(S, sheets=None):
                 report["inner faces without two sides"].append((i, fi))
                 continue
             ra, rb, rf = s["region"].get(a), s["region"].get(b), s["freads"][fi]
+            if rf is None:                              # (a face whose sample point reads nothing, e.g. one almost
+                report["faces reading nothing (sheet, face)"].append((i, fi))    # on a chamber corner: no wall)
+                rf = ra if ra == rb else None
+                if rf is None:
+                    report["faces reading nothing between two regions (sheet, face)"].append((i, fi))
             if rf == ra == rb:
                 union((i, a), (i, b))
-            else:
+            elif rf is not None:
                 walls.append((i, fi, rf, ra, rb))
     for i, s in T.items():
         for fi in s["pts"]:
@@ -219,6 +224,8 @@ def main(S, sheets=None):
             if len(host) != 1:
                 report["glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)"].append(
                     (i, fi, k, j, len(host)))
+            elif None in (t["freads"][host[0]], s["freads"][fi]):
+                report["faces reading nothing (sheet, face)"].append((i, fi))
             elif t["freads"][host[0]] != s["freads"][fi]:
                 report["glued faces reading another shape (sheet, face, sheet, face)"].append((i, fi, j, host[0]))
             n = -np.ones(4) / 3.0
@@ -231,9 +238,13 @@ def main(S, sheets=None):
                 report["glued faces with no piece found on a side (sheet, face, sheet)"].append((i, fi, j))
                 continue
             ra, rb, rf = s["region"].get(a), t["region"].get(b), s["freads"][fi]
+            if rf is None:
+                rf = ra if ra == rb else None
+                if rf is None:
+                    report["faces reading nothing between two regions (sheet, face)"].append((i, fi))
             if rf == ra == rb:
                 union((i, a), (j, b))
-            else:
+            elif rf is not None:
                 walls.append((i, fi, rf, ra, rb))
     comps = defaultdict(list)
     for node in list(par):

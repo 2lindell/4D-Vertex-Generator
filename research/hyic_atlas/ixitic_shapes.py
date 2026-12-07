@@ -114,7 +114,10 @@ def main():
             if RANK[kind] > RANK[s["kind"]]:
                 s.update(kind=kind, seed=b, sheet=sub, signature=sg)
         print(f"{sub}: {len(items)} polytopes, {len(shapes)} distinct so far", flush=True)
-    interior = {k for k, s in shapes.items() if any(" map" in x or "survey" in x for x in s["sources"])}
+    # (found inside a region: by the map's grid ("<sheet> map") or the survey; not "<sheet> map wall: ...", which
+    #  once counted too and left six shapes seen only on walls and seams as regions (stotathi, sestuthi, misrethi,
+    #  mestuthi, giserthi, gastuthi: walls on the exact map))
+    interior = {k for k, s in shapes.items() if any(x.endswith((" map", " survey")) for x in s["sources"])}
     for k, s in shapes.items():
         if s["kind"] == "region" and k not in interior:
             s["kind"] = "wall"
