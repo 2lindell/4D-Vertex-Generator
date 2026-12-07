@@ -373,9 +373,15 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
 - **Plus every named line lying on the wall,** inside it as well as on its edge. Where the wall goes on across a line
   as its own copy, the line is still an edge of each copy.
 - **From the exact arcs** where the map has them (`symmap/sheets.py`): a wall's edges are the arcs round its faces
-  met once (an arc met twice, by two of its faces or by its faces on the two sheets of an inside mirror, is inside
-  it), each named by the line shape the arc reads. Matching mesh edges to lines by distance missed whole edges of the
+  that no other face of the same wall runs along, plus **every arc reading a line shape**, at its edge or across
+  it: a named line on a wall divides it into pieces by definition, so it is always drawn. Match arcs by where they
+  lie, not by their ends or points: the two sheets of a mirror split the same curve at different points, and trace
+  it separately (an arc's middle within 1e-4 of the other arc's polyline). Matching by midpoint left ixitic walls
+  and regions with edges that looked open. Matching mesh edges to lines by distance missed whole edges of the
   curved ixitic walls; use it only where there are no exact arcs.
+- **Dashes of one length.** Cut every dashed curve into dashes of a fixed length in the chart (0.012 on, 0.009 off)
+  and draw them solid. Plotly's own dash pattern is spread over each polyline segment, so a long curve thinned to a
+  few points got dashes as long as the curve.
 - **Style.** Along a named line, draw solid, in that line's colour but thinner than the line itself (width 3). Along a
   curve where walls meet, which is no shape, draw dashed in light grey (`--edge-open`; width 2). Dashed is used both
   where the wall goes on across the other wall (a *cut*: two pieces of the wall share the edge) and where it ends
@@ -392,6 +398,13 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
   glued side's: otherwise a selected region shows copies of walls that do not touch it (ixitic). A face on a mirror
   inside the domain, and any face off the mirrors, borders both its sides where it is drawn. (The boundary column
   still lists every wall the region meets on the sphere.)
+- **A boundary reading a region's own shape.** Where two regions meet across a face whose polytope is one of the
+  two regions' own shapes (no wall shape there), the face is their boundary: put it in both shells, and never draw
+  it as a wall. (ixitic: faces reading gypsobtady were drawn in gypsobtady's colour as a "wall", and left the
+  neighbouring regions' shells open.)
+- **Check that every shell closes.** Every arc round a region's shell faces must be run along by another shell face,
+  or lie on an outer face of the domain (where the region goes on across the glue). Report any other edge: it is a
+  missing face (`sheets.py` prints the open edges per region).
 - **Faces of the domain are never a region's boundary.** Where a region carries on past a mirror or a fold, it is
   open there: no fill on any face. A face shows only where a real wall lies in it (sabertetic, mabertetic and
   gabertetic lie in β1 = 0; megwosbitic and sigwosbitic in the fold b2 = b4).
