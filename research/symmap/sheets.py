@@ -741,13 +741,19 @@ def build(S):
             if pid is not None and SH[s_]["region"].get(pid) is not None:
                 return SH[s_]["region"][pid]
         return None
-    mirror_walls = 0
+    mirror_walls, off_map = 0, []
     for (i, j, k) in sorted({(min(i, sigma[k][i]), max(i, sigma[k][i]), k) for i in range(n) for k in range(4)}):
         for c_, f in enumerate(mirror_faces(k, (i, j), ARC, areads, all_fns)):
             y = f["point"]
+            P2 = f["loop2"]
+            if 0.5 * abs(np.sum(P2[:, 0] * np.roll(P2[:, 1], -1) - np.roll(P2[:, 0], -1) * P2[:, 1])) < 1e-9:
+                continue                                # (a sliver between nearly meeting curves: nothing to draw)
             r0 = readers[i].read([y])[0]
             ri, rj = side_region(i, k, y), side_region(j, k, y)
             if r0 is None or r0 == ri == rj:
+                continue
+            if r0 not in ident:                         # (a reading off the map's shapes: reported, not drawn)
+                off_map.append((i, j, k, c_, r0))
                 continue
             P2, m_ = f["loop2"], len(f["loop2"])
             try:
@@ -769,7 +775,8 @@ def build(S):
                 FPT[(s_, fk)] = y
                 FEDGES[(s_, fk)] = [(P_, areads[str(lab[0])].get(str(lab[1]))) for P_, lab in f["edges"]]
                 walls[r0].append((s_, fk, V4, T4, near_))
-    print(f"  glued mirrors: {mirror_walls} wall faces from both sheets' arcs", flush=True)
+    print(f"  glued mirrors: {mirror_walls} wall faces from both sheets' arcs; faces reading a shape off the map: "
+          f"{off_map or 'none'}", flush=True)
     wall_out, shells, wall_pieces = [], defaultdict(lambda: {"verts": [], "faces": [], "edges": []}), {}
     for key, parts in walls.items():
         par = list(range(len(parts)))
