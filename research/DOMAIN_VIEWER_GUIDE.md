@@ -277,11 +277,22 @@ of exact polygons, §3.0.)
   the tip, and the loop crosses itself in every flattening. Cut the little overlap out: where two segments cross and
   the loop between them is short (12 points or fewer), replace that stretch by the crossing point
   (`sheets.untangle`). This let 12 of 13 failing ixitic faces mesh.
-- **A face that bends away from every flattening** (ixitic sheet 9, face 102): its loop lies flat without crossing
-  itself, but some inner points cannot be lifted onto the surface along the normal. Place each of those at the mean
-  of its lifted neighbours and move it onto the surface along the gradient; then smooth the inner points on the
-  surface until no triangle folds over (`sheets.mesh_folded`). Every point stays on the exact surface (within 1e-13);
-  a face is never left out of the drawing.
+- **A face that bends away from every flattening**: its loop lies flat without crossing itself, but some inner
+  points cannot be lifted onto the surface along the normal. `sheets.mesh_folded` places each of those at the mean of
+  its lifted neighbours and moves it onto the surface along the gradient, then smooths until no triangle folds over.
+  Use it last, and check its mesh stays in the face: for ixitic face 102 it did not, because the face's loop itself
+  was wrong (above). A face is never left out of the drawing.
+- **Check every face's loop against its signs.** Each arc of a face's cycle must have, at its middle, the face's own
+  signs on every surface it does not lie on. Where a cycle passes a curve lying on many surfaces at once, the tracing
+  can leave the face and run round other faces' arcs (ixitic sheet 9, face 102, on a curve lying on 13 surfaces: 9 of
+  its 15 arcs were not its own, and its mesh lay mostly outside it, which showed as a wall folded over itself).
+  Rebuild such a face from the arcs of its surface whose middles have its signs, dead ends pruned, chained at their
+  ends (`sheets.repair_cycle`). Four of ixitic's 2753 faces needed it.
+- **A surface singular along a face's edge** (its gradient zero there) leaves every normal-based flattening
+  undefined. Lay the loop on its best-fit plane, triangulate, and lift each inner point by bisection to the surface
+  inside the face (the face's signs); drop points that cannot be, and triangulate the loop and the rest again with
+  no point added (`sheets.mesh_plane`). Check any mesh made by a fallback: every vertex on the surface and inside
+  the face. A fallback that smooths points on the surface can carry them off the face.
 - **The loop's points are the only rim vertices**, and they are the arcs' own traced points. So two faces sharing an
   arc share exactly the same rim points, and there are no cracks and no overlaps between neighbouring faces.
 - A wall piece is its faces' meshes joined. A face too curved to lie flat is cut along an exact curve first.
