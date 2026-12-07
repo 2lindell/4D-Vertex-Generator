@@ -213,6 +213,42 @@ for g_ in ("ixitic", "ixoic"):
         pass
 
 
+def label_of(name, group, names):
+    """The label and full name the page gives a shape (its listed name, or its suggested rename or name)."""
+    b_ = re.sub(r"_\d{3,}$", "", re.sub(r"(_or_unnamed)?_\d$", "", name))
+    full, _rel = names.get(b_, ("", ""))
+    label = display(name)
+    sug = SUGGESTED.get(name) if group != "ixitic" or not full else None
+    rn = RENAME.get(name) if group == "ixitic" else None
+    if rn:
+        label = rn["short"] if rn["short"] == rn["listed"][0] else f"{rn['short']} ({rn['listed'][0]})"
+        return label, rn["full"], (rn["listed"][0], rn["listed"][1])
+    if sug and len(sug) > 3:
+        return f"{sug[0]} ({sug[3]})", sug[1], (sug[3], sug[4])
+    if sug:
+        return sug[0], sug[1], None
+    return label, full, None
+
+
+def ixitic_name(raw):
+    """An ixitic atlas name (symmap's shapes(): opt_central_ixitic.json and the crossing searches) as the Hyic
+    Isogonals page shows it: matched to the list, relabelled, or a duplicate of another entry, then its label.
+    -> (label, full name, (listed name, listed full name) or None, the page's own name for it)."""
+    IS = json.load(open(os.path.join(HERE, "ixitic_suggested.json")))
+    for nm_, g in IS["suggested"].items():
+        SUGGESTED[nm_] = (g["short"], g["full"], g["why"])     # (as entries() does: the page's own)
+    RENAME.update(IS.get("renames", {}))
+    name = raw
+    if raw in IS.get("duplicates", {}):
+        name = IS["duplicates"][raw][0].lower()
+    elif raw in IS.get("matched", {}):
+        name = IS["matched"][raw][0].lower()
+    elif raw in IS.get("relabel", {}):
+        name = IS["relabel"][raw][0]
+    label, full, listed = label_of(name, "ixitic", accepted())
+    return label, full, listed, name
+
+
 def main():
     names, nts = accepted(), notes()
     secs = entries()
@@ -293,7 +329,7 @@ def main():
             if rn:                              # (a listed shape its series' order names otherwise: suggested rename)
                 body += " " + rn["why"]
                 head = f"({rn['full']}: a suggested rename by its series' order; listed as {rn['listed'][0]}, {rn['listed'][1]})."
-                label = rn["short"] if rn["short"] == rn["listed"][0] else f"{rn['short']} ({rn['listed'][0]})"
+                label = label_of(name, group, names)[0]
             elif sug and len(sug) > 3:          # (renamed as one of a Greek series: the old name in parentheses)
                 head = (f"({sug[1]}: a suggested rename by its series' order; listed as {sug[3]}, {sug[4]})."
                         if full else f"({sug[1]}: a suggested name by its series' order; suggested earlier as "

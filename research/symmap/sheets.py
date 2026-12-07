@@ -404,14 +404,14 @@ def build(S):
     SUG = json.load(open(os.path.join(RESEARCH, "pages", "ixitic_suggested.json")))
     ident = {k: atlas[k]["name"].lower() for k in kind}
 
+    from make_hyic_page import ixitic_name          # (one naming for the viewer and the Hyic Isogonals page)
+
     def names_of(k):
-        nm = ident[k]
-        if nm in LIST:
-            return nm, LIST[nm].get("full", nm), True
-        s = SUG["suggested"].get(nm)
-        if s:
-            return s["short"].lower(), s["full"], False
-        return nm, nm, False
+        label, full, listed, _page = ixitic_name(ident[k])
+        short = label.split(" (")[0]
+        nm_ = short.lower().replace(" ", "_")
+        full_ = (full or label) + (f" (suggested rename; listed as {listed[0]}, {listed[1]})" if listed else "")
+        return nm_, full_, bool(full) and not listed and ident[k] in LIST
     disp = {k: names_of(k) for k in kind}
     ident = {k: d[0] for k, d in disp.items()}
 
