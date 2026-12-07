@@ -386,6 +386,12 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
 
 - **A region's shell** is the wall pieces with the region on one side. Each wall part's sides come from its own
   triangles' readings, not from one record per wall section; wrong sides left boundaries missing or extending past.
+- **Only the side drawn next to a face.** Where a domain's faces are glued to other faces (several sheets, §3.0),
+  a wall face on an outer face of the domain is drawn there with only its own sheet's region beside it; the region
+  across the glue is drawn at the partner face, elsewhere. Put such a face in its own side's shell only, never in the
+  glued side's: otherwise a selected region shows copies of walls that do not touch it (ixitic). A face on a mirror
+  inside the domain, and any face off the mirrors, borders both its sides where it is drawn. (The boundary column
+  still lists every wall the region meets on the sphere.)
 - **Faces of the domain are never a region's boundary.** Where a region carries on past a mirror or a fold, it is
   open there: no fill on any face. A face shows only where a real wall lies in it (sabertetic, mabertetic and
   gabertetic lie in β1 = 0; megwosbitic and sigwosbitic in the fold b2 = b4).

@@ -438,7 +438,10 @@ def build(S):
             unmeshed.append((i, fi, k, rf))
             continue
         V, T = res
-        walls[rf].append((i, fi, np.asarray(V, float), np.asarray(T, int), (ra, rb)))
+        # (the sides drawn beside it: on an outer face of the domain only its own sheet's side lies next to it in the
+        #  drawing; the glued sheet's region there is drawn at the partner face, elsewhere)
+        near = (ra,) if k < 4 and (i, k) not in inside else (ra, rb)
+        walls[rf].append((i, fi, np.asarray(V, float), np.asarray(T, int), near))
     wall_out, shells, wall_pieces = [], defaultdict(lambda: {"verts": [], "faces": [], "edges": []}), {}
     for key, parts in walls.items():
         par = list(range(len(parts)))
