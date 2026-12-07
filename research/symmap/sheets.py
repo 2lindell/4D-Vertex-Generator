@@ -198,6 +198,67 @@ def untangle(L, short=12):
     return L
 
 
+def mesh_folded(Sf, loop):
+    """A face a4_faces.tri_face cannot mesh because the surface bends away from every flattening direction (sheet 9,
+    face 102): the loop laid flat across a normal where it does not cross itself, triangulated, the inner points lifted
+    along that normal where they can be, and the rest each put at the mean of its lifted neighbours and moved onto the
+    surface along its gradient (repeated until all are on it). Accepted when every triangle faces one way."""
+    import a4_pieces as P
+    import triangle as tr
+    L = np.asarray(loop, float)
+    m = len(L)
+    tries = [np.mean([P.normal(Sf, x) for x in L[::max(1, m // 40)]], 0)]
+    tries += [P.normal(Sf, x) for x in L[::max(1, m // 6)]]
+    for nrm in tries:
+        nrm = nrm - nrm.mean()
+        nrm /= np.linalg.norm(nrm)
+        e = np.linalg.svd(np.vstack([np.ones(4) / 2, nrm]))[2][2:]
+        c = L.mean(0)
+        Q = np.c_[(L - c) @ e[0], (L - c) @ e[1]]
+        if P.crossings(Q):
+            continue
+        T = tr.triangulate({"vertices": Q, "segments": np.array([[i, (i + 1) % m] for i in range(m)], np.int32)},
+                           f"pYq20a{P.MAX_AREA:.3g}")
+        V2, F = T["vertices"], np.asarray(T["triangles"])
+        Xv = np.full((len(V2), 4), np.nan)
+        Xv[:m] = L
+        for i in range(m, len(V2)):
+            y = P.lift(Sf, c + V2[i, 0] * e[0] + V2[i, 1] * e[1], nrm)
+            if y is not None:
+                Xv[i] = y
+        nb = defaultdict(set)
+        for a, b, d in F:
+            nb[a] |= {b, d}
+            nb[b] |= {a, d}
+            nb[d] |= {a, b}
+        for _ in range(200):
+            todo = [i for i in range(m, len(V2)) if np.isnan(Xv[i, 0])]
+            if not todo:
+                break
+            for i in todo:
+                known = [Xv[j] for j in nb[i] if not np.isnan(Xv[j, 0])]
+                if known:
+                    y = P.lift_normal(Sf, np.mean(known, 0))
+                    if y is not None:
+                        Xv[i] = y
+        if np.isnan(Xv).any():
+            continue
+
+        def facing():
+            cr = np.array([np.cross((Xv[t[1]] - Xv[t[0]]) @ P.BZ.T, (Xv[t[2]] - Xv[t[0]]) @ P.BZ.T) for t in F])
+            sn = np.array([P.normal(Sf, Xv[t].mean(0)) @ P.BZ.T for t in F])
+            return np.einsum("ij,ij->i", cr, sn)
+        for _ in range(60):                             # (inner points smoothed on the surface until none folds over)
+            d = facing()
+            if (d > 0).all() or (d < 0).all():
+                return Xv, F.tolist()
+            for i in range(m, len(V2)):
+                y = P.lift_normal(Sf, np.mean([Xv[j] for j in nb[i]], 0))
+                if y is not None:
+                    Xv[i] = y
+    return None
+
+
 def _overlays(H, E, h, chart, n_sheets, centre):
     """Two drawings the page can switch on: the ten H4 chambers (each sheet's edges, labelled), and the cut that
     halves the domain, exactly. Ixoic's extra rotation n carries the domain onto itself: x -> tau x = h_j g^-1 n x,
@@ -263,10 +324,13 @@ def _overlays(H, E, h, chart, n_sheets, centre):
         o = len(verts)
         verts += [r(chart(x)) for x in P]
         tris += [[o, o + a, o + a + 1] for a in range(1, len(P) - 1)]
-    cells, text = [], []
+    cv, cf, text = [], [], []                           # (the chambers' faces, as swirlprism draws the H4 mirrors)
     for i in range(n_sheets):
-        Pc = [chart(h[i] @ H.X @ e) for e in np.eye(4)]
-        cells += [[r(Pc[a]), r(Pc[b])] for a in range(4) for b in range(a + 1, 4)]
+        Pc = [r(chart(h[i] @ H.X @ e)) for e in np.eye(4)]
+        for k in range(4):
+            o = len(cv)
+            cv += [Pc[m] for m in range(4) if m != k]
+            cf.append([o, o + 1, o + 2])
         text.append({"q": r(chart(h[i] @ H.X @ np.ones(4))), "t": f"sheet {i}"})
     seen = defaultdict(int)                             # (the cut's own edges: those of one polygon only)
     key_ = lambda x: tuple(np.round(x, 7))              # noqa: E731
@@ -276,7 +340,8 @@ def _overlays(H, E, h, chart, n_sheets, centre):
     outline = [[r(chart(P[a])), r(chart(P[(a + 1) % len(P)]))] for P in polys for a in range(len(P))
                if seen[frozenset((key_(P[a]), key_(P[(a + 1) % len(P)])))] == 1]
     print(f"  the cut: {len(polys)} polygons in {pieces} pieces of the sheets", flush=True)
-    return [{"id": "cells", "label": "the ten H4 chambers (sheets)", "checked": False, "lines": cells, "text": text},
+    return [{"id": "cells", "label": "the ten H4 chambers (sheets)", "checked": False, "text": text,
+             "surface": {"verts": cv, "faces": cf}, "style": "mirror"},
             {"id": "bisector", "label": "the cut halving the domain (Ixoic's extra rotation)", "checked": False,
              "surface": {"verts": verts, "faces": tris}, "lines": outline}]
 
@@ -367,6 +432,8 @@ def build(S):
         res = AF.tri_face(surfs[i][k], loops, planar)
         if res is None:                                 # (cusp overlaps cut out of the loop, then again)
             res = AF.tri_face(surfs[i][k], [untangle(q) for q in loops], planar)
+        if res is None and len(loops) == 1:             # (a surface bending away from every flattening)
+            res = mesh_folded(surfs[i][k], untangle(loops[0]))
         if res is None:                                 # (counted and named in the output; not drawn)
             unmeshed.append((i, fi, k, rf))
             continue
@@ -481,8 +548,27 @@ def build(S):
             for comp in wall_pieces.get(key, []):
                 i, fi = max(comp, key=lambda c: len(SH[c[0]]["faces"][c[1]]["loop"]))
                 out.append((i, np.asarray(SH[i]["pts"][fi], float)))
-        elif kind[key] == "line":
-            for i, sg in line_arcs[key]:
+        elif kind[key] == "line":                       # (one seed per connected stretch of the line, its arcs
+            arcs = line_arcs[key]                       #  joined where they share an end on the sphere)
+            ends = [[tuple(np.round(real(i, np.asarray(sg["pts"], float)[e]), 7)) for e in (0, -1)] for i, sg in arcs]
+            par = list(range(len(arcs)))
+
+            def fnd(a_):
+                while par[a_] != a_:
+                    a_ = par[a_]
+                return a_
+            at = defaultdict(list)
+            for a_, (p0, p1) in enumerate(ends):
+                at[p0].append(a_)
+                at[p1].append(a_)
+            for ids in at.values():
+                for a_ in ids[1:]:
+                    par[fnd(a_)] = fnd(ids[0])
+            comp = defaultdict(list)
+            for a_ in range(len(arcs)):
+                comp[fnd(a_)].append(a_)
+            for ids in comp.values():
+                i, sg = arcs[max(ids, key=lambda a_: len(arcs[a_][1]["pts"]))]
                 P = np.asarray(sg["pts"], float)
                 out.append((i, P[len(P) // 2]))
         else:
@@ -553,6 +639,32 @@ def build(S):
             examples.append({"id": nm, "q": place(i, b), "beta": beta_text(b) + f" · sheet {i}",
                              "seed": seed_text(i, b)})
 
+    # ---------------------------------------------------------------- outlines of the walls, from their exact arcs
+    # (a wall's edges: the arcs round its faces met once (an arc met twice, by two of its faces or by its faces on both
+    #  sheets of a mirror inside the domain, is inside it), each named by the line shape it reads, "" where walls only
+    #  meet; the page draws them when the wall is selected)
+    wall_outlines = {}
+    for key in {w[2] for w in X["walls"]}:
+        if key not in ident:
+            continue
+        cnt, arc_at = defaultdict(int), {}
+        for (i, fi, rf, _a, _b) in X["walls"]:
+            if rf != key:
+                continue
+            for a_, _fw in SH[i]["faces"][fi]["cycle"]:
+                P = np.asarray(ARC[i]["segments"][a_]["pts"], float)
+                kk = tuple(np.round(real(i, P[len(P) // 2]), 7))
+                cnt[kk] += 1
+                arc_at.setdefault(kk, (i, a_, P))
+        ol = []
+        for kk, c_ in cnt.items():
+            if c_ != 1:
+                continue
+            i, a_, P = arc_at[kk]
+            lk = areads[str(i)].get(str(a_))
+            ol.append({"line": ident[lk] if kind.get(lk) == "line" else "", "pts": [place(i, q) for q in P]})
+        wall_outlines[ident[key]] = ol
+
     # ---------------------------------------------------------------- the domain
     # (one tetrahedron of ten chambers: its four corners, six edges and four faces; each face is made of chamber faces
     #  glued to chamber faces on other faces, named. Without one, every outer chamber face)
@@ -600,7 +712,7 @@ def build(S):
     out = {"group": S.name, "order": G.order,
            "domain": {"verts": verts, "labels": vlabels, "edges": [list(e) for e in sorted(dedges)],
                       "faces": dfaces},
-           "types": types, "walls": wall_out, "lines": lines_out, "points": points_out, "examples": examples,
+           "types": types, "walls": wall_out, "outlines": wall_outlines, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"inner": sorted([list(t) for t in inside]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],

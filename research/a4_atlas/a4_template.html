@@ -223,12 +223,12 @@ __TYPE_CSS__
       for (const ov of D.overlays || []) {      // (a map's optional drawings, each with its own checkbox: overlayBox)
         const box = document.getElementById("ov_" + ov.id);
         if (!box || !box.checked) continue;
-        if (ov.lines && ov.lines.length) out.push(lines(ov.lines, ov.label, { color: css("--muted"), width: 2, dash: "dot" }, { hoverinfo: "skip" }));
-        if (ov.surface && ov.surface.faces.length) {
-          const P = ov.surface.verts, T = ov.surface.faces;
+        if (ov.lines && ov.lines.length) out.push(lines(ov.lines, ov.label, { color: css("--qaxis"), width: 3 }, { hoverinfo: "skip" }));
+        if (ov.surface && ov.surface.faces.length) {     // ("mirror": faint faces, as the swirlprism page's H4 mirrors)
+          const P = ov.surface.verts, T = ov.surface.faces, mir = ov.style === "mirror";
           out.push({ type: "mesh3d", x: P.map((q) => q[0]), y: P.map((q) => q[1]), z: P.map((q) => q[2]),
-            i: T.map((t) => t[0]), j: T.map((t) => t[1]), k: T.map((t) => t[2]), color: css("--qaxis"), opacity: 0.35,
-            flatshading: true, name: ov.label, hoverinfo: "skip", meta: "nopick" });
+            i: T.map((t) => t[0]), j: T.map((t) => t[1]), k: T.map((t) => t[2]), color: css(mir ? "--mirror" : "--qaxis"),
+            opacity: mir ? 0.05 : 0.35, flatshading: true, name: ov.label, hoverinfo: "skip", meta: "nopick" });
         }
         if (ov.text && ov.text.length) out.push({ type: "scatter3d", mode: "text", x: ov.text.map((q) => q.q[0]),
           y: ov.text.map((q) => q.q[1]), z: ov.text.map((q) => q.q[2]), text: ov.text.map((q) => q.t),
@@ -267,7 +267,7 @@ __TYPE_CSS__
       }
       // the map's edges (where walls meet each other or a mirror), traced exactly: each wall piece ends on them
       if (D.edges && el("showWalls").checked && !state.sel.size) {
-        const tr = lines(D.edges.map((e) => e.pts), "edges of the map", { color: css("--xl"), width: 2 });
+        const tr = lines(D.edges.map((e) => e.pts), "edges of the map", { color: css("--edge-open"), width: 2, dash: "dash" });
         out.push(tr);
       }
       const lineArcs = {};              // (each line drawn as one trace, all its arcs together)
