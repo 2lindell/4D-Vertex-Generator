@@ -195,6 +195,23 @@ def exact_kinds():
     from symmap.sphere import kinds
     return kinds(load("ixitic"))
 
+NOTE_ADD = {}  # (ixitic: name -> notes on how the list's name was matched to it)
+RENAME = {}    # (ixitic: listed name -> the name its series' order gives it, suggested)
+
+CROSS = {}  # (shapes found where the map's walls cross: name -> number of walls)
+KEY = {}    # (ixoic: name -> atlas key, for the cached descriptions in ixoic_described.json)
+ALSO = {}   # ((key, name) -> the other list names of the same shape)
+try:        # (ixoic: the targeted crossing search's confirmed shapes, key -> walls; hyic_atlas/ixoic_crossings.py)
+    XCROSS = {s["key"]: len(s["locus"]) for s in json.load(open(os.path.join(HY, "ixoic_crossings.json")))["shapes"]}
+except FileNotFoundError:
+    XCROSS = {}
+LINEQ = {}  # (ixitic, ixoic: each line's exact equations, (group, name) -> entry; hyic_atlas/ixoic_line_equations.py)
+for g_ in ("ixitic", "ixoic"):
+    try:
+        LINEQ.update({(g_, k): v for k, v in json.load(open(os.path.join(HY, f"{g_}_line_equations.json")))["lines"].items()})
+    except FileNotFoundError:
+        pass
+
 
 def main():
     names, nts = accepted(), notes()
