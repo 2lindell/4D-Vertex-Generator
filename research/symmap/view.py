@@ -6,9 +6,8 @@
   * "single": a domain of one tetrahedron from the package's own exact map (symmap.single: any symmetry whose
     definition has a group);
   * "a4": the A4 builders (../a4_atlas/a4_map.py, a4_snub.py);
-  * "sheets": glued sheets (ixitic): not written yet. It is the ixitic viewer, to be built here from symmap.sphere's
-    results the way f4_curved builds a single domain (each sheet's faces meshed, wall pieces joined across glued
-    faces, outlines, shells and seeds over the whole map).
+  * "sheets": glued sheets (ixitic: symmap.sheets): the sheets placed side by side as real chambers along a tree of
+    their glued mirrors, one gnomonic chart; walls, lines, points, shells and seeds over the whole map.
 
 page(S) rebuilds the family's domain page (../a4_atlas/build_page.py <family>) and copies it to docs
 (../../tools/build_pages.py, which also adds the tab icon).
@@ -33,8 +32,8 @@ def build(S):
         from .single import build as single
         single(S)
     elif S.viewer == "sheets":
-        raise NotImplementedError("the viewer for glued sheets is not written yet (it is the ixitic viewer, next); "
-                                  "see symmap/view.py and GUIDE sections 2-3 for what it must do")
+        from .sheets import build as sheets
+        sheets(S)
     else:
         raise ValueError(f"unknown viewer {S.viewer!r}")
 
