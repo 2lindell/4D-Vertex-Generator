@@ -22,6 +22,7 @@ layout ../a4_atlas/build_page.py reads (<out_dir>/<name>_map.json).
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import pickle
@@ -314,6 +315,156 @@ def mesh_plane(Sf, loop, inside):
     return Xv, np.asarray(T["triangles"]).tolist()
 
 
+def mirror_faces(k, sides, ARC, areads, fns=None, tol=1e-5):
+    """The faces of a glued mirror b_k = 0 as both glued sheets see it: each sheet divides the mirror only by the
+    curves its own surfaces draw there, and neither division holds the other's (ixitic: up to 101 arcs of one sheet
+    missing from the other). Glued "at the same point", both sheets' arcs lie in the same coordinates: the first
+    sheet's arcs are kept whole, the second's stretches no arc of the first runs along are added, every segment is cut
+    where another crosses it or ends on it, and the faces are the planar graph's bounded cells (walked by angle).
+    -> [{"loop": [b (4)], "edges": [(polyline [b], (sheet, arc))], "point": b inside}]."""
+    keep = [a for a in range(4) if a != k][:2]          # (2D coordinates in the mirror: two of the other betas)
+    to2 = lambda b: np.asarray(b, float)[keep]          # noqa: E731
+
+    def to4(u):
+        b = np.zeros(4)
+        b[keep] = u
+        b[[a for a in range(4) if a != k and a not in keep][0]] = 1 - u[0] - u[1]
+        return b
+    polys = []                                          # ([2D points], label)
+    first = []
+    for si, s_ in enumerate(sides):
+        for a, sg in enumerate(ARC[s_]["segments"]):
+            if k not in sg["on"] or len(sg["on"]) < 2:
+                continue
+            P = np.array([to2(q) for q in np.asarray(sg["pts"], float)])
+            if si == 0:
+                polys.append((P, (s_, a)))
+                first.append(P)
+                continue
+            # (an arc of the second sheet lies on a curve the first sheet has when one of the first sheet's surfaces
+            #  vanishes all along it: that curve is the first sheet's arcs already; decided exactly, not by distance)
+            Q3 = np.asarray(sg["pts"], float)
+            probe = Q3[[len(Q3) // 4, len(Q3) // 2, (3 * len(Q3)) // 4]]
+            if fns is not None and any(all(abs(float(f(y))) < 1e-10 for y in probe)
+                                       for m_, f in enumerate(fns[sides[0]]) if m_ != k):
+                continue
+            run = list(P)
+            if len(run) > 1:
+                polys.append((np.array(run), (s_, a)))
+    # (segments, cut where others cross or end on them)
+    segs = [(P[m], P[m + 1], lab) for P, lab in polys for m in range(len(P) - 1)]
+    cuts = defaultdict(list)
+    from scipy.spatial import cKDTree
+    MID = np.array([(A_ + B_) / 2 for A_, B_, _l in segs])
+    LEN = max(np.linalg.norm(B_ - A_) for A_, B_, _l in segs)
+    for x_, y_ in sorted(cKDTree(MID).query_pairs(LEN + 2 * tol)):   # (only segments near each other can meet)
+            A_, B_, _l = segs[x_]
+            C_, D_, _l2 = segs[y_]
+            if max(min(A_[0], B_[0]), min(C_[0], D_[0])) > min(max(A_[0], B_[0]), max(C_[0], D_[0])) + tol or \
+               max(min(A_[1], B_[1]), min(C_[1], D_[1])) > min(max(A_[1], B_[1]), max(C_[1], D_[1])) + tol:
+                continue
+            M = np.c_[B_ - A_, C_ - D_]
+            if abs(np.linalg.det(M)) > 1e-18:
+                t, u = np.linalg.solve(M, C_ - A_)
+                if -1e-9 < t < 1 + 1e-9 and -1e-9 < u < 1 + 1e-9:
+                    if 1e-9 < t < 1 - 1e-9:
+                        cuts[x_].append(t)
+                    if 1e-9 < u < 1 - 1e-9:
+                        cuts[y_].append(u)
+            for (P_, Q_, idx, E_) in ((C_, D_, x_, (A_, B_)), (A_, B_, y_, (C_, D_))):   # (an end lying on a segment)
+                for X_ in (P_, Q_):
+                    a2, b2 = E_
+                    d = b2 - a2
+                    t = (X_ - a2) @ d / max(d @ d, 1e-30)
+                    if 1e-9 < t < 1 - 1e-9 and np.linalg.norm(a2 + t * d - X_) < tol:
+                        cuts[idx].append(t)
+    nodes, nid = [], {}
+
+    def node(x):
+        key = tuple(np.round(np.asarray(x) / tol).astype(int))
+        for dk in itertools.product((-1, 0, 1), repeat=2):
+            k2 = (key[0] + dk[0], key[1] + dk[1])
+            if k2 in nid and np.linalg.norm(nodes[nid[k2]] - x) < tol:
+                return nid[k2]
+        nid[key] = len(nodes)
+        nodes.append(np.asarray(x, float))
+        return nid[key]
+    edges = {}
+    for x_, (A_, B_, lab) in enumerate(segs):
+        ts = sorted(set([0.0, 1.0] + cuts[x_]))
+        pts = [A_ + t * (B_ - A_) for t in ts]
+        for a_, b_ in zip(pts, pts[1:]):
+            u, v = node(a_), node(b_)
+            if u != v:
+                edges.setdefault((min(u, v), max(u, v)), lab)
+    while True:                                         # (dead ends pruned)
+        deg = defaultdict(int)
+        for u, v in edges:
+            deg[u] += 1
+            deg[v] += 1
+        dead = [e for e in edges if deg[e[0]] < 2 or deg[e[1]] < 2]
+        if not dead:
+            break
+        for e in dead:
+            del edges[e]
+    out_ = defaultdict(list)
+    for u, v in edges:
+        out_[u].append(v)
+        out_[v].append(u)
+    ang = {u: sorted(vs, key=lambda v: np.arctan2(*(nodes[v] - nodes[u])[::-1])) for u, vs in out_.items()}
+    seen, faces = set(), []
+    for u0, v0 in [(u, v) for u, v in edges] + [(v, u) for u, v in edges]:
+        if (u0, v0) in seen:
+            continue
+        cyc, u, v = [], u0, v0
+        while (u, v) not in seen:
+            seen.add((u, v))
+            cyc.append(u)
+            L_ = ang[v]
+            w = L_[(L_.index(u) - 1) % len(L_)]         # (the next edge clockwise: the face on the left)
+            u, v = v, w
+        stack, loops_ = [], []                          # (a face pinched at a point: split into simple loops there)
+        for q in cyc:
+            if q in stack:
+                at = stack.index(q)
+                loops_.append(stack[at:])
+                stack = stack[:at + 1]
+            else:
+                stack.append(q)
+        loops_.append(stack)
+        for lp in loops_:
+            if len(lp) < 3:
+                continue
+            Pc = np.array([nodes[a] for a in lp])
+            area = 0.5 * np.sum(Pc[:, 0] * np.roll(Pc[:, 1], -1) - np.roll(Pc[:, 0], -1) * Pc[:, 1])
+            if area > 1e-12:
+                faces.append((lp, Pc))
+    import triangle as tr
+    res = []
+    for cyc, Pc in faces:
+        m = len(cyc)
+        try:
+            T = tr.triangulate({"vertices": Pc, "segments": np.array([[a, (a + 1) % m] for a in range(m)], np.int32)}, "p")
+        except Exception:
+            continue
+        if "triangles" not in T or not len(T["triangles"]):
+            continue
+        Tv = T["vertices"]
+        ar = [abs(np.cross(Tv[t[1]] - Tv[t[0]], Tv[t[2]] - Tv[t[0]])) for t in T["triangles"]]
+        inner = Tv[T["triangles"][int(np.argmax(ar))]].mean(0)
+        eds, cur, lab0 = [], [cyc[0]], edges[(min(cyc[0], cyc[1]), max(cyc[0], cyc[1]))]
+        for a in range(m):
+            u, v = cyc[a], cyc[(a + 1) % m]
+            lab = edges[(min(u, v), max(u, v))]
+            if lab != lab0:
+                eds.append((np.array([to4(nodes[q]) for q in cur]), lab0))
+                cur, lab0 = [u], lab
+            cur.append(v)
+        eds.append((np.array([to4(nodes[q]) for q in cur]), lab0))
+        res.append({"loop": np.array([to4(q) for q in Pc]), "loop2": Pc, "edges": eds, "point": to4(inner)})
+    return res
+
+
 def mesh_folded(Sf, loop):
     """A face a4_faces.tri_face cannot mesh because the surface bends away from every flattening direction (sheet 9,
     face 102): the loop laid flat across a normal where it does not cross itself, triangulated, the inner points lifted
@@ -539,11 +690,12 @@ def build(S):
 
     walls, unmeshed, repaired = defaultdict(list), [], []
     all_fns = {i: [sp.lambdify([exactspec.B], e, "numpy") for e in specs[i].exprs] for i in range(n)}
+    FLOOP, FPT, FEDGES = {}, {}, {}                     # ((sheet, face key) -> loop, inner point, [(arc pts, key)])
     for (i, fi, rf, ra, rb) in X["walls"]:
-        if inner_dup(i, fi):
-            continue
         F = SH[i]["faces"][fi]
         k = F["surface"]
+        if k < 4:                                       # (faces of the glued mirrors: from both sheets, below)
+            continue
         planar = sp.Poly(specs[i].exprs[k], *exactspec.B).total_degree() == 1
         loops = [np.asarray(F["loop"], float)] + [np.asarray(q, float) for q in F.get("holes", [])]
         cyc = repair_cycle(all_fns[i], SH[i], fi, ARC[i])  # (a traced cycle that strays off the face: rebuilt)
@@ -568,10 +720,56 @@ def build(S):
             unmeshed.append((i, fi, k, rf))
             continue
         V, T = res
-        # (the sides drawn beside it: on an outer face of the domain only its own sheet's side lies next to it in the
-        #  drawing; the glued sheet's region there is drawn at the partner face, elsewhere)
-        near = (ra,) if k < 4 and (i, k) not in inside else (ra, rb)
-        walls[rf].append((i, fi, np.asarray(V, float), np.asarray(T, int), near))
+        FLOOP[(i, fi)] = np.asarray(F["loop"], float)
+        FPT[(i, fi)] = np.asarray(SH[i]["pts"][fi], float)
+        FEDGES[(i, fi)] = [(np.asarray(ARC[i]["segments"][a_]["pts"], float), areads[str(i)].get(str(a_)))
+                           for a_, _fw in F["cycle"]]
+        walls[rf].append((i, fi, np.asarray(V, float), np.asarray(T, int), (ra, rb)))
+
+    # (the glued mirrors' faces as both sheets see them: mirror_faces; each read at a point inside it and just off it
+    #  in each sheet; a wall where its reading is not the region on both sides. Inside the domain drawn once, beside
+    #  both regions; on an outer face drawn at both partner faces, each beside its own sheet's region only)
+    import triangle as _tr
+
+    def side_region(s_, k, y):
+        nv = -np.ones(4) / 3
+        nv[k] = 1.0
+        for eps in (1e-5, 1e-4, 1e-3):
+            z = y + eps * nv / np.linalg.norm(nv)
+            sig = tuple(int(np.sign(float(f(z)))) for f in all_fns[s_][4:])
+            pid = SH[s_]["pid"].get(sig)
+            if pid is not None and SH[s_]["region"].get(pid) is not None:
+                return SH[s_]["region"][pid]
+        return None
+    mirror_walls = 0
+    for (i, j, k) in sorted({(min(i, sigma[k][i]), max(i, sigma[k][i]), k) for i in range(n) for k in range(4)}):
+        for c_, f in enumerate(mirror_faces(k, (i, j), ARC, areads, all_fns)):
+            y = f["point"]
+            r0 = readers[i].read([y])[0]
+            ri, rj = side_region(i, k, y), side_region(j, k, y)
+            if r0 is None or r0 == ri == rj:
+                continue
+            P2, m_ = f["loop2"], len(f["loop2"])
+            try:
+                T_ = _tr.triangulate({"vertices": P2, "segments": np.array([[a, (a + 1) % m_] for a in range(m_)],
+                                                                         np.int32)}, "pq20a0.0005")
+            except Exception:
+                unmeshed.append((i, ("mirror", k, j, c_), k, r0))
+                continue
+            keep2 = [a for a in range(4) if a != k][:2]
+            last = [a for a in range(4) if a != k and a not in keep2][0]
+            V4 = np.zeros((len(T_["vertices"]), 4))
+            V4[:, keep2] = T_["vertices"]
+            V4[:, last] = 1 - T_["vertices"].sum(1)
+            T4 = np.asarray(T_["triangles"], int)
+            mirror_walls += 1
+            for s_, near_ in ([(i, (ri, rj))] if (i, k) in inside else [(i, (ri,)), (j, (rj,))]):
+                fk = ("mirror", k, j if s_ == i else i, c_)
+                FLOOP[(s_, fk)] = f["loop"]
+                FPT[(s_, fk)] = y
+                FEDGES[(s_, fk)] = [(P_, areads[str(lab[0])].get(str(lab[1]))) for P_, lab in f["edges"]]
+                walls[r0].append((s_, fk, V4, T4, near_))
+    print(f"  glued mirrors: {mirror_walls} wall faces from both sheets' arcs", flush=True)
     wall_out, shells, wall_pieces = [], defaultdict(lambda: {"verts": [], "faces": [], "edges": []}), {}
     for key, parts in walls.items():
         par = list(range(len(parts)))
@@ -580,8 +778,7 @@ def build(S):
             while par[a] != a:
                 a = par[a]
             return a
-        rims = [{tuple(np.round(real(i, v), 8)) for v in np.asarray(SH[i]["faces"][fi]["loop"], float)}
-                for i, fi, *_ in parts]
+        rims = [{tuple(np.round(real(i, v), 8)) for v in FLOOP[(i, fi)]} for i, fi, *_ in parts]
         for a in range(len(parts)):
             for b_ in range(a):
                 if len(rims[a] & rims[b_]) >= 2:
@@ -680,8 +877,8 @@ def build(S):
                         break
         elif kind[key] == "wall":
             for comp in wall_pieces.get(key, []):
-                i, fi = max(comp, key=lambda c: len(SH[c[0]]["faces"][c[1]]["loop"]))
-                out.append((i, np.asarray(SH[i]["pts"][fi], float)))
+                i, fi = max(comp, key=lambda c: len(FLOOP[c]))
+                out.append((i, np.asarray(FPT[(i, fi)], float)))
         elif kind[key] == "line":                       # (one seed per connected stretch of the line, its arcs
             arcs = line_arcs[key]                       #  joined where they share an end on the sphere)
             ends = [[tuple(np.round(real(i, np.asarray(sg["pts"], float)[e]), 7)) for e in (0, -1)] for i, sg in arcs]
@@ -786,10 +983,10 @@ def build(S):
     arcs_of, VP, VO = {}, [], []
     for (i, fi, _rf, _nr) in drawn:
         L_ = []
-        for a_, _fw in SH[i]["faces"][fi]["cycle"]:
-            P = np.array([real(i, q) for q in np.asarray(ARC[i]["segments"][a_]["pts"], float)])
+        for Pb, lk in FEDGES[(i, fi)]:
+            P = np.array([real(i, q) for q in Pb])
             P /= np.linalg.norm(P, axis=1)[:, None]
-            L_.append((a_, P))
+            L_.append((lk, P))
             for m_ in range(len(P) - 1):
                 VP.append((P[m_] + P[m_ + 1]) / 2)
                 VO.append((fid[(i, fi)], len(L_) - 1, m_))
@@ -819,8 +1016,7 @@ def build(S):
                 out_.add(f2)
         return out_
 
-    def line_of(i, a_):
-        lk = areads[str(i)].get(str(a_))
+    def line_of(i, lk):
         return ident[lk] if kind.get(lk) == "line" else ""
     outlines_out, open_edges = {}, {}
     seen_line = defaultdict(set)
