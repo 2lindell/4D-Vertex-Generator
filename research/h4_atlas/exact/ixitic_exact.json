@@ -52,32 +52,25 @@
   "fb85b4ae4690": 15,
   "ce1564d83d55": 4,
   "c867a73cc28f": 5,
-  "9124f944860a": 3,
-  "null": 2
+  "9124f944860a": 3
  },
  "checks": {
-  "glued faces reading another shape (sheet, face, sheet, face)": [
+  "faces reading nothing (sheet, face)": [
    [
-    6,
-    40,
-    8,
-    4
-   ],
-   [
-    6,
-    161,
-    8,
-    14
-   ],
-   [
-    8,
-    2,
     6,
     40
+   ],
+   [
+    6,
+    161
+   ],
+   [
+    8,
+    2
    ]
   ]
  },
  "check counts": {
-  "glued faces reading another shape (sheet, face, sheet, face)": 3
+  "faces reading nothing (sheet, face)": 3
  }
 }
