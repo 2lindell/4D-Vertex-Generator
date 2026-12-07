@@ -101,9 +101,15 @@ for fam, v in FAMILIES.items():
         x = x0 + Bt @ p
         return x / np.linalg.norm(x)
 
+    readers = {}
+
     def cost(p):
         j, b = locate(x_of(p))
         if vol_of(j, b) != v:
+            return 10.0
+        if j not in readers:
+            readers[j] = Reader(S, j, _spec(S, j))
+        if readers[j].read([b])[0] != KEY:            # (on the volume's edge the shape changes: never there)
             return 10.0
         try:
             return float(np.std(np.log(polytope(x_of(p))[4])))
