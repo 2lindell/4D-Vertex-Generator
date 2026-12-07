@@ -6,19 +6,20 @@
   3,
   4,
   5,
+  6,
   7,
   8,
   9
  ],
- "region volumes": 31,
+ "region volumes": 29,
  "regions": {
   "270d63cd9ba9": 4,
   "85edaf59db32": 1,
-  "a0f7c29fa0bd": 3,
+  "a0f7c29fa0bd": 2,
   "271a2ad0dfa9": 2,
   "48f481bb1e96": 2,
   "5efe53c04ebf": 1,
-  "d243a1e80043": 2,
+  "d243a1e80043": 1,
   "9fbf16135e07": 1,
   "11c376e3c804": 2,
   "2da1ce87ceec": 2,
@@ -30,27 +31,53 @@
   "c27ea776ba1c": 2
  },
  "walls": {
-  "cb91436c3354": 20,
+  "cb91436c3354": 33,
   "2e644f68b084": 36,
   "a23bc1d1c3b5": 4,
-  "177447212efe": 29,
-  "2d204abb7643": 27,
+  "177447212efe": 56,
+  "2d204abb7643": 29,
   "50b35e15fd85": 12,
-  "d0c143c7e8a3": 9,
-  "abf2453f3aa8": 9,
-  "1ca8c88a3c09": 18,
-  "a783fa88caa2": 15,
+  "d0c143c7e8a3": 21,
+  "abf2453f3aa8": 20,
+  "1ca8c88a3c09": 21,
+  "a783fa88caa2": 17,
   "9e9eb2b34b24": 13,
   "2f7458953f46": 18,
   "fa7859e5dc42": 3,
   "153231fd77ef": 9,
-  "6b893c9304f5": 48,
+  "d243a1e80043": 2,
+  "11c376e3c804": 1,
+  "6b893c9304f5": 70,
   "41ab2de5065a": 10,
   "fb85b4ae4690": 15,
   "ce1564d83d55": 4,
   "c867a73cc28f": 5,
-  "9124f944860a": 3
+  "9124f944860a": 3,
+  "null": 2
  },
- "checks": {},
- "check counts": {}
+ "checks": {
+  "glued faces reading another shape (sheet, face, sheet, face)": [
+   [
+    6,
+    40,
+    8,
+    4
+   ],
+   [
+    6,
+    161,
+    8,
+    14
+   ],
+   [
+    8,
+    2,
+    6,
+    40
+   ]
+  ]
+ },
+ "check counts": {
+  "glued faces reading another shape (sheet, face, sheet, face)": 3
+ }
 }
