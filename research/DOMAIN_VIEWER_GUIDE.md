@@ -44,6 +44,7 @@ python -m symmap <name> all [sheets]         # exact, sphere, lines, points and 
 | `steps.py` | curves, arcs and faces per sheet, each as its own process, with logs in `<out_dir>/logs`; skips what is done | §1.2-1.5 |
 | `sphere.py` | pieces by sign, readings, walls, regions, gluing by the glue table (any point map), checks, lines, points, kinds | §1.6-1.7 |
 | `single.py` | the viewer map of a one-tetrahedron domain from the package's own exact map (`viewer = "single"`) | §2-3 |
+| `sheets.py` | the viewer map of glued sheets (`viewer = "sheets"`, ixitic): the sheets arranged as one tetrahedron, exact outlines, overlays (the sheets' chambers, the exact halving cut) | §2-3, §3.0 |
 | `view.py` | the viewer map, by the definition's `viewer`; the page | §2-3, §5 |
 
 What is still in the older scripts:
@@ -51,9 +52,9 @@ What is still in the older scripts:
 - **The viewer for one tetrahedron** is `symmap/single.py` (`viewer = "single"`), first used for the polyhedral
   prism symmetries (`symmetries/_polyprism.py`, page `assets/prism_domain.html`). A symmetry with a `group` in its
   definition needs nothing else: the package finds its surfaces and classifier itself.
-- **The viewer for glued sheets** (`viewer = "sheets"`) is not written yet. It is the next part, built for ixitic
-  from `symmap.sphere`'s results. Single-tetrahedron domains use `f4_atlas/f4_curved.py`, which does everything in
-  §2-3, and the A4 maps use `a4_atlas/a4_map.py` and `a4_snub.py`.
+- **The viewer for glued sheets** is `symmap/sheets.py` (`viewer = "sheets"`), first used for ixitic (ten H4
+  chambers, the H4 page). §3.0 says how its domain is chosen. The F4 maps use `f4_atlas/f4_curved.py` and the A4
+  maps `a4_atlas/a4_map.py` and `a4_snub.py`.
 - **The A4 and F4 maps were read with older steps** of the same method: `a4_walls.py` / `a4_seedsolve.py` for
   kidecaic and iodecaic, `f4_signmap.py` / `f4_sphere.py` / `f4_atlasdb.py` for oxitic. They are not defined in
   the package; their pages are built as before.
@@ -256,8 +257,12 @@ This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
 
 ## 2. Meshing
 
-Meshes are made only from the exact faces of step 1, never by marching cubes or tetrahedra, and never by growing a
-grid. (The old swirlprism meshes were grid-grown and came out speckled, with patched corners.)
+**Everything drawn comes from exact data. No grids, anywhere.** Meshes are made only from the exact faces of step 1,
+never by marching cubes or tetrahedra, and never by growing a grid or sampling a field on one. The same holds for
+everything else on the page: overlays (a cut, a fold, a chamber), outlines, lines and seeds are all computed from
+exact pieces. (The old swirlprism meshes were grid-grown and came out speckled, with patched corners. The first
+ixitic halving cut was drawn by marching tetrahedra on a grid and came out ragged where it met walls; it is now made
+of exact polygons, §3.0.)
 
 - **One face, one mesh, inside its own exact loop** (`a4_pieces.triangulate`, `a4_faces.tri_face`):
   1. Lay the loop flat across the surface's mean normal, the plane through the loop's centre square to it.
@@ -268,6 +273,15 @@ grid. (The old swirlprism meshes were grid-grown and came out speckled, with pat
   4. If the flat loop crosses itself, or a triangle turns over, try other normals (sampled point normals, the best-fit
      plane). Triangulate a pinched loop lobe by lobe.
   5. Remove repeated points first: `triangle` segfaults on duplicates.
+- **Cusps.** Where two arcs leave a corner tangent to each other, their traced polylines can cross by rounding near
+  the tip, and the loop crosses itself in every flattening. Cut the little overlap out: where two segments cross and
+  the loop between them is short (12 points or fewer), replace that stretch by the crossing point
+  (`sheets.untangle`). This let 12 of 13 failing ixitic faces mesh.
+- **A face that bends away from every flattening** (ixitic sheet 9, face 102): its loop lies flat without crossing
+  itself, but some inner points cannot be lifted onto the surface along the normal. Place each of those at the mean
+  of its lifted neighbours and move it onto the surface along the gradient; then smooth the inner points on the
+  surface until no triangle folds over (`sheets.mesh_folded`). Every point stays on the exact surface (within 1e-13);
+  a face is never left out of the drawing.
 - **The loop's points are the only rim vertices**, and they are the arcs' own traced points. So two faces sharing an
   arc share exactly the same rim points, and there are no cracks and no overlaps between neighbouring faces.
 - A wall piece is its faces' meshes joined. A face too curved to lie flat is cut along an exact curve first.
@@ -290,7 +304,46 @@ its apex is the prism axis, a quarter turn above every point of the base. The la
 the taller it looks. Don't replace the true shape with a regular tetrahedron to make it easier to read: the shape is
 part of what the page shows. (A chart centred on the corners' mean showed the prism chambers edge-on, as slivers.)
 
-The viewer map is built by `symmap/single.py` (any one-tetrahedron domain defined in the package),
+### 3.0 A domain of several chambers: one tetrahedron if it can be
+
+A symmetry whose domain is several chambers glued together (ixitic: ten H4 chambers, one in each coset) is drawn with
+its chambers placed as real chambers on the 3-sphere, side by side across glued mirrors, and the arrangement chosen so
+that **the whole domain is one tetrahedron** when any arrangement gives one.
+
+- **Placing.** Sheet i is the chamber read under g_i⁻¹ (G) g_i. Across a glued mirror k, the neighbour of a chamber
+  h C is h r_k C, which holds the same orbits as the glued sheet (g_i r_k lies in G g_j). So walking a spanning tree
+  of the glue graph from one sheet places every sheet as a real chamber h_i C, with h_i in G g_i (check it).
+- **Choosing.** Every connected arrangement of whole chambers comes from a spanning tree of the glue graph. Try them
+  all, and keep one whose union is a tetrahedron: in a gnomonic chart, the hull of all the chambers' corners has four
+  corners, and its volume is the chambers' volume. For ixitic the glue graph has 8192 spanning trees; 86 of them give
+  a tetrahedron, all the same one (corners β₁ and three β₄; dihedral angles 36°, 36°, 60°, 60°, 108°, 120°). Without
+  one, take the most compact union.
+- **Drawing.** The chart is centred at the tetrahedron's circumcentre, a distinguished corner up (§3). Draw its four
+  corners (labelled by the chamber corner each one is), six edges and four faces, each face named with the faces its
+  chamber mirrors are glued to. The mirrors inside it are not drawn except as the chambers' overlay.
+- **Inside faces.** A mirror of a sheet is inside the domain when its neighbour there is the chamber of the sheet it
+  is glued to (h_j = h_i r_k). Draw a wall face or arc on such a mirror once, not from both sheets.
+
+**Copies under a larger symmetry.** When the symmetry's normaliser is larger (ixoic for ixitic, index 2), each extra
+element carries the domain onto itself and every polychoron onto a congruent copy: every shape appears twice, its
+volumes swapped in pairs or one volume turned onto itself. Say so on the page; check it by mapping a point of each
+volume. Mirror images appear only when the normaliser holds an orientation-reversing element: ixitic and ixoic are
+rotations only, and a reflection turns ±[I×T] into ±[T×I], another group, so no chiral pair appears twice.
+
+A copy-free half cannot always be a tetrahedron: a tetrahedron of mirrors needs the normaliser inside a reflection
+group (ixoic, 2880 rotations, is in none), and its Dirichlet domains have 13 to 23 faces. Keep the full domain and
+offer **the cut halving it** as a checkbox: the points nearer the domain's centre c than their copy τx. On each piece
+of a sheet where the extra element acts as one map T (the sheet's chamber met with n⁻¹ g C, a convex cone), the cut
+is the plane x·c = (Tx)·c met with the piece: a convex polygon from half-space intersections. Check it against τ
+computed point by point.
+
+**Overlays.** Extra drawings a map can switch on (`overlays` in the map; each gets a checkbox, off by default):
+the domain's chambers drawn as faint faces in the mirror colour (`--mirror`, opacity 0.05, as the swirlprism page's
+H4 mirrors; no lines), with each chamber's number at its centre; the cut as a translucent surface with a thin solid
+edge.
+
+The viewer map is built by `symmap/single.py` (any one-tetrahedron domain defined in the package), `symmap/sheets.py`
+(glued sheets),
 `f4_curved.py` (F4) or `a4_snub.py` / `a4_map.py` (A4),
 in the layout `a4_atlas/build_page.py` reads. The page template is `a4_atlas/a4_template.html`.
 
@@ -319,10 +372,15 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
   another piece of the same wall is left out. Megwosbitic's "dotted curve with no wall" was such a seam.
 - **Plus every named line lying on the wall,** inside it as well as on its edge. Where the wall goes on across a line
   as its own copy, the line is still an edge of each copy.
+- **From the exact arcs** where the map has them (`symmap/sheets.py`): a wall's edges are the arcs round its faces
+  met once (an arc met twice, by two of its faces or by its faces on the two sheets of an inside mirror, is inside
+  it), each named by the line shape the arc reads. Matching mesh edges to lines by distance missed whole edges of the
+  curved ixitic walls; use it only where there are no exact arcs.
 - **Style.** Along a named line, draw solid, in that line's colour but thinner than the line itself (width 3). Along a
   curve where walls meet, which is no shape, draw dashed in light grey (`--edge-open`; width 2). Dashed is used both
   where the wall goes on across the other wall (a *cut*: two pieces of the wall share the edge) and where it ends
-  there.
+  there. **Every** edge where walls meet is drawn in this one style, selected or not (the map's `edges`); no other
+  dotted or dashed lines stand for wall meetings.
 
 ### 3.3 Region boundaries from wall pieces
 
@@ -375,7 +433,9 @@ Where no uniform point lies in a piece:
   the middle of the part that shows.
 - **Walls**: one per piece (§3.1), at the point farthest from the piece's edges as drawn. Merge the mesh's repeated
   corners first; without that, one wall got 122 seeds.
-- **Lines**: one at the middle of each piece. A piece ends only where the curve ends or branches, or where it crosses
+- **Lines**: one at the middle of each piece, never one per arc: a line is broken into arcs wherever anything crosses
+  it (ixitic's tatehi had 29 arcs, ratehi 38), so join its arcs where they share an end first. A piece ends only where
+  the curve ends or branches, or where it crosses
   a half-turn axis into its own copy. Snap the marker onto the exact arc, so it reads as the line. Crossing another
   line, or running along a face or an axis, does not cut a line.
 - **Points**: the map point.
@@ -482,8 +542,9 @@ lists.
 5. `python -m symmap <name> sphere`, then `lines` and `points`: pieces by sign, walls, regions, lines and points,
    read at deepest points (§1.6).
 6. Every check in the sphere report passing; `kinds` against the atlas; unexpected shapes described (§1.7).
-7. `python -m symmap <name> view`: meshes inside exact loops, walls from exact parts, outlines, shells, seeds and
-   boundaries (§2–3).
+7. `python -m symmap <name> view`: meshes inside exact loops (no face left unmeshed), walls from exact parts,
+   outlines from exact arcs, shells, seeds and boundaries (§2–3). Nothing drawn from a grid. For several chambers,
+   the arrangement that makes one tetrahedron, and the copies under the normaliser checked and stated (§3.0).
 8. Names from the list, with badges; suggestions in the hyic format; nothing renamed unconfirmed (§4).
 9. Preview, screenshots and measured checks, under 16 MB; the user's approval; then `python -m symmap <name> page`
    (§5).
