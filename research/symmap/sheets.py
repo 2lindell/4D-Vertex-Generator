@@ -198,6 +198,122 @@ def untangle(L, short=12):
     return L
 
 
+def repair_cycle(fns, sheet, fi, ARCi):
+    """A face's boundary rebuilt where its traced cycle is wrong: some of its arcs are not on its boundary (their
+    middles have other signs than the face's own point on surfaces they do not lie on). This happens where the cycle
+    passes a curve lying on many surfaces at once (ixitic sheet 9, face 102: a curve on 13 surfaces; its cycle went off
+    along other faces' arcs). The face's arcs are those of its surface whose middles have its signs; dead ends (a spur
+    along a special curve) are pruned, and the rest chained at their ends into loops.
+    -> the cycle [(arc, forward)] as faces store it, or None when the stored cycle is right (or no loop closes)."""
+    F = sheet["faces"][fi]
+    k = F["surface"]
+    p0 = np.asarray(sheet["pts"][fi], float)
+    ref = np.array([np.sign(float(f(p0))) for f in fns])
+
+    def consistent(a_):
+        sg = ARCi["segments"][a_]
+        y = np.asarray(sg["pts"], float)[len(sg["pts"]) // 2]
+        for m_, f in enumerate(fns):
+            v = float(f(y))
+            if m_ != k and m_ not in sg["on"] and abs(v) > 1e-9 and np.sign(v) != ref[m_]:
+                return False
+        return True
+    if all(consistent(a_) for a_, _ in F["cycle"]):
+        return None
+    keep = {a_ for a_, sg in enumerate(ARCi["segments"]) if k in sg["on"] and consistent(a_)}
+    while True:                                         # (prune dead ends)
+        deg = defaultdict(int)
+        for a_ in keep:
+            e0, e1 = ARCi["segments"][a_]["ends"]
+            deg[e0] += 1
+            deg[e1] += 1
+        spur = {a_ for a_ in keep if min(deg[e] for e in ARCi["segments"][a_]["ends"]) < 2}
+        if not spur:
+            break
+        keep -= spur
+    adj = defaultdict(list)
+    for a_ in keep:
+        for e in ARCi["segments"][a_]["ends"]:
+            adj[e].append(a_)
+    if any(len(v) != 2 for v in adj.values()):
+        return None                                     # (still branching: left as it was)
+    cyc, used = [], set()
+    for a0 in sorted(keep):
+        if a0 in used:
+            continue
+        e0, e1 = ARCi["segments"][a0]["ends"]
+        cyc.append((a0, True))
+        used.add(a0)
+        cur = e1
+        while cur != e0:
+            a_ = next(x for x in adj[cur] if x not in used)
+            s0, s1 = ARCi["segments"][a_]["ends"]
+            cyc.append((a_, s0 == cur))
+            used.add(a_)
+            cur = s1 if s0 == cur else s0
+        break                                           # (one loop: the face's outer boundary)
+    return cyc if len(used) == len(keep) else None
+
+
+def loop_of(cycle, ARCi):
+    P = []
+    for a_, fw in cycle:
+        Q = np.asarray(ARCi["segments"][a_]["pts"], float)
+        Q = Q if fw else Q[::-1]
+        P += list(Q if not P else Q[1:])
+    return np.array(P[:-1])
+
+
+def mesh_plane(Sf, loop, inside):
+    """A face whose surface is singular along part of its edge (its gradient vanishes there, so the normals tri_face
+    flattens by are undefined; ixitic sheet 9, face 102): its loop laid flat on its best-fit plane, triangulated, and
+    each inner point lifted along the plane's normal to the root of the surface nearest the plane that lies inside the
+    face (`inside`: the face's own signs). Every point is then on the surface and in the face; no normal is used."""
+    import a4_pieces as P
+    import triangle as tr
+    L = np.asarray(loop, float)
+    m = len(L)
+    c = L.mean(0)
+    nrm = np.linalg.svd((L - c) @ P.BZ.T, full_matrices=False)[2][-1] @ P.BZ
+    nrm = nrm - nrm.mean()
+    nrm /= np.linalg.norm(nrm)
+    e = np.linalg.svd(np.vstack([np.ones(4) / 2, nrm]))[2][2:]
+    Q = np.c_[(L - c) @ e[0], (L - c) @ e[1]]
+    if P.crossings(Q):
+        return None
+    T = tr.triangulate({"vertices": Q, "segments": np.array([[i, (i + 1) % m] for i in range(m)], np.int32)},
+                       f"pYq20a{P.MAX_AREA:.3g}")
+    V2 = T["vertices"]
+    Xv = np.full((len(V2), 4), np.nan)
+    Xv[:m] = L
+    ts = np.linspace(-0.4, 0.4, 401)
+    for i in range(m, len(V2)):
+        x = c + V2[i, 0] * e[0] + V2[i, 1] * e[1]
+        vals = np.array([Sf.f(x + t * nrm) for t in ts])
+        best = None
+        for a in np.where(np.sign(vals[:-1]) != np.sign(vals[1:]))[0]:
+            lo, hi = ts[a], ts[a + 1]                   # (bisection: no gradient needed)
+            for _ in range(80):
+                md = (lo + hi) / 2
+                if np.sign(Sf.f(x + md * nrm)) == np.sign(Sf.f(x + lo * nrm)):
+                    lo = md
+                else:
+                    hi = md
+            y = x + (lo + hi) / 2 * nrm
+            if inside(y) and (best is None or abs((lo + hi) / 2) < best[0]):
+                best = (abs((lo + hi) / 2), y)
+        if best is not None:
+            Xv[i] = best[1]
+    good = [i for i in range(m, len(V2)) if not np.isnan(Xv[i, 0])]
+    if len(good) < len(V2) - m:                         # (points that lift into the face only: the loop and they,
+        Vg = np.vstack([V2[:m], V2[good]])              #  triangulated again with no point added)
+        T = tr.triangulate({"vertices": Vg, "segments": np.array([[i, (i + 1) % m] for i in range(m)], np.int32)}, "pY")
+        if len(T["vertices"]) != len(Vg):
+            return None
+        Xv = np.vstack([Xv[:m], Xv[good]])
+    return Xv, np.asarray(T["triangles"]).tolist()
+
+
 def mesh_folded(Sf, loop):
     """A face a4_faces.tri_face cannot mesh because the surface bends away from every flattening direction (sheet 9,
     face 102): the loop laid flat across a normal where it does not cross itself, triangulated, the inner points lifted
@@ -421,7 +537,8 @@ def build(S):
         k = SH[i]["faces"][fi]["surface"]
         return k < 4 and (i, k) in inside and sigma[k][i] < i
 
-    walls, unmeshed = defaultdict(list), []
+    walls, unmeshed, repaired = defaultdict(list), [], []
+    all_fns = {i: [sp.lambdify([exactspec.B], e, "numpy") for e in specs[i].exprs] for i in range(n)}
     for (i, fi, rf, ra, rb) in X["walls"]:
         if inner_dup(i, fi):
             continue
@@ -429,9 +546,22 @@ def build(S):
         k = F["surface"]
         planar = sp.Poly(specs[i].exprs[k], *exactspec.B).total_degree() == 1
         loops = [np.asarray(F["loop"], float)] + [np.asarray(q, float) for q in F.get("holes", [])]
+        cyc = repair_cycle(all_fns[i], SH[i], fi, ARC[i])  # (a traced cycle that strays off the face: rebuilt)
+        if cyc is not None:
+            SH[i]["faces"][fi] = F = dict(F, cycle=cyc, loop=loop_of(cyc, ARC[i]), holes=[])
+            loops = [F["loop"]]
+            repaired.append((i, fi))
         res = AF.tri_face(surfs[i][k], loops, planar)
         if res is None:                                 # (cusp overlaps cut out of the loop, then again)
             res = AF.tri_face(surfs[i][k], [untangle(q) for q in loops], planar)
+        if res is None and len(loops) == 1:             # (a surface singular along the face's edge: flat, lifted in it)
+            p0_ = np.asarray(SH[i]["pts"][fi], float)
+            ref_ = [np.sign(float(f(p0_))) for f in all_fns[i]]
+
+            def inside_(y, i=i, k=k, ref_=ref_):
+                return (y >= -1e-12).all() and all(m_ == k or abs(v) < 1e-9 or np.sign(v) == ref_[m_]
+                                                   for m_, v in enumerate(float(f(y)) for f in all_fns[i]))
+            res = mesh_plane(surfs[i][k], untangle(loops[0]), inside_)
         if res is None and len(loops) == 1:             # (a surface bending away from every flattening)
             res = mesh_folded(surfs[i][k], untangle(loops[0]))
         if res is None:                                 # (counted and named in the output; not drawn)
@@ -794,10 +924,11 @@ def build(S):
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"inner": sorted([list(t) for t in inside]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],
+           "repaired": [[int(i), int(fi)] for i, fi in repaired],
            "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "
-          f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
+          f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; face cycles rebuilt {repaired}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
           f"{os.path.getsize(path) // 1024} KB")
     return out
