@@ -110,6 +110,47 @@ class Chart:
         return self.s * (self.F @ (x / (x @ self.c)) - self.mid)
 
 
+def untangle(L, short=12):
+    """A face's loop with the little overlaps at its cusps cut out: where two arcs leave a corner tangent to each other,
+    their sampled polylines can cross by rounding near the tip (the loop crosses itself in every flattening, and the
+    face does not mesh). Where two segments cross and the loop between them is short, that stretch is replaced by the
+    crossing point (found in the loop's own best plane)."""
+    L = np.asarray(L, float)
+    for _ in range(50):
+        n = len(L)
+        c = L.mean(0)
+        e = np.linalg.svd(L - c, full_matrices=False)[2][:2]
+        Q = (L - c) @ e.T
+        hit = None
+        for a in range(n):
+            p, q = Q[a], Q[(a + 1) % n]
+            for b in range(a + 2, n):
+                if a == 0 and b == n - 1:
+                    continue
+                r_, s_ = Q[b], Q[(b + 1) % n]
+                M = np.c_[q - p, r_ - s_]
+                if abs(np.linalg.det(M)) < 1e-18:
+                    continue
+                t, u = np.linalg.solve(M, r_ - p)
+                if 0 < t < 1 and 0 < u < 1:
+                    hit = (a, b, t)
+                    break
+            if hit:
+                break
+        if not hit:
+            return L
+        a, b, t = hit
+        X_ = L[a] + t * (L[(a + 1) % n] - L[a])
+        inner = b - a                                   # (points a+1..b: between the two segments)
+        if inner <= short:
+            L = np.vstack([L[:a + 1], X_[None], L[b + 1:]])
+        elif n - inner <= short:                        # (the other way round, through the loop's start)
+            L = np.vstack([X_[None], L[a + 1:b + 1]])
+        else:
+            return L
+    return L
+
+
 def _overlays(H, E, h, chart, n_sheets, centre, res=46):
     """Two drawings the page can switch on: the ten H4 chambers (each sheet's edges, labelled), and the cut that
     halves the domain. Ixoic's extra rotation n carries the domain onto itself (x -> tau x: n x folded into the H4
@@ -285,6 +326,8 @@ def build(S):
         planar = sp.Poly(specs[i].exprs[k], *exactspec.B).total_degree() == 1
         loops = [np.asarray(F["loop"], float)] + [np.asarray(q, float) for q in F.get("holes", [])]
         res = AF.tri_face(surfs[i][k], loops, planar)
+        if res is None:                                 # (cusp overlaps cut out of the loop, then again)
+            res = AF.tri_face(surfs[i][k], [untangle(q) for q in loops], planar)
         if res is None:                                 # (counted and named in the output; not drawn)
             unmeshed.append((i, fi, k, rf))
             continue

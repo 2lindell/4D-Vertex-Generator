@@ -59,6 +59,9 @@ FAMILIES = {
                            "order": 576}]},
 }
 FAMILIES["h4"] = {"title": "H4 Symmetry Domain", "out": "h4_domain.html", "dir": H4, "prefix": "h4_map", "chamber": "H4",
+                  # (ixitic's map from its exact sheets: symmap.sheets)
+                  "path": lambda key: os.path.join(H4, "exact", f"{key}_map.json") if key == "ixitic" else
+                  os.path.join(H4, f"h4_map_{key}.json"),
                   "symmetries": [{"key": "hyic", "name": "Hyic", "bracket": "[5,3,3]", "order": 14400},
                                  {"key": "kihyic", "name": "Kihyic", "bracket": "[5,3,3]+", "order": 7200},
                                  {"key": "ixitic", "name": "Ixitic", "bracket": "5[3+,4,3+]", "order": 1440},
@@ -488,6 +491,29 @@ def notes_h4(g, d, syms):
                "Wythoffian polychora. Inside, every seed makes snixhi, the snub 600-120: 7200 vertices, 120 snids, "
                "600 snits, 720 pegyps, 1200 trigyps and 7200 irregular tets. It is chiral: the mirror chamber gives "
                "its mirror image.", exact, chart, seeds]
+    elif g == "ixitic":
+        un = d[g].get("unmeshed", []) if isinstance(d.get(g), dict) else []
+        dom = ["Ixitic symmetry 5[3+,4,3+] = ±[I×T] is a rotation group of order 1440, inside H4 with index 10, so its "
+               "domain is ten H4 chambers (sheets): sheet i is the chamber read under g_i⁻¹ (ixitic) g_i, and each "
+               "mirror of a sheet is glued to the same mirror of another sheet. The sheets are drawn side by side as real "
+               "chambers on the 3-sphere, joined across a spanning tree of their glued mirrors, in one gnomonic chart; "
+               "the 22 outer faces are the other glued mirrors, glued in pairs (each face names its partner).",
+               "Walls are curved over the golden field Q(√5): the map is exact (each sheet's curves, points and faces "
+               "solved exactly, glued across the sheets and checked by the symmetry: every glued face reads the same "
+               "shape from both sheets). Its surfaces passed a completeness check: 400 random points on each sheet, no "
+               "sign cell reading two shapes.",
+               "Every shape appears twice. Ixoic (order 2880, not inside H4) contains ixitic and carries this domain "
+               "onto itself by its extra rotation, taking each polychoron to a congruent copy: region volumes come in "
+               "swapped pairs, or are one volume the rotation turns onto itself. The checkbox for the cut shows the "
+               "surface that halves the domain so that each polychoron is kept once (points nearer the domain's centre "
+               "than their copy). Mirror images do not appear: ixitic and ixoic hold rotations only, and a reflection "
+               "turns ±[I×T] into ±[T×I], another group.",
+               "The checkbox for the ten H4 chambers draws each sheet's edges and its number.",
+               "Seeds are the real points in the generator's ixitic (icosian form), to paste into its Coordinates mode; "
+               "β are the seed's distances to its sheet's four mirrors, and each example names its sheet."]
+        if un:
+            dom.append(f"{len(un)} wall face{'s' if len(un) > 1 else ''} did not mesh and {'are' if len(un) > 1 else 'is'} "
+                       "not drawn (sheet, face: " + ", ".join(f"{a_}, {b_}" for a_, b_, *_ in un) + ").")
     else:
         dom = [f"{g.capitalize()} has curved walls; its map is not built yet.", chart, seeds]
     mapped = [s for s in syms if s["key"] in d]
