@@ -1,13 +1,15 @@
 """The two polychoron families sharing sisbethi_or_unnamed_1's arrangement key (ixitic): family A in region volumes 0
-and 10, family B in 14 and 18 (10 and 18 are their copies under Ixoic's extra rotation). For each family, the seed in
-its volume where the cells' volumes are most alike (Nelder-Mead on the spread of log cell volume, the seed kept inside
-its volume by the exact surfaces' signs), written as a 4OFF file with a table of each cell orbit's volume.
+and 10, family B in 14 and 18 (10 and 18 are their copies under Ixoic's extra rotation). The two seeds are chosen
+together, each inside its own volume (every trial seed read again), so that corresponding cell orbits have volumes as
+alike as possible (Nelder-Mead on the sum of squared log-volume differences, orbits of one type paired as fits best);
+each written as a 4OFF file, with a table of the orbits' volumes side by side.
 
     cd research && python h4_atlas/sisbethi_families_off.py
 Writes h4_atlas/off/sisbethi_family_{A,B}.off and h4_atlas/off/sisbethi_families.md.
 """
 import os, sys, pickle, json
 import numpy as np, sympy as sp
+from collections import defaultdict
 from scipy.optimize import minimize
 from scipy.spatial import ConvexHull, cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); RES = os.path.dirname(HERE)
@@ -83,70 +85,115 @@ def locate(x):
     return j, b / b.sum()
 
 
-out = {}
-for fam, v in FAMILIES.items():
-    start = None
+import itertools
+
+
+def start_point(v):
     for b in domain_samples(3000, 9):
         for i in range(10):
             if vol_of(i, b) == v:
-                start = (i, b); break
-        if start: break
-    i, b0 = start
+                x = C[i] @ G.X @ b
+                return x / np.linalg.norm(x)
 
-    x0 = C[i] @ G.X @ b0
-    x0 /= np.linalg.norm(x0)
-    Bt = np.linalg.svd(np.outer(x0, x0))[0][:, 1:]       # (the seed moves in the chart at the start: x = x0 + Bt p)
 
-    def x_of(p):
-        x = x0 + Bt @ p
-        return x / np.linalg.norm(x)
+readers = {}
 
-    readers = {}
 
-    def cost(p):
-        j, b = locate(x_of(p))
-        if vol_of(j, b) != v:
-            return 10.0
-        if j not in readers:
-            readers[j] = Reader(S, j, _spec(S, j))
-        if readers[j].read([b])[0] != KEY:            # (on the volume's edge the shape changes: never there)
-            return 10.0
-        try:
-            return float(np.std(np.log(polytope(x_of(p))[4])))
-        except Exception:
-            return 10.0
-    res = minimize(cost, np.zeros(3), method="Nelder-Mead",
-                   options={"xatol": 1e-7, "fatol": 1e-8, "maxiter": 600, "initial_simplex": 0.02 * np.vstack([np.zeros(3), np.eye(3)])})
-    x = x_of(res.x)
+def inside(x, v):
+    j, b = locate(x)
+    if vol_of(j, b) != v:
+        return False
+    if j not in readers:
+        readers[j] = Reader(S, j, _spec(S, j))
+    return readers[j].read([b])[0] == KEY           # (on the volume's edge the shape changes: never there)
+
+
+def orbit_volumes(x):
+    """[(cells, vertices, volume)] per cell orbit."""
+    V, faces, cells, cv, vols = polytope(x)
+    orb = orbits(V, cv)
+    return [(int((orb == o).sum()), len(cv[np.where(orb == o)[0][0]]), float(vols[orb == o].mean()))
+            for o in range(orb.max() + 1)]
+
+
+def mismatch(oa, ob):
+    """the sum of squared log-volume differences, orbits paired within each (cells, vertices) type as best fits."""
+    ta, tb = defaultdict(list), defaultdict(list)
+    for c, nv, vol in oa:
+        ta[(c, nv)].append(np.log(vol))
+    for c, nv, vol in ob:
+        tb[(c, nv)].append(np.log(vol))
+    if set(ta) != set(tb):
+        return 1e3, {}
+    tot, pairs = 0.0, {}
+    for t in ta:
+        best = min(itertools.permutations(range(len(tb[t]))),
+                   key=lambda pm: sum((ta[t][a] - tb[t][pm[a]]) ** 2 for a in range(len(ta[t]))))
+        tot += sum((ta[t][a] - tb[t][best[a]]) ** 2 for a in range(len(ta[t])))
+        pairs[t] = best
+    return tot, pairs
+
+
+xA0, xB0 = start_point(FAMILIES["A"]), start_point(FAMILIES["B"])
+BA = np.linalg.svd(np.outer(xA0, xA0))[0][:, 1:]
+BB = np.linalg.svd(np.outer(xB0, xB0))[0][:, 1:]
+
+
+def xs(p):
+    a = xA0 + BA @ p[:3]
+    b = xB0 + BB @ p[3:]
+    return a / np.linalg.norm(a), b / np.linalg.norm(b)
+
+
+def cost(p):
+    xa, xb = xs(p)
+    if not inside(xa, FAMILIES["A"]) or not inside(xb, FAMILIES["B"]):
+        return 1e3
+    try:
+        return mismatch(orbit_volumes(xa), orbit_volumes(xb))[0]
+    except Exception:
+        return 1e3
+
+
+res = minimize(cost, np.zeros(6), method="Nelder-Mead",
+               options={"xatol": 1e-7, "fatol": 1e-9, "maxiter": 1500, "initial_simplex": np.vstack([np.zeros(6), 0.02 * np.eye(6)])})
+xa, xb = xs(res.x)
+print("matched: sum of squared log differences", round(res.fun, 6), flush=True)
+out = {}
+for fam, x in (("A", xa), ("B", xb)):
+    v = FAMILIES[fam]
+    if not inside(x, v):
+        raise SystemExit(f"family {fam}: the seed left its volume")
     i, b = locate(x)
-    R = Reader(S, i, _spec(S, i))
-    if R.read([b])[0] != KEY or vol_of(i, b) != v:
-        raise SystemExit(f"family {fam}: the optimised seed left its volume")
     V, faces, cells, cv, vols = polytope(x)
     orb = orbits(V, cv)
     path = os.path.join(HERE, "off", f"sisbethi_family_{fam}.off")
     open(path, "w").write(to_4off(V, faces, cells))
-    rows = sorted(({"cells": int((orb == o).sum()), "vertices": len(cv[np.where(orb == o)[0][0]]),
-                    "volume": float(vols[orb == o].mean())} for o in range(orb.max() + 1)),
-                  key=lambda r: (r["cells"], r["vertices"], r["volume"]))
-    out[fam] = {"sheet": i, "beta": b.tolist(), "seed": (x / np.linalg.norm(x)).tolist(), "volume": v,
-                "spread": float(np.std(np.log(vols))), "ratio": float(vols.max() / vols.min()), "rows": rows,
-                "vertices": len(V), "cells": len(cells), "file": os.path.relpath(path, RES)}
-    print(fam, "volume", v, "sheet", i, "log spread", round(out[fam]["spread"], 4), "max/min", round(out[fam]["ratio"], 3), flush=True)
-
+    out[fam] = {"sheet": i, "beta": b.tolist(), "seed": x.tolist(), "volume": v, "orbits": orbit_volumes(x),
+                "ratio": float(vols.max() / vols.min()), "vertices": len(V), "cells": len(cells),
+                "file": os.path.relpath(path, RES)}
+_, PAIRS = mismatch(out["A"]["orbits"], out["B"]["orbits"])
 L = ["# The two families with sisbethi_or_unnamed_1's arrangement key (ixitic)", "",
      "Family A lies in region volumes 0 and 10 (bounded by mestuthi, misrethi and apysbethi); family B in 14 and 18 "
      "(bounded by stotathi, gastethi, misrethi and apysbethi). 10 and 18 are copies of 0 and 14 under Ixoic's extra "
      "rotation. Same arrangement key and the same cells on the same kinds of symmetry axes, but not congruent.", "",
-     "Each seed is the point of its volume where the cells' volumes are most alike (least spread of log volume, the "
-     "polytope scaled to circumradius 1). Written by h4_atlas/sisbethi_families_off.py.", ""]
+     "Both polytopes are scaled to circumradius 1. Written by h4_atlas/sisbethi_families_off.py.", ""]
 for fam, d in out.items():
     L += [f"## Family {fam}: `{d['file']}`", "",
           f"{d['vertices']} vertices, {d['cells']} cells; sheet {d['sheet']}, β = (" + ", ".join(f"{t:.6f}" for t in d['beta'])
           + "); seed (unit, H4 basis of hyic_atlas/group.py) = (" + ", ".join(f"{t:.9f}" for t in d['seed']) + ").",
           f"Largest cell / smallest: {d['ratio']:.3f}.", ""]
-L += ["## Cell volumes by orbit", "", "| cells | vertices | family A volume | family B volume |", "|---|---|---|---|"]
-for ra, rb in zip(out["A"]["rows"], out["B"]["rows"]):
-    L.append(f"| {ra['cells']} | {ra['vertices']} | {ra['volume']:.6f} | {rb['volume']:.6f} |")
+L += ["## Cell volumes, corresponding orbits side by side", "",
+      f"The two seeds were chosen together so that corresponding orbits' cells have volumes as alike as possible "
+      f"(least sum of squared log differences: {res.fun:.6f}); orbits of one type are paired as fits best.", "",
+      "| cells | vertices | family A volume | family B volume | B / A |", "|---|---|---|---|---|"]
+ta, tb = defaultdict(list), defaultdict(list)
+for c, nv, vol in out["A"]["orbits"]:
+    ta[(c, nv)].append(vol)
+for c, nv, vol in out["B"]["orbits"]:
+    tb[(c, nv)].append(vol)
+for t in sorted(ta):
+    for a_, bi in enumerate(PAIRS[t]):
+        L.append(f"| {t[0]} | {t[1]} | {ta[t][a_]:.6f} | {tb[t][bi]:.6f} | {tb[t][bi] / ta[t][a_]:.3f} |")
 open(os.path.join(HERE, "off", "sisbethi_families.md"), "w").write("\n".join(L) + "\n")
 json.dump(out, open(os.path.join(HERE, "off", "sisbethi_families.json"), "w"), indent=1)
