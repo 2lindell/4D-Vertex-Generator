@@ -58,6 +58,31 @@ def orbits(V, cv):
     return orb
 
 
+Hf = G._cached("full", lambda: G._closure(G.REFL))
+_tE = cKDTree(E.reshape(len(E), -1))
+COSET = np.full(len(Hf), -1)
+for _j, _g in enumerate(C):
+    _d, _ = _tE.query((Hf @ _g.T).reshape(len(Hf), -1))
+    COSET[_d < 1e-9] = _j
+_tH = cKDTree(Hf.reshape(len(Hf), -1))
+
+
+def locate(x):
+    """the sheet and its beta holding the real point x: x folded into the H4 chamber by the mirrors, the fold's coset
+    naming the sheet (a seed is free to cross from sheet to sheet inside its volume)."""
+    y, g = np.array(x, float), np.eye(4)
+    for _ in range(200):
+        B = G.UNIT @ y
+        if (B >= -1e-12).all():
+            break
+        k = int(np.argmax(B < -1e-12))
+        y = y - 2 * (y @ G.UNIT[k]) * G.UNIT[k]
+        g = g @ G.REFL[k]
+    j = int(COSET[_tH.query(g.reshape(-1))[1]])
+    b = G.UNIT @ y
+    return j, b / b.sum()
+
+
 out = {}
 for fam, v in FAMILIES.items():
     start = None
@@ -67,25 +92,30 @@ for fam, v in FAMILIES.items():
                 start = (i, b); break
         if start: break
     i, b0 = start
-    R = Reader(S, i, _spec(S, i))
 
-    def b_of(p):
-        b = np.abs(np.r_[p, 1.0]); return b / b.sum()
+    x0 = C[i] @ G.X @ b0
+    x0 /= np.linalg.norm(x0)
+    Bt = np.linalg.svd(np.outer(x0, x0))[0][:, 1:]       # (the seed moves in the chart at the start: x = x0 + Bt p)
+
+    def x_of(p):
+        x = x0 + Bt @ p
+        return x / np.linalg.norm(x)
 
     def cost(p):
-        b = b_of(p)
-        if vol_of(i, b) != v:
+        j, b = locate(x_of(p))
+        if vol_of(j, b) != v:
             return 10.0
         try:
-            return float(np.std(np.log(polytope(C[i] @ G.X @ b)[4])))
+            return float(np.std(np.log(polytope(x_of(p))[4])))
         except Exception:
             return 10.0
-    p0 = b0[:3] / b0[3]
-    res = minimize(cost, p0, method="Nelder-Mead", options={"xatol": 1e-6, "fatol": 1e-7, "maxiter": 400})
-    b = b_of(res.x)
+    res = minimize(cost, np.zeros(3), method="Nelder-Mead",
+                   options={"xatol": 1e-7, "fatol": 1e-8, "maxiter": 600, "initial_simplex": 0.02 * np.vstack([np.zeros(3), np.eye(3)])})
+    x = x_of(res.x)
+    i, b = locate(x)
+    R = Reader(S, i, _spec(S, i))
     if R.read([b])[0] != KEY or vol_of(i, b) != v:
         raise SystemExit(f"family {fam}: the optimised seed left its volume")
-    x = C[i] @ G.X @ b
     V, faces, cells, cv, vols = polytope(x)
     orb = orbits(V, cv)
     path = os.path.join(HERE, "off", f"sisbethi_family_{fam}.off")
