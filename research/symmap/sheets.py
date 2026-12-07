@@ -515,7 +515,7 @@ def build(S):
                              "seed": seed_text(i, b)})
 
     # ---------------------------------------------------------------- the domain: ten tetrahedra, its outer faces
-    vkey, verts = {}, []
+    vkey, verts, vlabels = {}, [], []
 
     def vid(i, k):
         x = np.round(real(i, np.eye(4)[k]), 8)
@@ -523,6 +523,7 @@ def build(S):
         if t not in vkey:
             vkey[t] = len(verts)
             verts.append(place(i, np.eye(4)[k]))
+            vlabels.append(f"β{SUB[k]}")                 # (every corner is a copy of the chamber's corner k)
         return vkey[t]
     dfaces, dedges = [], set()
     for i in range(n):
@@ -536,7 +537,8 @@ def build(S):
             for a in range(3):
                 dedges.add(tuple(sorted((loop[a], loop[(a + 1) % 3]))))
     out = {"group": S.name, "order": G.order,
-           "domain": {"verts": verts, "edges": [list(e) for e in sorted(dedges)], "faces": dfaces},
+           "domain": {"verts": verts, "labels": vlabels, "edges": [list(e) for e in sorted(dedges)],
+                      "faces": dfaces},
            "types": types, "walls": wall_out, "lines": lines_out, "points": points_out, "examples": examples,
            "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"root": root, "tree": sorted([list(t) for t in tree])},
