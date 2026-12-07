@@ -495,9 +495,11 @@ def notes_h4(g, d, syms):
         un = d[g].get("unmeshed", []) if isinstance(d.get(g), dict) else []
         dom = ["Ixitic symmetry 5[3+,4,3+] = ±[I×T] is a rotation group of order 1440, inside H4 with index 10, so its "
                "domain is ten H4 chambers (sheets): sheet i is the chamber read under g_i⁻¹ (ixitic) g_i, and each "
-               "mirror of a sheet is glued to the same mirror of another sheet. The sheets are drawn side by side as real "
-               "chambers on the 3-sphere, joined across a spanning tree of their glued mirrors, in one gnomonic chart; "
-               "the 22 outer faces are the other glued mirrors, glued in pairs (each face names its partner).",
+               "mirror of a sheet is glued to the same mirror of another sheet. The ten chambers are placed as real chambers on "
+               "the 3-sphere so that together they make one tetrahedron (of the glue graph's 8192 spanning trees, 86 "
+               "give it, all the same tetrahedron): its corners are a β₁ corner (up) and three β₄ corners, its dihedral "
+               "angles 36°, 36°, 60°, 60°, 108° and 120°. It is drawn in the gnomonic chart at its circumcentre; each of "
+               "its four faces is made of chamber mirrors glued to those of other faces, and names them.",
                "Walls are curved over the golden field Q(√5): the map is exact (each sheet's curves, points and faces "
                "solved exactly, glued across the sheets and checked by the symmetry: every glued face reads the same "
                "shape from both sheets). Its surfaces passed a completeness check: 400 random points on each sheet, no "
@@ -506,7 +508,8 @@ def notes_h4(g, d, syms):
                "onto itself by its extra rotation, taking each polychoron to a congruent copy: region volumes come in "
                "swapped pairs, or are one volume the rotation turns onto itself. The checkbox for the cut shows the "
                "surface that halves the domain so that each polychoron is kept once (points nearer the domain's centre "
-               "than their copy). Mirror images do not appear: ixitic and ixoic hold rotations only, and a reflection "
+               "than their copy), drawn exactly: where the rotation acts on a piece of a sheet as one map T, the cut "
+               "there is the plane x·c = (Tx)·c, met with the piece. Mirror images do not appear: ixitic and ixoic hold rotations only, and a reflection "
                "turns ±[I×T] into ±[T×I], another group.",
                "The checkbox for the ten H4 chambers draws each sheet's edges and its number.",
                "Seeds are the real points in the generator's ixitic (icosian form), to paste into its Coordinates mode; "
