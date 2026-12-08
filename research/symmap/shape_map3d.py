@@ -282,6 +282,21 @@ def mid_of(P, f=0.5):
     t = (h - s[q - 1]) / max(s[q] - s[q - 1], 1e-300)
     return P[q - 1] + t * (P[q] - P[q - 1])
 
+def onto_surface(i, k, Y, steps=6):
+    """points of sheet i's slice (sum b = 1) moved onto its surface k (Newton along the gradient); those that leave
+    the chamber or do not reach the surface are dropped."""
+    Y = np.asarray(Y, float).copy()
+    one = np.ones(4) / 4
+    for _ in range(steps):
+        f = evals(i, Y)[:, k]
+        gr = np.stack([(evals(i, Y + 1e-7 * e)[:, k] - evals(i, Y - 1e-7 * e)[:, k]) / 2e-7 for e in np.eye(4)], 1)
+        gr -= (gr @ one)[:, None]
+        Y = Y - (f / np.maximum((gr * gr).sum(1), 1e-300))[:, None] * gr
+    f = evals(i, Y)[:, k]
+    ok = (Y >= -1e-9).all(1) & (np.abs(f) < 1e-9) & np.isfinite(Y).all(1)
+    return Y[ok]
+
+
 def rings(X, G, T):
     """every arc of every sheet: the class of placed arcs it is (the same arc seen from every chamber round it) and
     the faces round it."""
@@ -720,8 +735,14 @@ def build():
     face_geo = []
     for c in range(NF):
         w = wall_e[fcls[c]]; i, fi = w['sheet'], w['face']; F = SH[i]['faces'][fi]
-        pts = [np.asarray(F['loop'], float)] + [np.asarray(p, float)[None] for p in F.get('inner pts', [])] + \
-              [np.asarray(SH[i]['pts'][fi], float)[None]]
+        # (points inside the face, not on its rim: a neighbour's tile sits at the drawn point nearest its middle,
+        #  and the rim runs along the curve it shares with the shape in focus)
+        p0 = np.asarray(SH[i]['pts'][fi], float)
+        Lp = np.asarray(F['loop'], float)
+        Lp = Lp[np.linspace(0, len(Lp) - 1, 16).astype(int)]
+        Y = np.vstack([p0 + t_ * (Lp - p0) for t_ in (0.3, 0.55, 0.8, 0.93)])
+        Y = onto_surface(i, F['surface'], Y)
+        pts = [p0[None]] + [np.asarray(p, float)[None] for p in F.get('inner pts', [])] + [Y]
         P = reals(i, np.vstack(pts))
         cen = unit_rows(P.mean(0))[0]
         side = []
