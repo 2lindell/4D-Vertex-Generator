@@ -737,6 +737,10 @@ def build(S):
         cen = V[T].mean(1)
         def ev(fn, Z):
             return np.broadcast_to(np.asarray(fn(Z.T), float), (len(Z),))
+        for _it in range(4):                            # (a flat triangle's middle lies off the curved surface, by more
+            gk = np.stack([ev(gfn, cen) for gfn in grads[i][k]], 1)   # than the step off it: onto the surface first)
+            gk -= gk.mean(1)[:, None]
+            cen = cen - (ev(all_fns[i][k], cen) / np.maximum((gk * gk).sum(1), 1e-300))[:, None] * gk
         gk = np.stack([ev(gfn, cen) for gfn in grads[i][k]], 1)
         gk -= gk.mean(1)[:, None]
         gk /= np.maximum(np.linalg.norm(gk, axis=1)[:, None], 1e-300)
@@ -1176,8 +1180,10 @@ def build(S):
            "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
+    json.dump([[i_, str(f_), [[list(sd_), c_] for sd_, c_ in g_.items()]] for i_, f_, g_ in split_faces],
+              open(S.out("split", "json"), "w"), indent=0)
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "
           f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; face cycles rebuilt {repaired}; "
-          f"faces split by their triangles' sides: {len(split_faces)} {split_faces[:8]}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
+          f"faces split by their triangles' sides: {len(split_faces)} {split_faces[:3]} (all in {S.out('split', 'json')}); {len(unmeshed)} wall faces not meshed {unmeshed}; "
           f"{os.path.getsize(path) // 1024} KB")
     return out
