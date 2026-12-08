@@ -155,6 +155,9 @@ def build(out: Path) -> list[str]:
     # ... and the axis view (research/swirlprism_atlas/axis_view_page.py): the shapes round a 2400-symmetry axis
     if (ROOT / "assets" / "symmetry_axis.html").exists():
         shutil.copy2(ROOT / "assets" / "symmetry_axis.html", out / "symmetry_axis.html")
+    # ... and the ixitic shape map (research/symmap/shape_map3d.py): every ixitic shape with the shapes round it on S^3
+    if (ROOT / "assets" / "ixitic_shape_map.html").exists():
+        shutil.copy2(ROOT / "assets" / "ixitic_shape_map.html", out / "ixitic_shape_map.html")
     # ... and the Octahedral Swirl Symmetry Domain (research/tetraswirl_atlas/build_page.py): the fourth tab
     shutil.copy2(ROOT / "assets" / "tetraswirl_oct_domain.html", out / "tetraswirl_oct_domain.html")
     # ... and the A4 Symmetry Domain (research/a4_atlas/build_page.py): the fifth tab
