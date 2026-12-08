@@ -944,7 +944,15 @@ def write_shape_map(src_dir, out_dir):
     built in the main repository), framed in the page's "Shape map" section. Its own heading and
     introduction are left out (the section explains it), it takes the page's fonts and theme, and its
     stage has a fixed height so the page can size the frame to it."""
-    html = (Path(src_dir) / "shape_map3d.html").read_text()
+    html = frame_shape_map((Path(src_dir) / "shape_map3d.html").read_text())
+    out = Path(out_dir) / "symmetry_domain_shape_map.html"
+    out.write_text(html)
+    print(f"{out}: {len(html) / 1e6:.2f} MB", flush=True)
+
+
+def frame_shape_map(html):
+    """A shape map page (the main repository's shape_map3d.html, or research/symmap/shape_map3d.py's) made ready to be
+    framed in a page's "Shape map" section: see write_shape_map."""
     html = re.sub(r"<header>.*?</header>", "", html, count=1, flags=re.S)
     html = html.replace("family=Chivo:wght@400;600;700&family=Chivo+Mono:wght@400;500",
                         "family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500")
@@ -969,10 +977,7 @@ html, body { height: auto; background: transparent; }
 </script>
 """
     i = html.rfind("</body>")
-    html = html[:i] + extra + html[i:]
-    out = Path(out_dir) / "symmetry_domain_shape_map.html"
-    out.write_text(html)
-    print(f"{out}: {len(html) / 1e6:.2f} MB", flush=True)
+    return html[:i] + extra + html[i:]
 
 
 if __name__ == "__main__":

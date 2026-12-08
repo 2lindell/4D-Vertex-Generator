@@ -1,4 +1,5 @@
-"""The 3D shape map of ixitic 5[3+,4,3+] (assets/ixitic_shape_map.html; data h4_atlas/exact/ixitic_shape_map3d.json), as the swirlprism one
+"""The 3D shape map of ixitic 5[3+,4,3+] (assets/ixitic_shape_map.html, framed at the bottom of the H4 domain page
+when ixitic is chosen; data h4_atlas/exact/ixitic_shape_map3d.json), as the swirlprism one
 (src/four_d_vertex_generator/sphere_map/shape_map3d.py on the main branch): every named shape as a whole shape on S^3
 with everything that touches it, each neighbour placed where it touches.
 
@@ -793,11 +794,15 @@ def write_html():
                  ("__EXAMPLES__", "stotathi, asbethi, tatehi, tehi…")):
         tpl = tpl.replace(a, b)
     page = tpl.replace("__DATA__", data.replace("</", "<\\/"))
+    html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style>\n</head>\n<body>\n'
+            + page + "\n</body>\n</html>\n")
+    # (framed at the bottom of the H4 domain page when ixitic is chosen, as the swirlprism one is in its page)
+    sys.path.insert(0, os.path.join(R, "swirlprism_atlas"))
+    from domain_view import frame_shape_map
     out = os.path.join(REPO, "assets", "ixitic_shape_map.html")       # (tools/build_pages.py serves it)
-    open(out, "w").write('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-                         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-                         '<style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style>\n</head>\n<body>\n'
-                         + page + "\n</body>\n</html>\n")
+    open(out, "w").write(frame_shape_map(html))
     return out
 
 

@@ -97,6 +97,7 @@ tr.row { cursor: pointer; }
 tr.row:hover td { background: var(--bg); }
 tr.row.active td { background: var(--bg); box-shadow: inset 0 1px 0 var(--ink); }
 .sw { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 9px; }
+#shape-map-frame { width: 100%; height: 760px; border: 0; display: block; background: transparent; }
 .notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
 @media (max-width: 780px) { .notes { grid-template-columns: minmax(0, 1fr); } }
 ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
@@ -160,11 +161,18 @@ __TYPE_CSS__
   </div>
 
   <section class="notes" id="notes"></section>
+
+  <section class="panel" id="shape-map" style="display:none">
+    <h2>Shape map</h2>
+    <p class="lede">Every named shape of the group on the whole 3-sphere, with everything that touches it. The map above shows one fundamental domain, where a shape can be cut by the domain's faces; here each shape is whole, with all the copies of its neighbours round it. Find a shape by name, or click a node or a chip in the list to move to it.</p>
+    <iframe id="shape-map-frame" title="Shape map: the selected shape and every shape that touches it on the 3-sphere" loading="lazy"></iframe>
+  </section>
 </div>
 
 <script id="atlas-data" type="application/json">__DATA__</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
 <script>
+const SHAPE_MAPS = { ixitic: "ixitic_shape_map.html" };   // (research/symmap/shape_map3d.py)
 (function boot() {
   if (!window.Plotly) {
     const s = document.createElement("script");
@@ -534,6 +542,7 @@ __TYPE_CSS__
         return;
       }
       D = unpackMap(ALL.maps[key]);
+      showShapeMap(key);
       byId = Object.fromEntries(D.types.map((t) => [t.id, t]));
       state.sel = new Set(); pinned = false;
       document.querySelectorAll(".symbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
@@ -574,6 +583,21 @@ __TYPE_CSS__
         plot.on("plotly_relayout", (e) => { const c = e && e["scene.camera"]; if (c) camera = JSON.parse(JSON.stringify(c)); });
       });
     }
+    // the symmetry's shape map (served beside the page), at the bottom for the symmetries that have one; the frame
+    // takes the height of what it holds (same origin)
+    let fitShapeMap = () => {};
+    function showShapeMap(key) {
+      const src = SHAPE_MAPS[key], box = el("shape-map"), fr = el("shape-map-frame");
+      box.style.display = src ? "" : "none";
+      if (src) requestAnimationFrame(() => fitShapeMap());       // (it shrank while hidden)
+      if (src && fr.getAttribute("src") !== src) fr.setAttribute("src", src);
+    }
+    (function () {
+      const fr = el("shape-map-frame");
+      const fit = () => { try { if (el("shape-map").style.display === "none") return; const d = fr.contentDocument; const w = d && (d.querySelector(".wrap") || d.body); if (w) fr.style.height = Math.ceil(w.getBoundingClientRect().height) + 2 + "px"; } catch (e) {} };
+      fitShapeMap = fit;
+      fr.addEventListener("load", () => { fit(); try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch (e) {} });
+    })();
     const fromHash = () => load(location.hash.replace("#", "") || ALL.symmetries[0].key);
     window.addEventListener("hashchange", fromHash);
     ["showRegions", "showWalls", "showLines", "showPoints", "showFlat", "showFaces", "showFold"].forEach((id) => el(id).addEventListener("input", render));

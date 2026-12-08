@@ -9,7 +9,7 @@
 <body>
 <title>Ixitic Shape Map 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&family=Chivo+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a toolbar, then the 3D neighbourhood of the selected shape beside a list of what surrounds it */
 :root {
@@ -64,10 +64,7 @@ h1 { font-size: 1.3rem; font-weight: 700; margin: 0; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <div class="wrap">
-  <header>
-    <h1>Ixitic shape map</h1>
-    <p class="sub">Each named shape of the ixitic symmetry 5[3+,4,3+] (order 1440) with everything that touches it, placed where it lies on the 3-sphere (projected from the point opposite the selected shape). A wall is a tile in its own plane, a line a rod along it, a region a box in its own proportions turned to its own shape, with a corner cut off, a point a small solid; walls, lines and points carry the symmetry of the shape on the sphere (a cut corner or an arrowhead for none, n fins or n sides for n-fold). A node is a whole named shape: a wall up to the named lines that bound it, a line from named point to named point. Drag to turn, scroll to zoom, select a node or a chip to move to it.</p>
-  </header>
+  
   <div class="bar">
     <label for="find">Find <input id="find" list="ids" placeholder="stotathi, asbethi, tatehi, tehi…" autocomplete="off"></label>
     <datalist id="ids"></datalist>
@@ -441,5 +438,24 @@ select("wall", start.id, false);
 frame();
 </script>
 
+<style>
+:root { --font-text: "Spline Sans", system-ui, sans-serif; --font-data: "Spline Sans Mono", ui-monospace, monospace; }
+html, body { height: auto; background: transparent; }
+.wrap { padding: 0; max-width: none; }
+.stage { height: 600px; min-height: 0; }
+.detail { max-height: 600px; }
+</style>
+<script>
+// the page's theme, followed as it changes
+(function () {
+  let host = null;
+  try { host = window.parent !== window ? window.parent.document.documentElement : null; } catch (e) {}
+  if (!host) return;
+  const sync = () => { const t = host.getAttribute("data-theme");
+    if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); };
+  sync();
+  new MutationObserver(sync).observe(host, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
 </body>
 </html>
