@@ -1,8 +1,13 @@
 [
 [
 2,
-"365",
-[
+365,
+{
+"recorded": [
+"ixitic_region_12",
+"ixitic_region_17"
+],
+"votes": [
 [
 [
 "ixitic_region_16",
@@ -18,11 +23,17 @@
 216
 ]
 ]
+}
 ],
 [
 2,
-"399",
-[
+399,
+{
+"recorded": [
+"ixitic_region_08",
+"ixitic_region_11"
+],
+"votes": [
 [
 [
 "ixitic_region_08",
@@ -38,11 +49,17 @@
 488
 ]
 ]
+}
 ],
 [
 2,
-"400",
-[
+400,
+{
+"recorded": [
+"ixitic_region_12",
+"ixitic_region_17"
+],
+"votes": [
 [
 [
 "ixitic_region_12",
@@ -58,11 +75,17 @@
 1
 ]
 ]
+}
 ],
 [
 2,
-"457",
-[
+457,
+{
+"recorded": [
+"ixitic_region_11",
+"sisbethi_or_unnamed_2"
+],
+"votes": [
 [
 [
 "ixitic_region_08",
@@ -78,11 +101,17 @@
 437
 ]
 ]
+}
 ],
 [
 6,
-"606",
-[
+606,
+{
+"recorded": [
+"ixitic_region_12",
+"gypsobtady"
+],
+"votes": [
 [
 [
 "gypsobtady",
@@ -98,11 +127,17 @@
 1
 ]
 ]
+}
 ],
 [
 6,
-"941",
-[
+941,
+{
+"recorded": [
+"ixitic_region_12",
+"gypsobtady"
+],
+"votes": [
 [
 [
 "gypsobtady",
@@ -118,11 +153,36 @@
 1
 ]
 ]
+}
+],
+[
+6,
+1244,
+{
+"recorded": [
+"ixitic_region_11",
+"ixitic_region_08"
+],
+"votes": [
+[
+[
+"ixitic_region_11",
+"ixitic_region_11"
+],
+79
+]
+]
+}
 ],
 [
 9,
-"92",
-[
+92,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_21"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -138,11 +198,17 @@
 3
 ]
 ]
+}
 ],
 [
 9,
-"93",
-[
+93,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_21"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -158,25 +224,17 @@
 1
 ]
 ]
+}
 ],
 [
 9,
-"102",
-[
-[
-[
-"ixitic_region_19",
-null
+102,
+{
+"recorded": [
+"ixitic_region_22",
+"ixitic_region_20"
 ],
-8
-],
-[
-[
-"ixitic_region_20",
-null
-],
-8
-],
+"votes": [
 [
 [
 "ixitic_region_22",
@@ -192,11 +250,17 @@ null
 4
 ]
 ]
+}
 ],
 [
 9,
-"108",
-[
+108,
+{
+"recorded": [
+"ixitic_region_22",
+"ixitic_region_20"
+],
+"votes": [
 [
 [
 "ixitic_region_22",
@@ -212,11 +276,17 @@ null
 4
 ]
 ]
+}
 ],
 [
 9,
-"110",
-[
+110,
+{
+"recorded": [
+"ixitic_region_22",
+"ixitic_region_20"
+],
+"votes": [
 [
 [
 "ixitic_region_22",
@@ -232,11 +302,17 @@ null
 2
 ]
 ]
+}
 ],
 [
 9,
-"111",
-[
+111,
+{
+"recorded": [
+"ixitic_region_22",
+"ixitic_region_20"
+],
+"votes": [
 [
 [
 "ixitic_region_22",
@@ -252,11 +328,17 @@ null
 1
 ]
 ]
+}
 ],
 [
 9,
-"135",
-[
+135,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_22"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -272,11 +354,17 @@ null
 3
 ]
 ]
+}
 ],
 [
 9,
-"136",
-[
+136,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_22"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -292,11 +380,17 @@ null
 2
 ]
 ]
+}
 ],
 [
 9,
-"137",
-[
+137,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_22"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -312,11 +406,17 @@ null
 6
 ]
 ]
+}
 ],
 [
 9,
-"138",
-[
+138,
+{
+"recorded": [
+"ixitic_region_20",
+"ixitic_region_22"
+],
+"votes": [
 [
 [
 "ixitic_region_20",
@@ -332,11 +432,17 @@ null
 2
 ]
 ]
+}
 ],
 [
 9,
-"203",
-[
+203,
+{
+"recorded": [
+"ixitic_region_21",
+"ixitic_region_20"
+],
+"votes": [
 [
 [
 "ixitic_region_21",
@@ -352,11 +458,17 @@ null
 6
 ]
 ]
+}
 ],
 [
 9,
-"205",
-[
+205,
+{
+"recorded": [
+"ixitic_region_21",
+"ixitic_region_20"
+],
+"votes": [
 [
 [
 "ixitic_region_21",
@@ -372,5 +484,6 @@ null
 2
 ]
 ]
+}
 ]
 ]
