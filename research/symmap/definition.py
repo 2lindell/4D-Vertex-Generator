@@ -82,8 +82,14 @@ class Symmetry:
 
     @property
     def d(self):
-        """The field's square root's square (2 for sqrt2), or None for Q."""
-        return None if self.field == "Q" else int(self.field.replace("sqrt", ""))
+        """The field: None for Q, the square root's square for Q(sqrt d) (2 for sqrt2), or the field itself
+        (symmap.field) for more than one root ("sqrt2,sqrt5")."""
+        if self.field == "Q":
+            return None
+        if "," in self.field:
+            from .field import field
+            return field(self.field)
+        return int(self.field.replace("sqrt", ""))
 
     def out(self, what, ext="json"):
         return os.path.join(self.out_dir, f"{self.name}_{what}.{ext}")

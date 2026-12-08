@@ -60,15 +60,17 @@ class Spec:
         return None if self.perm is None else np.asarray(x)[self.perm]
 
     def keep_point(self, z):
-        """z: the solution's coordinates (complex). The real ones of the domain, with s = +sqrt2 for F4."""
-        if self.nvar == 5 and not (abs(z[4].imag) < 1e-20 and z[4].real > 0):
+        """z: the solution's coordinates (complex). The real ones of the domain, with s the field's own root (+sqrt2
+        for F4; for a quartic root, the real one meant, not another real conjugate)."""
+        if self.nvar == 5 and not (abs(z[4].imag) < 1e-20 and abs(z[4].real - self.rootval) < 1e-9 * max(1, self.rootval)):
             return False
         return max(abs(v.imag) for v in z[:4]) <= 1e-20 and min(v.real for v in z[:4]) >= -1e-20
 
     def poly_str(self, e):
         """The polynomial for Singular: its denominators cleared (Singular reads b^3/2 as b^(3/2)), sqrt(2) as s."""
         S_ = sp.Symbol("s")
-        e = sp.expand(sp.expand(e).subs(self.root, S_))
+        to_s = getattr(self, "to_s", None)              # (a field of more than one root: symmap.field)
+        e = to_s(e) if to_s else sp.expand(sp.expand(e).subs(self.root, S_))
         den = sp.ilcm(*[sp.fraction(c)[1] for c in sp.Poly(e, *B, S_).coeffs()] + [1])
         e = sp.expand(e * den)
         return sp.sstr(e).replace("**", "^")
@@ -116,8 +118,8 @@ def same_surface(e, f):
     if p.keys() != q.keys():
         return False
     m = next(iter(p))
-    r = sp.radsimp(p[m] / q[m])
-    return all(sp.expand(sp.radsimp(p[k] - r * q[k])) == 0 for k in p)
+    # (crosswise, no division: products of square roots of integers expand to one form, also over Q(sqrt2, sqrt5))
+    return all(sp.expand(p[k] * q[m] - q[k] * p[m]) == 0 for k in p)
 
 
 def f4_spec(group):

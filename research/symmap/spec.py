@@ -26,16 +26,17 @@ if A4 not in sys.path:
 
 
 def factor(e, B, d=None):
-    """The factors of a polynomial over Q (d None) or Q(sqrt d), by Singular's factorize (sympy's factoring over an
-    extension can take hours on a quartic). Checked: their product, each to its multiplicity, is the polynomial up to a constant, exactly.
-    -> the factors as sympy text (sqrt(d) for s)."""
-    s_ = sp.Symbol("s")
-    root = sp.sqrt(d) if d else None
-    ee = sp.expand(e.subs(root, s_)) if d else sp.expand(e)
-    gens = list(B) + ([s_] if d else [])
+    """The factors of a polynomial over Q (d None) or the field d (an int for Q(sqrt d), or a symmap.field Field:
+    Q(sqrt2, sqrt5) as one root), by Singular's factorize (sympy's factoring over an extension can take hours on a
+    quartic). Checked: their product, each to its multiplicity, is the polynomial up to a constant, exactly (in the
+    field's s form, crosswise, so no division). -> the factors as sympy text (square roots for s)."""
+    from .field import S as s_, field
+    F = field(d) if d else None
+    ee = F.to_s(e) if F else sp.expand(e)
+    gens = list(B) + ([s_] if F else [])
     P = sp.Poly(ee, *gens, domain="QQ").clear_denoms()[1]     # (integer coefficients: Singular trips on b^2*s/2)
     txt = sp.sstr(P.as_expr()).replace("**", "^")
-    ring = (f"ring r = (0,s),({','.join(map(str, B))}),dp; minpoly = s^2-{d};" if d else
+    ring = (f"ring r = (0,s),({','.join(map(str, B))}),dp; minpoly = {F.minpoly};" if F else
             f"ring r = 0,({','.join(map(str, B))}),dp;")
     code = (f"{ring}\npoly f = {txt};\nlist L = factorize(f);\nint i; for (i = 1; i <= size(L[1]); i++) "
             "{ print(L[1][i]); print(\"##\"); print(L[2][i]); print(\"@@\"); }\nquit;\n")
@@ -47,24 +48,26 @@ def factor(e, B, d=None):
         os.remove(fh.name)
     if "? " in out or "error" in out:
         raise ValueError(f"Singular could not factor {txt[:80]}: {out[:300]}")
-    loc = {str(b): b for b in B} | ({"s": root} if d else {})
-    facs, mult = [], []
+    loc_s = {str(b): b for b in B} | ({"s": s_} if F else {})
+    facs_s, mult = [], []
     for chunk in out.split("@@"):
         if not chunk.strip():
             continue
         t, m = chunk.split("##")
-        f = sp.expand(sp.sympify(t.strip().replace("^", "**"), locals=loc))
+        f = sp.expand(sp.sympify(t.strip().replace("^", "**"), locals=loc_s))
         if f.free_symbols & set(B):
-            facs.append(sp.sstr(f))
+            facs_s.append(f)
             mult.append(int(m.strip()))
-    ext = {"extension": root} if d else {}
-    Pe = sp.Poly(sp.expand(e), *B, **ext)
-    Pp = sp.Poly(sp.expand(sp.Mul(*[sp.sympify(f, locals=loc) ** m for f, m in zip(facs, mult)])), *B, **ext)
+    prod = sp.expand(sp.Mul(*[f ** m for f, m in zip(facs_s, mult)]))
+    if F:
+        prod = F.to_s(prod)                             # (reduced by the minimal polynomial)
+    Pe, Pp = sp.Poly(ee, *B), sp.Poly(prod, *B)
     m = Pe.monoms()[0]
-    c = sp.radsimp(Pe.coeff_monomial(m) / Pp.coeff_monomial(m)) if Pp.coeff_monomial(m) != 0 else None
-    if c is None or not (Pe - Pp * c).is_zero:
+    ce, cp = Pe.coeff_monomial(m), Pp.coeff_monomial(m)
+    diff = sp.expand(Pe.as_expr() * cp - Pp.as_expr() * ce)
+    if cp == 0 or (F.to_s(diff) if F else diff) != 0:
         raise ValueError(f"Singular's factors of {txt[:80]} do not multiply back to it")
-    return facs
+    return [sp.sstr(F.from_s(f) if F else f) for f in facs_s]
 
 
 def spec_for(S, i):
@@ -72,10 +75,13 @@ def spec_for(S, i):
     B = ES.B
     sp_ = ES.Spec()
     sp_.group, sp_.sub = S.sheets[i], S.sheets[i]
+    from .field import field
     d = S.d
-    if d:
-        sp_.vars, sp_.extra, sp_.nvar = "b1,b2,b3,b4,s", f"s^2-{d}", 5
-        sp_.root, sp_.rootval, sp_.minpoly = sp.sqrt(d), d ** 0.5, f"s^2-{d}"
+    F = field(d) if d else None
+    if F:
+        sp_.vars, sp_.extra, sp_.nvar = "b1,b2,b3,b4,s", F.minpoly, 5
+        sp_.root, sp_.rootval, sp_.minpoly = F.root, F.rootval, F.minpoly
+        sp_.to_s = F.to_s
     else:
         sp_.vars, sp_.extra, sp_.nvar = "b1,b2,b3,b4", "", 4
         sp_.root, sp_.rootval, sp_.minpoly = sp.sqrt(2), 2 ** 0.5, "s^2-2"   # (unused over Q)

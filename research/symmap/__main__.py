@@ -48,7 +48,7 @@ def main(argv):
         print(S.check() or "the definition is consistent")
     elif cmd == "surfaces":
         from .polytope import find_surfaces
-        find_surfaces(S)
+        find_surfaces(S, sheets=sheets)
     elif cmd == "status":
         for i, st in steps.status(S).items():
             print(f"sheet {i} ({S.sheets[i]}): " + ", ".join(f"{k} {'done' if v is True else 'not done' if v is False else v}"

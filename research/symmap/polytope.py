@@ -264,13 +264,14 @@ class Group:
             polys.setdefault(key, p)
         log(f"{len(polys)} distinct polynomials")
         facs = []
-        root = sp.sqrt(self.d) if self.d else None
+        from .field import field
+        F = field(self.d) if self.d else None
         for p in polys.values():
             for t in factor(p, B, self.d):
                 f = sp.sympify(t, locals={"sqrt": sp.sqrt, **{str(b): b for b in B}})
                 if sp.Poly(f, *B).total_degree() == 1 and len(f.free_symbols) == 1:
                     continue                        # (a face of the domain)
-                if any(_same(f, g, root) for g in facs):
+                if any(_same(f, g, F) for g in facs):
                     continue
                 facs.append(f)
         S = np.asarray(samples, float)
@@ -296,13 +297,14 @@ class Group:
         return {s: ks for s, ks in cells.items() if len(ks) > 1}, keys
 
 
-def _same(e, f, root):
+def _same(e, f, F=None):
+    """e and f one surface: proportional, exactly (crosswise in the field's s form: no division)."""
     p, q = sp.Poly(sp.expand(e), *B).as_dict(), sp.Poly(sp.expand(f), *B).as_dict()
     if p.keys() != q.keys():
         return False
     m = next(iter(p))
-    r = sp.radsimp(p[m] / q[m])
-    return all(sp.expand(sp.radsimp(p[k] - r * q[k])) == 0 for k in p)
+    z = (lambda t: F.to_s(t) == 0) if F else (lambda t: sp.expand(sp.radsimp(t)) == 0)
+    return all(z(sp.expand(p[k] * q[m] - q[k] * p[m])) for k in p)
 
 
 def domain_samples(n, seed=0, margin=1e-3):
@@ -313,24 +315,41 @@ def domain_samples(n, seed=0, margin=1e-3):
     return S
 
 
-def find_surfaces(S, n_rows=24, n_check=600, seed=0, log=print):
-    """`python -m symmap <name> surfaces`: the definition's group's candidate wall surfaces (Group.surfaces at n_rows
-    samples), then the completeness check at n_check more (every sign cell one shape; near the domain's faces too).
-    Writes <out_dir>/<name>_surfaces.json: the surfaces as texts, the shapes read and the check's failures."""
+def find_surfaces(S, n_rows=24, n_check=600, seed=0, log=print, sheets=None, rounds=4):
+    """`python -m symmap <name> surfaces [sheets]`: the definition's group's candidate wall surfaces (Group.surfaces
+    at n_rows samples), then the completeness check at n_check more (every sign cell one shape; near the domain's
+    faces too). Where a sign cell holds two shapes a wall is missing: that cell's samples are added to the rows and
+    the surfaces found again, up to `rounds` times; what still fails is reported. A definition of several sheets
+    gives a group per sheet (group(i)), each sheet written to <out_dir>/<name>_surfaces_<i>.json; one sheet to
+    <out_dir>/<name>_surfaces.json."""
     import json
-    G = S.group()
-    rows = domain_samples(n_rows, seed)
-    surfs = G.surfaces(rows, log=log)
-    chk = np.vstack([domain_samples(n_check, seed + 1), domain_samples(n_check // 3, seed + 2, margin=1e-4)])
-    bad, keys = G.check_cells(surfs, chk)
     from collections import Counter
-    out = {"surfaces": [sp.sstr(f) for f in surfs], "samples": len(chk), "shapes read": dict(Counter(keys)),
-           "cells with two shapes": [{"signs": list(s), "keys": sorted(k)} for s, k in bad.items()]}
-    os.makedirs(S.out_dir, exist_ok=True)
-    json.dump(out, open(S.out("surfaces"), "w"), indent=1)
-    log(f"{len(surfs)} surfaces; {len(chk)} check samples read {dict(Counter(keys))}; "
-        f"sign cells with two shapes: {len(bad) or 'none'}")
-    return out
+    many = len(S.sheets) > 1
+    out_all = {}
+    for i in (sheets if sheets is not None else range(len(S.sheets))):
+        G = S.group(i) if many else S.group()
+        rows = list(domain_samples(n_rows, seed))
+        chk = np.vstack([domain_samples(n_check, seed + 1), domain_samples(n_check // 3, seed + 2, margin=1e-4)])
+        for rnd in range(rounds):
+            surfs = G.surfaces(rows, log=log)
+            bad, keys = G.check_cells(surfs, chk)
+            log(f"{S.sheets[i]} round {rnd + 1}: {len(surfs)} surfaces; sign cells with two shapes: {len(bad)}")
+            if not bad:
+                break
+            fns = [sp.lambdify([B], f, "numpy") for f in surfs]
+            for b in chk:                                       # (the failing cells' samples: their hulls hold the
+                sg = tuple(int(np.sign(float(f(b)))) for f in fns)   #  missing wall's cell pair)
+                if sg in bad:
+                    rows.append(b)
+        out = {"surfaces": [sp.sstr(f) for f in surfs], "samples": len(chk), "rows": len(rows),
+               "shapes read": dict(Counter(keys)),
+               "cells with two shapes": [{"signs": list(s_), "keys": sorted(k)} for s_, k in bad.items()]}
+        os.makedirs(S.out_dir, exist_ok=True)
+        json.dump(out, open(S.out(f"surfaces_{i}" if many else "surfaces"), "w"), indent=1)
+        log(f"{S.sheets[i]}: {len(surfs)} surfaces; {len(chk)} check samples read {len(set(keys) - {None})} shapes; "
+            f"sign cells with two shapes: {len(bad) or 'none'}")
+        out_all[i] = out
+    return out_all
 
 
 # ------------------------------------------------------------------------------------------------ degenerate (flat)
