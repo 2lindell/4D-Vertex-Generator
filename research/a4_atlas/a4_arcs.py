@@ -364,18 +364,24 @@ def main(group):
         segs += o
         bad += b
         nseeds += k
-    # (an arc found from two levels: kept once)
+    # (an arc found twice: kept once. From two levels of one curve, or from two curves whose ideals differ but share
+    #  this real stretch: a pair decomposed by its shadows can give its curve with something more beside it outside
+    #  the chamber, so the curve step's merge by ideal keeps both (ixitic sheet 6: 20 curves so, 63 arcs traced twice;
+    #  the faces used one of each, so the map was not changed by it). Same ends and the same path: one arc, lying on
+    #  every surface either lies on)
     keep, seen = [], []
     for s in segs:
         Q = s["pts"]
         mid = Q[len(Q) // 2]
         dup = False
         for t in seen:
-            if t["curve"] == s["curve"] and set(t["ends"]) == set(s["ends"]):
-                # (the same arc traced from two levels: every point of one on the other, to the traced chains' sag)
+            if set(t["ends"]) == set(s["ends"]):
+                # (the same arc traced twice: every point of one on the other, to the traced chains' sag)
                 R = t["pts"]
                 if all(A.poly_dist(Q[m], R) < 1e-5 for m in (len(Q) // 4, len(Q) // 2, 3 * len(Q) // 4)):
                     dup = True
+                    if t["curve"] != s["curve"]:
+                        t["on"] = sorted(set(t["on"]) | set(s["on"]))
                     break
         if not dup:
             seen.append(s)
