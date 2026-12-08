@@ -1,0 +1,421 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700&family=Chivo+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a toolbar, then the 3D neighbourhood of the selected shape beside a list of what surrounds it */
+:root {
+  --bg: #f3f4f1; --panel: #ffffff; --fg: #1b2023; --muted: #5d6569; --line: #d3d6d1;
+  --d3: #b8582f; --d2: #2c6a97; --d1: #4a8526; --d0: #84479c; --focus: #1b2023;
+  --font-text: "Chivo", system-ui, sans-serif; --font-data: "Chivo Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121517; --panel: #1a1e21; --fg: #e4e8e5; --muted: #98a0a4; --line: #353d41;
+  --d3: #f0956f; --d2: #7db4de; --d1: #97c96c; --d0: #c897df; --focus: #f4f6f4; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121517; --panel: #1a1e21; --fg: #e4e8e5; --muted: #98a0a4; --line: #353d41;
+  --d3: #f0956f; --d2: #7db4de; --d1: #97c96c; --d0: #c897df; --focus: #f4f6f4; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-text); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 28px; max-width: 1440px; margin: 0 auto; display: grid; gap: 12px; }
+h1 { font-size: 1.3rem; font-weight: 700; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 85ch; line-height: 1.45; font-size: 14px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.bar label { font-size: 13px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+.bar input { font: 14px var(--font-data); padding: 6px 10px; border: 1px solid var(--line); border-radius: 5px;
+  background: var(--panel); color: var(--fg); width: 15em; }
+.bar input:focus-visible, button:focus-visible { outline: 2px solid var(--d2); outline-offset: 1px; }
+.key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+.key i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; }
+@media (max-width: 940px) { .main { grid-template-columns: 1fr; } }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.stage { position: relative; height: min(76vh, 760px); min-height: 380px; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; font: 11px var(--font-data); }
+.labels div { position: absolute; transform: translate(-50%, 0); white-space: nowrap; padding: 0 3px; border-radius: 3px;
+  background: color-mix(in srgb, var(--panel) 78%, transparent); color: var(--fg); }
+.labels div.f { font-weight: 600; font-size: 12.5px; }
+.hint { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.detail { padding: 14px 16px; font-size: 13px; line-height: 1.45; max-height: min(76vh, 760px); overflow: auto; }
+.detail h2 { margin: 0; font: 600 1.25rem var(--font-data); }
+.kind { color: var(--muted); font-size: 12.5px; margin: 2px 0 8px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 12.5px; margin: 6px 0 4px; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.grp { margin-top: 12px; }
+.grp h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font: 12px var(--font-data); padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; background: none;
+  color: inherit; cursor: pointer; }
+.chip small { color: var(--muted); }
+.note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; font: 12px var(--font-data); color: var(--muted); }
+.crumbs button { font: inherit; color: inherit; background: none; border: 0; padding: 0 2px; cursor: pointer; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<div class="wrap">
+  <header>
+    <h1>__HEADING__</h1>
+    <p class="sub">Each named shape of the __SYMMETRY__ with everything that touches it, placed where it lies on the 3-sphere (projected from the point opposite the selected shape). A wall is a tile in its own plane, a line a rod along it, a region a box in its own proportions turned to its own shape, with a corner cut off, a point a small solid; walls, lines and points carry the symmetry of the shape on the sphere (a cut corner or an arrowhead for none, n fins or n sides for n-fold). A node is a whole named shape: a wall up to the named lines that bound it, a line from named point to named point. Drag to turn, scroll to zoom, select a node or a chip to move to it.</p>
+  </header>
+  <div class="bar">
+    <label for="find">Find <input id="find" list="ids" placeholder="__EXAMPLES__" autocomplete="off"></label>
+    <datalist id="ids"></datalist>
+    <div class="key" aria-label="Colour by kind"><span><i style="background:var(--d3)"></i>region</span><span><i style="background:var(--d2)"></i>wall</span><span><i style="background:var(--d1)"></i>line</span><span><i style="background:var(--d0)"></i>named point</span></div>
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+  <div class="main">
+    <div class="box stage" id="stage"><canvas id="cv" aria-label="3D view of the selected shape and its neighbours"></canvas><div class="labels" id="labels"></div><div class="hint">drag to turn · scroll to zoom · click a node to move to it</div></div>
+    <aside class="box detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const KIND = { region: 3, wall: 2, line: 1, point: 0 };
+const KNAME = { region: "region", wall: "wall", line: "line", point: "named point" };
+const G = D.group.map((m) => [m.slice(0, 4), m.slice(4, 8), m.slice(8, 12), m.slice(12, 16)]);
+const by = { region: D.regions, wall: D.walls, line: D.lines, point: D.points };
+const idx = {}; for (const k in by) { idx[k] = {}; by[k].forEach((x) => (idx[k][x.id] = x)); }
+const apply = (g, v) => { const M = G[g]; return [0, 1, 2, 3].map((i) => M[i][0] * v[0] + M[i][1] * v[1] + M[i][2] * v[2] + M[i][3] * v[3]); };
+const norm = (v) => { const n = Math.hypot(...v); return v.map((x) => x / n); };
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const colOf = (k) => css(`--d${KIND[k]}`);
+const ident = (k, x) => k === "wall" ? `${x.name} (${x.regions.join("|")}) #${x.id}` : k === "region" ? `${x.name} #${x.id}` : k === "line" ? `${x.name} #${x.id}` : `${x.name} #${x.id}`;
+
+// pieces carried by group element g (geometry on S^3, as R^4 points)
+const piece = {
+  wall: (c, g) => { const f = D.face_geo[c]; return { c: apply(g, f.c), cloud: f.cloud.map((p) => apply(g, p)), side: apply(g, f.side[0]) }; },
+  line: (c, g) => { const P = D.line_geo[c].map((Q) => Q.map((p) => apply(g, p))); const all = P.flat(); return { c: all[Math.floor(all.length / 2)], polys: P, all }; },
+  region: (c, g) => { const r = idx.region[c]; return { c: apply(g, r.c), spread: r.shape ? r.shape.spread : null,
+                                                        axes: r.shape ? r.shape.axes.map((a) => apply(g, a)) : null }; },
+  point: (c, g) => ({ c: apply(g, idx.point[c].c) }),
+};
+const mean4 = (P) => norm([0, 1, 2, 3].map((i) => P.reduce((s, p) => s + p[i], 0)));
+
+// stage
+const cv = document.getElementById("cv"), stage = document.getElementById("stage"), labels = document.getElementById("labels");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 1000);
+const controls = new THREE.OrbitControls(camera, cv);
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(3, 5, 6); scene.add(sun);
+const world = new THREE.Group(); scene.add(world);
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage);
+
+let projCentre = null, projBasis = null, scale = 1;
+function setProjection(c) {
+  projCentre = c;
+  const B = [];
+  for (const e of [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+    const d0 = e.reduce((s, t, i) => s + t * c[i], 0);
+    let v = e.map((t, i) => t - c[i] * d0);
+    for (const b of B) { const d = v.reduce((s, t, i) => s + t * b[i], 0); v = v.map((t, i) => t - d * b[i]); }
+    const n = Math.hypot(...v); if (n > 1e-6 && B.length < 3) B.push(v.map((t) => t / n));
+  }
+  projBasis = B;
+}
+const proj = (p) => { const d = 1 + p.reduce((s, t, i) => s + t * projCentre[i], 0); return new THREE.Vector3(...projBasis.map((b) => b.reduce((s, t, i) => s + t * p[i], 0) / Math.max(d, 1e-6) * scale)); };
+
+// glyphs: the shape's dimension, with the symmetry of the whole shape on S^3
+function mat(kind, strong) {
+  return new THREE.MeshStandardMaterial({ color: new THREE.Color(colOf(kind)), roughness: 0.55, metalness: 0.05,
+    transparent: !strong, opacity: strong ? 1 : 0.82, side: THREE.DoubleSide });
+}
+// a wall tile is much thinner than the thinnest region box (2 x 0.15 x 0.234 = 0.07)
+const WALL_T = 0.018;
+function wallGlyph(sym, m) {                    // a tile: notched rectangle (1), rectangle (2), regular n-gon tile
+  const sh = new THREE.Shape(), w = 0.34, h = 0.24;
+  if (sym === 1) { sh.moveTo(-w, -h); sh.lineTo(w, -h); sh.lineTo(w, h * 0.25); sh.lineTo(w * 0.45, h); sh.lineTo(-w, h); sh.closePath(); }
+  else if (sym === 2) { sh.moveTo(-w, -h); sh.lineTo(w, -h); sh.lineTo(w, h); sh.lineTo(-w, h); sh.closePath(); }
+  else { for (let i = 0; i < sym; i++) { const a = (2 * Math.PI * i) / sym; const x = Math.cos(a) * w, y = Math.sin(a) * w; i ? sh.lineTo(x, y) : sh.moveTo(x, y); } sh.closePath(); }
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: WALL_T, bevelEnabled: false }); geo.translate(0, 0, -WALL_T / 2);
+  return new THREE.Mesh(geo, m);                 // tile in its x-y plane, normal +z
+}
+function lineGlyph(sym, m) {                     // a rod along +y: arrowhead (1), capped ends (2), n fins
+  const g = new THREE.Group(), L = 0.62, r = 0.035;
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 12), m));
+  if (sym === 1) { const c = new THREE.Mesh(new THREE.ConeGeometry(r * 2.6, 0.16, 14), m); c.position.y = L / 2 + 0.06; g.add(c); }
+  else if (sym === 2) for (const y of [-1, 1]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * 2.4, r * 2.4, 0.03, 16), m); d.position.y = (y * L) / 2; g.add(d); }
+  else for (let i = 0; i < sym; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.11, L * 0.55, 0.012), m); const a = (2 * Math.PI * i) / sym; f.position.set(Math.cos(a) * 0.07, 0, Math.sin(a) * 0.07); f.rotation.y = -a; g.add(f); }
+  return g;
+}
+function solidGlyph(sym, m, size) {               // a solid: lopsided (1), n-gonal bipyramid (n >= 2)
+  let geo;
+  if (sym === 1) {
+    geo = new THREE.BufferGeometry();
+    const v = [[0, 1.1, 0], [0.95, -0.35, 0.25], [-0.6, -0.45, 0.75], [-0.35, -0.3, -0.95], [0.15, -1.0, 0.05]];
+    const f = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [4, 2, 1], [4, 3, 2], [4, 1, 3]];
+    const pos = []; for (const t of f) for (const i of t) pos.push(...v[i].map((x) => x * size));
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+  } else {
+    const n = Math.max(2, sym) === 2 ? 4 : sym, pos = [];
+    const ring = [...Array(n)].map((_, i) => [Math.cos((2 * Math.PI * i) / n) * (sym === 2 ? (i % 2 ? 0.55 : 1) : 1), 0, Math.sin((2 * Math.PI * i) / n)]);
+    for (let i = 0; i < n; i++) { const a = ring[i], b = ring[(i + 1) % n]; pos.push(0, 1, 0, ...b, ...a, 0, -1, 0, ...a, ...b); }
+    geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos.map((x) => x * size), 3)); geo.computeVertexNormals();
+  }
+  return new THREE.Mesh(geo, m);
+}
+// a region's proportions in steps: each of its two lesser spreads (as a share of its greatest) is
+// thin, flat, half or full
+const PROP_STEPS = [[0.05, 0.15], [0.2, 0.3], [0.45, 0.6], [Infinity, 1]];
+const propStep = (r) => PROP_STEPS.find(([lim]) => r < lim)[1];
+function regionGlyph(spread, m, size) {           // a box in the region's proportions, one corner cut off (no symmetry)
+  const L = size * 0.9, sp = spread || [1, 1, 1];
+  const h = [L, L * propStep(sp[1]), L * propStep(sp[0])];          // half sizes: x widest, z thinnest
+  const P = [1, 1, 1], k = h.map((t) => Math.min(0.55 * L, 1.7 * t)); // the cut corner, and how far it is cut
+  const V = (c) => c.map((sg, a) => sg * h[a]);
+  const cutToward = (c, a) => V(c).map((x, b) => (b === a ? x - k[a] * Math.sign(c[a]) : x));
+  const isP = (c) => c.every((x, a) => x === P[a]);
+  const faces = [];
+  for (let a = 0; a < 3; a++) for (const sg of [-1, 1]) {
+    const b = (a + 1) % 3, d = (a + 2) % 3, cyc = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    const corners = cyc.map(([u, w]) => { const c = [0, 0, 0]; c[a] = sg; c[b] = u; c[d] = w; return c; });
+    const poly = [];
+    corners.forEach((c, n) => {
+      if (!isP(c)) { poly.push(V(c)); return; }
+      const prev = corners[(n + 3) % 4], next = corners[(n + 1) % 4];
+      poly.push(cutToward(c, prev.findIndex((x, q) => x !== c[q])), cutToward(c, next.findIndex((x, q) => x !== c[q])));
+    });
+    faces.push(poly);
+  }
+  faces.push([0, 1, 2].map((a) => cutToward(P, a)));
+  const pos = [];
+  for (const f of faces) {                         // fan triangles, wound outward
+    const c = f.reduce((s, v) => s.map((x, q) => x + v[q] / f.length), [0, 0, 0]);
+    const e1 = f[1].map((x, q) => x - f[0][q]), e2 = f[2].map((x, q) => x - f[0][q]);
+    const nrm = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const out = nrm[0] * c[0] + nrm[1] * c[1] + nrm[2] * c[2] > 0;
+    for (let n = 1; n + 1 < f.length; n++) { const t = out ? [f[0], f[n], f[n + 1]] : [f[0], f[n + 1], f[n]]; for (const v of t) pos.push(...v); }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+  const box = new THREE.Mesh(geo, m);
+  box.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 10),
+    new THREE.LineBasicMaterial({ color: m.color.clone().multiplyScalar(0.6), transparent: true, opacity: 0.7 })));
+  return box;                                     // (widest along x, thinnest along z)
+}
+// a region's box turned to its principal directions where it is placed: least spread along z
+function orientRegion(obj, p) {
+  if (!p.axes) return;
+  const c3 = proj(p.c), d = p.axes.map((a) => proj(norm(p.c.map((t, i) => t + 0.02 * a[i]))).sub(c3));
+  if (d.some((v) => v.length() < 1e-9)) return;
+  const z = d[0].normalize(), x = d[2].sub(z.clone().multiplyScalar(d[2].dot(z)));
+  if (x.length() < 1e-9) return;
+  x.normalize();
+  obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, new THREE.Vector3().crossVectors(z, x), z));
+}
+function orientTo(obj, from, to) { const q = new THREE.Quaternion().setFromUnitVectors(from, to.clone().normalize()); obj.quaternion.copy(q); }
+
+let current = null, history = [], pickables = [], labelEls = [], drawnLines = [], wallTiles = [];
+function clear() { while (world.children.length) world.remove(world.children[0]); labels.innerHTML = ""; pickables = []; labelEls = []; drawnLines = []; wallTiles = []; }
+
+// the plane of a wall where its tile sits: the least-spread direction of its drawn points nearby
+function sym3eig(C) {                              // Jacobi: eigenvectors of a symmetric 3x3
+  const a = C.map((r) => r.slice()), v = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let sweep = 0; sweep < 30; sweep++) {
+    for (const [p, q] of [[0, 1], [0, 2], [1, 2]]) {
+      if (Math.abs(a[p][q]) < 1e-12) continue;
+      const th = 0.5 * Math.atan2(2 * a[p][q], a[q][q] - a[p][p]), c = Math.cos(th), sn = Math.sin(th);
+      for (let k = 0; k < 3; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = c * x - sn * y; a[k][q] = sn * x + c * y; }
+      for (let k = 0; k < 3; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = c * x - sn * y; a[q][k] = sn * x + c * y; }
+      for (let k = 0; k < 3; k++) { const x = v[k][p], y = v[k][q]; v[k][p] = c * x - sn * y; v[k][q] = sn * x + c * y; }
+    }
+  }
+  return [0, 1, 2].map((i) => ({ val: a[i][i], vec: new THREE.Vector3(v[0][i], v[1][i], v[2][i]) })).sort((x, y) => x.val - y.val);
+}
+function orientWalls() {
+  for (const t of wallTiles) {
+    // normal: fitted to the wall's own points round the tile (fall back to the side direction)
+    const near = t.pts.map((p) => [p.distanceToSquared(t.pos), p]).sort((x, y) => x[0] - y[0]).slice(0, 28).map((x) => x[1]);
+    let n = t.side.clone();
+    if (near.length >= 6) {
+      const c = near.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / near.length);
+      const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      for (const p of near) { const d = [p.x - c.x, p.y - c.y, p.z - c.z]; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += d[i] * d[j]; }
+      const e = sym3eig(C);
+      if (e[1].val > 4 * Math.max(e[0].val, 1e-12)) n = e[0].vec;   // a clear plane
+    }
+    if (n.length() < 1e-9) continue;
+    n.normalize();
+    // the tile's long edge: along the nearest drawn bounding line, in the wall's plane
+    let best = null, bd = Infinity;
+    for (const L of drawnLines) for (let i = 0; i < L.length; i++) {
+      const d = L[i].distanceToSquared(t.pos);
+      if (d < bd) { bd = d; best = L[Math.min(i + 1, L.length - 1)].clone().sub(L[Math.max(i - 1, 0)]); }
+    }
+    let a = best ? best.sub(n.clone().multiplyScalar(best.dot(n))) : null;
+    if (!a || a.length() < 1e-9) a = Math.abs(n.x) < 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+    a.sub(n.clone().multiplyScalar(a.dot(n))).normalize();
+    const b = new THREE.Vector3().crossVectors(n, a);
+    t.obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, n));
+  }
+}
+
+function select(kind, id, push = true) {
+  const x = idx[kind][id]; if (!x) return;
+  if (push && current) history.push(current);
+  current = { kind, id };
+  const members = x.members || [[id, 0]];
+  const fpieces = members.map(([c, g]) => piece[kind](c, g));
+  const fc = mean4(fpieces.map((p) => p.c));
+  setProjection(fc); scale = 1;
+  const contact = x.nb.map((e) => ({ e, pcs: e.touch.map(([c, g]) => piece[e.kind](c, g)) }));
+  let rmax = 1e-6;
+  for (const { pcs } of contact) for (const p of pcs) rmax = Math.max(rmax, proj(p.c).length());
+  for (const p of fpieces) { rmax = Math.max(rmax, proj(p.c).length()); for (const q of p.cloud || p.all || []) rmax = Math.max(rmax, proj(q).length()); }
+  scale = 3.3 / rmax;
+  clear();
+  // the focus shape itself, whole; links leave from its glyph (on the shape)
+  drawPieces(kind, fpieces, true);
+  const F = addGlyph(kind, x.stab, fpieces, true, x.name, null).position.clone();
+  // every shape round it, where it touches
+  for (const { e, pcs } of contact) {
+    drawPieces(e.kind, pcs, false);
+    const ex = idx[e.kind][e.node];
+    const spr = addGlyph(e.kind, ex.stab, pcs, false, ex.name, e);
+    const dashed = e.rel === "meets" || e.rel === "crosses" || e.rel === "across a line";
+    const geo = new THREE.BufferGeometry().setFromPoints([F, spr.position]);
+    const m = dashed ? new THREE.LineDashedMaterial({ color: new THREE.Color(colOf(e.kind)), dashSize: 0.08, gapSize: 0.06, transparent: true, opacity: 0.4 })
+                     : new THREE.LineBasicMaterial({ color: new THREE.Color(colOf(e.kind)), transparent: true, opacity: 0.22 });
+    const ln = new THREE.Line(geo, m); if (dashed) ln.computeLineDistances(); world.add(ln);
+  }
+  orientWalls();
+  controls.target.copy(F); camera.position.copy(F).add(new THREE.Vector3(0, 0, 9.5)); controls.update();   // turn round the focus glyph
+  renderDetail(kind, x); renderCrumbs();
+}
+
+function drawPieces(kind, pcs, strong) {
+  const col = new THREE.Color(colOf(kind));
+  for (const p of pcs) {
+    if (kind === "wall") {
+      const geo = new THREE.BufferGeometry().setFromPoints(p.cloud.map(proj));
+      world.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: col, size: strong ? 0.06 : 0.035, transparent: true, opacity: strong ? 0.8 : 0.35 })));
+    } else if (kind === "line") {
+      for (const P of p.polys) {
+        drawnLines.push(P.map(proj));
+        const geo = new THREE.BufferGeometry().setFromPoints(P.map(proj));
+        world.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: strong ? 1 : 0.6 })));
+      }
+    }
+  }
+}
+
+function addGlyph(kind, sym, pcs, strong, name, e) {
+  const m = mat(kind, strong);
+  let obj, pos;
+  const s = strong ? 1.35 : 1;
+  // on the drawn shape itself: the drawn point nearest the middle of all its drawn points
+  const onShape = (pts) => {
+    const c = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    let best = 0, bd = Infinity;
+    pts.forEach((p, i) => { const d = p.distanceToSquared(c); if (d < bd) { bd = d; best = i; } });
+    return best;
+  };
+  if (kind === "wall") {
+    obj = wallGlyph(sym, m);
+    const pts = [], own = [];
+    pcs.forEach((p, k) => p.cloud.forEach((q) => { pts.push(proj(q)); own.push(k); }));
+    const i = onShape(pts); pos = pts[i];
+    const p0 = pcs[own[i]];
+    wallTiles.push({ obj, pos, pts, side: proj(p0.side).sub(proj(p0.c)) });
+  } else if (kind === "line") {
+    obj = lineGlyph(sym, m);
+    const pts = [], prev = [], next = [];
+    for (const p of pcs) for (const P of p.polys) {
+      const Q = P.map(proj);
+      Q.forEach((q, j) => { pts.push(q); prev.push(Q[Math.max(j - 1, 0)]); next.push(Q[Math.min(j + 1, Q.length - 1)]); });
+    }
+    const i = onShape(pts); pos = pts[i];
+    const t3 = next[i].clone().sub(prev[i]);                            // along the curve there
+    if (t3.length() > 1e-9) orientTo(obj, new THREE.Vector3(0, 1, 0), t3);
+  } else {
+    obj = kind === "region" ? regionGlyph(pcs[0].spread, m, 0.26) : solidGlyph(sym, m, 0.1);
+    if (kind === "region") orientRegion(obj, pcs[0]);
+    pos = proj(mean4(pcs.map((p) => p.c)));
+  }
+  obj.position.copy(pos); obj.scale.multiplyScalar(s);
+  obj.userData = { kind, e, focus: strong };
+  obj.traverse((o) => { o.userData = obj.userData; });
+  world.add(obj); pickables.push(obj);
+  const el = document.createElement("div"); el.className = strong ? "f" : ""; el.textContent = name;
+  labels.appendChild(el); labelEls.push([el, obj]);
+  return obj;
+}
+
+const relName = { side: "on a side", boundary: "on its boundary", round: "round it", end: "an end", corner: "a corner", touches: "touches it", meets: "meets it", crosses: "crosses it", "ends on": "this ends on it", "ends on it": "ends on it", "across a line": "across a line" };
+function renderDetail(kind, x) {
+  const d = document.getElementById("detail");
+  let h = `<h2>${ident(kind, x)}</h2><div class="kind">${KNAME[kind]}${D.full_names && D.full_names[x.name] ? ` · ${D.full_names[x.name]}` : ""}</div><dl class="facts">`;
+  h += `<dt>symmetry on S³</dt><dd>${x.stab}-fold (stabiliser order)</dd><dt>copies on S³</dt><dd>${D.order / x.stab}</dd>`;
+  if (kind === "wall") h += `<dt>separates</dt><dd>${x.regions.join(", ")}</dd><dt>made of</dt><dd>${x.members.length} piece${x.members.length > 1 ? "s" : ""} (joined across curves where walls meet it)</dd>`;
+  h += `</dl>`;
+  const groups = { region: [], wall: [], line: [], point: [] };
+  for (const e of x.nb) groups[e.kind].push(e);
+  for (const k of ["region", "wall", "line", "point"]) {
+    if (!groups[k].length) continue;
+    h += `<div class="grp"><h3>${{ region: "Regions", wall: "Walls", line: "Lines", point: "Points" }[k]}</h3><div class="chips">`;
+    const chips = new Map();
+    for (const e of groups[k]) { const key = `${e.node}|${e.rel}`; const c = chips.get(key) || { e, n: 0 }; c.n++; chips.set(key, c); }
+    for (const { e, n } of chips.values()) {
+      const ex = idx[k][e.node];
+      const nm = k === "wall" ? `${ex.name} <small>${ex.regions.join("|")}</small>` : ex.name;
+      h += `<button class="chip" style="color:var(--d${KIND[k]})" data-k="${k}" data-id="${ex.id}">${nm} <small>${relName[e.rel] || e.rel}</small>${n > 1 ? ` <small>×${n}</small>` : ""}</button>`;
+    }
+    h += `</div></div>`;
+  }
+  h += `<p class="note">Positions are true places on the 3-sphere, projected from the point opposite this shape; each neighbour sits where it touches. ×n counts separate copies of the same shape round it. Curves and corners where walls only meet have no node; walls meeting or crossing are linked with a dashed line.</p>`;
+  d.innerHTML = h;
+  d.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => select(b.dataset.k, +b.dataset.id)));
+}
+function renderCrumbs() {
+  const c = document.getElementById("crumbs"); c.innerHTML = "";
+  if (history.length) { const b = document.createElement("button"); b.textContent = "← back"; b.onclick = () => { const h = history.pop(); select(h.kind, h.id, false); }; c.appendChild(b); }
+}
+
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
+cv.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
+cv.addEventListener("pointerup", (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = cv.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables, true)[0];
+  if (hit && hit.object.userData.e) { const ev = hit.object.userData.e; select(ev.kind, ev.node); }
+});
+
+const list = document.getElementById("ids"), find = document.getElementById("find"), entries = [];
+for (const k of ["wall", "region", "line", "point"]) for (const x of by[k]) entries.push([ident(k, x), k, x.id]);
+entries.forEach(([t]) => { const o = document.createElement("option"); o.value = t; list.appendChild(o); });
+find.addEventListener("change", () => {
+  const v = find.value.trim().toLowerCase();
+  const hit = entries.find(([t]) => t.toLowerCase() === v) || entries.find(([t]) => t.toLowerCase().startsWith(v));
+  if (hit) select(hit[1], hit[2]);
+});
+
+function frame() {
+  controls.update();
+  renderer.setClearColor(new THREE.Color(css("--panel")));
+  renderer.render(scene, camera);
+  const r = stage.getBoundingClientRect();
+  for (const [el, o] of labelEls) {
+    const v = o.position.clone().project(camera);
+    if (v.z > 1) { el.hidden = true; continue; }
+    el.hidden = false; el.style.left = `${(v.x * 0.5 + 0.5) * r.width}px`; el.style.top = `${(-v.y * 0.5 + 0.5) * r.height + 14}px`;
+  }
+  requestAnimationFrame(frame);
+}
+const redraw = () => current && select(current.kind, current.id, false);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+resize();
+const start = D.walls.find((w) => w.name === D.start) || D.walls[0];
+select("wall", start.id, false);
+frame();
+</script>
