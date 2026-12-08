@@ -274,6 +274,9 @@ function select(kind, id, push = true) {
   clear();
   // the focus shape itself, whole; links leave from its glyph (on the shape)
   drawPieces(kind, fpieces, true);
+  focusPts = [];
+  for (const p of fpieces) for (const q of (p.cloud || p.all || [p.c])) focusPts.push(proj(q));
+  if (focusPts.length > 400) focusPts = focusPts.filter((_, i) => i % Math.ceil(focusPts.length / 400) === 0);
   const F = addGlyph(kind, x.stab, fpieces, true, x.name, null).position.clone();
   // every shape round it, where it touches
   for (const { e, pcs } of contact) {
@@ -307,15 +310,24 @@ function drawPieces(kind, pcs, strong) {
   }
 }
 
+let focusPts = [];
+const CLEAR = 0.6;            // (a neighbour's tile or rod stands at least this far from the shape in focus where it can)
 function addGlyph(kind, sym, pcs, strong, name, e) {
   const m = mat(kind, strong);
   let obj, pos;
   const s = strong ? 1.35 : 1;
   // on the drawn shape itself: the drawn point nearest the middle of all its drawn points
+  // (a neighbour's: among its points clear of the shape in focus, else its farthest from it)
   const onShape = (pts) => {
     const c = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    const away = pts.map((p) => strong || !focusPts.length ? Infinity : Math.min(...focusPts.map((f) => f.distanceTo(p))));
+    const clear = away.map((d) => d >= CLEAR);
+    const any = clear.some((x) => x);
     let best = 0, bd = Infinity;
-    pts.forEach((p, i) => { const d = p.distanceToSquared(c); if (d < bd) { bd = d; best = i; } });
+    pts.forEach((p, i) => {
+      const d = any ? (clear[i] ? p.distanceToSquared(c) : Infinity) : -away[i];
+      if (d < bd) { bd = d; best = i; }
+    });
     return best;
   };
   if (kind === "wall") {

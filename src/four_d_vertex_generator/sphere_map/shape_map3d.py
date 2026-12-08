@@ -628,6 +628,7 @@ def write_html() -> str:
                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                    '<style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style>\n</head>\n<body>\n'
                    + page + "\n</body>\n</html>\n")
+    (root / ".cache").mkdir(exist_ok=True)
     (root / ".cache" / "shape_map3d_page.html").write_text(page)      # (the page alone)
     return str(out)
 
