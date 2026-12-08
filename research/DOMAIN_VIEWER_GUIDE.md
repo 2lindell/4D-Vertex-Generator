@@ -168,6 +168,11 @@ to its family's atlas.
 - **Every arc ends exactly on an exact point.** These are the "clear endpoints" everything later snaps to.
 - Merge points within 1e-12. Deduplicate arcs found from two levels by comparing three points, within 5e-5; a 1e-6
   tolerance was too tight.
+- **Deduplicate across curve entries too.** Two curve entries can share one real stretch: a pair decomposed by its
+  shadows (`shadow_pair`) can give its curve with something more beside it outside the chamber, so the two ideals
+  differ and the curve step's merge (by the reduced basis) keeps both. Ixitic sheet 6 had 20 such pairs and 63 arcs
+  traced twice. Each twin's equations vanish on the other's arc. The faces happened to use one of each, so the map
+  was unchanged. Same ends and the same path is one arc, lying on every surface either lies on.
 - Where an arc and its swap image disagree, replace the worse-traced side by the exact image of the other
   (`a4_swapfix.py`). A trace can run past a hub and come back as a loop, or follow a neighbouring branch 1e-4 off.
 - Known trouble spots:
