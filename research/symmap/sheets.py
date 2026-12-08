@@ -864,11 +864,24 @@ def build(S):
             while par[a] != a:
                 a = par[a]
             return a
-        rims = [{t for v in FLOOP[(i, fi)] for t in glued_keys(real(i, v), 8)} for i, fi, *_ in parts]
-        for a in range(len(parts)):
-            for b_ in range(a):
-                if len(rims[a] & rims[b_]) >= 2:
-                    par[find(a)] = find(b_)
+        # (parts sharing a stretch of edge: their rims, with the rims' images across the glued faces, run along each
+        #  other; the two sides of a glued face are sampled from different sheets, so at different points: near,
+        #  within 1e-4 on the sphere, at three points or more, not equal)
+        from scipy.spatial import cKDTree as _KD
+        RP, RO = [], []
+        for a, (i, fi, *_r) in enumerate(parts):
+            for v in FLOOP[(i, fi)]:
+                for t in glued_keys(real(i, v), 12):
+                    RP.append(np.array(t) / np.linalg.norm(t))
+                    RO.append(a)
+        RO = np.array(RO)
+        meet = Counter()
+        for u, w in _KD(np.array(RP)).query_pairs(1e-4):
+            if RO[u] != RO[w]:
+                meet[(min(RO[u], RO[w]), max(RO[u], RO[w]))] += 1
+        for (a, b_), c_ in meet.items():
+            if c_ >= 3:
+                par[find(a)] = find(b_)
         comps = defaultdict(list)
         for a in range(len(parts)):
             comps[find(a)].append(parts[a][:2])
@@ -993,10 +1006,14 @@ def build(S):
         return out
 
     # ---------------------------------------------------------------- types
+    # (each drawn face's final key (the second family's, where it is beside its region) and sides (its triangles'
+    #  vote): what a shape bounds and separates is read from these, not from the exact map's records)
+    FINAL = {(i, fi): wk for wk, parts in walls.items() for (i, fi, *_r) in parts}
+
     def wall_lines(key):
         out = set()
         for (i, fi, rf, _a, _b) in X["walls"]:
-            if rf != key:
+            if FINAL.get((i, fi), rf) != key:
                 continue
             s_ = SH[i]["faces"][fi]["surface"]
             for lk, arcs in line_arcs.items():
@@ -1018,11 +1035,10 @@ def build(S):
         if info is None or info["key"] != OF.get(key, key):
             raise ValueError(f"{ident[key]}: ixitic on the real seed reads {info and info['key']}")
         nm, full, listed = disp[key]
-        sides = sorted({ident[s] for (_i, _f, rf, ra, rb) in X["walls"] if rf == key for s in (ra, rb)
-                        if s in ident})
+        sides = sorted({ident[s_] for (_i, _f, _V, _T, sd) in walls.get(key, []) for s_ in sd if s_ in ident})
         if kind[key] == "region":
-            bounds = sorted({ident[w[2]] for w in X["walls"] if key in (w[3], w[4])} |
-                            {ln for w in X["walls"] if key in (w[3], w[4]) for ln in wall_lines(w[2])})
+            beside = {wk for wk, parts in walls.items() if wk in ident and wk != key and any(key in p_[4] for p_ in parts)}
+            bounds = sorted({ident[wk] for wk in beside} | {ln for wk in beside for ln in wall_lines(wk)})
             sep = []
         elif kind[key] == "wall":
             bounds, sep = wall_lines(key), sides
