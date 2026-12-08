@@ -637,6 +637,19 @@ def build(S):
         chart = Chart(np.array([real(i, e) for i in range(n) for e in np.eye(4)]))
     place = lambda i, b: r(chart(real(i, b)))                   # noqa: E731
 
+    if big:                                             # (a point on an outer face of the domain is also where the
+        _Binv = np.linalg.inv((BIG / np.linalg.norm(BIG, axis=1)[:, None]).T)   # glue puts it: its images under
+    #                                                     ixitic that lie in the domain; a piece going on across a
+    #                                                     glued face is one piece, so pieces are joined there too)
+
+    def glued_keys(x, digits):
+        out = {tuple(np.round(x, digits))}
+        if big and (_Binv @ (x / np.linalg.norm(x))).min() < 1e-7:
+            Y = E @ x
+            ok = (Y @ _Binv.T).min(1) >= -1e-9
+            out |= {tuple(np.round(y, digits)) for y in Y[ok]}
+        return out
+
     # (the generator's ixitic, icosian form: x_generator = Cq^T x, from group.py's _ixitic_generators)
     from four_d_vertex_generator.library import _reflection_chamber_roots, named_symmetry
     Rq = np.asarray(_reflection_chamber_roots("h4_icosian"), float)
@@ -664,6 +677,26 @@ def build(S):
     preads = json.load(open(S.out("points")))
     kind = kinds(S)
     atlas = {a["key"]: a for a in S.shapes()}
+    # (arrangements that are two shapes (h4_atlas/ixitic_pieces.py): the second family's volumes, and the wall faces
+    #  beside them, take the new key of its own entry (hyic_atlas/ixitic_families.json, through the definition's
+    #  shapes()); the readers still give the arrangement's key, so a seed is checked against that)
+    OF, WALL_B = {}, {}
+    for e_ in getattr(S, "families", lambda: [])():
+        OF[e_["key"]] = e_["of"]
+        kind[e_["key"]] = kind[e_["of"]]
+        if e_["kind"] == "region":
+            for v_ in e_["volumes"]:
+                X["volumes"][v_]["key"] = e_["key"]
+                for i_, p_ in X["volumes"][v_]["pieces"]:
+                    SH[i_]["region"][p_] = e_["key"]
+        else:
+            WALL_B[e_["of"]] = (e_["key"], e_["beside"])
+
+    def family(rf, sides):
+        """a wall face's key: the second family's where its region is beside it."""
+        if rf in WALL_B and WALL_B[rf][1] in sides:
+            return WALL_B[rf][0]
+        return rf
     missing = [k for k in kind if k not in atlas]
     if missing:
         raise ValueError(f"shapes on the map with no name in the atlas: {missing}")
@@ -769,7 +802,7 @@ def build(S):
                                         "votes": [[[names_dbg.get(x, x) for x in v_], c_] for v_, c_ in votes.items()]}))
         if kind.get(rf) == "region" and sd[0] == sd[1]:
             continue                                    # (a region's own shape with it on both sides: no boundary)
-        walls[rf].append((i, fi, V, T, sd))
+        walls[family(rf, sd)].append((i, fi, V, T, sd))
 
     # (the glued mirrors' faces as both sheets see them: mirror_faces; each read at a point inside it and just off it
     #  in each sheet; a wall where its reading is not the region on both sides. Inside the domain drawn once, beside
@@ -795,6 +828,7 @@ def build(S):
                 continue                                # (a sliver between nearly meeting curves: nothing to draw)
             r0 = readers[i].read([y])[0]
             ri, rj = side_region(i, k, y), side_region(j, k, y)
+            r0 = family(r0, (ri, rj))
             if r0 is None or r0 == ri == rj:
                 continue
             if r0 not in ident:                         # (a reading off the map's shapes: reported, not drawn)
@@ -830,7 +864,7 @@ def build(S):
             while par[a] != a:
                 a = par[a]
             return a
-        rims = [{tuple(np.round(real(i, v), 8)) for v in FLOOP[(i, fi)]} for i, fi, *_ in parts]
+        rims = [{t for v in FLOOP[(i, fi)] for t in glued_keys(real(i, v), 8)} for i, fi, *_ in parts]
         for a in range(len(parts)):
             for b_ in range(a):
                 if len(rims[a] & rims[b_]) >= 2:
@@ -914,7 +948,7 @@ def build(S):
                 region_best[v].append((depth(i, b), i, tuple(b)))
 
     def check(i, b, key):
-        return readers[i].read([b])[0] == key
+        return readers[i].read([b])[0] == OF.get(key, key)
 
     def seeds_of(key):
         """[(sheet, b)], one per piece."""
@@ -933,7 +967,7 @@ def build(S):
                 out.append((i, np.asarray(FPT[(i, fi)], float)))
         elif kind[key] == "line":                       # (one seed per connected stretch of the line, its arcs
             arcs = line_arcs[key]                       #  joined where they share an end on the sphere)
-            ends = [[tuple(np.round(real(i, np.asarray(sg["pts"], float)[e]), 7)) for e in (0, -1)] for i, sg in arcs]
+            ends = [[glued_keys(real(i, np.asarray(sg["pts"], float)[e]), 7) for e in (0, -1)] for i, sg in arcs]
             par = list(range(len(arcs)))
 
             def fnd(a_):
@@ -942,8 +976,8 @@ def build(S):
                 return a_
             at = defaultdict(list)
             for a_, (p0, p1) in enumerate(ends):
-                at[p0].append(a_)
-                at[p1].append(a_)
+                for t_ in p0 | p1:
+                    at[t_].append(a_)
             for ids in at.values():
                 for a_ in ids[1:]:
                     par[fnd(a_)] = fnd(ids[0])
@@ -981,7 +1015,7 @@ def build(S):
                 raise ValueError(f"a seed of {ident[key]} (sheet {i}) does not read its shape")
         i0, b0 = bs[0]
         info = G.describe(real(i0, b0), 1e-9 if kind[key] == "region" else 1e-7)
-        if info is None or info["key"] != key:
+        if info is None or info["key"] != OF.get(key, key):
             raise ValueError(f"{ident[key]}: ixitic on the real seed reads {info and info['key']}")
         nm, full, listed = disp[key]
         sides = sorted({ident[s] for (_i, _f, rf, ra, rb) in X["walls"] if rf == key for s in (ra, rb)

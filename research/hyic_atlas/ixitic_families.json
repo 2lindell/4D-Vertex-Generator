@@ -1,0 +1,40 @@
+{
+ "_about": "The second shapes of the two ixitic arrangements that are two shapes each (ixitic_pieces.py): Asbethi (atlas\nsisbethi_or_unnamed_1, key 270d63cd9ba9) is two families of region, A in volumes 0 and 10, B in 14 and 18, nothing in\nIxoic joining them; Apysbethi (ixitic_wall_03, cb91436c3354) is the wall between Besbethi and each, so two walls too.\nThe atlas's seeds lie in family A (volume 0; the wall between volumes 0 and 2), so the atlas's entries stay family\nA and family B gets an entry of its own here, with a seed of its own:\n- the region: the deepest of many sample points of volume 14 (farthest from every surface), read again;\n- the wall: where the straight segment from a point of Besbethi's volume 2 to a near point of volume 14 crosses the\n  surface between them, bisected to 1e-15, read again as Apysbethi and checked to have volumes 2 and 14 beside it.",
+ "shapes": [
+  {
+   "name": "ixitic_region_24b",
+   "key": "270d63cd9ba9b",
+   "of": "270d63cd9ba9",
+   "kind": "region",
+   "degrees": 3,
+   "seed": [
+    0.3526947939940435,
+    0.15353447464608544,
+    0.4075281313001759,
+    0.08624260005969525
+   ],
+   "sheet": "ix5",
+   "volumes": [
+    14,
+    18
+   ],
+   "why": "Asbethi's arrangement, family B: volumes 14 and 18 of the exact map, which no element of Ixoic carries onto family A's (0 and 10); bounded by stotathi, gastethi, misrethi and bepysbethi"
+  },
+  {
+   "name": "ixitic_wall_03b",
+   "key": "cb91436c3354b",
+   "of": "cb91436c3354",
+   "kind": "wall",
+   "degrees": 2,
+   "seed": [
+    0.10546771707343904,
+    0.25594523093488813,
+    0.5801546410000189,
+    0.058432410991654055
+   ],
+   "sheet": "ix9",
+   "beside": "270d63cd9ba9b",
+   "why": "Apysbethi's arrangement, family B: the wall between Gasbethi and Besbethi (Asbethi's family B), which no element of Ixoic carries onto Apysbethi, the wall between Gasbethi and Asbethi"
+  }
+ ]
+}

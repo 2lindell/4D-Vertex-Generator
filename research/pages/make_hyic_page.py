@@ -76,9 +76,9 @@ def display(name):
     m = re.match(r"(\w+?)_(\d)$", name)
     if m:
         return f"{m.group(1).capitalize()} ({m.group(2)})"
-    m = re.match(r"(ixitic|ixoic)_(region|wall|line|point)_(\d+)$", name)
+    m = re.match(r"(ixitic|ixoic)_(region|wall|line|point)_(\d+)(b?)$", name)
     if m:
-        return f"{m.group(1).capitalize()} {m.group(2)} {int(m.group(3))}"
+        return f"{m.group(1).capitalize()} {m.group(2)} {int(m.group(3))}{m.group(4)}"
     return name.capitalize()
 
 
@@ -118,6 +118,16 @@ def entries():
                 CROSS[t["name"]] = len(t["locus"])
         except FileNotFoundError:
             pass
+    sys.path.insert(0, ROOT)                    # (arrangements that are two shapes: the second's own entry,
+    from symmap.symmetries.ixitic import families    #  h4_atlas/ixitic_families.py)
+    for t in families():
+        X.append({k_: t[k_] for k_ in ("name", "kind", "degrees", "key", "seed", "sheet")})
+        NOTE_ADD.setdefault(t["name"], []).append(t["why"][0].upper() + t["why"][1:] + ".")
+        first = {"region": "ixitic_region_24", "wall": "ixitic_wall_03"}.get(t["kind"])
+        if first:
+            NOTE_ADD.setdefault(first, []).append(
+                f"Family A of its arrangement; family B ({ixitic_name(t['name'])[0]}) has every count alike but is "
+                "another shape: no element of Ixoic carries the one onto the other.")
     # (ixitic_suggested.json: the list's names matched to atlas shapes the earlier matching left open, atlas entries that
     #  are one polychoron found on two sheets, and suggested names for the rest, built as the list builds its own)
     IS = json.load(open(os.path.join(HERE, "ixitic_suggested.json")))
