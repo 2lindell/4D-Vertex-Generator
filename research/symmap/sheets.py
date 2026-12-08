@@ -688,8 +688,11 @@ def build(S):
         k = SH[i]["faces"][fi]["surface"]
         return k < 4 and (i, k) in inside and sigma[k][i] < i
 
-    walls, unmeshed, repaired = defaultdict(list), [], []
+    walls, unmeshed, repaired, split_faces = defaultdict(list), [], [], []
     all_fns = {i: [sp.lambdify([exactspec.B], e, "numpy") for e in specs[i].exprs] for i in range(n)}
+    grads = {i: [[sp.lambdify([exactspec.B], sp.diff(e, v), "numpy") for v in exactspec.B] for e in specs[i].exprs]
+             for i in range(n)}
+    names_dbg = {a["key"]: a["name"] for a in S.shapes()}
     FLOOP, FPT, FEDGES = {}, {}, {}                     # ((sheet, face key) -> loop, inner point, [(arc pts, key)])
     for (i, fi, rf, ra, rb) in X["walls"]:
         F = SH[i]["faces"][fi]
@@ -724,7 +727,48 @@ def build(S):
         FPT[(i, fi)] = np.asarray(SH[i]["pts"][fi], float)
         FEDGES[(i, fi)] = [(np.asarray(ARC[i]["segments"][a_]["pts"], float), areads[str(i)].get(str(a_)))
                            for a_, _fw in F["cycle"]]
-        walls[rf].append((i, fi, np.asarray(V, float), np.asarray(T, int), (ra, rb)))
+        # (each triangle's own sides, read just off the surface at its middle (GUIDE 3.1): the regions beside one face
+        #  can change along it where other surfaces come up to it without crossing it (ixitic sheet 6, face 1244:
+        #  region_11 | region_08 at its deepest point, region_11 on both sides along arc 630). The face is split by
+        #  its triangles' sides; parts with one region on both sides are no boundary: dropped when the face reads that
+        #  region's own shape)
+        V = np.asarray(V, float)
+        T = np.asarray(T, int)
+        cen = V[T].mean(1)
+        def ev(fn, Z):
+            return np.broadcast_to(np.asarray(fn(Z.T), float), (len(Z),))
+        gk = np.stack([ev(gfn, cen) for gfn in grads[i][k]], 1)
+        gk -= gk.mean(1)[:, None]
+        gk /= np.maximum(np.linalg.norm(gk, axis=1)[:, None], 1e-300)
+        sides_ = []
+        for sgn in (1, -1):
+            reg_ = [None] * len(cen)
+            for eps in (1e-6, 1e-5, 1e-4):
+                todo = [t_ for t_ in range(len(cen)) if reg_[t_] is None]
+                if not todo:
+                    break
+                Z = cen[todo] + sgn * eps * gk[todo]
+                SG = np.sign(np.stack([ev(f, Z) for f in all_fns[i][4:]], 1)).astype(int)
+                for t_, sg_ in zip(todo, SG):
+                    pid = SH[i]["pid"].get(tuple(sg_.tolist()))
+                    if pid is not None and SH[i]["region"].get(pid) is not None:
+                        reg_[t_] = SH[i]["region"][pid]
+            sides_.append(reg_)
+        tri_sides = list(zip(*sides_))
+        groups = defaultdict(list)
+        for t_, sd in enumerate(tri_sides):
+            groups[sd].append(t_)
+        if len(groups) > 1:
+            split_faces.append((i, fi, {tuple(names_dbg.get(x, x) for x in sd): len(v) for sd, v in groups.items()}))
+        for sd, tl in groups.items():
+            if kind.get(rf) == "region" and sd[0] == sd[1]:
+                continue                                # (a region's own shape with it on both sides: no boundary)
+            if sd[0] is None and sd[1] is None:
+                sd = (ra, rb)
+            walls[rf].append((i, fi if len(groups) == 1 else (fi, sd), V, T[tl], sd))
+            if len(groups) > 1:
+                FLOOP[(i, (fi, sd))], FPT[(i, (fi, sd))] = FLOOP[(i, fi)], V[T[tl]].mean((0, 1))
+                FEDGES[(i, (fi, sd))] = FEDGES[(i, fi)]
 
     # (the glued mirrors' faces as both sheets see them: mirror_faces; each read at a point inside it and just off it
     #  in each sheet; a wall where its reading is not the region on both sides. Inside the domain drawn once, beside
@@ -1132,6 +1176,7 @@ def build(S):
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "
-          f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; face cycles rebuilt {repaired}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
+          f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; face cycles rebuilt {repaired}; "
+          f"faces split by their triangles' sides: {len(split_faces)} {split_faces[:8]}; {len(unmeshed)} wall faces not meshed {unmeshed}; "
           f"{os.path.getsize(path) // 1024} KB")
     return out
