@@ -363,6 +363,14 @@ in the layout `a4_atlas/build_page.py` reads. The page template is `a4_atlas/a4_
 - Draw each wall from the exact pieces the data cut it into: each face is cut along every curve where another wall
   crosses it. Do not split a wall triangle by triangle by which region is beside it; that made staircase edges next to
   lines. Each part's two sides are the regions its own triangles read just off the true surface, by area.
+  - Never one reading per face: a face's sample point can sit where another surface just touches it, and read a
+    region that is beside the face only at that point (ixitic sheet 6, face 1244: region_08 within 2% of the
+    point, region_11 on both sides everywhere else). That put the whole face into the wrong region's shell.
+  - Move each triangle's middle onto the surface (a few Newton steps) before stepping off it: a flat triangle's
+    middle lies off a curved surface by more than the step, and both steps then land on one side.
+  - A face has no curve across it, so its sides are one pair: take the vote of its triangles. A few rim triangles
+    reach a neighbouring piece; they are outvoted. The viewer lists every face whose vote is not unanimous
+    (`<group>_split.json`), and dumps each shell edge left open with the faces near it (`<group>_open.json`).
 - A wall lying inside one region, with the same region on both sides, is still drawn as a wall, but it is no part of
   that region's boundary (tetosbitac in alosbitic).
 - **Wall pieces as the user sees them.** A piece is what shows as one contiguous sheet: the wall's drawn parts joined
