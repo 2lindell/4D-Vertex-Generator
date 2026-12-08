@@ -57,7 +57,14 @@ def group(i=0):
         E = [sp.Matrix(4, 4, [_exact_entry(v) for v in (G.UNIT @ e @ G.X).ravel()]) for e in Ei]
         os.makedirs(OUT, exist_ok=True)
         json.dump([[sp.sstr(t) for t in M] for M in E], open(path, "w"))
-    _GROUPS[i] = Group(E, sp.eye(4), field("sqrt2,sqrt5"))
+    Ef = np.array([np.array(M.evalf(30), float) for M in E])
+    gens = None                                         # (a few elements generating the group: the classifier's
+    for n_ in range(4, 12):                             #  classes under all 2880 as generators take minutes a seed)
+        pick = Ef[np.random.default_rng(n_).choice(len(Ef), n_, replace=False)]
+        if len(G._closure(list(pick))) == len(Ef):
+            gens = pick
+            break
+    _GROUPS[i] = Group(E, sp.eye(4), field("sqrt2,sqrt5"), gens=gens)
     return _GROUPS[i]
 
 
