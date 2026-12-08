@@ -27,7 +27,7 @@ import json
 import os
 import pickle
 import sys
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 
 import numpy as np
 import sympy as sp
@@ -759,21 +759,17 @@ def build(S):
                         reg_[t_] = SH[i]["region"][pid]
             sides_.append(reg_)
         tri_sides = list(zip(*sides_))
-        groups = defaultdict(list)
-        for t_, sd in enumerate(tri_sides):
-            groups[sd].append(t_)
-        if len(groups) > 1:
-            split_faces.append((i, fi, {tuple(names_dbg.get(x, x) for x in sd): len(v) for sd, v in groups.items()}))
-        for sd, tl in groups.items():
-            if kind.get(rf) == "region" and sd[0] == sd[1]:
-                continue                                # (a region's own shape with it on both sides: no boundary)
-            if sd[0] is None and sd[1] is None:
-                sd = (ra, rb)
-            walls[rf].append((i, fi if len(groups) == 1 else (fi, sd), V, T[tl], sd))
-            if len(groups) > 1:
-                FLOOP[(i, (fi, sd))] = FLOOP[(i, fi)]  # (its seed: the face's own point; every part of a face lies in
-                FPT[(i, (fi, sd))] = FPT[(i, fi)]      #  the same piece of its wall, and that point reads it)
-                FEDGES[(i, (fi, sd))] = FEDGES[(i, fi)]
+        # (a face has no curve across it (every traced arc is on its rim), so its two sides are the same all over it:
+        #  the vote of its triangles, which outvotes the few rim triangles whose step off the surface reaches a
+        #  neighbouring piece, and the one deepest-point reading where another surface touches the face there)
+        votes = Counter(sd for sd in tri_sides if None not in sd)
+        sd = votes.most_common(1)[0][0] if votes else (ra, rb)
+        if len(votes) > 1 or sd != (ra, rb):
+            split_faces.append((i, fi, {"recorded": [names_dbg.get(x, x) for x in (ra, rb)],
+                                        "votes": [[[names_dbg.get(x, x) for x in v_], c_] for v_, c_ in votes.items()]}))
+        if kind.get(rf) == "region" and sd[0] == sd[1]:
+            continue                                    # (a region's own shape with it on both sides: no boundary)
+        walls[rf].append((i, fi, V, T, sd))
 
     # (the glued mirrors' faces as both sheets see them: mirror_faces; each read at a point inside it and just off it
     #  in each sheet; a wall where its reading is not the region on both sides. Inside the domain drawn once, beside
@@ -1074,7 +1070,7 @@ def build(S):
 
     def line_of(i, lk):
         return ident[lk] if kind.get(lk) == "line" else ""
-    outlines_out, open_edges = {}, {}
+    outlines_out, open_edges, open_dump = {}, {}, []
     seen_line = defaultdict(set)
     for key in walls:
         if key not in ident or kind.get(key) == "region":
@@ -1117,6 +1113,13 @@ def build(S):
                     ol.append({"line": ln, "pts": [r(chart(q)) for q in P]})
                 elif not others:
                     opened += 1                         # (an edge of the shell inside the domain: not closed there)
+                    near_ = sorted(((float(np.min(np.linalg.norm(arcs_of[drawn[f2][:2]][l2][1] - x, axis=1))),
+                                     f2) for f2, l2, _m in (VO[j_] for j_ in tree_.query_ball_point(x, 0.02))
+                                    if f2 != n_))[:6]
+                    open_dump.append({"region": ident[g], "sheet": i, "face": str(fi), "wall": ident.get(rf, rf),
+                                      "arc": names_dbg.get(a_, a_), "mid": [float(t) for t in x],
+                                      "near": [[d_, drawn[f2][0], str(drawn[f2][1]), ident.get(drawn[f2][2], ""),
+                                                [ident.get(q, q) for q in drawn[f2][3]]] for d_, f2 in near_]})
                 elif any(drawn[o][2] != rf for o in others):
                     seen_.add(mk)
                     ol.append({"line": "", "pts": [r(chart(q)) for q in P]})
@@ -1180,10 +1183,10 @@ def build(S):
            "overlays": _overlays(H, E, h, chart, n, chart.c)}
     path = S.out("map")
     json.dump(out, open(path, "w"), separators=(",", ":"))
-    json.dump([[i_, str(f_), [[list(sd_), c_] for sd_, c_ in g_.items()]] for i_, f_, g_ in split_faces],
-              open(S.out("split", "json"), "w"), indent=0)
+    json.dump([[i_, f_, g_] for i_, f_, g_ in split_faces], open(S.out("split", "json"), "w"), indent=0)
+    json.dump(open_dump, open(S.out("open", "json"), "w"), indent=0)
     print(f"{path}: {len(types)} shapes, {len(wall_out)} walls, {len(lines_out)} line arcs, {len(points_out)} points, "
           f"{len(dfaces)} faces of the domain{' (one tetrahedron)' if big else ''}; face cycles rebuilt {repaired}; "
-          f"faces split by their triangles' sides: {len(split_faces)} {split_faces[:3]} (all in {S.out('split', 'json')}); {len(unmeshed)} wall faces not meshed {unmeshed}; "
+          f"faces whose triangles' sides vote other than one recorded pair: {len(split_faces)} {split_faces[:3]} (all in {S.out('split', 'json')}); {len(unmeshed)} wall faces not meshed {unmeshed}; "
           f"{os.path.getsize(path) // 1024} KB")
     return out
