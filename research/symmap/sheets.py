@@ -689,11 +689,13 @@ def build(S):
                 X["volumes"][v_]["key"] = e_["key"]
                 for i_, p_ in X["volumes"][v_]["pieces"]:
                     SH[i_]["region"][p_] = e_["key"]
+            WALL_B[e_["of"]] = (e_["key"], e_["key"])    # (a face reading the arrangement beside family B: its own)
         else:
             WALL_B[e_["of"]] = (e_["key"], e_["beside"])
 
     def family(rf, sides):
-        """a wall face's key: the second family's where its region is beside it."""
+        """a face's key: the second family's where its region is beside it (a wall's, or the region's own
+        arrangement read on a face beside it)."""
         if rf in WALL_B and WALL_B[rf][1] in sides:
             return WALL_B[rf][0]
         return rf
