@@ -767,10 +767,8 @@ def build(S):
                 sd = (ra, rb)
             walls[rf].append((i, fi if len(groups) == 1 else (fi, sd), V, T[tl], sd))
             if len(groups) > 1:
-                vi_ = np.unique(T[tl])                 # (its seed: the part's mesh vertex farthest from the face's edge)
-                dl_ = np.min(np.linalg.norm(V[vi_][:, None, :] - FLOOP[(i, fi)][None, ::max(1, len(FLOOP[(i, fi)]) // 400), :],
-                                            axis=2), axis=1)
-                FLOOP[(i, (fi, sd))], FPT[(i, (fi, sd))] = FLOOP[(i, fi)], V[vi_[np.argmax(dl_)]]
+                FLOOP[(i, (fi, sd))] = FLOOP[(i, fi)]  # (its seed: the face's own point; every part of a face lies in
+                FPT[(i, (fi, sd))] = FPT[(i, fi)]      #  the same piece of its wall, and that point reads it)
                 FEDGES[(i, (fi, sd))] = FEDGES[(i, fi)]
 
     # (the glued mirrors' faces as both sheets see them: mirror_faces; each read at a point inside it and just off it
