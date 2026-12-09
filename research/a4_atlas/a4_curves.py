@@ -171,7 +171,11 @@ def shadow_pair(p, q, i, j, log=print):
     body = [HEAD, "ideal G; int k;"]
     for c in sorted(set(comps)):
         body.append(f"G = std(ideal({c}{EXTRA})); if(dim(G)==2){{ print(\"C {i} {j} \"+string(G)); }}")
-    return sing("\n".join(body), timeout=600)
+    try:                                    # (a timeout here fails this pair only: before, it escaped the worker and
+        return sing("\n".join(body), timeout=600)    #  the main loop stopped saving every pair after it)
+    except _sp.TimeoutExpired:
+        log(f"  pair ({i}, {j}): its curves' bases not written within ten minutes")
+        return None
 
 
 def curves(polys, log=print):
@@ -236,7 +240,12 @@ def curves(polys, log=print):
     with ThreadPoolExecutor(4) as ex:
         futs, res = {ex.submit(pair, ij): ij for ij in jobs}, {}
         for k, fu in enumerate(as_completed(futs)):
-            (i, j), (r, bad) = futs[fu], fu.result()
+            (i, j) = futs[fu]
+            try:                                    # (one pair's error never stops the others being kept)
+                r, bad = fu.result()
+            except Exception as e:                  # noqa: BLE001
+                r, bad = "", (i, j)
+                log(f"  pair ({i}, {j}): {type(e).__name__}: {str(e)[:200]}")
             res[(i, j)] = r
             if bad:
                 failed.append(bad)
@@ -245,8 +254,9 @@ def curves(polys, log=print):
                 cache["pairs"][f"{i},{j}"] = r
             if (k + 1) % 50 == 0:
                 log(f"  pairs: {k + 1}/{len(jobs)}")
-            if cache_path and not bad:              # (kept at every pair: a large sheet's pairs take hours)
-                json.dump(cache, open(cache_path, "w"))
+            if cache_path and not bad:              # (kept at every pair: a large sheet's pairs take hours; written
+                json.dump(cache, open(cache_path + ".tmp", "w"))    #  aside and moved, so a stop mid-write
+                os.replace(cache_path + ".tmp", cache_path)         #  never leaves it broken)
     outs = [res[ij] for ij in jobs]                   # (in the pairs' order, as before: the curves' order is kept)
     # (a pair not decomposed is the swap image of another: its curves are that pair's, carried by the swap exactly)
     if failed and SYMS:
