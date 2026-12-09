@@ -172,7 +172,8 @@ def shadow_pair(p, q, i, j, log=print):
     for c in sorted(set(comps)):
         body.append(f"G = std(ideal({c}{EXTRA})); if(dim(G)==2){{ print(\"C {i} {j} \"+string(G)); }}")
     try:                                    # (a timeout here fails this pair only: before, it escaped the worker and
-        return sing("\n".join(body), timeout=600)    #  the main loop stopped saving every pair after it)
+        return sing("\n".join(body), timeout=int(os.environ.get("A4_FINAL_LIMIT", "600")))   # the main loop stopped
+        #                                     saving every pair after it. A4_FINAL_LIMIT: its time, in seconds)
     except _sp.TimeoutExpired:
         log(f"  pair ({i}, {j}): its curves' bases not written within ten minutes")
         return None
