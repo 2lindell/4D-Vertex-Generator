@@ -210,7 +210,9 @@ def curves(polys, log=print):
             r = swapped(i, j)
             if r is not None:
                 return r, None
-        for how, limit in (("minAssChar", 60), ("minAssGTZ", 600)):
+        # (A4_GTZ_LIMIT: Gianni-Trager-Zacharias's time before the shadows; over Q(sqrt2, sqrt5) it seldom finishes a
+        #  pair characteristic sets could not, and ten minutes a hard pair held each worker up)
+        for how, limit in (("minAssChar", 60), ("minAssGTZ", int(os.environ.get("A4_GTZ_LIMIT", "600")))):
             body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};", "list L; int c; ideal G;",
                     f'L = {how}(ideal(p,q{EXTRA})); for(c=1;c<=size(L);c++){{G=std(L[c]); '
                     f'if(dim(G)==2){{print("C {i} {j} "+string(G));}}}}']
