@@ -245,35 +245,54 @@ class Group:
                 out.add(tuple(int(idx[w]) for w in span) + (int(idx[off]),))
         return sorted(out)
 
-    def surfaces(self, samples, log=print):
+    def surfaces(self, samples, log=print, cache=None):
         """The candidate wall surfaces over the samples' hulls, as irreducible factors (sympy expressions), without the
-        domain's faces b_k and without the ones that keep one sign at every sample."""
+        domain's faces b_k and without the ones that keep one sign at every sample. cache: a json file keeping each
+        row's factors as they are found (a large group's rows take hours; a stopped run picks up from it)."""
+        import json
         from .spec import factor
         rows = set()
         for b in samples:
             rows |= set(self.candidate_rows(b))
         log(f"{len(rows)} neighbouring-cell pairs over {len(samples)} samples")
+        done = {}
+        if cache and os.path.exists(cache):
+            try:
+                done = json.load(open(cache))
+            except ValueError:
+                done = {}
+        todo = [r for r in sorted(rows) if ",".join(map(str, r)) not in done]
+        log(f"{len(rows) - len(todo)} rows from the cache, {len(todo)} to do")
         polys = {}
-        for r in sorted(rows):
+        for n_, r in enumerate(todo):
             p = self._coplanar_poly(r)
+            rk = ",".join(map(str, r))
             if p == 0:
-                continue
-            P = sp.Poly(p, *B)
-            c = P.coeffs()[0]
-            key = sp.srepr(sp.expand(p / c))
-            polys.setdefault(key, p)
-        log(f"{len(polys)} distinct polynomials")
+                done[rk] = []
+            else:
+                P = sp.Poly(p, *B)
+                c = P.coeffs()[0]
+                key = sp.srepr(sp.expand(p / c))
+                if key in polys:
+                    done[rk] = done[polys[key]]
+                else:
+                    done[rk] = factor(p, B, self.d)
+                    polys[key] = rk
+            if cache and (n_ % 10 == 9 or n_ == len(todo) - 1):
+                json.dump(done, open(cache + ".tmp", "w"))
+                os.replace(cache + ".tmp", cache)
+        texts = sorted({t for r in rows for t in done[",".join(map(str, r))]})
+        log(f"{len(texts)} distinct factors")
         facs = []
         from .field import field
         F = field(self.d) if self.d else None
-        for p in polys.values():
-            for t in factor(p, B, self.d):
-                f = sp.sympify(t, locals={"sqrt": sp.sqrt, **{str(b): b for b in B}})
-                if sp.Poly(f, *B).total_degree() == 1 and len(f.free_symbols) == 1:
-                    continue                        # (a face of the domain)
-                if any(_same(f, g, F) for g in facs):
-                    continue
-                facs.append(f)
+        for t in texts:
+            f = sp.sympify(t, locals={"sqrt": sp.sqrt, **{str(b): b for b in B}})
+            if sp.Poly(f, *B).total_degree() == 1 and len(f.free_symbols) == 1:
+                continue                            # (a face of the domain)
+            if any(_same(f, g, F) for g in facs):
+                continue
+            facs.append(f)
         S = np.asarray(samples, float)
         keep = []
         for f in facs:
@@ -331,7 +350,7 @@ def find_surfaces(S, n_rows=24, n_check=600, seed=0, log=print, sheets=None, rou
         rows = list(domain_samples(n_rows, seed))
         chk = np.vstack([domain_samples(n_check, seed + 1), domain_samples(n_check // 3, seed + 2, margin=1e-4)])
         for rnd in range(rounds):
-            surfs = G.surfaces(rows, log=log)
+            surfs = G.surfaces(rows, log=log, cache=S.out(f"surface_rows_{i}" if many else "surface_rows"))
             bad, keys = G.check_cells(surfs, chk)
             log(f"{S.sheets[i]} round {rnd + 1}: {len(surfs)} surfaces; sign cells with two shapes: {len(bad)}")
             if not bad:
