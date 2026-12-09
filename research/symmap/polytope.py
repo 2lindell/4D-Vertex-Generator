@@ -303,10 +303,11 @@ class Group:
         log(f"{len(facs)} irreducible factors, {len(keep)} changing sign in the domain")
         return keep
 
-    def check_cells(self, surfaces, samples):
-        """Every sign cell of the surfaces one shape at the samples: -> {signs: set of keys} for the cells that fail."""
+    def check_cells(self, surfaces, samples, keys=None):
+        """Every sign cell of the surfaces one shape at the samples: -> {signs: set of keys} for the cells that fail.
+        keys: the samples' shapes, if already read (they do not change between rounds)."""
         fns = [sp.lambdify([B], f, "numpy") for f in surfaces]
-        keys = self.classify(samples)
+        keys = self.classify(samples) if keys is None else keys
         cells = {}
         for b, k in zip(samples, keys):
             if k is None:
@@ -349,9 +350,18 @@ def find_surfaces(S, n_rows=24, n_check=600, seed=0, log=print, sheets=None, rou
         G = S.group(i) if many else S.group()
         rows = list(domain_samples(n_rows, seed))
         chk = np.vstack([domain_samples(n_check, seed + 1), domain_samples(n_check // 3, seed + 2, margin=1e-4)])
+        kpath = S.out(f"surface_rows_{i}_keys" if many else "surface_rows_keys")    # (the samples' shapes, read once:
+        try:                                                                        #  kept with the search's cache)
+            ck = json.load(open(kpath))
+            keys = ck["keys"] if ck.get("n") == len(chk) and ck.get("seed") == seed else None
+        except (FileNotFoundError, ValueError):
+            keys = None
+        if keys is None:
+            keys = G.classify(chk)
+            json.dump({"n": len(chk), "seed": seed, "keys": keys}, open(kpath, "w"))
         for rnd in range(rounds):
             surfs = G.surfaces(rows, log=log, cache=S.out(f"surface_rows_{i}" if many else "surface_rows"))
-            bad, keys = G.check_cells(surfs, chk)
+            bad, keys = G.check_cells(surfs, chk, keys)
             log(f"{S.sheets[i]} round {rnd + 1}: {len(surfs)} surfaces; sign cells with two shapes: {len(bad)}")
             if not bad:
                 break
