@@ -257,3 +257,4 @@ research/prism_atlas/exact/*_reads_*.pkl
 # symmap surface search caches (resumable intermediate work; the results are <name>_surfaces_<i>.json)
 research/**/exact/*_surface_rows*.json
 research/**/exact/*_surface_rows*.json.tmp
+research/h4_atlas/exact/a4_curves_ixoic*_pairs.json
