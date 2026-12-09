@@ -122,7 +122,12 @@ def shadow_pair(p, q, i, j, log=print):
     comps = []
     for f in facs:
         got = None
-        for how in ("L = minAssGTZ(I);", "LIFT", "L = list(radical(equidimMax(I)));"):
+        # (A4_SHADOW_LIFT=1: the lift first, GTZ after; over Q(sqrt2, sqrt5) GTZ almost never finished a factor in its
+        #  two minutes and the lift then did, so the two minutes were lost on every factor)
+        order = ("L = minAssGTZ(I);", "LIFT", "L = list(radical(equidimMax(I)));")
+        if os.environ.get("A4_SHADOW_LIFT") == "1":
+            order = ("LIFT", "L = minAssGTZ(I);", "L = list(radical(equidimMax(I)));")
+        for how in order:
             if how == "LIFT":
                 # (the curve over an irreducible factor f of the resultant in b4 when it lies over f one to one: an
                 #  element a*b4 - c of the pair's ideal with a not vanishing on f gives b4 = c/a there, and
