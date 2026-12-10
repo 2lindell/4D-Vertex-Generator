@@ -502,8 +502,14 @@ def points(polys, C, log=print, digits=30):
                     iso_x = ("" if tag in ("crit", "sing") else
                              f' kill EQ; ideal EQ = std(sat(phi(G), phi(EX))) + phi(EX); JX = std(EQ); '
                              f'if(dim(JX)==0 && vdim(JX)>0){{ {emit} }}')
+                    # (the singular points from the critical points' basis: where the curve's two gradients are
+                    #  parallel every determinant with them vanishes, so they are among the critical points. The
+                    #  minors alone took 209 s over the field on an ixoic sheet 0 curve for 12 points)
+                    std_ = ("ideal JX; if(defined(JXC)){ JX = std(JXC + phi(EX)); kill JXC; } else { JX = std(EQ); }"
+                            if tag == "sing" else "ideal JX = std(EQ);")
+                    keep_ = " if(dim(JX)==0){ ideal JXC = JX; }" if tag == "crit" else ""
                     body_.append(
-                        f'ideal EX = {ex}; setring rx; ideal EQ = phi(G) + phi(EX); ideal JX = std(EQ); '
+                        f'ideal EX = {ex}; setring rx; ideal EQ = phi(G) + phi(EX); {std_}{keep_} '
                         f'if(dim(JX)==0 && vdim(JX)>0){{ {emit} }} '
                         f'if(dim(JX)>0){{ print("D {tag}");{iso_x} }} kill JX; kill EQ; setring r; kill EX;')
                     continue
