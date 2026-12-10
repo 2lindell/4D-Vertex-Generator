@@ -490,17 +490,22 @@ def points(polys, C, log=print, digits=30):
                     # (over the field: the job's basis in rx, and what a4_fieldsolve needs to solve it: its
                     #  equations, standard monomials, the normal forms of b1..b3 and their products with them; a
                     #  surface holding a piece of the curve has that piece taken out first, as below)
-                    emit = (f'print("X {tag}"); print("E {tag} " + string(phi(G) + phi(EX))); ideal KB = kbase(JX); '
+                    emit = (f'print("X {tag}"); print("E {tag} " + string(EQ)); ideal KB = kbase(JX); '
                             f'print("K {tag} " + string(KB)); for(jj=1;jj<=3;jj++){{ '
                             f'print("N {tag} " + string(jj) + " " + string(reduce(var(jj), JX))); '
                             f'for(ii=1;ii<=size(KB);ii++){{ print("M {tag} " + string(jj) + " " + string(ii) + " " + '
                             f'string(reduce(var(jj)*KB[ii], JX))); }} }} kill KB;')
+                    # (the piece taken out here by saturating the curve by the surface: the curve's other pieces,
+                    #  then their crossings with it, where they meet the piece too (points of both). The meeting's
+                    #  top-dimensional part (equidimMax), as over Q, ran past 10 minutes on a quartic of ixoic sheet
+                    #  0 even over the field; the saturation takes a second)
                     iso_x = ("" if tag in ("crit", "sing") else
-                             f' JX = std(sat(JX, equidimMax(JX))); if(dim(JX)==0 && vdim(JX)>0){{ {emit} }}')
+                             f' kill EQ; ideal EQ = std(sat(phi(G), phi(EX))) + phi(EX); JX = std(EQ); '
+                             f'if(dim(JX)==0 && vdim(JX)>0){{ {emit} }}')
                     body_.append(
-                        f'ideal EX = {ex}; setring rx; ideal JX = std(phi(G) + phi(EX)); '
+                        f'ideal EX = {ex}; setring rx; ideal EQ = phi(G) + phi(EX); ideal JX = std(EQ); '
                         f'if(dim(JX)==0 && vdim(JX)>0){{ {emit} }} '
-                        f'if(dim(JX)>0){{ print("D {tag}");{iso_x} }} kill JX; setring r; kill EX;')
+                        f'if(dim(JX)>0){{ print("D {tag}");{iso_x} }} kill JX; kill EQ; setring r; kill EX;')
                     continue
                 if tag in ("crit", "sing"):
                     iso = ""
