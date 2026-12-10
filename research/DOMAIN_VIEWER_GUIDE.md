@@ -160,9 +160,15 @@ to its family's atlas.
     pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3);
   - each traced arc of it gets the degenerate surfaces it lies on (zero at three of its traced points) (§1.4);
   - an arc running through an exact point of the map is cut there: a whole curve can lack a point another curve
-    sharing one of its pieces has (§1.4).
+    sharing one of its pieces has (§1.4);
+  - it is written as its pair's own equations, marked by a generator 0, and its basis is never computed: on a few
+    ixoic pairs even that took over an hour. Its surfaces are the pair's own (more per arc, above);
+  - where its pieces meet (its singular points: every 2 x 2 minor of its two surfaces' gradients in b zero) is
+    solved directly: the critical points that hold them are dropped where L's determinant vanishes on a piece, and
+    a crossing with a surface holding a piece takes out the points on that piece;
+  - where L is constant on one of its pieces (no level crosses it), it is also traced out of its own exact points.
   Checked on ixitic sheets 0 and 3 with every pair kept whole: the same arcs as the split curves gave (67 and 243),
-  their ends, paths and surfaces alike.
+  their ends, paths and surfaces alike. Each of the last three rules came from a difference that check found.
 
 ### 1.3 Points (`a4_curves.py`)
 

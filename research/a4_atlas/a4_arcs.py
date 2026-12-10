@@ -278,6 +278,14 @@ def arcs_of(c, cur, known_ids, Pts):
         print(f"  curve {c}: traced from its {len(known_ids)} points ({len(bad)} level traces had failed): "
               f"{len(out2)} arcs, {len(bad2)} traces failed", flush=True)
         out, bad = out2, [b for b in bad2 if b[1] != "left the chamber"]
+    elif AC.whole(cur["ideal"]) and "crit" in cur.get("degenerate", []) and len(known_ids) >= 2 and \
+            SURFS is not None:
+        # (a curve kept whole with L constant on one of its pieces (a line of the face b1 = 0 at b4 fixed, ixitic
+        #  sheet 3): no level crosses that piece, so the levels found only its other pieces' arcs. It is traced out
+        #  of its own exact points as well, and what both find is kept once (below))
+        out2, bad2, _ = arcs_from_points(c, cur, known_ids, Pts, SURFS)
+        out = out + out2
+        bad = bad + [b for b in bad2 if b[1] != "left the chamber"]
     if not out and not bad and len(known_ids) >= 2:
         # (a curve with points in the domain and no arc through them: never left out silently)
         bad.append((c, "no arc found between its points", None, None))
