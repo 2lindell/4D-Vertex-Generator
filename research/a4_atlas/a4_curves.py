@@ -428,9 +428,10 @@ def points(polys, C, log=print, digits=30):
                 G_of(cur["ideal"])]
         body += [f"poly s{i} = {p};" for i, p in enumerate(polys)]
         body.append("ideal J; int i; int k; int ii; int jj; def R; list S;")
-        if NVAR == 5 and whole(cur["ideal"]):
-            # (the ring over Q(s) for a surface holding a piece of a curve kept whole (see run): s a parameter, b4
-            #  eliminated by the chamber's sum; phi takes r's polynomials there)
+        FM = NVAR == 5 and whole(cur["ideal"])
+        if FM:
+            # (a curve kept whole, over a field Q(s): every job's basis over the field itself (ring rx, s a parameter,
+            #  b4 eliminated by the chamber's sum; phi takes r's polynomials there), its points by a4_fieldsolve)
             body.append(f"ring rx=(0,s),(b1,b2,b3),dp; minpoly={MINPOLY}; option(redSB); short=0; "
                         f"map phi = r, b1, b2, b3, 1-b1-b2-b3, s; setring r;")
         lin = all(len(re.findall(r"\^|\*b", g)) == 0 for g in cur["ideal"].split(","))
@@ -453,12 +454,21 @@ def points(polys, C, log=print, digits=30):
             #  tell whether the curve enters the chamber at all ("W": L degenerate on it))
             comb = ("g1=0; g2=0; for(ii=1;ii<=size(G);ii++){ g1=g1+random(-99,99)*G[ii]; g2=g2+random(-99,99)*G[ii]; } "
                     "for(jj=1;jj<=4;jj++){ JQ[jj,1]=diff(g1,var(jj)); JQ[jj,2]=diff(g2,var(jj)); } ")
-            body.append(f"poly g1; poly g2; int tries; J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
-                        f"while(dim(J)>0 && tries<2){{ tries++; {comb} CR = det(JQ); "
-                        f"J = std(G + CR + ideal(b1+b2+b3+b4-1)); }} "
-                        f"if(dim(J)>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ {rows}; JQ[jj,3]=diff({L2},var(jj)); }} "
-                        f"CR = det(JQ); J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
-                        f"if(dim(J)>0){{ {comb} CR = det(JQ); }} }}")
+            if FM:
+                # (over the field (rx): the dimension of the critical ideal there, the same as over Q)
+                dm = "setring rx; ideal JX = std(phi(G) + phi(CR)); dcr = dim(JX); kill JX; setring r;"
+                body.append(f"poly g1; poly g2; int tries; int dcr; {dm} "
+                            f"while(dcr>0 && tries<2){{ tries++; {comb} CR = det(JQ); {dm} }} "
+                            f"if(dcr>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ {rows}; JQ[jj,3]=diff({L2},var(jj)); }} "
+                            f"CR = det(JQ); {dm} "
+                            f"if(dcr>0){{ {comb} CR = det(JQ); }} }}")
+            else:
+                body.append(f"poly g1; poly g2; int tries; J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
+                            f"while(dim(J)>0 && tries<2){{ tries++; {comb} CR = det(JQ); "
+                            f"J = std(G + CR + ideal(b1+b2+b3+b4-1)); }} "
+                            f"if(dim(J)>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ {rows}; JQ[jj,3]=diff({L2},var(jj)); }} "
+                            f"CR = det(JQ); J = std(G + CR + ideal(b1+b2+b3+b4-1)); "
+                            f"if(dim(J)>0){{ {comb} CR = det(JQ); }} }}")
             # (the generic L2's critical points first on the two lowest surfaces through the curve: a determinant
             #  of low degree; with the random combinations of the curve's own generators (degree up to 8 on the
             #  ixitic sheets) it reached degree 14 and some 300 solutions, which solve() did not finish in hours)
@@ -472,17 +482,28 @@ def points(polys, C, log=print, digits=30):
                        f'print(t); }} kill R; setring r; def R;')
                 # (a surface holding a piece of a curve kept whole (A4_WHOLE_PAIR) meets it in that piece and in
                 #  isolated points on its other pieces: the piece taken out (the meeting saturated by its top-
-                #  dimensional part), the points are solved too. For an irreducible curve there are none)
-                #  With a field root s, in the ring over Q(s) with b4 = 1 - b1 - b2 - b3 (rx): there the same
-                #  saturation took 15 s where over Q with s a variable it ran past 10 minutes (ixoic sheet 0; the
-                #  points step held for hours on such surfaces); the points then solved back in r)
+                #  dimensional part), the points are solved too. For an irreducible curve there are none.
+                #  Over a field Q(s) (FM), in the ring over Q(s) itself: there that saturation took 15 s where over Q
+                #  with s a variable it ran past 10 minutes, and a crossing's basis 6 s where it took 644 s (ixoic
+                #  sheet 0, where the points step held for hours a curve))
+                if FM:
+                    # (over the field: the job's basis in rx, and what a4_fieldsolve needs to solve it: its
+                    #  equations, standard monomials, the normal forms of b1..b3 and their products with them; a
+                    #  surface holding a piece of the curve has that piece taken out first, as below)
+                    emit = (f'print("X {tag}"); print("E {tag} " + string(phi(G) + phi(EX))); ideal KB = kbase(JX); '
+                            f'print("K {tag} " + string(KB)); for(jj=1;jj<=3;jj++){{ '
+                            f'print("N {tag} " + string(jj) + " " + string(reduce(var(jj), JX))); '
+                            f'for(ii=1;ii<=size(KB);ii++){{ print("M {tag} " + string(jj) + " " + string(ii) + " " + '
+                            f'string(reduce(var(jj)*KB[ii], JX))); }} }} kill KB;')
+                    iso_x = ("" if tag in ("crit", "sing") else
+                             f' JX = std(sat(JX, equidimMax(JX))); if(dim(JX)==0 && vdim(JX)>0){{ {emit} }}')
+                    body_.append(
+                        f'ideal EX = {ex}; setring rx; ideal JX = std(phi(G) + phi(EX)); '
+                        f'if(dim(JX)==0 && vdim(JX)>0){{ {emit} }} '
+                        f'if(dim(JX)>0){{ print("D {tag}");{iso_x} }} kill JX; setring r; kill EX;')
+                    continue
                 if tag in ("crit", "sing"):
                     iso = ""
-                elif NVAR == 5 and whole(cur["ideal"]):
-                    iso = (f' setring rx; ideal JX = std(phi(G) + phi({expr})); JX = std(sat(JX, equidimMax(JX))); '
-                           f'string strx = string(JX); int dx = dim(JX); int vx = vdim(JX); kill JX; setring r; '
-                           f'if(dx==0 && vx>0){{ execute("J = std(ideal(" + strx + ") + ideal(b1+b2+b3+b4-1, {MINPOLY}));"); '
-                           f'{sol} }} kill strx; kill dx; kill vx;')
                 else:
                     iso = f' J = std(sat(J, equidimMax(J))); if(dim(J)==0 && vdim(J)>0){{ {sol} }}'
                 body_.append(
@@ -497,6 +518,10 @@ def points(polys, C, log=print, digits=30):
             except subprocess.TimeoutExpired:
                 raise RuntimeError(f"timed out after {lim}s") from None
             pts_, deg_ = [], []
+            if FM:
+                import a4_fieldsolve
+                out = out + "\n" + "\n".join(a4_fieldsolve.points_lines(out, a4_fieldsolve.mp.mpf(
+                    str(sp.N(ROOT, a4_fieldsolve.DPS + 20))), NVAR))
             for line in out.splitlines():
                 if line.startswith("P "):
                     parts = line.split()

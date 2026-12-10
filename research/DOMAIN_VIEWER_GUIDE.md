@@ -157,11 +157,19 @@ to its family's atlas.
   when characteristic sets do not split it in their minute, the pair's whole meeting is one curve (its ideal with the
   field's equation, reduced: about a minute). The later steps take it as it is:
   - a surface holding one of its pieces is marked degenerate on it (`D`), and its isolated crossings with the other
-    pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3). That saturation is
-    done over the field itself (Singular's ring (0,s) with the minpoly, b4 = 1 − b1 − b2 − b3), then the points
-    solved back over Q: over Q with s a variable it took over 10 minutes a surface, and a curve lying on 18
-    surfaces held the ixoic points step for hours; over the field the whole curve took 2 minutes. Checked on ixitic
-    sheets 0 and 3: the same arcs and points;
+    pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3);
+  - every one of its point jobs is done over the field itself (Singular's ring (0,s) with the minpoly,
+    b4 = 1 − b1 − b2 − b3), not over Q with s a variable: there a saturation took over 10 minutes a surface and a
+    critical-point basis 644 s (6 s over the field), and converting back to Q for `solve()` as long. The points
+    come from the basis by `a4_fieldsolve.py`: the multiplication matrices on its standard monomials with s set to
+    its value, every solution as an eigenvector (numpy), each real one in the chamber refined by Newton to 100
+    digits on the job's own equations and kept when they hold there to 1e-30. A multiple solution's eigenvalues
+    spread (about eps^(1/m)): a start that does not converge is retried from its cluster's mean (complex members
+    too), and a coordinate within 1e-12 of 0 set to 0 where the equations hold as well (ixoic sheet 0's corner
+    (1, 0, 0, 0), a fourfold crossing, was lost, or found 1e-15 outside the chamber, without these). A looser
+    test (1e-12) took points 1e-5 from that corner for crossings. Checked on ixitic sheets 0 and 3 (every pair
+    whole): the same arcs (67, 243) and points (1787, 6435) as `solve()`; on an ixoic sheet 0 curve the same 21
+    points in 70 s, where `solve()` over Q had run for hours;
   - each traced arc of it gets the degenerate surfaces it lies on (zero at three of its traced points) (§1.4);
   - an arc running through an exact point of the map is cut there: a whole curve can lack a point another curve
     sharing one of its pieces has (§1.4);
