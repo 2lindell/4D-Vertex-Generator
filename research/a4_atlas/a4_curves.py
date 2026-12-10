@@ -530,9 +530,12 @@ def points(polys, C, log=print, digits=30):
                 raise RuntimeError(f"timed out after {lim}s") from None
             pts_, deg_ = [], []
             if FM:
-                import a4_fieldsolve
-                out = out + "\n" + "\n".join(a4_fieldsolve.points_lines(out, a4_fieldsolve.mp.mpf(
-                    str(sp.N(ROOT, a4_fieldsolve.DPS + 20))), NVAR))
+                # (a4_fieldsolve in its own process: the worker threads then solve in parallel)
+                r_ = subprocess.run([sys.executable, os.path.join(HERE, "a4_fieldsolve.py"), str(sp.N(ROOT, 130)),
+                                     str(NVAR)], input=out, capture_output=True, text=True)
+                if r_.returncode != 0:
+                    raise RuntimeError("a4_fieldsolve: " + r_.stderr[-1500:])
+                out = out + "\n" + r_.stdout
             for line in out.splitlines():
                 if line.startswith("P "):
                     parts = line.split()

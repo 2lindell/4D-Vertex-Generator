@@ -285,3 +285,11 @@ def points_lines(out, s0, nvar=5):
             vals = [mp.nstr(v, 30, strip_zeros=False) for v in (y[0], y[1], y[2], b4, s0)][:nvar]
             lines.append(f"P {tag} " + " ".join(vals))
     return lines
+
+
+if __name__ == "__main__":
+    # (run apart from a4_curves, Singular's output on stdin: its worker threads then solve in parallel, where in one
+    #  process Python's lock held them to one core)
+    import sys
+    s0 = mp.mpf(sys.argv[1])
+    print("\n".join(points_lines(sys.stdin.read(), s0, int(sys.argv[2]))))
