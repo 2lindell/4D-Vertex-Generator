@@ -364,6 +364,47 @@ def main(group):
         segs += o
         bad += b
         nseeds += k
+    # (an arc running through an exact point of the map is cut there: a curve's own points are where the surfaces
+    #  cross it, and a curve kept whole (A4_WHOLE_PAIR) can lack a point of another curve sharing one of its pieces
+    #  (ixitic sheet 3 kept whole: a line traced once whole by one curve and once in two by another, the cut point
+    #  found only by the second). Every arc ends on exact points and passes through none; the halves are then the
+    #  other curve's arcs, kept once below)
+    from scipy.spatial import cKDTree as _KDT
+    PA = np.array([np.asarray(q, float) for q in Pts])
+    tP = _KDT(PA)
+    cut_segs, ncut = [], 0
+    for s_ in segs:
+        todo = [s_]
+        while todo:
+            t_ = todo.pop()
+            Q = np.asarray(t_["pts"], float)
+            hit = None
+            for m in range(1, len(Q) - 2):              # (segment m .. m+1, away from the arc's ends)
+                A_, B_ = Q[m], Q[m + 1]
+                h = np.linalg.norm(B_ - A_)
+                for pi in tP.query_ball_point((A_ + B_) / 2, h / 2 + 1e-9):
+                    if pi in t_["ends"]:
+                        continue
+                    tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
+                    # (on the arc: within 1e-6 of its traced chain, the chain's sag between steps)
+                    if np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi]) < 1e-6 and \
+                            min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) > 1e-6:
+                        hit = (m, pi)
+                        break
+                if hit:
+                    break
+            if hit is None:
+                cut_segs.append(t_)
+                continue
+            m, pi = hit
+            ncut += 1
+            Qa = np.vstack([Q[:m + 1], PA[pi]])
+            Qb = np.vstack([PA[pi], Q[m + 1:]])
+            todo.append(dict(t_, ends=(t_["ends"][0], pi), pts=Qa))
+            todo.append(dict(t_, ends=(pi, t_["ends"][1]), pts=Qb))
+    if ncut:
+        print(f"  {ncut} arcs cut at an exact point they ran through", flush=True)
+    segs = cut_segs
     # (a curve kept whole (A4_WHOLE_PAIR: a hard pair's whole meeting, not split into irreducible curves) can have
     #  one of its pieces on a further surface: the curve step marks that surface degenerate on it (its crossing is a
     #  curve, not points) instead of listing it as the curve's own. Each arc of such a curve lies on that surface

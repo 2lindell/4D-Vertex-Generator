@@ -149,6 +149,20 @@ to its family's atlas.
   - A background job stops at 2 hours: restart it, and it carries on from the cache.
   - Kill orphaned Singular processes (parent PID 1) after stopping a run.
   - Cap memory (`ulimit -v`) on the big steps. The critical-point minors once took 12 GB.
+  - **One pair's error must fail that pair only.** A timeout escaping a worker thread stopped the main loop's
+    saving, while the other workers went on computing: three hours of ixoic pairs were computed and thrown away.
+    Catch every error per pair, and write the cache aside and move it into place, so a stop mid-write never breaks
+    it.
+- **A hard pair kept whole** (`A4_WHOLE_PAIR=1`; ixoic, over Q(√2, √5), where GTZ and the shadows took hours a pair):
+  when characteristic sets do not split it in their minute, the pair's whole meeting is one curve (its ideal with the
+  field's equation, reduced: about a minute). The later steps take it as it is:
+  - a surface holding one of its pieces is marked degenerate on it (`D`), and its isolated crossings with the other
+    pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3);
+  - each traced arc of it gets the degenerate surfaces it lies on (zero at three of its traced points) (§1.4);
+  - an arc running through an exact point of the map is cut there: a whole curve can lack a point another curve
+    sharing one of its pieces has (§1.4).
+  Checked on ixitic sheets 0 and 3 with every pair kept whole: the same arcs as the split curves gave (67 and 243),
+  their ends, paths and surfaces alike.
 
 ### 1.3 Points (`a4_curves.py`)
 

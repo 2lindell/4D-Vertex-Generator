@@ -5,7 +5,8 @@
 #   - exact steps (curves, arcs, faces): at most MAX sheets at a time (2 while surface searches run, else 3), each
 #     with A4_GTZ_LIMIT=120 (the shadows sooner: GTZ seldom finishes what characteristic sets could not here) and
 #     A4_SHADOW_LIFT=1 (each factor's lift tried before GTZ) and A4_FINAL_LIMIT=3600 (an hour to write a hard pair's
-#     curves in the ring the later steps use; ten minutes was too short on sheet 2's surface 13).
+#     curves in the ring the later steps use; ten minutes was too short on sheet 2's surface 13), and A4_WHOLE_PAIR=1
+#     (a pair characteristic sets cannot split in a minute kept whole: GUIDE 1.2; checked on ixitic sheets 0 and 3).
 #     bash research/h4_atlas/ixoic_run.sh            (from anywhere; logs in research/h4_atlas/exact/logs)
 cd "$(dirname "$0")/.." || exit 1
 EX=h4_atlas/exact
@@ -33,7 +34,7 @@ for i in 2 5 0 9 1 3 4 6 7 8; do
   [ -f $EX/ixoic_surfaces_$i.json ] || continue
   pgrep -f "symmap ixoic exact $i$" >/dev/null && continue
   if [ "$running" -lt "$MAX" ]; then
-    (A4_GTZ_LIMIT=120 A4_SHADOW_LIFT=1 A4_FINAL_LIMIT=3600 nohup nice -n 10 timeout 360000 python3 -m symmap ixoic exact $i >> $LOG/ixoic_exact_$i.log 2>&1 &)
+    (A4_GTZ_LIMIT=120 A4_SHADOW_LIFT=1 A4_FINAL_LIMIT=3600 A4_WHOLE_PAIR=1 nohup nice -n 10 timeout 360000 python3 -m symmap ixoic exact $i >> $LOG/ixoic_exact_$i.log 2>&1 &)
     running=$((running + 1))
     echo "exact: started sheet $i"
   fi
