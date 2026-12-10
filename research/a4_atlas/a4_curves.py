@@ -461,14 +461,14 @@ def points(polys, C, log=print, digits=30):
         def run(jobs_, plain=False):
             body_ = list(body[:n_plain] if plain else body)
             for tag, expr in jobs_:
-                ex = expr if tag == "crit" else f"ideal({expr})"
+                ex = expr if tag in ("crit", "sing") else f"ideal({expr})"
                 sol = (f'R = solve(J, {digits}, 0, "nodisplay"); setring R; '
                        f'for(i=1;i<=size(SOL);i++){{ string t="P {tag}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
                        f'print(t); }} kill R; setring r; def R;')
                 # (a surface holding a piece of a curve kept whole (A4_WHOLE_PAIR) meets it in that piece and in
                 #  isolated points on its other pieces: the piece taken out (the meeting saturated by its top-
                 #  dimensional part), the points are solved too. For an irreducible curve there are none)
-                iso = ("" if tag == "crit" else
+                iso = ("" if tag in ("crit", "sing") else
                        f' J = std(sat(J, equidimMax(J))); if(dim(J)==0 && vdim(J)>0){{ {sol} }}')
                 body_.append(
                     f'J = std(G + {ex} + ideal(b1+b2+b3+b4-1)); '
@@ -498,7 +498,16 @@ def points(polys, C, log=print, digits=30):
         # (first the chamber's faces and L's critical points: a piece of the curve in the chamber reaches the
         #  chamber's boundary or, closed, has a critical point of L; a curve with neither there has no point in the
         #  chamber, and its crossings with the other surfaces (the costly ones) are not needed)
-        first = [jb for jb in jobs if jb[0] == "crit" or (isinstance(jb[0], int) and jb[0] < 4)]
+        # (a curve kept whole: where its pieces meet, its singular points (every 2 x 2 minor of its two surfaces'
+        #  gradients zero), solved directly. The critical points hold them too, but where L's determinant vanishes on
+        #  a piece (degenerate, "W") they are dropped, and the crossing with a surface holding a piece takes out the
+        #  points on that piece: ixitic sheet 3, every pair whole, lost the corner where a line of the face b1 = 0
+        #  meets the edge b1 = b2 = 0, and with it the line's arcs)
+        if whole(cur["ideal"]):
+            a_, b_ = cur["on"][:2]
+            dv = ",".join(f"diff(s{k_},b{v + 1})" for k_ in (a_, b_) for v in range(4))     # (in b only: s is the
+            jobs.append(("sing", f"minor(matrix(ideal({dv}),2,4),2)"))                    #  field's root)
+        first = [jb for jb in jobs if jb[0] in ("crit", "sing") or (isinstance(jb[0], int) and jb[0] < 4)]
         rest = [jb for jb in jobs if jb not in first]
         forced = False
         try:
