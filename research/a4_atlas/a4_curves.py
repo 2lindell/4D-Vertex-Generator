@@ -656,16 +656,43 @@ def meets(C, log=print, digits=30):
             if b > a and on[a] & on[b] and (TAGS is None or set(C[a]["tags"]) & set(C[b]["tags"])):
                 pairs[a].append(b)
 
+    import threading
+    lock = threading.Lock()
+    mc_path = POINT_CACHE.replace("_points.json", "_meets.json") if POINT_CACHE else None
+    mc = json.load(open(mc_path)) if mc_path and os.path.exists(mc_path) else {}
+
     def job(a):
+        ck = C[a]["ideal"] + "|" + ";".join(C[b]["ideal"] for b in pairs[a])
+        if ck in mc:
+            return a, [(b, p) for b, p in mc[ck]]
         body = ['LIB "solve.lib";', ring(),
-                G_of(C[a]["ideal"]), "ideal J; int i; int k; def R;"]
+                G_of(C[a]["ideal"]), "ideal J; int i; int k; int ii; int jj; def R;"]
+        if NVAR == 5:
+            # (over a field Q(s): in the ring over the field itself, solved by a4_fieldsolve, as the points step)
+            body.append(f"ring rx=(0,s),(b1,b2,b3),dp; minpoly={MINPOLY}; option(redSB); short=0; "
+                        f"map phi = r, b1, b2, b3, 1-b1-b2-b3, s; setring r;")
         for b in pairs[a]:
+            if NVAR == 5:
+                body.append(
+                    f'ideal EX = ideal({C[b]["ideal"]}); setring rx; ideal EQ = phi(G) + phi(EX); ideal JX = std(EQ); '
+                    f'if(dim(JX)==0 && vdim(JX)>0){{ print("X {b}"); print("E {b} " + string(EQ)); ideal KB = kbase(JX); '
+                    f'print("K {b} " + string(KB)); for(jj=1;jj<=3;jj++){{ '
+                    f'print("N {b} " + string(jj) + " " + string(reduce(var(jj), JX))); '
+                    f'for(ii=1;ii<=size(KB);ii++){{ print("M {b} " + string(jj) + " " + string(ii) + " " + '
+                    f'string(reduce(var(jj)*KB[ii], JX))); }} }} kill KB; }} kill JX; kill EQ; setring r; kill EX;')
+                continue
             body.append(
                 f'J = std(G + ideal({C[b]["ideal"]}) + ideal(b1+b2+b3+b4-1)); '
                 f'if(dim(J)==0 && vdim(J)>0){{ R = solve(J, {digits}, 0, "nodisplay"); setring R; '
                 f'for(i=1;i<=size(SOL);i++){{ string t="P {b}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
                 f'print(t); }} kill R; setring r; def R; }}')
         out = sing("\n".join(body)) if pairs[a] else ""
+        if NVAR == 5 and out:
+            r_ = subprocess.run([sys.executable, os.path.join(HERE, "a4_fieldsolve.py"), str(sp.N(ROOT, 130)),
+                                 str(NVAR)], input=out, capture_output=True, text=True)
+            if r_.returncode != 0:
+                raise RuntimeError("a4_fieldsolve: " + r_.stderr[-1500:])
+            out = r_.stdout
         got = []
         for line in out.splitlines():
             if line.startswith("P "):
@@ -675,9 +702,14 @@ def meets(C, log=print, digits=30):
                     continue
                 got.append((int(parts[1]), {"by": f"curve {parts[1]}", "beta": [repr(v.real) for v in z[:4]],
                                             "exact": parts[2:6]}))
+        if mc_path:
+            with lock:
+                mc[ck] = got
+                json.dump(mc, open(mc_path + ".tmp", "w"))
+                os.replace(mc_path + ".tmp", mc_path)
         return a, got
     n = 0
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('A4_POINT_JOBS', '4'))) as ex:
         for a, got in ex.map(job, sorted(pairs)):
             for b, p in got:
                 C[a]["points"].append(p)
