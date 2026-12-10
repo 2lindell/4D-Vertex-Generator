@@ -320,20 +320,44 @@ def curves(polys, log=print):
             ctag.setdefault(key, set()).update(TAGS[int(i)] & TAGS[int(j)])
     keys = sorted(found)
     log(f"  {len(keys)} distinct curves from {len(jobs)} pairs")
-    # (each curve's surfaces, exactly: every polynomial lying in its ideal)
-    body = [HEAD] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + ["ideal G; int k; string on;"]
+    # (each curve's surfaces, exactly: every polynomial lying in its ideal. Over a field Q(s) in the ring over the
+    #  field itself (s a parameter: the ideal's s-equation becomes 0), the same membership; over Q with s a variable
+    #  the bases of ixoic sheet 2's 1194 curves ran past 2 hours in one script. In batches, kept as each is done)
+    head = (f"ring r=(0,s),(b1,b2,b3,b4),dp; minpoly={MINPOLY}; option(redSB);" if NVAR == 5 else HEAD)
+    on_path = PAIR_CACHE.replace("_pairs.json", "_on.json") if PAIR_CACHE else None
+    oc = json.load(open(on_path)) if on_path and os.path.exists(on_path) else {}
     on = {}
+    todo = []
     for c, key in enumerate(keys):
         if whole(key):                              # (a curve kept whole: its pair's surfaces; more per arc, a4_arcs)
             on[c] = sorted(found[key])
-            continue
-        tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
-        body.append(f'G = std(ideal({key})); on = ""; {tests} print("O {c}"+on);')
-    out = sing("\n".join(body))
-    for line in out.splitlines():
-        if line.startswith("O "):
-            parts = line.split()
-            on[int(parts[1])] = sorted(int(x) for x in parts[2:])
+        elif key in oc:
+            on[c] = oc[key]
+        else:
+            todo.append(c)
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+
+    def batch(cs):
+        body = [head] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + ["ideal G; int k; string on;"]
+        for c in cs:
+            tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
+            body.append(f'G = std(ideal({keys[c]})); on = ""; {tests} print("O {c}"+on);')
+        res = {}
+        for line in sing("\n".join(body)).splitlines():
+            if line.startswith("O "):
+                parts = line.split()
+                res[int(parts[1])] = sorted(int(x) for x in parts[2:])
+        with lock:
+            on.update(res)
+            oc.update({keys[c]: v for c, v in res.items()})
+            if on_path:
+                json.dump(oc, open(on_path + ".tmp", "w"))
+                os.replace(on_path + ".tmp", on_path)
+            log(f"  surfaces on curves: {len(on)}/{len(keys)}")
+    with ThreadPoolExecutor(int(os.environ.get("A4_POINT_JOBS", "4"))) as ex:
+        list(ex.map(batch, [todo[k:k + 20] for k in range(0, len(todo), 20)]))
     return [dict({"ideal": key, "on": on[c]}, **({"tags": sorted(ctag[key])} if TAGS is not None else {}))
             for c, key in enumerate(keys)]
 
