@@ -89,6 +89,11 @@ class Poly:
     def f_np(self, x):
         return float(self.c @ np.prod(x[None, :] ** self.e, axis=1))
 
+    def r_np(self, x):
+        """Its value relative to its terms' size."""
+        t = self.c * np.prod(x[None, :] ** self.e, axis=1)
+        return abs(t.sum()) / (np.abs(t).sum() + 1)
+
     def g_np(self, x):
         g = np.zeros(3)
         for v in range(3):
@@ -121,7 +126,7 @@ def refine(eqs, x0, iters=150):
     """Newton (Gauss-Newton where the equations are more than the unknowns) from x0: first in double precision, then
     to DPS digits; None if the equations do not hold there."""
     x = np.array(x0, dtype=float)
-    for _ in range(iters):                       # (double precision, to start from)
+    for _ in range(40):                          # (double precision, to start from)
         F = np.array([P.f_np(x) for P in eqs])
         J = np.array([P.g_np(x) for P in eqs])
         try:
@@ -133,6 +138,11 @@ def refine(eqs, x0, iters=150):
         x = x + d
         if np.max(np.abs(d)) < 1e-15:
             break
+    # (a start the equations are far from holding at, in double precision, is no solution: a complex one near the
+    #  real space, most often. Taken to 100 digits each cost hundreds of steps: on ixoic sheet 5's split curves a
+    #  job ran 20 minutes)
+    if not np.all(np.isfinite(x)) or max(P.r_np(x) for P in eqs) > 1e-6:
+        return None
     x = [mp.mpf(float(v)) for v in x]
     best, rb, stall = x, None, 0
     for _ in range(iters):
@@ -242,6 +252,8 @@ def solve_block(blk, s0, tol=1e-3):
     for x in failed:
         for R in (1e-4, 1e-3, 1e-2):
             cl = [z for z in allx if np.max(np.abs(z - x)) < R]
+            if len(cl) < 2:
+                continue                        # (no cluster: nothing to average)
             c = np.mean(cl, axis=0)
             if np.max(np.abs(c.imag)) > 1e-8 or any(np.max(np.abs(c.real - z)) < 1e-12 for z in tried):
                 continue
