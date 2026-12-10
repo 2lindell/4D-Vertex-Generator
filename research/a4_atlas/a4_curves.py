@@ -440,7 +440,7 @@ def points(polys, C, log=print, digits=30):
                 G_of(cur["ideal"])]
         body += [f"poly s{i} = {p};" for i, p in enumerate(polys)]
         body.append("ideal J; int i; int k; int ii; int jj; def R; list S;")
-        FM = NVAR == 5 and whole(cur["ideal"])
+        FM = NVAR == 5                  # (every curve over a field Q(s): see run)
         if FM:
             # (a curve kept whole, over a field Q(s): every job's basis over the field itself (ring rx, s a parameter,
             #  b4 eliminated by the chamber's sum; phi takes r's polynomials there), its points by a4_fieldsolve)
