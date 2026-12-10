@@ -344,11 +344,23 @@ def drop_edges(polys, C, log=print):
     its own (the two faces'), so it is taken out exactly: the curve's ideal saturated by the edge's. A curve so changed
     gets its surfaces again, and one equal to another curve is merged into it."""
     n = len(polys)
+    # (first which curves hold an edge at all: every generator zero on it (reduced by the edge's
+    #  ideal, the field's equation with it): no basis of the curve.
+    #  The bases of all of them in one script ran 6 hours and past Singular's memory on ixoic sheet 2, for 5 curves)
+    edges = [(i, j) for i in range(4) for j in range(i + 1, 4)]
+    pre = [HEAD, "ideal G;"] + [f"ideal E{i}{j} = std(ideal(b{i + 1},b{j + 1}{EXTRA}));" for i, j in edges]
+    for c, cur in enumerate(C):
+        if whole(cur["ideal"]):
+            continue
+        pre.append(f"G = ideal({cur['ideal']});")
+        for i, j in edges:
+            pre.append(f'if(size(reduce(G, E{i}{j}))==0){{ print("H {c}"); }}')
+    hit = {int(ln.split()[1]) for ln in sing("\n".join(pre)).splitlines() if ln.startswith("H ")}
     body = [HEAD, 'LIB "elim.lib";'] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + \
         ["ideal G; ideal E; int ch; int k; string on;"]
     for c, cur in enumerate(C):
-        if whole(cur["ideal"]):                     # (kept whole: a chamber edge in it is traced, and kept once, as the
-            continue                                #  edge's own arcs)
+        if whole(cur["ideal"]) or c not in hit:     # (kept whole: a chamber edge in it is traced, and kept once, as
+            continue                                #  the edge's own arcs)
         body.append(f"G = std(ideal({cur['ideal']})); ch = 0;")
         for i in range(4):
             for j in range(i + 1, 4):
