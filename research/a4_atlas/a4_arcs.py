@@ -364,6 +364,27 @@ def main(group):
         segs += o
         bad += b
         nseeds += k
+    # (a curve kept whole (A4_WHOLE_PAIR: a hard pair's whole meeting, not split into irreducible curves) can have
+    #  one of its pieces on a further surface: the curve step marks that surface degenerate on it (its crossing is a
+    #  curve, not points) instead of listing it as the curve's own. Each arc of such a curve lies on that surface
+    #  or meets it only in points: it lies on it when the surface vanishes at three of its traced points, to the
+    #  trace's accuracy (a piece not on it meets it in finitely many points, never at three chosen ones), and then
+    #  it is listed among the arc's own surfaces)
+    added = 0
+    for s_ in segs:
+        dk = [int(t) for t in curves[s_["curve"]].get("degenerate", []) if str(t).isdigit()]
+        if not dk:
+            continue
+        Q = np.asarray(s_["pts"], float)
+        probe = [Q[len(Q) // 4], Q[len(Q) // 2], Q[3 * len(Q) // 4]]
+        for k in dk:
+            if k in s_["on"]:
+                continue
+            if all(abs(SURFS[k].f(x)) <= 1e-8 * max(np.linalg.norm(SURFS[k].g(x)), 1e-12) for x in probe):
+                s_["on"] = set(s_["on"]) | {k}
+                added += 1
+    if added:
+        print(f"  {added} arcs of curves kept whole found on a further surface", flush=True)
     # (an arc found twice: kept once. From two levels of one curve, or from two curves whose ideals differ but share
     #  this real stretch: a pair decomposed by its shadows can give its curve with something more beside it outside
     #  the chamber, so the curve step's merge by ideal keeps both (ixitic sheet 6: 20 curves so, 63 arcs traced twice;

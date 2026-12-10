@@ -222,6 +222,29 @@ def curves(polys, log=print):
                 return r, None
         # (A4_GTZ_LIMIT: Gianni-Trager-Zacharias's time before the shadows; over Q(sqrt2, sqrt5) it seldom finishes a
         #  pair characteristic sets could not, and ten minutes a hard pair held each worker up)
+        # (A4_WHOLE_PAIR=1: a pair characteristic sets cannot split within their minute is kept whole, one curve
+        #  of all its pieces (its ideal with the field's equation, reduced), not split by GTZ or by its shadows: over
+        #  Q(sqrt2, sqrt5) those took hours a pair (ixoic), the whole pair's basis about a minute. Later steps take
+        #  such a curve as it is: a surface holding one of its pieces is marked degenerate on it, its isolated
+        #  crossings with the others solved all the same (points), and each traced arc gets the surfaces it lies on
+        #  (a4_arcs))
+        if os.environ.get("A4_WHOLE_PAIR") in ("1", "force"):        # ("force": every pair whole, for testing)
+            body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};", "list L; int c; ideal G;",
+                    f'L = minAssChar(ideal(p,q{EXTRA})); for(c=1;c<=size(L);c++){{G=std(L[c]); '
+                    f'if(dim(G)==2){{print("C {i} {j} "+string(G));}}}}']
+            try:
+                if os.environ.get("A4_WHOLE_PAIR") == "1":
+                    return sing("\n".join(body), timeout=60), None
+            except _sp.TimeoutExpired:
+                pass
+            body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};",
+                    f'ideal G = std(ideal(p,q{EXTRA})); if(dim(G)==2){{print("C {i} {j} "+string(G));}}']
+            try:
+                r_ = sing("\n".join(body), timeout=int(os.environ.get("A4_WHOLE_LIMIT", "3600")))
+                log(f"  pair ({i}, {j}): kept whole")
+                return r_, None
+            except _sp.TimeoutExpired:
+                log(f"  pair ({i}, {j}): its whole basis not found within the limit; split as before")
         for how, limit in (("minAssChar", 60), ("minAssGTZ", int(os.environ.get("A4_GTZ_LIMIT", "600")))):
             body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};", "list L; int c; ideal G;",
                     f'L = {how}(ideal(p,q{EXTRA})); for(c=1;c<=size(L);c++){{G=std(L[c]); '
@@ -425,12 +448,18 @@ def points(polys, C, log=print, digits=30):
             body_ = list(body[:n_plain] if plain else body)
             for tag, expr in jobs_:
                 ex = expr if tag == "crit" else f"ideal({expr})"
+                sol = (f'R = solve(J, {digits}, 0, "nodisplay"); setring R; '
+                       f'for(i=1;i<=size(SOL);i++){{ string t="P {tag}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
+                       f'print(t); }} kill R; setring r; def R;')
+                # (a surface holding a piece of a curve kept whole (A4_WHOLE_PAIR) meets it in that piece and in
+                #  isolated points on its other pieces: the piece taken out (the meeting saturated by its top-
+                #  dimensional part), the points are solved too. For an irreducible curve there are none)
+                iso = ("" if tag == "crit" else
+                       f' J = std(sat(J, equidimMax(J))); if(dim(J)==0 && vdim(J)>0){{ {sol} }}')
                 body_.append(
                     f'J = std(G + {ex} + ideal(b1+b2+b3+b4-1)); '
-                    f'if(dim(J)==0 && vdim(J)>0){{ R = solve(J, {digits}, 0, "nodisplay"); setring R; '
-                    f'for(i=1;i<=size(SOL);i++){{ string t="P {tag}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
-                    f'print(t); }} kill R; setring r; def R; }} '
-                    f'if(dim(J)>0){{ print("D {tag}"); }}')
+                    f'if(dim(J)==0 && vdim(J)>0){{ {sol} }} '
+                    f'if(dim(J)>0){{ print("D {tag}");{iso} }}')
             # (A4_POINT_TIMEOUT: seconds for one curve's solve; past it the curve is reported as not solved and the
             #  others go on, each saved as it finishes. Without it a few hard curves held every worker for hours)
             lim = os.environ.get("A4_POINT_TIMEOUT")
