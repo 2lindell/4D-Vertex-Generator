@@ -260,3 +260,5 @@ research/**/exact/*_surface_rows*.json.tmp
 research/h4_atlas/exact/a4_curves_ixoic*_pairs.json
 research/h4_atlas/exact/ixoic_factors_*.json
 research/h4_atlas/exact/a4_curves_ixoic*_pairs.json.tmp
+research/h4_atlas/exact/a4_curves_ixoic*_stage1.json
+research/h4_atlas/exact/a4_curves_ixoic*_points.json
