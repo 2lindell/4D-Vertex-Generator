@@ -58,6 +58,16 @@ def sing(script, timeout=None):
     return r.stdout
 
 
+def whole(key):
+    """a curve kept whole (A4_WHOLE_PAIR): its ideal written as its pair's equations, the generator 0 first."""
+    return key.startswith("0,")
+
+
+def G_of(key):
+    """Singular: the curve's ideal G, with its reduced basis unless kept whole (whose basis is not needed)."""
+    return f"ideal G = ideal({key});" if whole(key) else f"ideal G = std(ideal({key}));"
+
+
 def poly_str(e):
     return sp.sstr(sp.expand(e)).replace("**", "^")
 
@@ -237,14 +247,11 @@ def curves(polys, log=print):
                     return sing("\n".join(body), timeout=60), None
             except _sp.TimeoutExpired:
                 pass
-            body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};",
-                    f'ideal G = std(ideal(p,q{EXTRA})); if(dim(G)==2){{print("C {i} {j} "+string(G));}}']
-            try:
-                r_ = sing("\n".join(body), timeout=int(os.environ.get("A4_WHOLE_LIMIT", "3600")))
-                log(f"  pair ({i}, {j}): kept whole")
-                return r_, None
-            except _sp.TimeoutExpired:
-                log(f"  pair ({i}, {j}): its whole basis not found within the limit; split as before")
+            # (written as its own equations, no basis: on a few pairs even the whole basis took over an hour. The
+            #  generator 0 first marks it whole (WHOLE): the later steps add a surface or a level to it, a system of
+            #  points, and never need its basis; its surfaces are the pair's own, and each arc's more (a4_arcs))
+            log(f"  pair ({i}, {j}): kept whole")
+            return f"C {i} {j} 0,{polys[i]},{polys[j]}{EXTRA}\n", None
         for how, limit in (("minAssChar", 60), ("minAssGTZ", int(os.environ.get("A4_GTZ_LIMIT", "600")))):
             body = [HEAD, f"poly p = {polys[i]};", f"poly q = {polys[j]};", "list L; int c; ideal G;",
                     f'L = {how}(ideal(p,q{EXTRA})); for(c=1;c<=size(L);c++){{G=std(L[c]); '
@@ -304,7 +311,10 @@ def curves(polys, log=print):
         if not line.startswith("C "):
             continue
         _, i, j, gens = line.split(" ", 3)
-        key = ",".join(sorted(g.strip() for g in gens.split(",")))
+        gs_ = sorted(g.strip() for g in gens.split(","))
+        if "0" in gs_:                              # (the mark of a curve kept whole stays first)
+            gs_ = ["0"] + [g for g in gs_ if g != "0"]
+        key = ",".join(gs_)
         found.setdefault(key, set()).update({int(i), int(j)})
         if TAGS is not None:
             ctag.setdefault(key, set()).update(TAGS[int(i)] & TAGS[int(j)])
@@ -312,12 +322,14 @@ def curves(polys, log=print):
     log(f"  {len(keys)} distinct curves from {len(jobs)} pairs")
     # (each curve's surfaces, exactly: every polynomial lying in its ideal)
     body = [HEAD] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + ["ideal G; int k; string on;"]
-    for c, key in enumerate(keys):
-        body.append(f"G = std(ideal({key})); on = \"\"; for(k=0;k<={n - 1};k++){{ }}")
-        tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
-        body[-1] = f'G = std(ideal({key})); on = ""; {tests} print("O {c}"+on);'
-    out = sing("\n".join(body))
     on = {}
+    for c, key in enumerate(keys):
+        if whole(key):                              # (a curve kept whole: its pair's surfaces; more per arc, a4_arcs)
+            on[c] = sorted(found[key])
+            continue
+        tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
+        body.append(f'G = std(ideal({key})); on = ""; {tests} print("O {c}"+on);')
+    out = sing("\n".join(body))
     for line in out.splitlines():
         if line.startswith("O "):
             parts = line.split()
@@ -335,6 +347,8 @@ def drop_edges(polys, C, log=print):
     body = [HEAD, 'LIB "elim.lib";'] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + \
         ["ideal G; ideal E; int ch; int k; string on;"]
     for c, cur in enumerate(C):
+        if whole(cur["ideal"]):                     # (kept whole: a chamber edge in it is traced, and kept once, as the
+            continue                                #  edge's own arcs)
         body.append(f"G = std(ideal({cur['ideal']})); ch = 0;")
         for i in range(4):
             for j in range(i + 1, 4):
@@ -411,7 +425,7 @@ def points(polys, C, log=print, digits=30):
 
     def one_(c, cur):
         body = ['LIB "solve.lib"; LIB "primdec.lib";', ring(),
-                f"ideal G = std(ideal({cur['ideal']}));"]
+                G_of(cur["ideal"])]
         body += [f"poly s{i} = {p};" for i, p in enumerate(polys)]
         body.append("ideal J; int i; int k; int ii; int jj; def R; list S;")
         lin = all(len(re.findall(r"\^|\*b", g)) == 0 for g in cur["ideal"].split(","))
@@ -545,7 +559,7 @@ def meets(C, log=print, digits=30):
 
     def job(a):
         body = ['LIB "solve.lib";', ring(),
-                f"ideal G = std(ideal({C[a]['ideal']}));", "ideal J; int i; int k; def R;"]
+                G_of(C[a]["ideal"]), "ideal J; int i; int k; def R;"]
         for b in pairs[a]:
             body.append(
                 f'J = std(G + ideal({C[b]["ideal"]}) + ideal(b1+b2+b3+b4-1)); '

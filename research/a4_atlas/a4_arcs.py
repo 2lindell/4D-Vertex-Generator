@@ -51,7 +51,7 @@ def level_points(cur, levels, digits=30):
     if not levels:
         return []
     body = ['LIB "solve.lib";', AC.ring(),
-            f"ideal G = std(ideal({cur['ideal']}));", "ideal J; int i; int k; def R;"]
+            AC.G_of(cur["ideal"]), "ideal J; int i; int k; def R;"]
     for c in levels:
         body.append(
             f'J = std(G + ideal({AC.L}-({c})*(b1+b2+b3+b4)) + ideal(b1+b2+b3+b4-1)); '
