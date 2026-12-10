@@ -428,6 +428,11 @@ def points(polys, C, log=print, digits=30):
                 G_of(cur["ideal"])]
         body += [f"poly s{i} = {p};" for i, p in enumerate(polys)]
         body.append("ideal J; int i; int k; int ii; int jj; def R; list S;")
+        if NVAR == 5 and whole(cur["ideal"]):
+            # (the ring over Q(s) for a surface holding a piece of a curve kept whole (see run): s a parameter, b4
+            #  eliminated by the chamber's sum; phi takes r's polynomials there)
+            body.append(f"ring rx=(0,s),(b1,b2,b3),dp; minpoly={MINPOLY}; option(redSB); short=0; "
+                        f"map phi = r, b1, b2, b3, 1-b1-b2-b3, s; setring r;")
         lin = all(len(re.findall(r"\^|\*b", g)) == 0 for g in cur["ideal"].split(","))
         # (with chambers: only the surfaces of the curve's own chambers cross it where it matters)
         jobs = [] if cur.get("crossings_known") else [(k, f"s{k}") for k in range(n) if k not in cur["on"] and
@@ -468,8 +473,18 @@ def points(polys, C, log=print, digits=30):
                 # (a surface holding a piece of a curve kept whole (A4_WHOLE_PAIR) meets it in that piece and in
                 #  isolated points on its other pieces: the piece taken out (the meeting saturated by its top-
                 #  dimensional part), the points are solved too. For an irreducible curve there are none)
-                iso = ("" if tag in ("crit", "sing") else
-                       f' J = std(sat(J, equidimMax(J))); if(dim(J)==0 && vdim(J)>0){{ {sol} }}')
+                #  With a field root s, in the ring over Q(s) with b4 = 1 - b1 - b2 - b3 (rx): there the same
+                #  saturation took 15 s where over Q with s a variable it ran past 10 minutes (ixoic sheet 0; the
+                #  points step held for hours on such surfaces); the points then solved back in r)
+                if tag in ("crit", "sing"):
+                    iso = ""
+                elif NVAR == 5 and whole(cur["ideal"]):
+                    iso = (f' setring rx; ideal JX = std(phi(G) + phi({expr})); JX = std(sat(JX, equidimMax(JX))); '
+                           f'string strx = string(JX); int dx = dim(JX); int vx = vdim(JX); kill JX; setring r; '
+                           f'if(dx==0 && vx>0){{ execute("J = std(ideal(" + strx + ") + ideal(b1+b2+b3+b4-1, {MINPOLY}));"); '
+                           f'{sol} }} kill strx; kill dx; kill vx;')
+                else:
+                    iso = f' J = std(sat(J, equidimMax(J))); if(dim(J)==0 && vdim(J)>0){{ {sol} }}'
                 body_.append(
                     f'J = std(G + {ex} + ideal(b1+b2+b3+b4-1)); '
                     f'if(dim(J)==0 && vdim(J)>0){{ {sol} }} '

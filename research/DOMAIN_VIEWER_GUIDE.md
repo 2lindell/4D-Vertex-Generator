@@ -157,7 +157,11 @@ to its family's atlas.
   when characteristic sets do not split it in their minute, the pair's whole meeting is one curve (its ideal with the
   field's equation, reduced: about a minute). The later steps take it as it is:
   - a surface holding one of its pieces is marked degenerate on it (`D`), and its isolated crossings with the other
-    pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3);
+    pieces are solved all the same (the meeting saturated by its top-dimensional part) (§1.3). That saturation is
+    done over the field itself (Singular's ring (0,s) with the minpoly, b4 = 1 − b1 − b2 − b3), then the points
+    solved back over Q: over Q with s a variable it took over 10 minutes a surface, and a curve lying on 18
+    surfaces held the ixoic points step for hours; over the field the whole curve took 2 minutes. Checked on ixitic
+    sheets 0 and 3: the same arcs and points;
   - each traced arc of it gets the degenerate surfaces it lies on (zero at three of its traced points) (§1.4);
   - an arc running through an exact point of the map is cut there: a whole curve can lack a point another curve
     sharing one of its pieces has (§1.4);
