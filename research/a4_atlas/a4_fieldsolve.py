@@ -208,21 +208,53 @@ def _res(eqs, x):
 
 
 def snap(eqs, x, r):
-    """The coordinates (b4 too) within 1e-10 of 0 set to 0 together, the rest kept summing to 1, where the equations
-    hold there at least as well: a multiple solution on the chamber's boundary is reached only to about the m-th root
-    of the precision, and may lie a hair outside it (ixoic sheet 0's corner (1, 0, 0, 0): b3 = -1e-13 at 100 digits;
-    set one by one, b3 to 0 pushed b4 to -1e-13 and was refused)."""
+    """The coordinates (b4 too) within 1e-10 of 0 set to 0 together, the others then polished by Newton on that face
+    (the zero ones held, the coordinates kept summing to 1), kept where the equations hold there to 1e-30 or as
+    well as before: a multiple solution on the chamber's boundary is reached only to about the m-th root of the
+    precision, and may lie a hair outside it (ixoic sheet 0's corner (1, 0, 0, 0): b3 = -1e-13; ixitic sheet 3's
+    (0.5599, 0.4401, 0, 0) from a cluster's mean: b3, b4 = -5e-19, -1e-19, and its b1, b2 off by 1e-18, so that
+    setting b3, b4 to 0 alone left the equations at 1e-29)."""
     x = list(x)
     full = x + [1 - x[0] - x[1] - x[2]]
     small = [v for v in range(4) if abs(full[v]) < 1e-10]
     if not small or len(small) == 4:
         return x
-    y = [mp.mpf(0) if v in small else full[v] for v in range(4)]
     free = [v for v in range(4) if v not in small]
-    k = max(free, key=lambda v: abs(y[v]))
-    y[k] = 1 - sum(y[v] for v in range(4) if v != k)
-    y = y[:3]
+    k = max(free, key=lambda v: abs(full[v]))           # (the one set by the sum)
+    par = [v for v in free if v != k]                   # (the coordinates moved by Newton)
+
+    def point(u):
+        y4 = [mp.mpf(0)] * 4
+        for v, w in zip(par, u):
+            y4[v] = w
+        y4[k] = 1 - sum(y4[v] for v in range(4) if v != k)
+        return y4[:3]
+    u = [full[v] for v in par]
+    y = point(u)
     ry = _res(eqs, y)
+    for _ in range(30):
+        if ry < mp.mpf(10) ** -(DPS - 10) or not par:
+            break
+        vals = [P.mp_all(y) for P in eqs]
+        # (d y / d u: each moved coordinate itself, less from the one set by the sum; b4 is not among b1..b3)
+        cols = []
+        for v in par:
+            d = [mp.mpf(0)] * 4
+            d[v] += 1
+            d[k] -= 1
+            cols.append(d[:3])
+        F = mp.matrix([f for f, _, _ in vals])
+        J = mp.matrix([[mp.fsum(g[i] * c[i] for i in range(3)) for c in cols] for _, g, _ in vals])
+        try:
+            du = mp.lu_solve(J.T * J, -(J.T * F))
+        except Exception:
+            break
+        u2 = [u[i] + du[i] for i in range(len(par))]
+        y2 = point(u2)
+        r2 = _res(eqs, y2)
+        if r2 >= ry:
+            break
+        u, y, ry = u2, y2, r2
     return y if ry <= max(r, mp.mpf(10) ** -30) else x
 
 
@@ -267,10 +299,14 @@ def solve_block(blk, s0, tol=1e-3):
         with np.errstate(all="ignore"):
             r = max(P.r_np(x) for P in eqs)
         return np.isfinite(r) and r < 1e-6
-    if len(allx) < n or not all(holds(x) for x in allx):
-        sys.stderr.write(f"eigenvectors at 40 digits {blk.get('tag', '?')} (n {n})\n")
-        allx = None
-        try:                                    # (python-flint's arb: 128 x 128 in 6 s, where mpmath took minutes)
+    hp = []                                    # (every solution at about 48 digits, once taken: mpmath complex)
+
+    def hp_eig():
+        """The eigenvectors again at about 48 digits (python-flint's arb: 128 x 128 in 6 s; mpmath at 40 digits
+        without it, far slower): every solution, as mpmath complex numbers."""
+        if hp:
+            return hp
+        try:
             import flint
             flint.ctx.prec = 160
             Af = [[flint.acb(0)] * n for _ in range(n)]
@@ -279,27 +315,27 @@ def solve_block(blk, s0, tol=1e-3):
                     Af[i][a] += flint.arb(wj) * flint.arb(mp.nstr(c, 60))     # (transposed)
             _, ER = flint.acb_mat(Af).eig(right=True, algorithm="approx")
             NFf = [{a: flint.arb(mp.nstr(c, 60)) for a, c in NFx[j].items()} for j in range(3)]
-            allx = []
             for k in range(n):
                 if abs(complex(ER[one, k])) == 0:
                     continue
-                allx.append(np.array([complex(sum((c * ER[a, k] for a, c in NFf[j].items()), flint.acb(0)) /
-                                              ER[one, k]) for j in range(3)]))
+                v = [sum((c * ER[a, k] for a, c in NFf[j].items()), flint.acb(0)) / ER[one, k] for j in range(3)]
+                hp.append([mp.mpc(mp.mpf(z.real.mid().str(50, radius=False)),
+                                  mp.mpf(z.imag.mid().str(50, radius=False))) for z in v])
         except ImportError:
-            pass
-        if allx is None:
             with mp.workdps(40):
                 Am = mp.zeros(n, n)
                 for j, wj in ((0, 1), (1, mp.mpf(w1)), (2, mp.mpf(w2))):
                     for (a, i), c in Mx[j].items():
                         Am[i, a] += wj * c      # (transposed)
                 _, ER = mp.eig(Am)
-                allx = []
                 for k in range(n):
                     if abs(ER[one, k]) == 0:
                         continue
-                    allx.append(np.array([complex(mp.fsum(c * ER[a, k] for a, c in NFx[j].items()) / ER[one, k])
-                                          for j in range(3)]))
+                    hp.append([mp.fsum(c * ER[a, k] for a, c in NFx[j].items()) / ER[one, k] for j in range(3)])
+        return hp
+    if len(allx) < n or not all(holds(x) for x in allx):
+        sys.stderr.write(f"eigenvectors at 48 digits {blk.get('tag', '?')} (n {n})\n")
+        allx = [np.array([complex(z) for z in v]) for v in hp_eig()]
     found, starts, failed = [], [], []
 
     def add(y):
@@ -315,29 +351,36 @@ def solve_block(blk, s0, tol=1e-3):
         if any(max(abs(x0[i] - z[i]) for i in range(3)) < 1e-7 for z in starts):
             continue                            # (a multiple solution's cluster: refined once)
         starts.append(x0)
-        y = refine(eqs, x0)
+        y = _refine(eqs, x0, iters=40, sub=True)
         if y is None:
             failed.append(x)
         else:
             add(y)
-    # (a start that did not converge may be one of a multiple solution's cluster (its eigenvalues spread around it
-    #  by about eps^(1/m), m its multiplicity): the cluster's mean, complex members too, is close to the solution,
-    #  and refined from. Ixoic sheet 0's corner (1, 0, 0, 0), a multiple crossing of several surfaces, was lost
-    #  without it)
-    tried = []
-    for x in failed:
-        for R in (1e-4, 1e-3, 1e-2):
-            cl = [z for z in allx if np.max(np.abs(z - x)) < R]
-            if len(cl) < 2:
-                continue                        # (no cluster: nothing to average)
-            c = np.mean(cl, axis=0)
-            if np.max(np.abs(c.imag)) > 1e-8 or any(np.max(np.abs(c.real - z)) < 1e-12 for z in tried):
-                continue
-            tried.append(c.real)
-            y = refine(eqs, list(c.real))
-            if y is not None:
-                add(y)
-                break
+    # (a start Newton did not settle (a few steps on a few equations) is taken from the eigenvectors at 48 digits:
+    #  the one there, or the mean of its cluster (a multiple solution's eigenvalues spread by about eps^(1/m), m its
+    #  multiplicity; their mean is close to it, complex members too), kept where every equation holds to 1e-30.
+    #  Newton at 100 digits on every equation did this before, up to 150 steps a start: on ixoic sheet 5 a job
+    #  took 20 minutes so. Ixoic sheet 0's corner (1, 0, 0, 0), a multiple crossing, was lost without the mean)
+    if failed:
+        H = hp_eig()
+        Hf = [np.array([complex(z) for z in v]) for v in H]
+        tried = []
+        for x in failed:
+            for R in (1e-6, 1e-4, 1e-3, 1e-2):
+                cl = [k for k, z in enumerate(Hf) if np.max(np.abs(z - x)) < R]
+                if not cl:
+                    continue
+                c = [mp.fsum(H[k][j] for k in cl) / len(cl) for j in range(3)]
+                if max(abs(mp.im(v)) for v in c) > mp.mpf(10) ** -20:
+                    continue
+                y = [mp.re(v) for v in c]
+                if any(max(abs(y[i] - z[i]) for i in range(3)) < mp.mpf(10) ** -25 for z in tried):
+                    continue
+                tried.append(y)
+                r = _res(eqs, y)
+                if r < mp.mpf(10) ** -30:
+                    add(snap(eqs, y, r))
+                    break
     # (a real start in the chamber that refined to nothing found is reported (stderr; a4_curves logs it): ixoic
     #  sheet 0's curve 210 lost two crossings so, silently, before the equations were scaled)
     for x in failed:
