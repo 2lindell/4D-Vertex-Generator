@@ -170,7 +170,13 @@ to its family's atlas.
     digits on the job's own equations and kept when they hold there to 1e-30. A multiple solution's eigenvalues
     spread (about eps^(1/m)): a start that does not converge is retried from its cluster's mean (complex members
     too), and a coordinate within 1e-12 of 0 set to 0 where the equations hold as well (ixoic sheet 0's corner
-    (1, 0, 0, 0), a fourfold crossing, was lost, or found 1e-15 outside the chamber, without these). A looser
+    (1, 0, 0, 0), a fourfold crossing, was lost, or found 1e-15 outside the chamber, without these). Each equation is scaled to its largest coefficient 1 (a split
+    curve's basis mixes coefficients near 1 with 1e132; unscaled, Newton followed the large ones and real
+    crossings were dropped). Every eigenvector must satisfy the equations (complex ones too); where one fails,
+    the double-precision decomposition is not trusted and is taken again at about 48 digits (python-flint's
+    arb, `pip install python-flint`; mpmath at 40 digits without it, far slower): badly scaled ixoic jobs lost
+    real solutions no start came near. A real start that refines to nothing is reported in the log
+    (`unresolved`): near a multiple solution these are its cluster's members, harmless. A looser
     test (1e-12) took points 1e-5 from that corner for crossings. Checked on ixitic sheets 0 and 3 (every pair
     whole): the same arcs (67, 243) and points (1787, 6435) as `solve()`; on an ixoic sheet 0 curve the same 21
     points in 70 s, where `solve()` over Q had run for hours;

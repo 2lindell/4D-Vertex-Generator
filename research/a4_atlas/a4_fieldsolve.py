@@ -269,18 +269,37 @@ def solve_block(blk, s0, tol=1e-3):
         return np.isfinite(r) and r < 1e-6
     if len(allx) < n or not all(holds(x) for x in allx):
         sys.stderr.write(f"eigenvectors at 40 digits {blk.get('tag', '?')} (n {n})\n")
-        with mp.workdps(40):
-            Am = mp.zeros(n, n)
-            for j, wj in ((0, 1), (1, mp.mpf(w1)), (2, mp.mpf(w2))):
+        allx = None
+        try:                                    # (python-flint's arb: 128 x 128 in 6 s, where mpmath took minutes)
+            import flint
+            flint.ctx.prec = 160
+            Af = [[flint.acb(0)] * n for _ in range(n)]
+            for j, wj in ((0, "1"), (1, repr(w1)), (2, repr(w2))):
                 for (a, i), c in Mx[j].items():
-                    Am[i, a] += wj * c          # (transposed)
-            _, ER = mp.eig(Am)
+                    Af[i][a] += flint.arb(wj) * flint.arb(mp.nstr(c, 60))     # (transposed)
+            _, ER = flint.acb_mat(Af).eig(right=True, algorithm="approx")
+            NFf = [{a: flint.arb(mp.nstr(c, 60)) for a, c in NFx[j].items()} for j in range(3)]
             allx = []
             for k in range(n):
-                if abs(ER[one, k]) == 0:
+                if abs(complex(ER[one, k])) == 0:
                     continue
-                allx.append(np.array([complex(mp.fsum(c * ER[a, k] for a, c in NFx[j].items()) / ER[one, k])
-                                      for j in range(3)]))
+                allx.append(np.array([complex(sum((c * ER[a, k] for a, c in NFf[j].items()), flint.acb(0)) /
+                                              ER[one, k]) for j in range(3)]))
+        except ImportError:
+            pass
+        if allx is None:
+            with mp.workdps(40):
+                Am = mp.zeros(n, n)
+                for j, wj in ((0, 1), (1, mp.mpf(w1)), (2, mp.mpf(w2))):
+                    for (a, i), c in Mx[j].items():
+                        Am[i, a] += wj * c      # (transposed)
+                _, ER = mp.eig(Am)
+                allx = []
+                for k in range(n):
+                    if abs(ER[one, k]) == 0:
+                        continue
+                    allx.append(np.array([complex(mp.fsum(c * ER[a, k] for a, c in NFx[j].items()) / ER[one, k])
+                                          for j in range(3)]))
     found, starts, failed = [], [], []
 
     def add(y):
