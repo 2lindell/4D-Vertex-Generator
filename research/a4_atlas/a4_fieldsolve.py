@@ -208,26 +208,22 @@ def _res(eqs, x):
 
 
 def snap(eqs, x, r):
-    """A coordinate (b4 too) within 1e-12 of 0 set to 0 where the equations hold there at least as well: a multiple
-    solution on the chamber's boundary is reached only to about the m-th root of the precision, and may lie a hair
-    outside it (ixoic sheet 0's corner (1, 0, 0, 0): b3 = -1.5e-15 at 60 digits)."""
+    """The coordinates (b4 too) within 1e-10 of 0 set to 0 together, the rest kept summing to 1, where the equations
+    hold there at least as well: a multiple solution on the chamber's boundary is reached only to about the m-th root
+    of the precision, and may lie a hair outside it (ixoic sheet 0's corner (1, 0, 0, 0): b3 = -1e-13 at 100 digits;
+    set one by one, b3 to 0 pushed b4 to -1e-13 and was refused)."""
     x = list(x)
-    for v in range(4):
-        y = list(x)
-        if v < 3:
-            if not (0 < abs(y[v]) < 1e-12):
-                continue
-            y[v] = mp.mpf(0)
-        else:
-            b4 = 1 - y[0] - y[1] - y[2]
-            if not (0 < abs(b4) < 1e-12):
-                continue
-            k = max(range(3), key=lambda i: abs(y[i]))
-            y[k] = 1 - sum(y[i] for i in range(3) if i != k)
-        ry = _res(eqs, y)
-        if ry <= r:
-            x, r = y, ry
-    return x
+    full = x + [1 - x[0] - x[1] - x[2]]
+    small = [v for v in range(4) if abs(full[v]) < 1e-10]
+    if not small or len(small) == 4:
+        return x
+    y = [mp.mpf(0) if v in small else full[v] for v in range(4)]
+    free = [v for v in range(4) if v not in small]
+    k = max(free, key=lambda v: abs(y[v]))
+    y[k] = 1 - sum(y[v] for v in range(4) if v != k)
+    y = y[:3]
+    ry = _res(eqs, y)
+    return y if ry <= max(r, mp.mpf(10) ** -30) else x
 
 
 def solve_block(blk, s0, tol=1e-3):
@@ -237,17 +233,23 @@ def solve_block(blk, s0, tol=1e-3):
     kb = [tuple(parse(m, mp.mpf(1)).keys())[0] for m in blk["K"]]
     n = len(kb)
     at = {m: i for i, m in enumerate(kb)}
-    M = [np.zeros((n, n)) for _ in range(3)]
+    Mx = [{} for _ in range(3)]
     for (j, i), nf in blk["M"].items():
         for e, c in parse(nf, s0).items():
-            M[j][at[e], i] = float(c)
+            Mx[j][(at[e], i)] = c
+    NFx = [{at[e]: c for e, c in parse(blk["N"][j], s0).items()} for j in range(3)]
+    M = [np.zeros((n, n)) for _ in range(3)]
+    for j in range(3):
+        for (a, i), c in Mx[j].items():
+            M[j][a, i] = float(c)
     NF = []
     for j in range(3):
         v = np.zeros(n)
-        for e, c in parse(blk["N"][j], s0).items():
-            v[at[e]] = float(c)
+        for a, c in NFx[j].items():
+            v[a] = float(c)
         NF.append(v)
-    A = M[0] + 0.6180339887 * M[1] + 0.4142135623 * M[2]
+    w1, w2 = 0.6180339887, 0.4142135623
+    A = M[0] + w1 * M[1] + w2 * M[2]
     lam, W = np.linalg.eig(A.T)               # (columns: each solution's standard monomials' values, to scale)
     one = at[(0, 0, 0)]
     allx = []                                  # (every solution, complex: a multiple one's cluster is averaged)
@@ -257,6 +259,28 @@ def solve_block(blk, s0, tol=1e-3):
             continue
         w = w / w[one]
         allx.append(np.array([NF[j] @ w for j in range(3)]))
+    # (every eigenvector is a solution, complex ones too: where one fails the equations (to 1e-6 of their terms'
+    #  size) the double-precision eigenvectors are not to be trusted, and they are taken again at 40 digits.
+    #  A badly scaled job of ixoic sheet 5 (curve 70, the surface 18) so lost a threefold solution, which no
+    #  start came near; at 40 digits every one is found)
+    def holds(x):
+        with np.errstate(all="ignore"):
+            r = max(P.r_np(x) for P in eqs)
+        return np.isfinite(r) and r < 1e-6
+    if len(allx) < n or not all(holds(x) for x in allx):
+        sys.stderr.write(f"eigenvectors at 40 digits {blk.get('tag', '?')} (n {n})\n")
+        with mp.workdps(40):
+            Am = mp.zeros(n, n)
+            for j, wj in ((0, 1), (1, mp.mpf(w1)), (2, mp.mpf(w2))):
+                for (a, i), c in Mx[j].items():
+                    Am[i, a] += wj * c          # (transposed)
+            _, ER = mp.eig(Am)
+            allx = []
+            for k in range(n):
+                if abs(ER[one, k]) == 0:
+                    continue
+                allx.append(np.array([complex(mp.fsum(c * ER[a, k] for a, c in NFx[j].items()) / ER[one, k])
+                                      for j in range(3)]))
     found, starts, failed = [], [], []
 
     def add(y):
