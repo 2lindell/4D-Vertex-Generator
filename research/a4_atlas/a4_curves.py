@@ -278,14 +278,15 @@ def curves(polys, log=print):
                 r, bad = "", (i, j)
                 log(f"  pair ({i}, {j}): {type(e).__name__}: {str(e)[:200]}")
             res[(i, j)] = r
-            if bad:
+            new_ = f"{i},{j}" not in cache["pairs"]    # (a pair read from the cache is not written again: on ixoic
+            if bad:                                    #  sheet 2, 290 MB rewritten per pair, a reload took an hour)
                 failed.append(bad)
                 log(f"  pair {bad}: no decomposition within the limits")
             else:
                 cache["pairs"][f"{i},{j}"] = r
             if (k + 1) % 50 == 0:
                 log(f"  pairs: {k + 1}/{len(jobs)}")
-            if cache_path and not bad:              # (kept at every pair: a large sheet's pairs take hours; written
+            if cache_path and not bad and new_:            # (kept at every pair: a large sheet's pairs take hours; written
                 json.dump(cache, open(cache_path + ".tmp", "w"))    #  aside and moved, so a stop mid-write
                 os.replace(cache_path + ".tmp", cache_path)         #  never leaves it broken)
     outs = [res[ij] for ij in jobs]                   # (in the pairs' order, as before: the curves' order is kept)
