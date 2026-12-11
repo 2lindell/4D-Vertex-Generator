@@ -130,7 +130,11 @@ class Curve:
         for _ in range(30):
             r = np.concatenate([self.F(y), [y.sum() - 1, t @ (y - x0)]])
             M = np.vstack([self.Jac(y), np.ones(4), t])
-            st = np.linalg.lstsq(M, r, rcond=None)[0]
+            # (each row scaled to norm 1: a whole ideal's generators can carry coefficients near 1e32 (ixoic sheet 0,
+            #  curve 142), which unscaled swamp the rows b1+b2+b3+b4 = 1 and the step's plane, Newton then drifting
+            #  off the plane and every step but a tiny one refused)
+            w = 1.0 / (np.linalg.norm(M, axis=1) + 1e-300)
+            st = np.linalg.lstsq(M * w[:, None], r * w, rcond=None)[0]
             y = y - st
             if np.abs(st).max() < 1e-15:
                 break
