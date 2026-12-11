@@ -234,6 +234,7 @@ research/a4_atlas/a4_exactmap_*.pkl
 research/a4_atlas/a4_pieces_*_exact.pkl
 research/a4_atlas/a4_curves_*_pairs.json
 research/a4_atlas/a4_curves_*_points.json
+research/a4_atlas/a4_curves_*_points.json.tmp
 research/a4_atlas/a4_curves_oxitic.json
 research/f4_atlas/exact/f4_seedsolve_cells_*.pkl
 research/f4_atlas/exact/f4_facereads_*.pkl
@@ -264,7 +265,11 @@ research/h4_atlas/exact/a4_curves_ixoic*_pairs.json.tmp
 research/h4_atlas/exact/a4_curves_ixoic*_on.json.tmp
 research/h4_atlas/exact/a4_curves_ixoic*_stage1.json
 research/h4_atlas/exact/a4_curves_ixoic*_points.json
+research/h4_atlas/exact/a4_curves_ixoic*_points.json.tmp
 research/h4_atlas/exact/a4_curves_ixoic*_meets.json
 research/h4_atlas/exact/a4_curves_ixoic*_meets.json.tmp
+research/h4_atlas/exact/a4_curves_ixoic*_meets.jsonl
+research/h4_atlas/exact/a4_curves_ixoic*_meets.jsonl.tmp
+research/h4_atlas/exact/a4_curves_ixoic*_meets_prehash.json
 research/h4_atlas/exact/a4_curves_ixoic[0-9].json
 research/h4_atlas/exact/a4_curves_ixoic*_v[0-9].json

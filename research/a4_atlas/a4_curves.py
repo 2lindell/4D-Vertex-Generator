@@ -475,7 +475,8 @@ def points(polys, C, log=print, digits=30):
         if POINT_CACHE and not cur.get("crossings_known"):
             with lock:
                 pc["curves"][cur["ideal"]] = {"points": res["points"], "degenerate": res["degenerate"]}
-                json.dump(pc, open(POINT_CACHE, "w"))
+                json.dump(pc, open(POINT_CACHE + ".tmp", "w"))      # (written aside and moved: a stop mid-write
+                os.replace(POINT_CACHE + ".tmp", POINT_CACHE)       #  leaves the cache as it was)
         return res
 
     def one_(c, cur):
@@ -679,11 +680,30 @@ def meets(C, log=print, digits=30):
 
     import threading
     lock = threading.Lock()
-    mc_path = POINT_CACHE.replace("_points.json", "_meets.json") if POINT_CACHE else None
-    mc = json.load(open(mc_path)) if mc_path and os.path.exists(mc_path) else {}
+    import hashlib
+    # (the cache keyed by a hash of the curve's ideal and its partners' and appended a line per curve: keyed by the
+    #  ideals themselves and rewritten whole after each curve, it grew to 4 GB on ixoic sheet 5 and every curve waited
+    #  minutes on its rewrite. A cache of the old form is converted once)
+    mc_path = POINT_CACHE.replace("_points.json", "_meets.jsonl") if POINT_CACHE else None
+    mc = {}
+    old_path = mc_path[:-1] if mc_path else None
+    if mc_path and not os.path.exists(mc_path) and os.path.exists(old_path):
+        with open(mc_path + ".tmp", "w") as f:
+            for k, v in json.load(open(old_path)).items():
+                f.write(json.dumps({"k": hashlib.sha256(k.encode()).hexdigest(), "v": v}) + "\n")
+        os.replace(mc_path + ".tmp", mc_path)
+        os.replace(old_path, old_path.replace("_meets.json", "_meets_prehash.json"))
+    if mc_path and os.path.exists(mc_path):
+        for line in open(mc_path):
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue                       # (a line cut short by a stop mid-write)
+            mc[d["k"]] = d["v"]
+    mf = open(mc_path, "a") if mc_path else None
 
     def job(a):
-        ck = C[a]["ideal"] + "|" + ";".join(C[b]["ideal"] for b in pairs[a])
+        ck = hashlib.sha256((C[a]["ideal"] + "|" + ";".join(C[b]["ideal"] for b in pairs[a])).encode()).hexdigest()
         if ck in mc:
             return a, [(b, p) for b, p in mc[ck]]
         body = ['LIB "solve.lib";', ring(),
@@ -728,8 +748,8 @@ def meets(C, log=print, digits=30):
         if mc_path:
             with lock:
                 mc[ck] = got
-                json.dump(mc, open(mc_path + ".tmp", "w"))
-                os.replace(mc_path + ".tmp", mc_path)
+                mf.write("\n" + json.dumps({"k": ck, "v": got}) + "\n")   # (on a line of its own after a cut one)
+                mf.flush()
         return a, got
     n = 0
     with ThreadPoolExecutor(int(os.environ.get('A4_POINT_JOBS', '4'))) as ex:
