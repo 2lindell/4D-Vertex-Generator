@@ -229,10 +229,23 @@ def follow(C, x, d, known, max_steps=200000):
     return None, np.array(pts), "too many steps"
 
 
+_BRUN = re.compile(r"b[1-4](?:\^\d+)?(?:\*b[1-4](?:\^\d+)?)*")
+
+
+def _bdeg(g):
+    """The largest degree in b of a run of b's (b1^2*b3, ...) in the generator's string."""
+    return max((sum(int(e) if e else 1 for e in re.findall(r"b[1-4](?:\^(\d+))?", m))
+                for m in _BRUN.findall(g)), default=0)
+
+
 def is_line(cur):
     """The curve a line: two independent forms of degree 1 in b among its ideal's generators (over Q(sqrt2) the
     reduced basis, s a variable, holds such a line's quadrics without s too, as 2*b1^2 - 4*b1*b3 + b3^2)."""
-    gs = [sp.expand(sp.sympify(g.replace("^", "**"), locals={"s": AC.ROOT})) for g in cur["ideal"].split(",")]
+    # (a generator holding a product of b's of degree 2 or more is not linear: skipped before sympy, which takes
+    #  minutes over a whole ideal of 40 generators of degree 12 (ixoic). A run of b's joined by '*' counts at most
+    #  its term's degree in b, so no linear generator is skipped)
+    gs = [sp.expand(sp.sympify(g.replace("^", "**"), locals={"s": AC.ROOT})) for g in cur["ideal"].split(",")
+          if _bdeg(g) <= 1]
     lin = [[float(sp.Poly(g, *B).coeff_monomial(b)) for b in B] for g in gs
            if g.free_symbols & set(B) and sp.Poly(g, *B).total_degree() == 1]
     return len(lin) >= 2 and np.linalg.matrix_rank(np.array(lin), tol=1e-9) >= 2
