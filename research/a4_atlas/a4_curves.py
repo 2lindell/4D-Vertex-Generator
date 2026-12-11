@@ -381,7 +381,13 @@ def drop_edges(polys, C, log=print):
         for i, j in edges:
             pre.append(f'if(size(reduce(G, E{i}{j}))==0){{ print("H {c}"); }}')
     hit = {int(ln.split()[1]) for ln in sing("\n".join(pre)).splitlines() if ln.startswith("H ")}
-    body = [HEAD, 'LIB "elim.lib";'] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + \
+    # (over a field Q(s) in the ring over the field itself (s a parameter), the curve's ideal written back with the
+    #  field's equation: over Q with s a variable the 17 curves of ixoic sheet 2 holding an edge ran past half an hour)
+    fld = NVAR == 5
+    head = (f"ring r=(0,s),(b1,b2,b3,b4),dp; minpoly={MINPOLY}; option(redSB); short=0; LIB \"elim.lib\";"
+            if fld else HEAD + 'LIB "elim.lib";')
+    ext, back = ("", f'+",{MINPOLY}"') if fld else (EXTRA, "")
+    body = [head] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + \
         ["ideal G; ideal E; int ch; int k; string on;"]
     for c, cur in enumerate(C):
         if whole(cur["ideal"]) or c not in hit:     # (kept whole: a chamber edge in it is traced, and kept once, as
@@ -389,10 +395,10 @@ def drop_edges(polys, C, log=print):
         body.append(f"G = std(ideal({cur['ideal']})); ch = 0;")
         for i in range(4):
             for j in range(i + 1, 4):
-                body.append(f"E = std(ideal(b{i + 1},b{j + 1}{EXTRA})); "
+                body.append(f"E = std(ideal(b{i + 1},b{j + 1}{ext})); "
                             f"if(size(reduce(G,E))==0 && size(reduce(E,G))>0){{ G = std(sat(G, E)); ch = 1; }}")
         tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
-        body.append(f'if(ch==1){{ on = ""; {tests} print("E {c} "+string(G)); print("O {c}"+on); }}')
+        body.append(f'if(ch==1){{ on = ""; {tests} print("E {c} "+string(G){back}); print("O {c}"+on); }}')
     out = sing("\n".join(body))
     new, on = {}, {}
     for line in out.splitlines():
@@ -405,6 +411,18 @@ def drop_edges(polys, C, log=print):
     if not new:
         return C
     log(f"  {len(new)} curves held a chamber edge: taken out")
+    if fld:
+        # (a curve so changed, written over the field, is compared with the curves on the same surfaces there, and
+        #  takes the key of one equal to it, so it is merged as over Q: ixoic sheet 0's 4 such curves each equal one)
+        cand = [(c, d) for c in new for d, cur in enumerate(C) if d not in new and sorted(cur["on"]) == on[c]]
+        if cand:
+            chk = [head] + [f'ideal A = std(ideal({new[c]})); ideal B = std(ideal({C[d]["ideal"]})); '
+                            f'if(size(reduce(A,B))==0 && size(reduce(B,A))==0){{ print("Q {c} {d}"); }} kill A; kill B;'
+                            for c, d in cand]
+            for line in sing("\n".join(chk)).splitlines():
+                if line.startswith("Q "):
+                    _, c, d = line.split()
+                    new[int(c)] = C[int(d)]["ideal"]
     out_c, at = [], {}
     for c, cur in enumerate(C):
         cur = dict(cur, ideal=new[c], on=on[c]) if c in new else cur
