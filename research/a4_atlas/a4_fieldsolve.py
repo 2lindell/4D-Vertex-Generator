@@ -22,6 +22,7 @@ b3 b4 s", 30 digits), and read by a4_curves as before.
 from __future__ import annotations
 
 import re
+import sys
 
 import mpmath as mp
 import numpy as np
@@ -81,7 +82,11 @@ class Poly:
     """A polynomial in b1..b3 at s0: its exponents and coefficients, in mpmath and in double precision."""
     def __init__(self, P):
         self.E = list(P.keys())
-        self.C = list(P.values())
+        # (scaled to its largest coefficient 1: a split curve's basis has coefficients up to 1e132 beside others near
+        #  1, and the least-squares steps then followed the large ones only; ixoic sheet 0's curve 210 lost its
+        #  crossings with the faces so)
+        m = max(abs(v) for v in P.values()) or mp.mpf(1)
+        self.C = [v / m for v in P.values()]
         self.e = np.array(self.E, dtype=int).reshape(-1, 3)
         self.c = np.array([float(v) for v in self.C])
         self.deg = int(self.e.max()) if len(self.E) else 0
@@ -290,6 +295,12 @@ def solve_block(blk, s0, tol=1e-3):
             if y is not None:
                 add(y)
                 break
+    # (a real start in the chamber that refined to nothing found is reported (stderr; a4_curves logs it): ixoic
+    #  sheet 0's curve 210 lost two crossings so, silently, before the equations were scaled)
+    for x in failed:
+        if np.max(np.abs(x.imag)) < 1e-6 and min(x.real.min(), 1 - x.real.sum()) > -1e-9 and \
+                not any(max(abs(float(z[i]) - x.real[i]) for i in range(3)) < 1e-6 for z in found):
+            sys.stderr.write(f"unresolved {blk.get('tag', '?')} {np.round(x.real, 9).tolist()}\n")
     return found
 
 
@@ -303,7 +314,7 @@ def points_lines(out, s0, nvar=5):
         parts = line.split(" ", 2)
         tag = parts[1]
         if line[0] == "X":                     # (the start of a job's block)
-            blocks[tag] = {"E": [], "K": [], "N": [None] * 3, "M": {}}
+            blocks[tag] = {"E": [], "K": [], "N": [None] * 3, "M": {}, "tag": tag}
             order.append(tag)
             continue
         b = blocks[tag]

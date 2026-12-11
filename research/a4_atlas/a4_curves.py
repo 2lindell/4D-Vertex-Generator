@@ -590,6 +590,8 @@ def points(polys, C, log=print, digits=30):
                                      str(NVAR)], input=out, capture_output=True, text=True)
                 if r_.returncode != 0:
                     raise RuntimeError("a4_fieldsolve: " + r_.stderr[-1500:])
+                if r_.stderr.strip():
+                    log(f"  curve {c}: a4_fieldsolve: {r_.stderr.strip()[:500]}")
                 out = out + "\n" + r_.stdout
             for line in out.splitlines():
                 if line.startswith("P "):
@@ -711,6 +713,8 @@ def meets(C, log=print, digits=30):
                                  str(NVAR)], input=out, capture_output=True, text=True)
             if r_.returncode != 0:
                 raise RuntimeError("a4_fieldsolve: " + r_.stderr[-1500:])
+            if r_.stderr.strip():
+                log(f"  meets of curve {a}: a4_fieldsolve: {r_.stderr.strip()[:500]}")
             out = r_.stdout
         got = []
         for line in out.splitlines():

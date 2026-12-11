@@ -459,7 +459,8 @@ def main(group):
     X = {"surfaces": D["surfaces"], "points": Pts, "segments": keep}
     if only:
         for b in bad:
-            print("   ", b[0], b[1], "seed", np.round(b[2], 6).tolist(), "stopped at", np.round(b[3], 6).tolist())
+            print("   ", b[0], b[1], *(("seed", np.round(b[2], 6).tolist(), "stopped at", np.round(b[3], 6).tolist())
+                                    if b[2] is not None else ()))
         return bad
     pickle.dump(X, open(DP(f"a4_arcs_{group}.pkl"), "wb"))
     print(f"{len(keep)} arcs ({len(segs) - len(keep)} found twice) from {nseeds} level points; "
