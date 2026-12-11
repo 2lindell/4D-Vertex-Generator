@@ -122,7 +122,7 @@ class Poly:
         return mp.fsum(f), [mp.fsum(gv) for gv in g], mp.fsum(sc) + 1
 
 
-def refine(eqs, x0, iters=150):
+def _refine(eqs, x0, iters=150, sub=True):
     """Newton (Gauss-Newton where the equations are more than the unknowns) from x0: first in double precision, then
     to DPS digits; None if the equations do not hold there."""
     x = np.array(x0, dtype=float)
@@ -143,6 +143,23 @@ def refine(eqs, x0, iters=150):
     #  job ran 20 minutes)
     if not np.all(np.isfinite(x)) or max(P.r_np(x) for P in eqs) > 1e-6:
         return None
+    # (the high-precision steps on a few of the equations: the smallest whose gradients there are independent, three
+    #  more besides; every one is checked at the end. Where two curves meet the equations are both curves' bases,
+    #  and steps on them all held ixoic sheet 0's meets to a curve a minute)
+    full = eqs
+    if sub:
+        order = sorted(range(len(eqs)), key=lambda k: len(eqs[k].E))
+        pick, rows = [], np.zeros((0, 3))
+        for k in order:
+            g = eqs[k].g_np(x)
+            r2 = np.vstack([rows, g / (np.linalg.norm(g) or 1.0)])
+            if not len(rows) or np.linalg.matrix_rank(r2, tol=1e-8) > np.linalg.matrix_rank(rows, tol=1e-8):
+                pick.append(k)
+                rows = r2
+            if len(pick) == 3:
+                break
+        pick += [k for k in order if k not in pick][:3]
+        eqs = [full[k] for k in pick]
     x = [mp.mpf(float(v)) for v in x]
     best, rb, stall = x, None, 0
     for _ in range(iters):
@@ -167,7 +184,18 @@ def refine(eqs, x0, iters=150):
     #  equations held to 1e-14, were taken for crossings at 1e-12)
     if rb is None or rb >= mp.mpf(10) ** -30:
         return None
-    return snap(eqs, best, rb)
+    if len(eqs) < len(full):
+        rb = _res(full, best)
+        if rb >= mp.mpf(10) ** -30:
+            return None
+    return snap(full, best, rb)
+
+
+def refine(eqs, x0, iters=150):
+    """_refine on a few of the equations, then, where that point fails the rest (a multiple solution, where a few
+    equations do not pin it: ixitic sheet 3's corner (1, 0, 0, 0)), on all of them."""
+    y = _refine(eqs, x0, iters, sub=True)
+    return y if y is not None else _refine(eqs, x0, iters, sub=False)
 
 
 def _res(eqs, x):
