@@ -543,14 +543,16 @@ def points(polys, C, log=print, digits=30):
                 #  with s a variable it ran past 10 minutes, and a crossing's basis 6 s where it took 644 s (ixoic
                 #  sheet 0, where the points step held for hours a curve))
                 if FM:
+                    # (the products reduced in one call per variable: 2.3 times faster than one call each on an
+                    #  ixoic sheet 9 critical-point job (96 monomials), the same normal forms)
                     # (over the field: the job's basis in rx, and what a4_fieldsolve needs to solve it: its
                     #  equations, standard monomials, the normal forms of b1..b3 and their products with them; a
                     #  surface holding a piece of the curve has that piece taken out first, as below)
                     emit = (f'print("X {tag}"); print("E {tag} " + string(EQ)); ideal KB = kbase(JX); '
                             f'print("K {tag} " + string(KB)); for(jj=1;jj<=3;jj++){{ '
                             f'print("N {tag} " + string(jj) + " " + string(reduce(var(jj), JX))); '
-                            f'for(ii=1;ii<=size(KB);ii++){{ print("M {tag} " + string(jj) + " " + string(ii) + " " + '
-                            f'string(reduce(var(jj)*KB[ii], JX))); }} }} kill KB;')
+                            f'ideal MR = reduce(var(jj)*KB, JX); for(ii=1;ii<=size(KB);ii++){{ print("M {tag} " + string(jj) + " " + string(ii) + " " + '
+                            f'string(MR[ii])); }} kill MR; }} kill KB;')
                     # (the piece taken out here by saturating the curve by the surface: the curve's other pieces,
                     #  then their crossings with it, where they meet the piece too (points of both). The meeting's
                     #  top-dimensional part (equidimMax), as over Q, ran past 10 minutes on a quartic of ixoic sheet
@@ -734,8 +736,8 @@ def meets(C, log=print, digits=30):
                     f'if(dim(JX)==0 && vdim(JX)>0){{ print("X {b}"); print("E {b} " + string(EQ)); ideal KB = kbase(JX); '
                     f'print("K {b} " + string(KB)); for(jj=1;jj<=3;jj++){{ '
                     f'print("N {b} " + string(jj) + " " + string(reduce(var(jj), JX))); '
-                    f'for(ii=1;ii<=size(KB);ii++){{ print("M {b} " + string(jj) + " " + string(ii) + " " + '
-                    f'string(reduce(var(jj)*KB[ii], JX))); }} }} kill KB; }} kill JX; kill EQ; setring r; kill EX;')
+                    f'ideal MR = reduce(var(jj)*KB, JX); for(ii=1;ii<=size(KB);ii++){{ print("M {b} " + string(jj) + " " + string(ii) + " " + '
+                    f'string(MR[ii])); }} kill MR; }} kill KB; }} kill JX; kill EQ; setring r; kill EX;')
                 continue
             body.append(
                 f'J = std(G + ideal({C[b]["ideal"]}) + ideal(b1+b2+b3+b4-1)); '
