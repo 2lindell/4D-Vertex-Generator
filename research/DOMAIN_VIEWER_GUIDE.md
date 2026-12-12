@@ -191,6 +191,22 @@ to its family's atlas.
   - where L is constant on one of its pieces (no level crosses it), it is also traced out of its own exact points.
   Checked on ixitic sheets 0 and 3 with every pair kept whole: the same arcs as the split curves gave (67 and 243),
   their ends, paths and surfaces alike. Each of the last three rules came from a difference that check found.
+- At ixoic's size (curves of degree 12 with coefficients near 1e32, hundreds of thousands of pairs), these
+  rules keep the steps finishing (ixoic sheets 0, 1 and 5):
+  - **meets**: a pair is solved only where it must be. When each curve lies on a surface the other neither lies
+    on nor holds a piece of, every point where they meet is a crossing of each with that surface, which the
+    points step has (§1.3, `a4_oncheck.py` checks it): 72–96% of pairs skip, and on five finished sheets every
+    one of ~90,000 points those pairs gave was in both curves already. The cache is one line per curve, keyed by
+    a hash (keyed by the ideals and rewritten whole, it reached 4 GB and every curve waited minutes on it);
+  - **arcs**: Newton's rows are scaled to norm 1 (unscaled, a basis with 1e32 coefficients swamped b1+…+b4 = 1
+    and only 1e-8 steps were taken: a trace ran for hours); points within 1e-6 are one, the copy found most
+    often kept, and no level falls between L values within 1e-6 (where many curves meet, the point is a root of
+    high multiplicity and its solves stop up to 1e-6 apart; kept apart, the copies shrank the arrival radius to
+    1e-13 and put a level through the point); a trace dipping out of the chamber just short of a known point
+    on its boundary arrives there (a curve meeting a face nearly along it), as one Newton fails short of a
+    singular point does;
+  - after each sheet: `a4_oncheck.py` (no point missing from a curve), every `no arc found` curve has no branch
+    into the chamber at its points, and an `unresolved` meet lies at a point the curves hold.
 
 ### 1.3 Points (`a4_curves.py`)
 
