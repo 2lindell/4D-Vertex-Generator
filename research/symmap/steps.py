@@ -34,7 +34,8 @@ def output(step, group):
 
 def done(step, group):
     p = output(step, group)
-    return os.path.exists(p) or (step == "curves" and os.path.exists(p + ".gz"))
+    return os.path.exists(p) or os.path.exists(p + ".gz")    # (a gzipped copy kept in git where the file is over
+    #  GitHub's limit: the curves, and ixoic sheet 9's faces)
 
 
 def status(S):

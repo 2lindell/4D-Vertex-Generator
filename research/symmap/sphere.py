@@ -70,14 +70,23 @@ def _spec(S, i):
     return exactspec.get(S.sheets[i])
 
 
+def _load_pkl(path):
+    """A pickle, or its gzipped copy (kept in git where the pickle is over GitHub's file limit: ixoic sheet 9)."""
+    import gzip
+    import os
+    if os.path.exists(path):
+        return pickle.load(open(path, "rb"))
+    return pickle.load(gzip.open(path + ".gz", "rb"))
+
+
 def _exactmap(S, i):
     from datapath import DP
-    return pickle.load(open(DP(f"a4_exactmap_{S.sheets[i]}.pkl"), "rb"))
+    return _load_pkl(DP(f"a4_exactmap_{S.sheets[i]}.pkl"))
 
 
 def _arcs(S, i):
     from datapath import DP
-    return pickle.load(open(DP(f"a4_arcs_{S.sheets[i]}.pkl"), "rb"))
+    return _load_pkl(DP(f"a4_arcs_{S.sheets[i]}.pkl"))
 
 
 def sheet_map(S, i):
