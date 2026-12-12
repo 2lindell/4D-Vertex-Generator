@@ -43,7 +43,9 @@ LV = np.array([1.0, 0.0, 0.0, 1.0])               # (a4_curves.L)
 def levels_of(cur):
     """Rational levels strictly between consecutive values of L at the curve's known points (and one each side)."""
     vals = sorted({round(float(np.dot(LV, np.array([float(v) for v in p["beta"]]))), 13) for p in cur["points"]})
-    lv = [(a + b) / 2 for a, b in zip(vals, vals[1:]) if b - a > 1e-12]
+    # (values within 1e-6 are one point's: copies of a point where many curves meet (see main) differ in L by 1e-11,
+    #  and a level between them runs through the point itself)
+    lv = [(a + b) / 2 for a, b in zip(vals, vals[1:]) if b - a > 1e-6]
     return [sp.Rational(round(v * 10 ** 12), 10 ** 12) for v in lv]
 
 
@@ -340,22 +342,31 @@ def main(group):
             owner.append(c)
     P_ = np.array(allp)
     # (the same exact point comes from many pairs of curves: entries equal to 11 digits are one, then distinct
-    #  representatives within 1e-12 of each other merged)
+    #  representatives within 1e-6 of each other merged, the one found most often kept. Where many curves meet, the
+    #  point is a root of high multiplicity, and a solve can stop up to 1e-6 from it with every equation below 1e-30
+    #  (ixoic sheet 5: copies of (sqrt2/2, 0, 0, 1 - sqrt2/2) 1e-12 to 2e-10 from it); kept apart, the copies cut
+    #  the arrival radius of a trace to 1e-13 and every trace into the point failed just short of it)
     keys = {}
     first = np.empty(len(P_), int)
     for i, x in enumerate(P_):
         first[i] = keys.setdefault(tuple(np.round(x, 11)), i)
     reps = sorted(set(first.tolist()))
+    cnt = {}
+    for f in first.tolist():
+        cnt[f] = cnt.get(f, 0) + 1
     tree = cKDTree(P_[reps])
     rep = {r: r for r in reps}
-    for a_, b_ in sorted(tree.query_pairs(1e-12)):
+    for a_, b_ in sorted(tree.query_pairs(1e-6)):
         a, b = reps[a_], reps[b_]
         while rep[a] != a:
             a = rep[a]
         while rep[b] != b:
             b = rep[b]
         if a != b:
-            rep[max(a, b)] = min(a, b)
+            keep = min((a, b), key=lambda r: (-cnt[r], r))
+            other = b if keep == a else a
+            rep[other] = keep
+            cnt[keep] += cnt[other]
 
     def r_(i):
         i = int(first[i])
