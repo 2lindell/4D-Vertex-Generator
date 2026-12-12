@@ -22,6 +22,7 @@ b3 b4 s", 30 digits), and read by a4_curves as before.
 from __future__ import annotations
 
 import re
+from fractions import Fraction
 import sys
 
 import mpmath as mp
@@ -32,8 +33,22 @@ mp.mp.dps = DPS
 _NUM = re.compile(r"(?<![\w.])(\d+)")
 
 
+_TERMS = re.compile(r"[+-]?(?:\([^()]*\)|[^()+-])+")
+_FACTORS = re.compile(r"(?:\([^()]*\)|[^()*])+")
+
+
 def _split(expr, seps):
-    """expr split at the characters seps at parenthesis depth 0 (a leading sign kept with its term)."""
+    """expr split at the characters seps at parenthesis depth 0 (a leading sign kept with its term). (By a regular
+    expression where no parenthesis nests and no sign follows '*', '/' or '^', as Singular prints a polynomial over
+    Q(s); the character loop below otherwise)"""
+    if seps in ("+-", "*"):
+        parts = (_TERMS if seps == "+-" else _FACTORS).findall(expr)
+        if sum(map(len, parts)) + (len(parts) - 1 if seps == "*" else 0) == len(expr):
+            return parts
+    return _split_loop(expr, seps)
+
+
+def _split_loop(expr, seps):
     out, depth, cur = [], 0, ""
     for i, ch in enumerate(expr):
         if ch == "(":
@@ -50,10 +65,46 @@ def _split(expr, seps):
     return out
 
 
-def _coef(c, s0):
-    """A coefficient (a polynomial in s with rational coefficients, as Singular prints it) at s = s0."""
+_TERM = re.compile(r"([+-]?)(?:(\d+)(?:/(\d+))?)?(\*?)(s(?:\^(\d+))?)?")
+_SPOW = {}
+
+
+def _coef_eval(c, s0):
     e = _NUM.sub(r"mpf(\1)", c.replace("^", "**"))
     return eval(e, {"__builtins__": {}}, {"mpf": mp.mpf, "s": s0})
+
+
+def _coef(c, s0):
+    """A coefficient (a polynomial in s with rational coefficients, as Singular prints it: (p/q*s^3+...+p/q), p/q or
+    (s)) at s = s0: each power's rational coefficient read exactly, then one product per power. (Python's eval of
+    the printed form compiled every coefficient, the most of the time on ixoic sheet 2's large meets; a form not of
+    that shape is still evaluated so)"""
+    t = c[1:-1] if c.startswith("(") and c.endswith(")") and c.count("(") == 1 else c
+    acc, pos = {}, 0
+    for m in _TERM.finditer(t):
+        if m.end() == m.start():
+            continue
+        if m.start() != pos:
+            return _coef_eval(c, s0)
+        pos = m.end()
+        sg, nm, dn, star, sv, ex = m.groups()
+        if nm is None and sv is None or star and not (nm and sv):
+            return _coef_eval(c, s0)
+        k = (int(ex) if ex else 1) if sv else 0
+        q = Fraction(int(nm) if nm else 1, int(dn) if dn else 1)
+        acc[k] = acc.get(k, 0) + (-q if sg == "-" else q)
+    if pos != len(t) or not acc:
+        return _coef_eval(c, s0)
+    key = (id(s0), mp.mp.dps)
+    sp_ = _SPOW.get(key)
+    if sp_ is None or sp_[0] is not s0:
+        sp_ = _SPOW[key] = (s0, {})
+    out = mp.mpf(0)
+    for k, q in acc.items():
+        if k not in sp_[1]:
+            sp_[1][k] = s0 ** k
+        out += mp.mpf(q.numerator) / q.denominator * sp_[1][k]
+    return out
 
 
 def parse(poly, s0, nv=3):
