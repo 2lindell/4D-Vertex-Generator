@@ -56,13 +56,38 @@ class Reader:
     def read(self, pts):
         keys = [tuple(np.round(np.asarray(p, float), 12)) for p in pts]
         todo = sorted({k for k in keys if k not in self.cache})
-        for i in range(0, len(todo), 64):
-            chunk = todo[i:i + 64]
-            for k, r in zip(chunk, self.SP.classify([list(c) for c in chunk])):
-                self.cache[k] = r
-            os.makedirs(os.path.dirname(self.path), exist_ok=True)
-            pickle.dump(self.cache, open(self.path, "wb"))
+        # (read by SYMMAP_PROCS worker processes (4 by default) where there are many: a reading takes the orbit's
+        #  hull, 3 s on ixoic's 2880 points, and a sheet needs one per face and two per piece. The cache stays here,
+        #  written after each chunk)
+        procs = int(os.environ.get("SYMMAP_PROCS", "4"))
+        pool = None
+        if procs > 1 and len(todo) > 8:
+            import multiprocessing as mp
+            global _CLS
+            _CLS = self.SP.classify
+            pool = mp.get_context("fork").Pool(procs)
+        try:
+            for i in range(0, len(todo), 64):
+                chunk = todo[i:i + 64]
+                rs = (pool.map(_classify_one, [list(c) for c in chunk], chunksize=1) if pool is not None
+                      else self.SP.classify([list(c) for c in chunk]))
+                for k, r in zip(chunk, rs):
+                    self.cache[k] = r
+                os.makedirs(os.path.dirname(self.path), exist_ok=True)
+                pickle.dump(self.cache, open(self.path + ".tmp", "wb"))
+                os.replace(self.path + ".tmp", self.path)
+        finally:
+            if pool is not None:
+                pool.close()
+                pool.join()
         return [self.cache[k] for k in keys]
+
+
+_CLS = None
+
+
+def _classify_one(pt):
+    return _CLS([pt])[0]
 
 
 def _spec(S, i):
@@ -132,6 +157,18 @@ def sheet_map(S, i):
     pieces = sorted(by_piece)
     pid = {s: n for n, s in enumerate(pieces)}
     preads = defaultdict(list)
+    # (each piece's first two sides on distinct faces read together first, in parallel: the loop below then finds
+    #  them read and reads further sides only where one read nothing)
+    first = []
+    for s in pieces:
+        seen_f = []
+        for fi, y in by_piece[s]:
+            if fi not in seen_f:
+                seen_f.append(fi)
+                first.append(y)
+            if len(seen_f) == 2:
+                break
+    R.read(first)
     for s in pieces:
         tried = set()
         for fi, y in by_piece[s]:
