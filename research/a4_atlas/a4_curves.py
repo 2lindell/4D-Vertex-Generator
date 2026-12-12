@@ -512,7 +512,10 @@ def points(polys, C, log=print, digits=30):
                     "for(jj=1;jj<=4;jj++){ JQ[jj,1]=diff(g1,var(jj)); JQ[jj,2]=diff(g2,var(jj)); } ")
             if FM:
                 # (over the field (rx): the dimension of the critical ideal there, the same as over Q)
-                dm = "setring rx; ideal JX = std(phi(G) + phi(CR)); dcr = dim(JX); kill JX; setring r;"
+                # (the basis of the test that finds the critical ideal 0-dimensional kept (JXD) for the critical
+                #  points' own job, which took it again)
+                dm = ("setring rx; ideal JX = std(phi(G) + phi(CR)); dcr = dim(JX); if(dcr==0){ ideal JXD = JX; } "
+                      "kill JX; setring r;")
                 body.append(f"poly g1; poly g2; int tries; int dcr; {dm} "
                             f"while(dcr>0 && tries<2){{ tries++; {comb} CR = det(JQ); {dm} }} "
                             f"if(dcr>0){{ print(\"W crit\"); for(jj=1;jj<=4;jj++){{ {rows}; JQ[jj,3]=diff({L2},var(jj)); }} "
@@ -564,7 +567,9 @@ def points(polys, C, log=print, digits=30):
                     #  parallel every determinant with them vanishes, so they are among the critical points. The
                     #  minors alone took 209 s over the field on an ixoic sheet 0 curve for 12 points)
                     std_ = ("ideal JX; if(defined(JXC)){ JX = std(JXC + phi(EX)); kill JXC; } else { JX = std(EQ); }"
-                            if tag == "sing" else "ideal JX = std(EQ);")
+                            if tag == "sing" else
+                            "ideal JX; if(defined(JXD)){ JX = JXD; kill JXD; } else { JX = std(EQ); }"
+                            if tag == "crit" else "ideal JX = std(EQ);")
                     keep_ = " if(dim(JX)==0){ ideal JXC = JX; }" if tag == "crit" else ""
                     body_.append(
                         f'ideal EX = {ex}; setring rx; ideal EQ = phi(G) + phi(EX); {std_}{keep_} '
@@ -645,7 +650,9 @@ def points(polys, C, log=print, digits=30):
             enters = bool(pts) or bool(deg)
         enters = enters or forced
         if enters or cur.get("crossings_known"):
-            p2, d2 = run(rest)
+            # (without the critical points' set-up: every critical and singular job is in the first run, and the
+            #  set-up's dimension tests took 20 s of an ixoic sheet 9 curve's run for nothing)
+            p2, d2 = run(rest, plain=True)
             pts, deg = pts + p2, deg + [d for d in d2 if d != "W"]
         elif "crit" in deg:
             deg = []                    # (no point of the curve in the chamber: nothing of it is drawn)
