@@ -227,6 +227,18 @@ def follow(C, x, d, known, max_steps=200000):
         x, t = y, tn
         pts.append(x.copy())
         if x.min() < -1e-9:
+            # (a curve meeting a face of the chamber nearly along it, at a known point of that face, dips a hair
+            #  outside just short of the point (ixoic sheet 5, curve 66 at b4 = 0): it arrives there when the point
+            #  lies on the chamber's boundary, within 1e-3, the trace has been closing on it, and no other known point
+            #  is within ten times the gap; the gap is joined straight)
+            dist = np.linalg.norm(known - x, axis=1)
+            j = int(np.argmin(dist))
+            if dist[j] < 1e-3 and known[j].min() < 1e-12 and len(pts) > 4:
+                back = np.linalg.norm(np.asarray(pts[-5]) - known[j])
+                others = np.delete(dist, j)
+                if back > dist[j] and (len(others) == 0 or others.min() > 10 * dist[j]):
+                    pts[-1] = known[j]
+                    return j, np.array(pts)
             return None, np.array(pts), "left the chamber"
     return None, np.array(pts), "too many steps"
 
