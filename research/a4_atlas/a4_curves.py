@@ -677,6 +677,21 @@ def meets(C, log=print, digits=30):
         for b in live:
             if b > a and on[a] & on[b] and (TAGS is None or set(C[a]["tags"]) & set(C[b]["tags"])):
                 pairs[a].append(b)
+    # (a pair need not be solved when each curve lies on a surface the other neither lies on nor holds a piece of:
+    #  every point where they meet then lies on that surface, so it is a crossing of the other curve with it, and
+    #  the points step has every such crossing already (a4_oncheck). Only pairs failing that are solved, as a chamber
+    #  edge on many surfaces and a curve on two of them. Checked on ixoic sheets 0, 1 and 5 and ixitic sheets 0 and
+    #  3: of the 90,000 points the full solve gave for such pairs, every one was in both curves' points already; the
+    #  pairs skipped were 72 to 96%. The cache is still keyed by every partner, so earlier results are kept)
+    def _deg(c):
+        d = C[c].get("degenerate")
+        return None if d is None else {int(x) for x in d if str(x).isdigit()}
+
+    def _skip(a, b):
+        da, db = _deg(a), _deg(b)
+        return da is not None and db is not None and bool(on[b] - on[a] - da) and bool(on[a] - on[b] - db)
+    need = {a: [b for b in bs if not _skip(a, b)] for a, bs in pairs.items()}
+    log(f"  meets: {sum(map(len, need.values()))} of {sum(map(len, pairs.values()))} pairs to solve")
 
     import threading
     lock = threading.Lock()
@@ -712,7 +727,7 @@ def meets(C, log=print, digits=30):
             # (over a field Q(s): in the ring over the field itself, solved by a4_fieldsolve, as the points step)
             body.append(f"ring rx=(0,s),(b1,b2,b3),dp; minpoly={MINPOLY}; option(redSB); short=0; "
                         f"map phi = r, b1, b2, b3, 1-b1-b2-b3, s; setring r;")
-        for b in pairs[a]:
+        for b in need[a]:
             if NVAR == 5:
                 body.append(
                     f'ideal EX = ideal({C[b]["ideal"]}); setring rx; ideal EQ = phi(G) + phi(EX); ideal JX = std(EQ); '
@@ -727,7 +742,7 @@ def meets(C, log=print, digits=30):
                 f'if(dim(J)==0 && vdim(J)>0){{ R = solve(J, {digits}, 0, "nodisplay"); setring R; '
                 f'for(i=1;i<=size(SOL);i++){{ string t="P {b}"; for(k=1;k<={NVAR};k++){{t=t+" "+string(SOL[i][k]);}} '
                 f'print(t); }} kill R; setring r; def R; }}')
-        out = sing("\n".join(body)) if pairs[a] else ""
+        out = sing("\n".join(body)) if need[a] else ""
         if NVAR == 5 and out:
             r_ = subprocess.run([sys.executable, os.path.join(HERE, "a4_fieldsolve.py"), str(sp.N(ROOT, 130)),
                                  str(NVAR)], input=out, capture_output=True, text=True)
