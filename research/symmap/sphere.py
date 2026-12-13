@@ -183,7 +183,9 @@ def sheet_map(S, i):
     fr = R.read([pts[fi] for fi in sorted(pts)])
     unread = [pid[s] for s in pieces if not preads.get(pid[s])]
     freads = dict(zip(sorted(pts), fr))
-    region = {p: Counter(rs).most_common(1)[0][0] for p, rs in preads.items()}
+    # (a piece none of whose sides read anything is left out here and listed unread: the loop above made it an
+    #  empty entry; ixoic sheet 0 has such pieces)
+    region = {p: Counter(rs).most_common(1)[0][0] for p, rs in preads.items() if rs}
     split = {p: rs for p, rs in preads.items() if len(set(rs)) > 1}
     side_piece = {fs: pid[sig] for fs, (sig, _) in sides.items()}
     return {"SP": SP, "R": R, "fns": fns, "pid": pid, "faces": faces, "pts": pts, "freads": freads,
