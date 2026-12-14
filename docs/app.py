@@ -180,7 +180,65 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     ),
     "h4_tubical": ("Tubical groups (swirl)", ()),
     "duoprism": ("Duoprismatic ([p,2,q])", ()),
+    "duoantiprism": ("Duoantiprismatic ([2m,2+,2n])", ()),
 }
+
+DUOPRISM_ORDERS = [(p, q) for p in range(3, 7) for q in range(p, 7)]
+DUOANTIPRISM_ORDERS = [(m, n) for m in range(2, 7) for n in range(m, 7)]
+
+
+def _duo_label(name: str) -> str:
+    """A duoprism or duoantiprism group's label: Bowers's name and the Coxeter group where there is one."""
+    duoanti = name.startswith("duoantiprism_")
+    body = name.removeprefix("duoantiprism_" if duoanti else "duoprism_")
+    a, b, *rest = body.split("_", 2)
+    b = b.rstrip("+")
+    kind = rest[0] if rest else ("plus" if name.endswith("+") else "")
+    if not duoanti:
+        p, q = a, b
+        text = {
+            "": f"Dippic [{p},2,{q}]",
+            "plus": f"Dukipic [{p}+,2,{q}+] (rotations only)",
+            "chiral": f"Dukipic [{p}+,2,{q}+] (rotations only)",
+            "ki": f"Kidippic [{p},2,{q}]+ (chiral)",
+            "pro1": f"Prodippic [{p}+,2,{q}]",
+            "pro2": f"Prodippic [{p},2,{q}+]",
+            "extended": f"Exdippic [[{p},2,{p}]]",
+            "ki_extended": f"Chiral exdippic [[{p},2,{p}]]+",
+            "chiral_extended": f"Extended dukipic [[{p}+,2,{p}+]]",
+        }.get(kind, name)
+        return f"{p}-{q} duoprism: {text}"
+    m, n = a, b
+    text = {
+        "": f"Dappic [{2 * int(m)},2+,{2 * int(n)}]",
+        "pro1": f"Prodappic (mirrors in the {2 * int(n)}-gon's plane only)",
+        "pro2": f"Prodappic (mirrors in the {2 * int(m)}-gon's plane only)",
+        "duki": "Dukappic (rotations only)",
+        "io": "Iodappic (half-turns and glides)",
+        "extended": f"Exdappic [[{2 * int(n)},2+,{2 * int(n)}]]",
+        "glide_extended": "Exadapic (the grand antiprism's symmetry at 5-5)",
+        "io_extended": "Exiodappic",
+    }.get(kind, name)
+    return f"{m}-{n} duoantiprism: {text}"
+
+
+def _duo_choices(family: str, a: int, b: int) -> list[tuple[str, str]]:
+    """The subgroup picker's choices for the a-b duoprism or duoantiprism."""
+    if family == "duoprism":
+        names = [f"duoprism_{a}_{b}", f"duoprism_{a}_{b}_ki", f"duoprism_{a}_{b}_pro1"]
+        names += [f"duoprism_{a}_{b}_pro2"] if a != b else []
+        names += [f"duoprism_{a}_{b}+"]
+        if a == b:
+            names += [f"duoprism_{a}_{b}_extended", f"duoprism_{a}_{b}_ki_extended",
+                      f"duoprism_{a}_{b}_chiral_extended"]
+    else:
+        names = [f"duoantiprism_{a}_{b}", f"duoantiprism_{a}_{b}_pro1"]
+        names += [f"duoantiprism_{a}_{b}_pro2"] if a != b else []
+        names += [f"duoantiprism_{a}_{b}_duki", f"duoantiprism_{a}_{b}_io"]
+        if a == b:
+            names += [f"duoantiprism_{a}_{b}_extended", f"duoantiprism_{a}_{b}_glide_extended"]
+            names += [f"duoantiprism_{a}_{b}_io_extended"] if a > 2 else []
+    return [(name, _duo_label(name).split(": ", 1)[1]) for name in names]
 
 # Reflection groups whose fundamental chamber can be used to place a seed, tried in order for each family. A chamber is
 # offered for a symmetry when the symmetry maps the reflection group's mirrors to themselves (it lies in the
@@ -230,16 +288,8 @@ SEED_MODE_RINGS = "Ring sliders"
 def _symmetry_labels() -> dict[str, str]:
     labels = {name: label for _, (_, choices) in GROUP_OPTIONS.items() for name, label in choices}
     for name in available_symmetries():
-        if name.startswith("duoprism_"):
-            p, q = name.removeprefix("duoprism_").split("_")[:2]
-            q = q.rstrip("+")
-            kind = "Chiral " if "+" in name or "chiral" in name else ""
-            ext = "extended " if "extended" in name else ""
-            labels[name] = f"{kind}{ext}{p}-{q} duoprism".capitalize()
-            if name.endswith("_pro1"):
-                labels[name] = f"Prodippic [{p}+,2,{q}]"
-            elif name.endswith("_pro2"):
-                labels[name] = f"Prodippic [{p},2,{q}+]"
+        if name.startswith(("duoprism_", "duoantiprism_")):
+            labels[name] = _duo_label(name)
     labels.update(
         {
             "glomic": "Glomic [O,O,O] (sampled)",
@@ -562,22 +612,23 @@ def render_generate_tab() -> None:
         with right:
             p, q = st.selectbox(
                 "Duoprism orders (p, q)",
-                options=[(p, q) for p in range(3, 7) for q in range(p, 7)],
+                options=DUOPRISM_ORDERS,
                 format_func=lambda order: f"{order[0]}-{order[1]} duoprism",
             )
-        subgroup_choices = [
-            (f"duoprism_{p}_{q}", f"Basic [{p},2,{q}]"),
-            (f"duoprism_{p}_{q}+", f"Chiral [{p},2,{q}]+"),
-            (f"duoprism_{p}_{q}_pro1", f"Prodippic [{p}+,2,{q}]"),
-        ]
-        if p != q:
-            subgroup_choices.append((f"duoprism_{p}_{q}_pro2", f"Prodippic [{p},2,{q}+]"))
-        if p == q:
-            subgroup_choices += [
-                (f"duoprism_{p}_{q}_extended", f"Extended [[{p},2,{q}]]"),
-                (f"duoprism_{p}_{q}_chiral_extended", f"Chiral extended [[{p},2,{q}]]+"),
-            ]
+        subgroup_choices = _duo_choices("duoprism", p, q)
         chamber_candidates: tuple[str, ...] = (f"duoprism_{p}_{q}",)
+    elif group_key == "duoantiprism":
+        with right:
+            m, n = st.selectbox(
+                "Duoantiprism orders (m, n)",
+                options=DUOANTIPRISM_ORDERS,
+                index=DUOANTIPRISM_ORDERS.index((5, 5)),
+                format_func=lambda order: f"{order[0]}-{order[1]} duoantiprism (from the "
+                f"{2 * order[0]}-{2 * order[1]} duoprism)",
+            )
+        subgroup_choices = _duo_choices("duoantiprism", m, n)
+        # (the 2m-2n duoprism's chamber: every duoantiprism group keeps its mirrors)
+        chamber_candidates = (f"duoprism_{2 * m}_{2 * n}",)
     elif group_key == "h4_tubical":
         with right:
             polyhedral_factor = st.selectbox(
@@ -612,7 +663,7 @@ def render_generate_tab() -> None:
 
     choice_labels = dict(subgroup_choices)
     if group_key != "h4_tubical":
-        with left if group_key == "duoprism" else right:
+        with left if group_key in ("duoprism", "duoantiprism") else right:
             symmetry_name = st.selectbox(
                 "Subgroup",
                 options=list(choice_labels),
@@ -1251,15 +1302,16 @@ def _nc_symmetry_picker() -> str:
             format_func=lambda order: f"{order[0]}-{order[1]} duoprism",
             key="nc_duoprism_orders",
         )
-        choices = [(f"duoprism_{p}_{q}", f"Basic [{p},2,{q}]"), (f"duoprism_{p}_{q}+", f"Chiral [{p},2,{q}]+"),
-                   (f"duoprism_{p}_{q}_pro1", f"Prodippic [{p}+,2,{q}]")]
-        if p != q:
-            choices.append((f"duoprism_{p}_{q}_pro2", f"Prodippic [{p},2,{q}+]"))
-        if p == q:
-            choices += [
-                (f"duoprism_{p}_{q}_extended", f"Extended [[{p},2,{q}]]"),
-                (f"duoprism_{p}_{q}_chiral_extended", f"Chiral extended [[{p},2,{q}]]+"),
-            ]
+        choices = _duo_choices("duoprism", p, q)
+    elif family == "duoantiprism":
+        m, n = right.selectbox(
+            "Duoantiprism orders (m, n)",
+            options=DUOANTIPRISM_ORDERS,
+            index=DUOANTIPRISM_ORDERS.index((5, 5)),
+            format_func=lambda order: f"{order[0]}-{order[1]} duoantiprism",
+            key="nc_duoantiprism_orders",
+        )
+        choices = _duo_choices("duoantiprism", m, n)
     elif family == "h4_tubical":
         st.caption(
             "Polytwister approximations: the tubical (swirl) groups with a large n. "
@@ -1295,7 +1347,7 @@ def _nc_symmetry_picker() -> str:
     else:
         choices = list(families[family][1])
     labels = dict(choices)
-    with left if family == "duoprism" else right:
+    with left if family in ("duoprism", "duoantiprism") else right:
         name = st.selectbox(
             "Subgroup",
             options=list(labels),

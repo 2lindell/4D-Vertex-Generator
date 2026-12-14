@@ -372,6 +372,76 @@ def _duoprism_orders() -> tuple[tuple[int, int], ...]:
     return tuple((p, q) for p in range(3, 7) for q in range(p, 7))
 
 
+def _duoantiprism_orders() -> tuple[tuple[int, int], ...]:
+    return tuple((m, n) for m in range(2, 7) for n in range(m, 7))
+
+
+def _torus_element(e: int, d: int, swap: bool, a: float, b: float) -> np.ndarray:
+    """(alpha, beta) -> (e alpha + a, d beta + b) on the planes (x1, x2) and (x3, x4), after swapping them if `swap`.
+
+    alpha and beta are the angles in the two planes (the duoprism's torus); e, d = +-1 reflect them."""
+    matrix = np.zeros((4, 4))
+    for k, (sign, angle) in enumerate(((e, a), (d, b))):
+        c, s_ = np.cos(angle), np.sin(angle)
+        matrix[2 * k:2 * k + 2, 2 * k:2 * k + 2] = np.array([[c, -s_ * sign], [s_, c * sign]])
+    return matrix @ _duoprism_factor_swap() if swap else matrix
+
+
+def _torus_group(m: int, n: int, rule, swaps: bool = False) -> list[np.ndarray]:
+    """A few generators of the group of torus maps (e, d, swap, i pi/m, j pi/n) that `rule(e, d, swap, i, j)` keeps.
+
+    The duoprism family's groups (Bowers's ortho-toroidal kingdom) are such groups: which reflections and which steps
+    of the 2m x 2n grid of angles they hold, and whether they swap the two planes (m = n)."""
+    elements = [
+        _torus_element(e, d, bool(s), i * np.pi / m, j * np.pi / n)
+        for e in (1, -1) for d in (1, -1) for s in ((0, 1) if swaps else (0,))
+        for i in range(2 * m) for j in range(2 * n) if rule(e, d, s, i, j)
+    ]
+    # (a small generating set: an element not yet reached is added, the closure redone)
+    def key(g: np.ndarray) -> tuple:
+        return tuple(np.round(g, 8).ravel())
+    gens: list[np.ndarray] = []
+    reached = {key(np.eye(4))}
+    for g in elements:
+        if key(g) in reached:
+            continue
+        gens.append(g)
+        frontier = [np.eye(4)]
+        reached = {key(np.eye(4))}
+        while frontier:
+            nxt = []
+            for h in frontier:
+                for x in gens:
+                    y = x @ h
+                    k = key(y)
+                    if k not in reached:
+                        reached.add(k)
+                        nxt.append(y)
+            frontier = nxt
+    if len(reached) != len(elements):
+        raise ValueError(f"torus rule does not give a group ({len(reached)} reached, {len(elements)} listed)")
+    return [_identity(), *gens]
+
+
+# Bowers's names for the duoprism and duoantiprism groups (ortho-toroidal kingdom), as rules on the torus grid. The
+# duoprism groups use the grid of steps pi/p, pi/q with even steps only; the duoantiprism (m, n) groups the
+# 2m x 2n grid's checkerboard (i + j even), the m,n-duoantiprism being the alternated 2m,2n-duoprism.
+_DUO_RULES = {
+    # duoprism p, q
+    "ki": (lambda e, d, s, i, j: i % 2 == 0 and j % 2 == 0 and e == d, False),          # kidippic [p,2,q]+
+    "ki_extended": (lambda e, d, s, i, j: i % 2 == 0 and j % 2 == 0 and e == d, True),  # [[p,2,p]]+
+    # duoantiprism m, n
+    "dappic": (lambda e, d, s, i, j: (i + j) % 2 == 0, False),                          # [2m,2+,2n], +c2mm
+    "pro1": (lambda e, d, s, i, j: (i + j) % 2 == 0 and e == 1, False),                  # prodappic, |cm
+    "pro2": (lambda e, d, s, i, j: (i + j) % 2 == 0 and d == 1, False),
+    "duki": (lambda e, d, s, i, j: (i + j) % 2 == 0 and e == 1 and d == 1, False),       # dukappic, rotations
+    "io": (lambda e, d, s, i, j: (i + j) % 2 == 0 and (i % 2 == 0) == (e == d), False),  # iodappic, +p2gg
+    "extended": (lambda e, d, s, i, j: (i + j) % 2 == 0, True),                          # exdappic, X+p4mmS
+    "glide_extended": (lambda e, d, s, i, j: (i + j + (e != d) + s) % 2 == 0, True),     # exadapic, X+p4gmS
+    "io_extended": (lambda e, d, s, i, j: (i + j) % 2 == 0 and (i % 2 == 0) == (e == d), True),  # exiodappic
+}
+
+
 def _coxeter_roots(edges: tuple[tuple[int, int, int], ...]) -> np.ndarray:
     gram = np.eye(4)
     for left, right, label in edges:
@@ -675,7 +745,7 @@ def fundamental_chamber_roots(name: str) -> np.ndarray | None:
         parts = normalized_name.removeprefix("duoprism_").split("_")
         if len(parts) == 2 and all(part.isdigit() for part in parts):
             p, q = (int(part) for part in parts)
-            if (p, q) in _duoprism_orders():
+            if 2 <= p <= 12 and 2 <= q <= 12:
                 return _duoprism_chamber_roots(p, q)
         return None
     edges = edges_by_name.get(normalized_name)
@@ -862,9 +932,23 @@ def named_symmetry(name: str) -> SymmetryAction:
             "ixoic": (icosahedral, octahedral),
         }
         gens = _h4_polyhedral_product_generators(*factors[name])
+    elif name.startswith("duoantiprism_"):
+        parts = name.removeprefix("duoantiprism_").split("_", 2)
+        if len(parts) < 2 or not all(part.isdigit() for part in parts[:2]):
+            raise ValueError(f"Invalid duoantiprism symmetry '{name}'")
+        m, n = int(parts[0]), int(parts[1])
+        kind = parts[2] if len(parts) == 3 else "dappic"
+        if kind not in _DUO_RULES or kind in ("ki", "ki_extended"):
+            raise ValueError(f"Invalid duoantiprism symmetry '{name}'")
+        if not (2 <= m <= 6 and 2 <= n <= 6):
+            raise ValueError(f"Unsupported duoantiprism orders ({m}, {n})")
+        rule, swaps = _DUO_RULES[kind]
+        if swaps and m != n:
+            raise ValueError("Duoantiprism factor-swap extensions require m == n")
+        return SymmetryAction.from_iterable(_torus_group(m, n, rule, swaps))
     elif name.startswith("duoprism_"):
         suffix = ""
-        for candidate in ("_chiral_extended", "_extended", "_chiral", "_pro1", "_pro2"):
+        for candidate in ("_ki_extended", "_chiral_extended", "_extended", "_chiral", "_pro1", "_pro2", "_ki"):
             if name.endswith(candidate):
                 suffix = candidate
                 name = name[: -len(candidate)]
@@ -875,8 +959,14 @@ def named_symmetry(name: str) -> SymmetryAction:
         if len(parts) != 2 or not all(part.isdigit() for part in parts):
             raise ValueError(f"Invalid duoprism symmetry '{name}'")
         p, q = (int(part) for part in parts)
-        if (p, q) not in _duoprism_orders():
+        # (orders 3-6 are listed; up to 12 are built, for the duoantiprisms' chambers [2m,2,2n])
+        if not (2 <= p <= 12 and 2 <= q <= 12):
             raise ValueError(f"Unsupported duoprism orders ({p}, {q})")
+        if suffix in ("_ki", "_ki_extended"):
+            if suffix == "_ki_extended" and p != q:
+                raise ValueError("Duoprism factor-swap extensions require p == q")
+            rule, swaps = _DUO_RULES[suffix[1:]]
+            return SymmetryAction.from_iterable(_torus_group(p, q, rule, swaps))
         if suffix in ("_pro1", "_pro2"):
             # Prodippic (Bowers): rotations only in one plane, the full dihedral group in the other.
             # _pro1 is [p+,2,q] (the p-gon plane turns only), _pro2 is [p,2,q+]; order 2pq each.
@@ -1013,9 +1103,11 @@ def available_symmetries(*, include_aliases: bool = True) -> list[str]:
     symmetries.extend(PAGE_SYMMETRY_NAMES)
     symmetries = list(dict.fromkeys(symmetries))
     for p, q in _duoprism_orders():
-        symmetries.extend((f"duoprism_{p}_{q}", f"duoprism_{p}_{q}+", f"duoprism_{p}_{q}_pro1"))
+        symmetries.extend((f"duoprism_{p}_{q}", f"duoprism_{p}_{q}+", f"duoprism_{p}_{q}_ki", f"duoprism_{p}_{q}_pro1"))
         if p != q:
             symmetries.append(f"duoprism_{p}_{q}_pro2")
+        else:
+            symmetries.append(f"duoprism_{p}_{q}_ki_extended")
         if p == q:
             symmetries.extend(
                 (
@@ -1024,6 +1116,17 @@ def available_symmetries(*, include_aliases: bool = True) -> list[str]:
                     f"duoprism_{p}_{q}_chiral_extended",
                 )
             )
+    for m, n in _duoantiprism_orders():
+        symmetries.extend(f"duoantiprism_{m}_{n}{suffix}" for suffix in _duoantiprism_suffixes(m, n))
     if not include_aliases:
         symmetries = [name for name in symmetries if not is_symmetry_alias(name)]
     return symmetries
+
+
+def _duoantiprism_suffixes(m: int, n: int) -> tuple[str, ...]:
+    """The duoantiprism (m, n) groups listed: dappic, prodappic (both ways when m != n), dukappic, iodappic, and for
+    m = n the extended exdappic, exadapic and exiodappic (n > 2)."""
+    out = ["", "_pro1"] + (["_pro2"] if m != n else []) + ["_duki", "_io"]
+    if m == n:
+        out += ["_extended", "_glide_extended"] + (["_io_extended"] if n > 2 else [])
+    return tuple(out)
