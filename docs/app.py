@@ -142,6 +142,7 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("iocontic", "Iocontic [[3,4,3]+]"),
             ("f4_double_diminished", "Toxitic [3+,4,3+]"),
             ("f4_extended_double_diminished", "Oxitic [[3+,4,3+]]"),
+            ("oxitic_mirror", "Oxitic, mirror image (the other of ±[O×T] and ±[T×O])"),
             ("icopyritic", "Icopyritic [3,4,3+]"),
         ),
     ),
@@ -158,6 +159,8 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("h4_pentagonal_swirl_ring", "Pentagonal swirl ring Z10 (12 rings of 10)"),
             ("ixitic", "Ixitic 5[3+,4,3+]"),
             ("ixoic", "Ixoic 5[[3+,4,3+]]"),
+            ("ixitic_mirror", "Ixitic, mirror image ±[T×I]"),
+            ("ixoic_mirror", "Ixoic, mirror image ±[O×I]"),
         ),
     ),
     "prism": (

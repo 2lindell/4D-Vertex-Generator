@@ -825,6 +825,13 @@ SYMMETRY_ALIASES: dict[str, str] = {
     "kitepic": "b4_prismatic_tetrahedral_chiral",
 }
 
+# The mirror images of the enantiomorphic polyhedral groups, by the group they mirror.
+MIRROR_POLYHEDRAL_GROUPS: dict[str, str] = {
+    "ixitic_mirror": "ixitic",
+    "ixoic_mirror": "ixoic",
+    "oxitic_mirror": "f4_extended_double_diminished",
+}
+
 PAGE_SYMMETRY_NAMES = (
     "pennic",
     "kipennic",
@@ -1030,6 +1037,15 @@ def named_symmetry(name: str) -> SymmetryAction:
         gens = _h4_swirlprism_generators()
     elif name == "h4_swirlprism+":
         gens = _h4_swirlprism_chiral_generators()
+    elif name in MIRROR_POLYHEDRAL_GROUPS:
+        # (the mirror image of an enantiomorphic polyhedral group (Rastanawi and Rote, Table 10): its generators
+        #  conjugated by a reflection of its own reflection group, so it keeps the same chamber. For ixitic and ixoic
+        #  that is quaternion conjugation, which swaps the left and right factors: +-[I x T] -> +-[T x I] and
+        #  +-[I x O] -> +-[O x I]; for oxitic the first F4 Coxeter reflection: [[+3,4,3+]]_L -> [[+3,4,3+]]_R)
+        base = MIRROR_POLYHEDRAL_GROUPS[name]
+        mirror = (np.diag([1.0, -1.0, -1.0, -1.0]) if base != "f4_extended_double_diminished"
+                  else _coxeter_reflections(((0, 1, 3), (1, 2, 4), (2, 3, 3)))[0])
+        gens = [mirror @ np.asarray(g, dtype=float) @ mirror for g in named_symmetry(base).generators]
     elif name.startswith("h4_tubical_right_"):
         # (a right tubical group (Rastanawi and Rote, Section 6): the mirror image of the left one, its generators
         #  conjugated by quaternion conjugation x -> conj(x), which turns left multiplications into right ones and so
@@ -1135,6 +1151,7 @@ def available_symmetries(*, include_aliases: bool = True) -> list[str]:
         "icopyritic",
         "ixitic",
         "ixoic",
+        *MIRROR_POLYHEDRAL_GROUPS,
     ]
     symmetries.extend(PAGE_SYMMETRY_NAMES)
     symmetries = list(dict.fromkeys(symmetries))
