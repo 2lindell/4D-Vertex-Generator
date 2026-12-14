@@ -133,6 +133,19 @@ to its family's atlas.
   domain. Then check at hundreds more seeds, near the faces too, that each sign cell reads one shape; a cell with two
   shapes means a surface is missing. A candidate can cross the domain without being a wall (prodopic, kidopic): the
   exact steps find that, so keep it rather than guess.
+- **Close a sheeted symmetry's surface lists under its glue, before the exact steps.** Each sheet's list, found
+  from sample seeds, can miss walls that the next sheet has: ixoic's lists did, and it showed only after a day of
+  exact runs, at the gluing (§1.7: 153 glued faces reading another shape across a mirror, and 642 wall curves on a
+  chamber mirror of one sheet with no curve of the glued sheet through them). Where the glue across mirror k is the
+  identity, sheet j's group is R_k (sheet i's group) R_k, with R_k the simple reflection in these coordinates (check
+  this), so every wall of sheet i meeting mirror k is also a wall of sheet j as f_i,m(R_k b). Add exactly those
+  missing from sheet j: carry across only the surfaces whose wall curves on the mirror have no partner, and
+  deduplicate against sheet j's list (ixoic: 88 surfaces over the ten sheets, recorded with where each came from in
+  `h4_atlas/exact/ixoic_mirror_closure.json`). A blind closure (every surface of every sheet across every mirror,
+  repeated until nothing changes) grew to thousands of surfaces. Compose the polynomials with
+  `sympy.polys.rings` over the field; `sympy.expand` was far too slow on degree-12 surfaces.
+- **Append new surfaces at the end of a sheet's list; never insert or reorder.** The curve step's caches are kept
+  when the old list is a prefix of the new one (§1.2), so only what involves the new surfaces is computed.
 
 ### 1.2 Curves (`a4_curves.py`)
 
@@ -149,6 +162,11 @@ to its family's atlas.
   - A background job stops at 2 hours: restart it, and it carries on from the cache.
   - Kill orphaned Singular processes (parent PID 1) after stopping a run.
   - Cap memory (`ulimit -v`) on the big steps. The critical-point minors once took 12 GB.
+  - **Surfaces appended to a sheet's list keep the caches** (`a4_curves.py`): the pairs cache keeps its pairs while
+    the old list is a prefix of the new; the `_on` cache records how many surfaces each curve was tested against
+    (`_k`) and tests it on the new ones only; a curve's cached points record their count (`n`) and only the new
+    surfaces' crossings are solved and merged. Ixoic sheet 4 with one new surface: points 111 s instead of 3766 s,
+    and the same map elsewhere.
   - **One pair's error must fail that pair only.** A timeout escaping a worker thread stopped the main loop's
     saving, while the other workers went on computing: three hours of ixoic pairs were computed and thrown away.
     Catch every error per pair, and write the cache aside and move it into place, so a stop mid-write never breaks
@@ -249,6 +267,14 @@ to its family's atlas.
   - the first rule tried (making patch-edge loops holes) made things worse.
 - **Each face is read once, at its deepest point**: the sample point farthest from its own loop, tested to lie inside
   the loop (`a4_facepoint.py`). A sample point beside the face reads the wrong shape.
+- **One copy of a twice-traced edge** (`a4_faces._drop_spanning`). A chamber edge can be traced by two curve
+  entries split at different points (one has a point the other lacks). Walking both gave overlapping faces: on
+  ixoic, 2235 glued points lay in two faces of one mirror. A segment that runs past a graph point lying on it is
+  dropped when a chain of other segments runs along it end to end. Skip too a segment said to lie on a domain
+  plane it is not on (to 1e-7): an inexact arc on ixoic sheet 9 claimed a mirror it left.
+- **Check that the faces tile each domain plane** (`a4_mirrortile.py <sheet>`): on b_k = 0 the faces' signed areas
+  have one sign and add up to the triangle's 1/2. Over 1/2 is a region covered twice, under it a missing face. Run
+  it on every sheet before the gluing; it takes seconds.
 
 ### 1.6 Pieces by sign, walls and regions (`f4_signmap.py`, `ixitic_exact.py`, `a4_walls.py`)
 
@@ -296,6 +322,12 @@ This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
 - **Sheets.** Glue by reading, not by matching outlines. The sheets cut their faces differently, and loop matching
   gave 84 false mismatches. For each mirror face, find the face of the glued sheet that contains its point
   (`in_mirror_face`), check that both read the same shape, and join the pieces.
+  - **A glued face reading another shape across a mirror is a missing surface, not a reading error.** One sheet
+    has a wall there that the other's list lacks (§1.1). List the wall curves on each mirror with no curve of the
+    glued sheet through them: each points to the missing surface.
+  - **Never join two unread pieces across a face that reads nothing** (`sphere.py`: join only when the face's
+    reading is not None and equals both pieces'). Three Nones compared equal, merged unrelated pieces and stopped
+    the run at the gluing.
 - **Checks.** All of these must pass before anything is drawn. A failure is reported and its cause fixed; the data is
   never patched to hide it.
   - Every face has a region on both sides. Every outline closes: no edge point of odd degree on any surface.
@@ -628,6 +660,15 @@ lists.
     stops at 2 hours, so every step must resume from its caches.
   - Never run two copies of a build at once; two once wrote to the same files.
   - Make sure a script defines its helpers before `__main__`: a whole build twice ran to its very end and then failed.
+  - **To redo a step, move its output aside in both forms.** `steps.done` takes a step as finished when its output
+    or a gzipped copy of it (`.json.gz`, kept in git for large files) exists; moving only the plain file aside
+    left the step skipped.
+  - **Stop a job by its PIDs, not `pkill -f <pattern>`** in the same command line: the pattern matched that shell's
+    own command line, which killed itself (exit 143).
+  - **Edit a file that running jobs read again by writing a copy and moving it into place**, so no job reads it
+    half-written.
+  - A watch loop that restarts the steps every few minutes (`h4_atlas/ixoic_run.sh`, three sheets at a time) keeps a
+    many-sheet build going across the 2-hour limit and container resets; the caches make each restart resume.
 - **Report what was checked.** Say what is unverified, and correct a wrong claim as soon as it is found.
 
 ---
@@ -639,7 +680,9 @@ lists.
 3. Definition `symmap/symmetries/<name>.py`: the surfaces, field, domain map, symmetries, classifier, shapes and glue
    table; or a `group` (its exact elements and x = W b) and `python -m symmap <name> surfaces`, which finds the
    surfaces and checks them. Run `python -m symmap <name> check` (§1.1).
+   For several sheets, close the surface lists under the glue first (§1.1).
 4. `python -m symmap <name> exact`: curves, points, arcs and faces, cached and resumable (§1.2–1.5).
+   After each sheet: `a4_oncheck.py` (no crossing lost) and `a4_mirrortile.py` (the faces tile the domain's planes).
 5. `python -m symmap <name> sphere`, then `lines` and `points`: pieces by sign, walls, regions, lines and points,
    read at deepest points (§1.6).
 6. Every check in the sphere report passing; `kinds` against the atlas; unexpected shapes described (§1.7).
