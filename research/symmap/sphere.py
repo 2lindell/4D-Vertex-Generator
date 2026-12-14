@@ -256,7 +256,7 @@ def main(S, sheets=None):
                 rf = ra if ra == rb else None
                 if rf is None:
                     report["faces reading nothing between two regions (sheet, face)"].append((i, fi))
-            if rf == ra == rb:
+            if rf is not None and rf == ra == rb:          # (not three Nones: unread pieces either side of a face reading nothing)
                 union((i, a), (i, b))
             elif rf is not None:
                 walls.append((i, fi, rf, ra, rb))
@@ -302,7 +302,7 @@ def main(S, sheets=None):
                 rf = ra if ra == rb else None
                 if rf is None:
                     report["faces reading nothing between two regions (sheet, face)"].append((i, fi))
-            if rf == ra == rb:
+            if rf is not None and rf == ra == rb:          # (not three Nones: unread pieces either side of a face reading nothing)
                 union((i, a), (j, b))
             elif rf is not None:
                 walls.append((i, fi, rf, ra, rb))
