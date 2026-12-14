@@ -185,6 +185,54 @@ def thin_seg(Q):
     return Q[keep]
 
 
+def _drop_spanning(segs, Pts, ids, tol=1e-7):
+    """ids without a segment that runs past a point of the graph lying on it, where a chain of the others runs along
+    it from end to end: the same curve traced twice, split at different points (ixoic sheets 0, 2, 5-9: one copy of
+    a chamber edge split at a point the other runs past). Kept, the two copies close a loop of no area that the walk
+    goes up and back down, and the faces beside it join the cycle round the outside."""
+    ids = list(ids)
+    ends = {v for i in ids for v in segs[i]["ends"]}
+    if len(ends) < 3:
+        return ids
+    from scipy.spatial import cKDTree
+    vs = sorted(ends)
+    V = np.array([np.asarray(Pts[v], float) for v in vs])
+    tree = cKDTree(V)
+    at = defaultdict(list)
+    for i in ids:
+        for v in segs[i]["ends"]:
+            at[v].append(i)
+    gone = set()
+    for i in ids:
+        Q = np.asarray(segs[i]["pts"], float)
+        a, b = segs[i]["ends"]
+        lo, hi = Q.min(0), Q.max(0)
+        inner = []
+        for j in tree.query_ball_point((lo + hi) / 2, float(np.linalg.norm(hi - lo)) / 2 + tol):
+            v = vs[j]
+            if v in (a, b) or min(np.linalg.norm(V[j] - Q[0]), np.linalg.norm(V[j] - Q[-1])) < 1e-6:
+                continue
+            if poly_dist(V[j], Q) < tol:
+                inner.append(v)
+        if not inner:
+            continue
+        # (a chain of the other segments, each running along this one, from one end to the other)
+        along = lambda t: t != i and t not in gone and poly_dist(  # noqa: E731
+            np.asarray(segs[t]["pts"], float)[len(segs[t]["pts"]) // 2], Q) < 1e-5
+        seen, stack = {a}, [a]
+        while stack:
+            u = stack.pop()
+            for t in at[u]:
+                if along(t):
+                    w = segs[t]["ends"][1] if segs[t]["ends"][0] == u else segs[t]["ends"][0]
+                    if w not in seen:
+                        seen.add(w)
+                        stack.append(w)
+        if b in seen:
+            gone.add(i)
+    return [i for i in ids if i not in gone]
+
+
 def faces_on(k, S, segs, Pts):
     """The faces of the curve graph on surface k: (loops [outer, holes...], half-edge cycles) each."""
     own = [i for i, s in enumerate(segs) if k in s["on"]]
@@ -204,6 +252,7 @@ def faces_on(k, S, segs, Pts):
                     break
         if not dup:
             uniq.append(i)
+    uniq = _drop_spanning(segs, Pts, uniq)
     out = defaultdict(list)
     for i in uniq:
         Q = np.asarray(segs[i]["pts"], float)
