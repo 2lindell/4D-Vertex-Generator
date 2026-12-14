@@ -696,7 +696,14 @@ def render_generate_tab() -> None:
                 value=5,
                 step=1,
             )
-        if polyhedral_factor == "icosahedral" and tubical_order == 5:
+            hopf_side = st.radio(
+                "Hopf bundle kept", options=("left", "right"), horizontal=True, key="main_tubical_side",
+                help="Rastanawi and Rote count 22 tubical families: 11 keeping a left Hopf bundle and their 11 "
+                "mirror images keeping a right one.",
+            )
+        if hopf_side == "right":
+            symmetry_name = f"h4_tubical_right_{polyhedral_factor}_{tubical_family}_{int(tubical_order)}"
+        elif polyhedral_factor == "icosahedral" and tubical_order == 5:
             symmetry_name = "h4_swirlprism+" if tubical_family == "cyclic" else "h4_swirlprism"
         else:
             symmetry_name = (
@@ -1390,7 +1397,10 @@ def _nc_symmetry_picker() -> str:
             step=1,
             key="nc_tubical_n",
         )
-        if factor == "icosahedral" and n == 5:
+        side = st.radio("Hopf bundle kept", options=("left", "right"), horizontal=True, key="nc_tubical_side")
+        if side == "right":
+            name = f"h4_tubical_right_{factor}_{tubical_family}_{int(n)}"
+        elif factor == "icosahedral" and n == 5:
             name = "h4_swirlprism+" if tubical_family == "cyclic" else "h4_swirlprism"
         else:
             name = f"h4_tubical_{factor}_{tubical_family}_{int(n)}"

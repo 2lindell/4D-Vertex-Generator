@@ -1005,6 +1005,13 @@ def named_symmetry(name: str) -> SymmetryAction:
         gens = _h4_swirlprism_generators()
     elif name == "h4_swirlprism+":
         gens = _h4_swirlprism_chiral_generators()
+    elif name.startswith("h4_tubical_right_"):
+        # (a right tubical group (Rastanawi and Rote, Section 6): the mirror image of the left one, its generators
+        #  conjugated by quaternion conjugation x -> conj(x), which turns left multiplications into right ones and so
+        #  keeps a right Hopf bundle where the left group keeps a left one)
+        mirror = np.diag([1.0, -1.0, -1.0, -1.0])
+        left = named_symmetry("h4_tubical_" + name.removeprefix("h4_tubical_right_"))
+        gens = [mirror @ np.asarray(g, dtype=float) @ mirror for g in left.generators]
     elif name.startswith("h4_tubical_icosahedral_"):
         parts = name.removeprefix("h4_tubical_icosahedral_").rsplit("_", 1)
         if len(parts) != 2 or parts[0] not in ("cyclic", "dihedral") or not parts[1].isdigit():

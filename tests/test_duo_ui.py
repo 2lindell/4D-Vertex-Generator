@@ -65,3 +65,15 @@ def test_toroidal_family_in_both_tabs() -> None:
     at.selectbox(key="nc_family").set_value("toroidal").run()
     assert not at.exception
     assert len(at.selectbox(key="nc_toroidal_class").options) == 25
+
+
+def test_tubical_right_hopf_bundle_in_both_tabs() -> None:
+    at = AppTest.from_file(str(APP), default_timeout=300)
+    at.run()
+    _family(at).set_value("h4_tubical").run()
+    at.radio(key="main_tubical_side").set_value("right").run()
+    assert not at.exception
+    assert any("h4_tubical_right_" in c.value and "group order" in c.value for c in at.caption)
+    at.selectbox(key="nc_family").set_value("h4_tubical").run()
+    at.radio(key="nc_tubical_side").set_value("right").run()
+    assert not at.exception

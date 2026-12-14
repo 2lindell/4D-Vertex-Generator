@@ -75,3 +75,20 @@ def test_out_of_range_parameters_are_refused() -> None:
         named_symmetry("toroidal_fullrefl_p2mm_1_1")
     with pytest.raises(ValueError):
         named_symmetry("toroidal_swapturn_2_0")
+
+
+def test_right_tubical_groups_are_the_mirror_images() -> None:
+    # (Rastanawi and Rote's 22 tubical families: the 11 left ones and their mirror images, keeping a right Hopf bundle)
+    from four_d_vertex_generator.library import _quaternion_left_matrix, _quaternion_right_matrix
+    units = ((0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+    rights = [_quaternion_right_matrix(q) for q in units]
+    lefts = [_quaternion_left_matrix(q) for q in units]
+
+    def pure(elements, others):
+        return sum(all(np.allclose(g @ x, x @ g) for x in others) for g in elements)
+    for family, n in (("icosahedral_cyclic", 2), ("octahedral_dihedral", 2), ("tetrahedral_cyclic_index3", 1)):
+        left = group_elements(named_symmetry(f"h4_tubical_{family}_{n}"), 100_000)
+        right = group_elements(named_symmetry(f"h4_tubical_right_{family}_{n}"), 100_000)
+        assert len(left) == len(right)
+        assert (pure(left, rights), pure(left, lefts)) == (pure(right, lefts), pure(right, rights))
+        assert pure(left, rights) != pure(left, lefts)
