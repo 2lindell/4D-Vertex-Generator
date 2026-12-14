@@ -236,6 +236,10 @@ def _symmetry_labels() -> dict[str, str]:
             kind = "Chiral " if "+" in name or "chiral" in name else ""
             ext = "extended " if "extended" in name else ""
             labels[name] = f"{kind}{ext}{p}-{q} duoprism".capitalize()
+            if name.endswith("_pro1"):
+                labels[name] = f"Prodippic [{p}+,2,{q}]"
+            elif name.endswith("_pro2"):
+                labels[name] = f"Prodippic [{p},2,{q}+]"
     labels.update(
         {
             "glomic": "Glomic [O,O,O] (sampled)",
@@ -564,7 +568,10 @@ def render_generate_tab() -> None:
         subgroup_choices = [
             (f"duoprism_{p}_{q}", f"Basic [{p},2,{q}]"),
             (f"duoprism_{p}_{q}+", f"Chiral [{p},2,{q}]+"),
+            (f"duoprism_{p}_{q}_pro1", f"Prodippic [{p}+,2,{q}]"),
         ]
+        if p != q:
+            subgroup_choices.append((f"duoprism_{p}_{q}_pro2", f"Prodippic [{p},2,{q}+]"))
         if p == q:
             subgroup_choices += [
                 (f"duoprism_{p}_{q}_extended", f"Extended [[{p},2,{q}]]"),
@@ -1244,7 +1251,10 @@ def _nc_symmetry_picker() -> str:
             format_func=lambda order: f"{order[0]}-{order[1]} duoprism",
             key="nc_duoprism_orders",
         )
-        choices = [(f"duoprism_{p}_{q}", f"Basic [{p},2,{q}]"), (f"duoprism_{p}_{q}+", f"Chiral [{p},2,{q}]+")]
+        choices = [(f"duoprism_{p}_{q}", f"Basic [{p},2,{q}]"), (f"duoprism_{p}_{q}+", f"Chiral [{p},2,{q}]+"),
+                   (f"duoprism_{p}_{q}_pro1", f"Prodippic [{p}+,2,{q}]")]
+        if p != q:
+            choices.append((f"duoprism_{p}_{q}_pro2", f"Prodippic [{p},2,{q}+]"))
         if p == q:
             choices += [
                 (f"duoprism_{p}_{q}_extended", f"Extended [[{p},2,{q}]]"),

@@ -864,7 +864,7 @@ def named_symmetry(name: str) -> SymmetryAction:
         gens = _h4_polyhedral_product_generators(*factors[name])
     elif name.startswith("duoprism_"):
         suffix = ""
-        for candidate in ("_chiral_extended", "_extended", "_chiral"):
+        for candidate in ("_chiral_extended", "_extended", "_chiral", "_pro1", "_pro2"):
             if name.endswith(candidate):
                 suffix = candidate
                 name = name[: -len(candidate)]
@@ -877,7 +877,13 @@ def named_symmetry(name: str) -> SymmetryAction:
         p, q = (int(part) for part in parts)
         if (p, q) not in _duoprism_orders():
             raise ValueError(f"Unsupported duoprism orders ({p}, {q})")
-        gens = _duoprism_generators(p, q, not is_chiral)
+        if suffix in ("_pro1", "_pro2"):
+            # Prodippic (Bowers): rotations only in one plane, the full dihedral group in the other.
+            # _pro1 is [p+,2,q] (the p-gon plane turns only), _pro2 is [p,2,q+]; order 2pq each.
+            gens = _duoprism_generators(p, q, False)
+            gens.append(_planar_reflection(2) if suffix == "_pro1" else _planar_reflection(0))
+        else:
+            gens = _duoprism_generators(p, q, not is_chiral)
         if suffix in ("_extended", "_chiral_extended"):
             if p != q:
                 raise ValueError("Duoprism factor-swap extensions require p == q")
@@ -1007,7 +1013,9 @@ def available_symmetries(*, include_aliases: bool = True) -> list[str]:
     symmetries.extend(PAGE_SYMMETRY_NAMES)
     symmetries = list(dict.fromkeys(symmetries))
     for p, q in _duoprism_orders():
-        symmetries.extend((f"duoprism_{p}_{q}", f"duoprism_{p}_{q}+"))
+        symmetries.extend((f"duoprism_{p}_{q}", f"duoprism_{p}_{q}+", f"duoprism_{p}_{q}_pro1"))
+        if p != q:
+            symmetries.append(f"duoprism_{p}_{q}_pro2")
         if p == q:
             symmetries.extend(
                 (
