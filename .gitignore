@@ -275,3 +275,5 @@ research/h4_atlas/exact/a4_curves_ixoic*_meets_prehash.json
 research/h4_atlas/exact/a4_curves_ixoic[0-9].json
 research/h4_atlas/exact/a4_curves_ixoic*_v[0-9].json
 research/h4_atlas/exact/a4_exactmap_ixoic9.pkl
+# ixoic: the glued map is committed gzipped (the raw pickle is over 100 MB)
+research/h4_atlas/exact/ixoic_exact.pkl
