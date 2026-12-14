@@ -57,6 +57,7 @@ def test_toroidal_family_in_both_tabs() -> None:
     at.number_input(key="main_toroidal_fullswap_p2gg_n").set_value(2).run()
     assert not at.exception
     assert any("toroidal_fullswap_p2gg_3_2" in c.value and "group order 48" in c.value for c in at.caption)
+    assert any("kingdom 5" in c.value for c in at.caption)
     # out of range: the paper's range is shown and a default used
     at.selectbox(key="main_toroidal_class").set_value("swapturn").run()
     at.number_input(key="main_toroidal_swapturn_a").set_value(2).run()

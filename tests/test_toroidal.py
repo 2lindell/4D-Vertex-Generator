@@ -92,3 +92,19 @@ def test_right_tubical_groups_are_the_mirror_images() -> None:
         assert len(left) == len(right)
         assert (pure(left, rights), pure(left, lefts)) == (pure(right, lefts), pure(right, rights))
         assert pure(left, rights) != pure(left, lefts)
+
+
+def test_bowers_kingdoms() -> None:
+    from four_d_vertex_generator.toroidal import bowers_kingdom
+
+    assert bowers_kingdom("toroidal_trans_3_6_0") == 4          # dukipic-type: axis-aligned lattice
+    assert bowers_kingdom("toroidal_trans_3_4_0") == 6          # kigyroic: oblique
+    assert bowers_kingdom("toroidal_swapturn_3_0") == 4         # iodippic
+    assert bowers_kingdom("toroidal_swapturn_3_3") == 4         # iodugypic
+    assert bowers_kingdom("toroidal_swapturn_3_2") == 6         # bigyroic G3,2: the 13,5-bigyro
+    assert CLASSES["swapturn"].order(3, 2) == 4 * 13
+    assert bowers_kingdom("toroidal_swapm_pm_3_4") == 5
+    assert bowers_kingdom("toroidal_fullrefl_p2mm_3_4") == 4
+    kingdoms = {bowers_kingdom(toroidal_name("trans", m, n, s)) for m in range(1, 7) for n in range(1, 7)
+                for s in range(-3, 4) if CLASSES["trans"].valid(m, n, s)}
+    assert kingdoms == {4, 5, 6}                                 # kigyroic: the oblique translation groups

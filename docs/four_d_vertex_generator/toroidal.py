@@ -9,8 +9,10 @@ directional group), the lattice of translations, and for each reflection directi
 only glide reflections, as for the wallpaper groups. Here each class is built from generators of that form, with t in
 units of 2 pi as exact fractions; the matrices act on R^4.
 
-Bowers's names: his ortho-toroidal kingdom (axis-aligned) and swirl-toroidal kingdom (diagonally aligned) split these
-classes between them; the names given with each class are his.
+Bowers's names: his ortho-toroidal kingdom 4 (lattice aligned with the torus axes), swirl-toroidal kingdom 5 (aligned
+with the diagonals) and gyro-toroidal kingdom 6 (oblique lattices: kigyroic, gyroic and the a,b-bigyroic G_a,b) split
+these classes between them; the names given with each class are his, and `bowers_kingdom` tells which kingdom a group
+falls in. (His kicoiloid and coiloid symmetries, the rounded gyroics, are continuous groups and not built here.)
 """
 from __future__ import annotations
 
@@ -97,12 +99,12 @@ def _add(*args) -> None:
 
 
 _add("trans", "[ ] p1", "torus translation group (chiral)",
-     "dukipic, dukappic (axis-aligned lattices); skipyric (swirl chiropyramid)", ("m", "n", "s"),
+     "dukipic, dukappic (axis-aligned lattices); skipyric (swirl chiropyramid); kigyroic (oblique lattices)", ("m", "n", "s"),
      lambda m, n, s: m * n,
      lambda m, n, s: m >= 1 and n >= 1 and s in _s_range(m, n),
      _trans)
 _add("flip", "[.] p2", "torus flip group (chiral)",
-     "kidippic, dugypic (axis-aligned lattices); spyric (swirl pyramid)", ("m", "n", "s"),
+     "kidippic, dugypic (axis-aligned lattices); spyric (swirl pyramid); gyroic (oblique lattices)", ("m", "n", "s"),
      lambda m, n, s: 2 * m * n,
      lambda m, n, s: m >= 1 and n >= 1 and (m, n) not in ((1, 1), (2, 1)) and s in _s_range(m, n),
      lambda m, n, s: [*_trans(m, n, s), (_NEG, _Z)])
@@ -157,7 +159,8 @@ _add("fullrefl_c2mm", "[+] c2mm", "full torus reflection group (achiral)", "dapp
      lambda m, n: 8 * m * n, lambda m, n: m >= n >= 1 and (m, n) != (1, 1),
      lambda m, n: [*_rhomb(m, n), (_H, _Z), (_V, _Z)])
 _add("swapturn", "[swapturn] p4", "torus swapturn group (achiral)",
-     "iodippic at (a, b) = (n, 0), iodugypic at (n, n)", ("a", "b"),
+     "iodippic at (a, b) = (n, 0), iodugypic at (n, n); bigyroic G_a,b (a,b-swapturnic, the "
+     "a^2+b^2,a+b-bigyro) for a > b > 0", ("a", "b"),
      lambda a, b: 4 * (a * a + b * b), lambda a, b: a >= b >= 0 and a >= 2 and (a, b) != (2, 0),
      lambda a, b: [_t(Fraction(a, a * a + b * b), Fraction(b, a * a + b * b)),
                    _t(Fraction(b, a * a + b * b), Fraction(-a, a * a + b * b)), (_RL, _Z)])
@@ -254,3 +257,25 @@ def torus_signature(group: set[TorusMap]) -> tuple[int, int, dict[str, str]]:
         if A in dirs:
             pattern[label] = "mirror" if any(B == A and fixed(t) for B, t in group) else "glide"
     return len(group), len(dirs), pattern
+
+
+def bowers_kingdom(name: str) -> int:
+    """Bowers's kingdom of a toroidal group: 4 (ortho-toroidal) when it holds the axis reflections H, V; 5
+    (swirl-toroidal) when it holds the swaps S+, S- instead. Groups with neither (the classes p1, p2 and p4) go by
+    their lattice of torus translations: 4 when symmetric under H, else 5 when symmetric under S+, else 6
+    (gyro-toroidal: an oblique lattice)."""
+    parsed = parse_toroidal_name(name)
+    if parsed is None:
+        raise ValueError(f"Invalid toroidal symmetry '{name}'")
+    c, params = parsed
+    group = torus_closure(c.build(*params))
+    dirs = {A for A, _ in group}
+    if _H in dirs or _V in dirs:
+        return 4
+    if _SP in dirs or _SM in dirs:
+        return 5
+    lattice = {t for A, t in group if A == _I}
+    for kingdom, (a, b, cc, d) in ((4, (-1, 0, 0, 1)), (5, (0, 1, 1, 0))):
+        if all(((a * x + b * y) % 1, (cc * x + d * y) % 1) in lattice for x, y in lattice):
+            return kingdom
+    return 6

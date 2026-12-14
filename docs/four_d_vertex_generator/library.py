@@ -599,6 +599,28 @@ POLYHEDRAL_PRISM_GROUPS: dict[str, tuple[str, str, int, int]] = {
 }
 
 
+# The pyramidal axial groups G3 x {+x4} (Rastanawi-Rote Table 15): a 3D point group on the first three
+# coordinates that fixes the fourth axis, so every orbit lies in one hyperplane x4 = const (a flat polyhedron).
+# Generated in the Coxeter basis of the [p,3,2] prism group by words in its first three reflections, so they
+# share that chamber. Each entry: (p, kind, order); kind "full" = r0, r1, r2; "chiral" = r0 r1, r1 r2;
+# "pyrito" = r0, r1 r2 ([4,3+], which holds the central inversion of the 3D part).
+PYRAMIDAL_GROUPS: dict[str, tuple[int, str, int]] = {
+    "pyramidal_icosahedral": (5, "full", 120),         # +-I x {+x4}: [3,5] pyramid
+    "pyramidal_icosahedral_chiral": (5, "chiral", 60),  # +I x {+x4}: [3,5]+ pyramid
+    "pyramidal_octahedral": (4, "full", 48),           # +-O x {+x4}: [3,4] pyramid
+    "pyramidal_octahedral_chiral": (4, "chiral", 24),   # +O x {+x4}: [3,4]+ pyramid
+    "pyramidal_pyritohedral": (4, "pyrito", 24),        # +-T x {+x4}: [+3,4] pyramid
+    "pyramidal_tetrahedral": (3, "full", 24),           # TO x {+x4}: [3,3] pyramid
+    "pyramidal_tetrahedral_chiral": (3, "chiral", 12),  # +T x {+x4}: [3,3]+ pyramid
+}
+
+
+def _pyramidal_generators(name: str) -> list[np.ndarray]:
+    p, kind, _ = PYRAMIDAL_GROUPS[name]
+    r0, r1, r2, _ = _coxeter_reflections(((0, 1, p), (1, 2, 3), (2, 3, 2)))
+    return {"full": [r0, r1, r2], "chiral": [r0 @ r1, r1 @ r2], "pyrito": [r0, r1 @ r2]}[kind]
+
+
 def _signed_permutations_3d() -> list[np.ndarray]:
     out = []
     for perm in itertools.permutations(range(3)):
@@ -735,6 +757,7 @@ def fundamental_chamber_roots(name: str) -> np.ndarray | None:
         "b4_prismatic_tetrahedral": ((0, 1, 3), (1, 2, 3), (2, 3, 2)),
         "h4_prismatic": ((0, 1, 5), (1, 2, 3), (2, 3, 2)),
         **{prism: ((0, 1, spec[3]), (1, 2, 3), (2, 3, 2)) for prism, spec in POLYHEDRAL_PRISM_GROUPS.items()},
+        **{pyr: ((0, 1, spec[0]), (1, 2, 3), (2, 3, 2)) for pyr, spec in PYRAMIDAL_GROUPS.items()},
     }
     normalized_name = name.strip().lower()
     if normalized_name == "hyperoctahedral":
@@ -915,6 +938,8 @@ def named_symmetry(name: str) -> SymmetryAction:
         gens = _h4_ionic_generators()
     elif name in POLYHEDRAL_PRISM_GROUPS:
         gens = _polyhedral_prism_generators(name)
+    elif name in PYRAMIDAL_GROUPS:
+        gens = _pyramidal_generators(name)
     elif name == "icopyritic":
         gens = _f4_icopyritic_generators()
     elif name in ("ixitic", "ixoic"):
@@ -1106,6 +1131,7 @@ def available_symmetries(*, include_aliases: bool = True) -> list[str]:
         "b4_prismatic_tetrahedral",
         "b4_prismatic_tetrahedral_chiral",
         *POLYHEDRAL_PRISM_GROUPS,
+        *PYRAMIDAL_GROUPS,
         "icopyritic",
         "ixitic",
         "ixoic",

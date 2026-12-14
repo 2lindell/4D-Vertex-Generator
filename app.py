@@ -47,7 +47,7 @@ from four_d_vertex_generator.local_view import (
 from four_d_vertex_generator.five_d import has_5d_coordinates, to_5d, to_5d_text
 from four_d_vertex_generator.off import compute_convex_hull, parse_4off, to_4off
 from four_d_vertex_generator.polytwister import hard_polytwister
-from four_d_vertex_generator.toroidal import CLASSES as TOROIDAL_CLASSES, toroidal_name
+from four_d_vertex_generator.toroidal import CLASSES as TOROIDAL_CLASSES, bowers_kingdom, toroidal_name
 from four_d_vertex_generator.polychoron import (
     Polychoron,
     build_polychoron,
@@ -177,6 +177,13 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
             ("tetappic", "Tetappic [3,3⩫2] (tetrahedral alterprisms)"),
             ("protetapic", "Protetapic [[3,3]⩫2] (snub tetrahedral gyroprism)"),
             ("kitetapic", "Kitetapic [3,3⩫2]+ (snub tetrahedral alterprism)"),
+            ("pyramidal_icosahedral", "Pyramidal [5,3] = ±I × {+x4} (flat orbits)"),
+            ("pyramidal_icosahedral_chiral", "Pyramidal [5,3]+ = +I × {+x4} (flat orbits)"),
+            ("pyramidal_octahedral", "Pyramidal [4,3] = ±O × {+x4} (flat orbits)"),
+            ("pyramidal_octahedral_chiral", "Pyramidal [4,3]+ = +O × {+x4} (flat orbits)"),
+            ("pyramidal_pyritohedral", "Pyramidal [4,3+] = ±T × {+x4} (flat orbits)"),
+            ("pyramidal_tetrahedral", "Pyramidal [3,3] = TO × {+x4} (flat orbits)"),
+            ("pyramidal_tetrahedral_chiral", "Pyramidal [3,3]+ = +T × {+x4} (flat orbits)"),
         ),
     ),
     "h4_tubical": ("Tubical groups (swirl)", ()),
@@ -285,7 +292,12 @@ def _toroidal_picker(left, right, prefix: str) -> str:
             f"Table 6, where repeats of other groups are excluded); showing {default} instead."
         )
         params = default
-    return toroidal_name(key, *params)
+    name = toroidal_name(key, *params)
+    kingdom = bowers_kingdom(name)
+    left.caption(f"Bowers's kingdom {kingdom}: "
+                 + {4: "ortho-toroidal (lattice along the torus axes)", 5: "swirl-toroidal (lattice along the diagonals)",
+                    6: "gyro-toroidal (oblique lattice: kigyroic, gyroic or bigyroic)"}[kingdom])
+    return name
 
 # Reflection groups whose fundamental chamber can be used to place a seed, tried in order for each family. A chamber is
 # offered for a symmetry when the symmetry maps the reflection group's mirrors to themselves (it lies in the
