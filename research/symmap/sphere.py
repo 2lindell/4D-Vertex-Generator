@@ -169,17 +169,29 @@ def sheet_map(S, i):
             if len(seen_f) == 2:
                 break
     R.read(first)
+    # (then each piece reads its sides in order, one face each, until two read something: done in rounds, one
+    #  side per unfinished piece per round, so the pool reads them together; the same readings as piece by piece)
+    queue = {}
     for s in pieces:
-        tried = set()
+        q, seen_f = [], set()
         for fi, y in by_piece[s]:
-            if fi in tried:
-                continue
-            tried.add(fi)
-            r = R.read([y])[0]
+            if fi not in seen_f:
+                seen_f.add(fi)
+                q.append(y)
+        queue[s] = q
+    live = [s for s in pieces if queue[s]]
+    while live:
+        ys = [queue[s].pop(0) for s in live]
+        rs = R.read(ys)
+        nxt = []
+        for s, r in zip(live, rs):
             if r is not None:
                 preads[pid[s]].append(r)
-            if len(preads[pid[s]]) == 2:
-                break
+            if len(preads[pid[s]]) < 2 and queue[s]:
+                nxt.append(s)
+        live = nxt
+    for s in pieces:
+        preads[pid[s]]
     fr = R.read([pts[fi] for fi in sorted(pts)])
     unread = [pid[s] for s in pieces if not preads.get(pid[s])]
     freads = dict(zip(sorted(pts), fr))
