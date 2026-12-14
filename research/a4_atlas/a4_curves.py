@@ -197,8 +197,21 @@ def curves(polys, log=print):
     import subprocess as _sp
     cache_path = PAIR_CACHE
     cache = json.load(open(cache_path)) if cache_path and os.path.exists(cache_path) else {}
-    if cache.get("polys") != polys:
-        cache = {"polys": polys, "pairs": {}}
+    old = cache.get("polys") or []
+    # (surfaces appended to the list (ixoic: the walls each sheet lacked, carried across the mirrors): every pair of
+    #  the earlier ones keeps its components, and each curve's surfaces are tested against the new ones only)
+    n_prev = len(old) if old and polys[:len(old)] == old else 0
+    if old != polys:
+        cache = {"polys": polys, "pairs": cache.get("pairs", {}) if n_prev else {}, "hard": cache.get("hard", [])}
+    on_path = PAIR_CACHE.replace("_pairs.json", "_on.json") if PAIR_CACHE else None
+    if on_path and os.path.exists(on_path):
+        # (the surfaces its curves were tested against, written before anything else: a run stopped after the pairs'
+        #  cache took the longer list must not take the cached curves' surfaces as tested against all of it)
+        oc0 = json.load(open(on_path))
+        if "_n" not in oc0 or (old and old != polys and not n_prev):
+            oc0 = {} if (old and old != polys and not n_prev) else dict(oc0, _n=n_prev if n_prev else len(old or polys))
+            json.dump(oc0, open(on_path + ".tmp", "w"))
+            os.replace(on_path + ".tmp", on_path)
     HARD.update(map(tuple, cache.get("hard", [])))
 
     def swapped(i, j):
@@ -325,36 +338,43 @@ def curves(polys, log=print):
     #  field itself (s a parameter: the ideal's s-equation becomes 0), the same membership; over Q with s a variable
     #  the bases of ixoic sheet 2's 1194 curves ran past 2 hours in one script. In batches, kept as each is done)
     head = (f"ring r=(0,s),(b1,b2,b3,b4),dp; minpoly={MINPOLY}; option(redSB);" if NVAR == 5 else HEAD)
-    on_path = PAIR_CACHE.replace("_pairs.json", "_on.json") if PAIR_CACHE else None
     oc = json.load(open(on_path)) if on_path and os.path.exists(on_path) else {}
+    n_on = oc.pop("_n", n)                          # (the surfaces the cached curves were tested against,
+    kn = oc.pop("_k", {})                           #  and those of curves tested since)
     on = {}
     todo = []
     for c, key in enumerate(keys):
+        t_ = kn.get(key, n_on)
         if whole(key):                              # (a curve kept whole: its pair's surfaces; more per arc, a4_arcs)
             on[c] = sorted(found[key])
-        elif key in oc:
+        elif key in oc and t_ >= n:
             on[c] = oc[key]
+        elif key in oc:
+            todo.append((c, t_))                    # (tested against the surfaces added since only)
         else:
-            todo.append(c)
+            todo.append((c, 0))
     import threading
     from concurrent.futures import ThreadPoolExecutor
     lock = threading.Lock()
 
     def batch(cs):
         body = [head] + [f"poly s{i} = {p};" for i, p in enumerate(polys)] + ["ideal G; int k; string on;"]
-        for c in cs:
-            tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(n))
+        for c, k0 in cs:
+            tests = " ".join(f'if(reduce(s{k},G)==0){{on=on+" {k}";}}' for k in range(k0, n))
             body.append(f'G = std(ideal({keys[c]})); on = ""; {tests} print("O {c}"+on);')
         res = {}
+        k0s = dict(cs)
         for line in sing("\n".join(body)).splitlines():
             if line.startswith("O "):
                 parts = line.split()
-                res[int(parts[1])] = sorted(int(x) for x in parts[2:])
+                c = int(parts[1])
+                res[c] = sorted(set(int(x) for x in parts[2:]) | (set(oc.get(keys[c], [])) if k0s[c] else set()))
         with lock:
             on.update(res)
             oc.update({keys[c]: v for c, v in res.items()})
+            kn.update({keys[c]: n for c in res})
             if on_path:
-                json.dump(oc, open(on_path + ".tmp", "w"))
+                json.dump(dict(oc, _n=n_on, _k=kn), open(on_path + ".tmp", "w"))
                 os.replace(on_path + ".tmp", on_path)
             log(f"  surfaces on curves: {len(on)}/{len(keys)}")
     with ThreadPoolExecutor(int(os.environ.get("A4_POINT_JOBS", "4"))) as ex:
@@ -458,23 +478,34 @@ def points(polys, C, log=print, digits=30):
     import threading
     lock = threading.Lock()
     pc = POINT_CACHE and os.path.exists(POINT_CACHE) and json.load(open(POINT_CACHE))
-    pc = pc if pc and pc.get("polys") == polys else {"polys": polys, "curves": {}}
+    if pc and pc.get("polys") != polys:
+        # (surfaces appended to the list: a cached curve keeps its points, and is crossed with the new surfaces
+        #  only (each entry's "n": the surfaces it was crossed with); a list otherwise changed is solved again)
+        op = pc.get("polys") or []
+        if op and polys[:len(op)] == op:
+            for v in pc["curves"].values():
+                v.setdefault("n", len(op))
+            pc["polys"] = polys
+        else:
+            pc = None
+    pc = pc or {"polys": polys, "curves": {}}
 
     def one(c_cur):
         c, cur = c_cur
         if cur.get("all_known"):
             return ({k: v for k, v in cur.items() if k != "all_known"})
-        if cur["ideal"] in pc["curves"] and not cur.get("crossings_known"):
-            return dict(cur, **pc["curves"][cur["ideal"]])
-        try:
-            res = one_(c, cur)
+        ent = pc["curves"].get(cur["ideal"]) if not cur.get("crossings_known") else None
+        if ent is not None and (ent.get("n", n) >= n or not (ent["points"] or ent["degenerate"])):
+            return dict(cur, points=ent["points"], degenerate=ent["degenerate"])   # (one with no point in the
+        try:                                                                         #  chamber crosses nothing)
+            res = one_(c, cur if ent is None else dict(cur, new_from=ent.get("n", n), cached=ent))
         except RuntimeError as e:
             log(f"  curve {c}: not solved ({str(e)[-200:].strip()})")
             FAILED.append(c)
             return None
         if POINT_CACHE and not cur.get("crossings_known"):
             with lock:
-                pc["curves"][cur["ideal"]] = {"points": res["points"], "degenerate": res["degenerate"]}
+                pc["curves"][cur["ideal"]] = {"points": res["points"], "degenerate": res["degenerate"], "n": n}
                 json.dump(pc, open(POINT_CACHE + ".tmp", "w"))      # (written aside and moved: a stop mid-write
                 os.replace(POINT_CACHE + ".tmp", POINT_CACHE)       #  leaves the cache as it was)
         return res
@@ -622,6 +653,13 @@ def points(polys, C, log=print, digits=30):
         #  a piece (degenerate, "W") they are dropped, and the crossing with a surface holding a piece takes out the
         #  points on that piece: ixitic sheet 3, every pair whole, lost the corner where a line of the face b1 = 0
         #  meets the edge b1 = b2 = 0, and with it the line's arcs)
+        if cur.get("new_from") is not None:
+            # (a cached curve, crossed with the surfaces added since only: its points and critical points kept)
+            new = [jb for jb in jobs if isinstance(jb[0], int) and jb[0] >= cur["new_from"]]
+            p2, d2 = run(new, plain=True) if new else ([], [])
+            old_ = cur["cached"]
+            return dict({k: v for k, v in cur.items() if k not in ("new_from", "cached", "crossings_known")},
+                        points=old_["points"] + p2, degenerate=old_["degenerate"] + [d for d in d2 if d != "W"])
         if whole(cur["ideal"]):
             a_, b_ = cur["on"][:2]
             dv = ",".join(f"diff(s{k_},b{v + 1})" for k_ in (a_, b_) for v in range(4))     # (in b only: s is the
