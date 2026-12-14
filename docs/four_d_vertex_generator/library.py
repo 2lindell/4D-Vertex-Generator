@@ -932,6 +932,9 @@ def named_symmetry(name: str) -> SymmetryAction:
             "ixoic": (icosahedral, octahedral),
         }
         gens = _h4_polyhedral_product_generators(*factors[name])
+    elif name.startswith("toroidal_"):
+        from .toroidal import toroidal_generators
+        return SymmetryAction.from_iterable(toroidal_generators(name))
     elif name.startswith("duoantiprism_"):
         parts = name.removeprefix("duoantiprism_").split("_", 2)
         if len(parts) < 2 or not all(part.isdigit() for part in parts[:2]):

@@ -43,3 +43,25 @@ def test_nonconvex_tab_duoantiprism_family() -> None:
     assert not at.exception
     sub = next(w for w in at.selectbox if w.label == "Subgroup" and (w.key or "").startswith("nc_subgroup_duoantiprism"))
     assert "Exadapic (the grand antiprism's symmetry at 5-5)" in sub.options
+
+
+def test_toroidal_family_in_both_tabs() -> None:
+    at = AppTest.from_file(str(APP), default_timeout=300)
+    at.run()
+    _family(at).set_value("toroidal").run()
+    assert not at.exception
+    klass = next(w for w in at.selectbox if w.key == "main_toroidal_class")
+    assert len(klass.options) == 25
+    klass.set_value("fullswap_p2gg").run()
+    at.number_input(key="main_toroidal_fullswap_p2gg_m").set_value(3).run()
+    at.number_input(key="main_toroidal_fullswap_p2gg_n").set_value(2).run()
+    assert not at.exception
+    assert any("toroidal_fullswap_p2gg_3_2" in c.value and "group order 48" in c.value for c in at.caption)
+    # out of range: the paper's range is shown and a default used
+    at.selectbox(key="main_toroidal_class").set_value("swapturn").run()
+    at.number_input(key="main_toroidal_swapturn_a").set_value(2).run()
+    at.number_input(key="main_toroidal_swapturn_b").set_value(0).run()
+    assert not at.exception and any("outside the class's range" in w.value for w in at.warning)
+    at.selectbox(key="nc_family").set_value("toroidal").run()
+    assert not at.exception
+    assert len(at.selectbox(key="nc_toroidal_class").options) == 25

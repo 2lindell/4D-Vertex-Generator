@@ -47,6 +47,7 @@ from four_d_vertex_generator.local_view import (
 from four_d_vertex_generator.five_d import has_5d_coordinates, to_5d, to_5d_text
 from four_d_vertex_generator.off import compute_convex_hull, parse_4off, to_4off
 from four_d_vertex_generator.polytwister import hard_polytwister
+from four_d_vertex_generator.toroidal import CLASSES as TOROIDAL_CLASSES, toroidal_name
 from four_d_vertex_generator.polychoron import (
     Polychoron,
     build_polychoron,
@@ -181,6 +182,7 @@ GROUP_OPTIONS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     "h4_tubical": ("Tubical groups (swirl)", ()),
     "duoprism": ("Duoprismatic ([p,2,q])", ()),
     "duoantiprism": ("Duoantiprismatic ([2m,2+,2n])", ()),
+    "toroidal": ("Toroidal groups (all 25 classes of Rastanawi and Rote)", ()),
 }
 
 DUOPRISM_ORDERS = [(p, q) for p in range(3, 7) for q in range(p, 7)]
@@ -239,6 +241,51 @@ def _duo_choices(family: str, a: int, b: int) -> list[tuple[str, str]]:
             names += [f"duoantiprism_{a}_{b}_extended", f"duoantiprism_{a}_{b}_glide_extended"]
             names += [f"duoantiprism_{a}_{b}_io_extended"] if a > 2 else []
     return [(name, _duo_label(name).split(": ", 1)[1]) for name in names]
+
+
+def _toroidal_default(key: str) -> tuple[int, ...]:
+    """The first parameters in the class's range, from small ones near 3."""
+    c = TOROIDAL_CLASSES[key]
+    for total in range(0, 20):
+        for params in _param_tuples(len(c.params), total):
+            if c.valid(*params):
+                return params
+    raise ValueError(key)
+
+
+def _param_tuples(k: int, total: int):
+    # (parameters near (3, 3, 0): m and n from 3 outwards, s from 0)
+    import itertools
+    for dm in itertools.product(range(total + 1), repeat=k):
+        if sum(dm) == total:
+            yield tuple((3 + d) if i < 2 else d for i, d in enumerate(dm))
+
+
+def _toroidal_picker(left, right, prefix: str) -> str:
+    """Class and parameters of a toroidal group (Rastanawi and Rote's 25 classes): the group's name."""
+    keys = tuple(TOROIDAL_CLASSES)
+    key = left.selectbox(
+        "Toroidal class",
+        options=keys,
+        format_func=lambda k: f"{TOROIDAL_CLASSES[k].symbol} -- {TOROIDAL_CLASSES[k].title} "
+        f"(Bowers: {TOROIDAL_CLASSES[k].bowers})",
+        key=f"{prefix}_toroidal_class",
+    )
+    c = TOROIDAL_CLASSES[key]
+    default = _toroidal_default(key)
+    cols = right.columns(len(c.params))
+    params = tuple(
+        int(col.number_input(p, min_value=-12 if p == "s" else 0, max_value=12, value=v, step=1,
+                             key=f"{prefix}_toroidal_{key}_{p}"))
+        for col, p, v in zip(cols, c.params, default)
+    )
+    if not c.valid(*params):
+        st.warning(
+            f"{c.symbol}: ({', '.join(c.params)}) = {params} is outside the class's range (Rastanawi and Rote, "
+            f"Table 6, where repeats of other groups are excluded); showing {default} instead."
+        )
+        params = default
+    return toroidal_name(key, *params)
 
 # Reflection groups whose fundamental chamber can be used to place a seed, tried in order for each family. A chamber is
 # offered for a symmetry when the symmetry maps the reflection group's mirrors to themselves (it lies in the
@@ -657,12 +704,16 @@ def render_generate_tab() -> None:
             )
         subgroup_choices = [(symmetry_name, family_options[tubical_family][0])]
         chamber_candidates = ()
+    elif group_key == "toroidal":
+        symmetry_name = _toroidal_picker(left, right, "main")
+        subgroup_choices = [(symmetry_name, symmetry_name)]
+        chamber_candidates = ()
     else:
         subgroup_choices = list(GROUP_OPTIONS[group_key][1])
         chamber_candidates = CHAMBER_CANDIDATES.get(group_key, ())
 
     choice_labels = dict(subgroup_choices)
-    if group_key != "h4_tubical":
+    if group_key not in ("h4_tubical", "toroidal"):
         with left if group_key in ("duoprism", "duoantiprism") else right:
             symmetry_name = st.selectbox(
                 "Subgroup",
@@ -1344,6 +1395,8 @@ def _nc_symmetry_picker() -> str:
         else:
             name = f"h4_tubical_{factor}_{tubical_family}_{int(n)}"
         return name
+    elif family == "toroidal":
+        return _toroidal_picker(left, right, "nc")
     else:
         choices = list(families[family][1])
     labels = dict(choices)
