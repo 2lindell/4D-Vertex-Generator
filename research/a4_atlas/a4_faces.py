@@ -252,11 +252,13 @@ def faces_on(k, S, segs, Pts):
                     break
         if not dup:
             uniq.append(i)
-    # (an arc off a chamber mirror it is said to lie on is no arc of the map: ixoic sheet 9's curves 1364 and 1368
-    #  left a chamber edge by 5e-4 to a point beside it, and the walk round the mirror went out along them and back,
-    #  cutting the corner beyond off the mirror's faces)
-    uniq = [i for i in uniq if all(abs(np.asarray(segs[i]["pts"], float)[:, m]).max() < 1e-7
-                                   for m in set(segs[i]["on"]) & {0, 1, 2, 3})]
+    # (an arc off the chamber mirror being walked, though said to lie on it, is no arc of its faces: ixoic sheet 9's
+    #  curves 1364 and 1368 left a chamber edge by 5e-4 to a point beside it, and the walk round the mirror went out
+    #  along them and back, cutting the corner beyond off the mirror's faces. Only that mirror is tested: an arc
+    #  wrongly said to lie on another mirror too is still an arc of this one -- ixoic sheet 2's edge b3 = b4 = 0 was
+    #  said to lie on b1 = 0 as well, and dropping it there left a strip of both b3 = 0 and b4 = 0 without faces)
+    if k < 4:
+        uniq = [i for i in uniq if abs(np.asarray(segs[i]["pts"], float)[:, k]).max() < 1e-7]
     uniq = _drop_spanning(segs, Pts, uniq)
     out = defaultdict(list)
     for i in uniq:

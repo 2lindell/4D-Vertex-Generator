@@ -270,8 +270,11 @@ to its family's atlas.
 - **One copy of a twice-traced edge** (`a4_faces._drop_spanning`). A chamber edge can be traced by two curve
   entries split at different points (one has a point the other lacks). Walking both gave overlapping faces: on
   ixoic, 2235 glued points lay in two faces of one mirror. A segment that runs past a graph point lying on it is
-  dropped when a chain of other segments runs along it end to end. Skip too a segment said to lie on a domain
-  plane it is not on (to 1e-7): an inexact arc on ixoic sheet 9 claimed a mirror it left.
+  dropped when a chain of other segments runs along it end to end. On a domain plane, skip too a segment said
+  to lie on that plane but off it (to 1e-7): an inexact arc on ixoic sheet 9 claimed a mirror it left. Test only
+  the plane being walked: dropping every segment with any wrong claim also dropped ixoic sheet 2's edge b3 = b4 = 0
+  (wrongly said to lie on b1 = 0 too), and a strip of both b3 = 0 and b4 = 0 was left without faces. The tiling
+  check below found it: their faces added up to 0, one outer loop of area -0.49 against the rest.
 - **Check that the faces tile each domain plane** (`a4_mirrortile.py <sheet>`): on b_k = 0 the faces' signed areas
   have one sign and add up to the triangle's 1/2. Over 1/2 is a region covered twice, under it a missing face. Run
   it on every sheet before the gluing; it takes seconds.
