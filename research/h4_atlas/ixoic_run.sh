@@ -29,7 +29,7 @@ fi
 MAX=$([ "$nsurf" -gt 0 ] && echo 2 || echo 3)
 running=0
 for i in 0 1 2 3 4 5 6 7 8 9; do pgrep -f "symmap ixoic exact $i$" >/dev/null && running=$((running + 1)); done
-for i in 2 5 0 9 1 3 4 6 7 8; do
+for i in 3 9 5 2 0 1 6 7 8 4; do   # (the sheets furthest along first)
   [ -f $EX/a4_exactmap_ixoic$i.pkl ] && continue
   [ -f $EX/ixoic_surfaces_$i.json ] || continue
   pgrep -f "symmap ixoic exact $i$" >/dev/null && continue
