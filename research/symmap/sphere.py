@@ -96,12 +96,21 @@ def _spec(S, i):
 
 
 def _load_pkl(path):
-    """A pickle, or its gzipped copy (kept in git where the pickle is over GitHub's file limit: ixoic sheet 9)."""
+    """A pickle, or its gzipped copy, or that copy split into parts <path>.gz.part0, .part1, ... (kept in git where
+    the pickle, or even its gzipped copy, is over GitHub's 100 MB file limit: ixoic sheet 9's faces, 125 MB gzipped)."""
     import gzip
     import os
     if os.path.exists(path):
         return pickle.load(open(path, "rb"))
-    return pickle.load(gzip.open(path + ".gz", "rb"))
+    if os.path.exists(path + ".gz"):
+        return pickle.load(gzip.open(path + ".gz", "rb"))
+    parts, k = [], 0
+    while os.path.exists(f"{path}.gz.part{k}"):
+        parts.append(open(f"{path}.gz.part{k}", "rb").read())
+        k += 1
+    if not parts:
+        raise FileNotFoundError(path)
+    return pickle.loads(gzip.decompress(b"".join(parts)))
 
 
 def _exactmap(S, i):
