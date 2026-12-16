@@ -635,6 +635,23 @@ lists.
     for later.
   - Preview with `PAGE_ONLY` / `PAGE_OUT` and publish the preview as an artifact for the user. A 14 MB file does not
     load in the app pane.
+- **Build settings per page.** Rebuild a page with the settings it was built with, or its maps change. Before
+  replacing a page, build it to a scratch file and compare the map data with the page in `assets/`:
+  - a4, b4, d4: no settings.
+  - f4: `PAGE_DIGITS=4 PAGE_ONLY=icoic,contic,kiicoic,kicontic,iocontic,icopyritic,toxitic,oxitic
+    PAGE_PACK=contic,kicontic,iocontic,oxitic`.
+  - h4: `PAGE_DIGITS=4 PAGE_PACK=ixitic`.
+  - prism: `PAGE_DIGITS=5 PAGE_PACK=<all 14 groups>`.
+- **Uniform and scaliform seeds** (`uniform_seeds.py <family>`; `ixitic` and `prism` too). For each shape, it looks
+  on the shape's own locus for a seed where all edges are equal. The search holds the shape's mirror β at 0 and keeps
+  its faces and cells flat; without mirrors (ixitic) the seed itself is the unknown. A point is kept only if the
+  classifier reads the same key there. All edges equal makes it scaliform; uniform also needs regular faces and
+  uniform cells. The page marks an example seed that is one of these, and adds the others as squares.
+  - Never replace a map's own example seed with one of these; add it.
+  - A second family's key is the arrangement key plus a letter, so compare the first 12 characters.
+  - Check the results against what is known: every Wythoffian uniform should be found under the full group; the snub
+    is missing under the rotation group (it is not uniform there); and a subgroup's map finds only the uniform shapes
+    its group keeps (ixitic: rox, tex and ex).
 - **Viewer behaviour**, all fixed in the template; keep them:
   - Read the live camera from the scene before every redraw, so a click in the list never moves the view.
   - Turn off Plotly's automatic resize and redraw fully after a size change. Otherwise the surfaces catch the cursor in

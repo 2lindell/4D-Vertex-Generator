@@ -18,7 +18,7 @@ The result per map is written to <atlas>/<prefix>_uniform_<group>.json: {"seeds"
 family (true where the equal-edge points form a curve or more: one shown), beta, seed, q}], "none": [ids searched,
 none found], "skipped": {...}}; the viewer adds these to its example seeds (a4_atlas/build_page.py).
 
-    python uniform_seeds.py f4 [group ...]        (families: a4, b4d4, f4, h4, prism)
+    python uniform_seeds.py f4 [group ...]        (families: a4, b4d4, f4, h4, prism, ixitic)
 """
 from __future__ import annotations
 
@@ -259,6 +259,166 @@ def run_prism(names=None):
         print(f"  -> {os.path.relpath(out, HERE)}: {len(seeds)} seeds, {len(none)} shapes without", flush=True)
 
 
+# ---------------------------------------------------------------- ixitic: no mirrors, the seed itself the unknown
+
+def solve_free(Gd, E, t, rng):
+    """solve_type for a map without mirrors (ixitic): the unknown is the seed x itself (|x| = 1), kept on the
+    shape's locus by its faces and cells staying flat; read by symmap's classifier (Gd.describe, the map's keys)."""
+    x0 = np.array([float(v) for v in t["seed"].split(",")])
+    x0 /= np.linalg.norm(x0)
+    P = E @ x0
+    _, first = np.unique(np.round(P, 8), axis=0, return_index=True)
+    rep = first
+    V0 = P[rep]
+    faces, cells = compute_convex_hull(V0)
+    edges = sorted({(min(a, b), max(a, b)) for f in faces for a, b in zip(f, f[1:] + f[:1])})
+    cellv = [sorted({v for fi in c for v in faces[fi]}) for c in cells]
+    verts = lambda x: E[rep] @ x                                        # noqa: E731
+
+    def near(sc):
+        y = x0 + rng.normal(0, sc, 4)
+        return y / np.linalg.norm(y)
+    Vr = [verts(near(1e-3)) for _ in range(2)]
+    e_reps = _fingerprints(edges, Vr, 7)
+    f_reps = _fingerprints([tuple(f) for f in faces if len(f) > 3], Vr, 7)
+    c_reps = _fingerprints([tuple(c) for c in cellv if len(c) > 4], Vr, 6)
+
+    def residual(x):
+        V = verts(x)
+        L = np.array([np.linalg.norm(V[i] - V[j]) for i, j in e_reps])
+        s = L.mean()
+        r = list(L / s - 1)
+        for f in f_reps:
+            Q = V[list(f)]
+            r.append(np.linalg.svd(Q - Q.mean(0), compute_uv=False)[2] / s)
+        for c in c_reps:
+            Q = V[list(c)]
+            r.append(np.linalg.svd(Q - Q.mean(0), compute_uv=False)[3] / s)
+        r.append(np.dot(x, x) - 1)
+        return np.array(r)
+
+    starts = [x0] + [near(sc) for sc in (0.02, 0.05, 0.1, 0.2) for _ in range(4)]
+    sols = []
+    for st in starts:
+        try:
+            o = least_squares(residual, st, xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=600)
+        except Exception:  # noqa: BLE001
+            continue
+        if np.abs(o.fun).max() > 1e-10:
+            continue
+        x = o.x / np.linalg.norm(o.x)
+        # (the same polytope up to the group: compare orbits, not seeds)
+        if any(np.linalg.norm(E @ x - s["x"], axis=1).min() < 1e-7 for s in sols):
+            continue
+        info = Gd.describe(x)                   # (a second family's key is the arrangement's plus a letter)
+        if info is None or info["key"] != t["key"][:12]:
+            continue
+        J = o.jac
+        fam = np.linalg.matrix_rank(J, tol=1e-6) < 3          # (3: the sphere's dimension)
+        sols.append({"x": x, "family": bool(fam)})
+    out = []
+    for s in sols:
+        V = verts(s["x"])
+        uni = all(np.ptp(np.linalg.norm(V[list(f)] - V[list(f)].mean(0), axis=1)) < 1e-7 for f in faces)
+        if uni:
+            for c in _fingerprints([tuple(c) for c in cellv], Vr, 6):
+                Q = V[list(c)]
+                D = np.sort(np.linalg.norm(Q[:, None] - Q[None], axis=2), axis=1)
+                if np.ptp(D, axis=0).max() > 1e-7 or np.ptp(np.linalg.norm(Q - Q.mean(0), axis=1)) > 1e-7:
+                    uni = False
+                    break
+        out.append({"x": s["x"], "kind": "uniform" if uni else "scaliform", "family": s["family"]})
+    return out, {"edges": len(e_reps), "faces": len(f_reps), "cells": len(c_reps), "verts": len(rep)}
+
+
+def _ixitic_placer():
+    """x (the generator's frame) -> (q, beta text) where the ixitic map draws it: an image of x under ixitic in one
+    of the ten sheets (the chambers h_i C), as symmap.sheets.build places its examples."""
+    from four_d_vertex_generator.library import _reflection_chamber_roots
+    from symmap import definition
+    from symmap.sheets import Chart, _h4, embed, r
+    S = definition.load("ixitic")
+    H, E = _h4()
+    E = np.asarray(E, float) if not isinstance(E, np.ndarray) else E
+    sigma = [[S.glue[(i, k)][0] for i in range(len(S.sheets))] for k in range(4)]
+    h, _inside, big = embed(sigma, H.REFL, H.sheet_cosets(), E, H.X)
+    real = lambda i, b: h[i] @ H.X @ np.asarray(b, float)       # noqa: E731
+    BIG = np.array([real(i, np.eye(4)[k]) for i, k in big])
+    chart = Chart(BIG, up=next((m for m, (_i, k) in enumerate(big) if k == 0), 0))
+    Binv = np.linalg.inv((BIG / np.linalg.norm(BIG, axis=1)[:, None]).T)
+    Rq = np.asarray(_reflection_chamber_roots("h4_icosian"), float)
+    Rq = Rq / np.linalg.norm(Rq, axis=1)[:, None]
+    if np.abs(Rq @ Rq.T - H.UNIT @ H.UNIT.T).max() > 1e-9:
+        Rq = Rq[::-1]
+    Cq = H.UNIT.T @ np.linalg.inv(Rq.T)
+    Ef = np.array([np.array(sp_g, float) for sp_g in E])
+    inv = [np.linalg.inv(h[i] @ H.X) for i in range(len(h))]
+
+    def place(xg):
+        y = np.linalg.solve(Cq.T, xg)
+        for z in Ef @ y:
+            if (Binv @ (z / np.linalg.norm(z))).min() < -1e-9:   # (in the drawn domain)
+                continue
+            for i, Mi in enumerate(inv):
+                b = Mi @ z
+                if b.min() > -1e-9:
+                    b = np.maximum(b, 0)
+                    return ([float(v) for v in r(chart(real(i, b)))],
+                            "(" + ", ".join(f"{t:.4f}" for t in b / b.sum()) + f") · sheet {i}")
+        raise ValueError("no image of the seed in the domain")
+    return place
+
+
+def run_ixitic():
+    """The H4 page's ixitic map (h4_atlas/exact/ixitic_map.json): seeds in the generator's frame, its ixitic group."""
+    sys.path[:0] = [HERE]
+    from four_d_vertex_generator.library import named_symmetry
+    from symmap.polytope import Group
+    gens = [np.asarray(m, float) for m in named_symmetry("ixitic").generators]
+    seen = {tuple(np.round(np.eye(4), 6).ravel()): np.eye(4)}
+    todo = [np.eye(4)]
+    while todo:
+        g = todo.pop()
+        for s_ in gens:
+            h = s_ @ g
+            k = tuple(np.round(h, 6).ravel())
+            if k not in seen:
+                seen[k] = h
+                todo.append(h)
+    E = np.array(list(seen.values()))
+    Gd = Group.__new__(Group)
+    Gd.Ef, Gd.Wf, Gd.gens, Gd.order = E, np.eye(4), np.array(gens), len(E)
+    sys.path.insert(0, os.path.join(HERE, "h4_atlas"))
+    path = os.path.join(HERE, "h4_atlas", "exact", "ixitic_map.json")
+    D = json.load(open(path))
+    rng = np.random.default_rng(0)
+    seeds, none, skipped = [], [], {}
+    print(f"h4 ixitic: {len(D['types'])} shapes", flush=True)
+    for t in D["types"]:
+        if NDIM.get(t.get("dim")) is None or not t.get("seed"):
+            skipped[t["id"]] = "no seed"
+            continue
+        t0 = time.time()
+        try:
+            sols, info = solve_free(Gd, E, t, rng)
+        except Exception as e:  # noqa: BLE001
+            skipped[t["id"]] = f"{type(e).__name__}: {e}"
+            print(f"  {t['id']}: error {e}", flush=True)
+            continue
+        if not sols:
+            none.append(t["id"])
+        for so in sols:
+            seeds.append({"id": t["id"], "kind": so["kind"], "family": so["family"], "beta": "",
+                          "seed": ", ".join(f"{u:.12f}" for u in so["x"])})
+        print(f"  {t['id']}: {[(so['kind'], so['family']) for so in sols]} {info} {time.time() - t0:.1f}s", flush=True)
+    place = _ixitic_placer()
+    for so in seeds:
+        so["q"], so["beta"] = place(np.array([float(v) for v in so["seed"].split(",")]))
+    out = os.path.join(HERE, "h4_atlas", "exact", "ixitic_uniform.json")
+    json.dump({"group": "ixitic", "seeds": seeds, "none": none, "skipped": skipped}, open(out, "w"), indent=1)
+    print(f"  -> {os.path.relpath(out, HERE)}: {len(seeds)} seeds, {len(none)} shapes without", flush=True)
+
+
 def worker():
     sys.path.insert(0, os.getcwd())
     import group as G  # noqa: PLC0415  (this directory's group.py, under the family's SUB)
@@ -332,6 +492,8 @@ def run(fam, groups=None):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:
         worker()
+    elif sys.argv[1] == "ixitic":
+        run_ixitic()
     elif sys.argv[1] == "prism":
         run_prism(sys.argv[2:])
     else:

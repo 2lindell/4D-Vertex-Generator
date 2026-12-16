@@ -1,0 +1,70 @@
+{
+ "group": "iocontic",
+ "seeds": [
+  {
+   "id": "gippic",
+   "kind": "uniform",
+   "family": false,
+   "beta": "(0.2500, 0.2500, 0.2500, 0.2500)",
+   "seed": "0.096713568100, 0.167512813732, 0.404411706782, 0.893888759522",
+   "q": [
+    -0.047454,
+    0.0,
+    -0.023072
+   ]
+  },
+  {
+   "id": "cont",
+   "kind": "uniform",
+   "family": false,
+   "beta": "(0.0000, 0.5000, 0.5000, 0.0000)",
+   "seed": "0.000000000000, 0.169101978726, 0.492799279827, 0.853553390593",
+   "q": [
+    -0.172886,
+    0.0,
+    -0.084058
+   ]
+  },
+  {
+   "id": "spic",
+   "kind": "uniform",
+   "family": false,
+   "beta": "(0.5000, 0.0000, 0.0000, 0.5000)",
+   "seed": "0.270598050073, 0.156229857052, 0.220942382690, 0.923879532511",
+   "q": [
+    0.184908,
+    0.0,
+    0.089903
+   ]
+  }
+ ],
+ "none": [
+  "gosbic",
+  "mosbic",
+  "sosbic",
+  "bipyosbic",
+  "catosbic",
+  "gabiparc",
+  "gobcotic",
+  "mabiparc",
+  "mobcotic",
+  "petosbic",
+  "sabiparc",
+  "sobcotic",
+  "tabcatic",
+  "tabiparc",
+  "ticont",
+  "tispic",
+  "bimtec",
+  "gabric",
+  "mabric",
+  "sabric",
+  "bitec",
+  "bipec",
+  "recont",
+  "respic",
+  "bamic",
+  "bicont"
+ ],
+ "skipped": {}
+}
