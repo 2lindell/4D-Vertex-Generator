@@ -401,12 +401,41 @@ def main(group):
     global _JOBS, _PTS
     _JOBS, _PTS = jobs, Pts
     res = [None] * len(jobs)
+    # (a cache of finished curves, one record appended per curve, so a run stopped part way (a container reset)
+    #  resumes: ixoic sheet 9's arcs take over ten hours, and a reset once threw away eight of them. A record is used
+    #  only when the sheet's exact points, which its point ids refer to, and the curve's own points are unchanged)
+    import hashlib
+    fp = hashlib.sha1(np.round(np.array(Pts), 12).tobytes()).hexdigest()
+    cpath = DP(f"a4_arcs_{group}_cache.pkl")
+    cached = {}
+    if os.path.exists(cpath) and not only:
+        with open(cpath, "rb") as fh:
+            while True:
+                try:
+                    f_, c_, k_, r_c = pickle.load(fh)
+                except Exception:  # noqa: BLE001  (end of file, or a record cut short by a stop)
+                    break
+                if f_ == fp:
+                    cached[(c_, tuple(k_))] = r_c
+    todo = []
+    for i, (c, cur, kid) in enumerate(jobs):
+        if (c, tuple(kid)) in cached:
+            res[i] = cached[(c, tuple(kid))]
+        else:
+            todo.append(i)
+    if cached:
+        print(f"  {len(jobs) - len(todo)} curves from the cache", flush=True)
     # (worker processes, forked with the curves in hand; the results put back in the curves' order)
-    with mp.get_context("fork").Pool(int(os.environ.get("A4_ARCS_PROCS", "3"))) as pool:
-        for n, (i, r) in enumerate(pool.imap_unordered(_job, range(len(jobs)))):
+    with mp.get_context("fork").Pool(int(os.environ.get("A4_ARCS_PROCS", "3"))) as pool, \
+            open(cpath, "ab") as cache:
+        for n, (i, r) in enumerate(pool.imap_unordered(_job, todo)):
             res[i] = r
+            if not only:
+                c, _, kid = jobs[i]
+                pickle.dump((fp, c, tuple(kid), r), cache)
+                cache.flush()
             if n % 25 == 0:
-                print(f"  curve {n}/{len(jobs)} done ({time.time() - t0:.0f}s)", flush=True)
+                print(f"  curve {n}/{len(todo)} done ({time.time() - t0:.0f}s)", flush=True)
     segs, bad, nseeds = [], [], 0
     for o, b, k in res:
         segs += o
@@ -503,6 +532,8 @@ def main(group):
                                     if b[2] is not None else ()))
         return bad
     pickle.dump(X, open(DP(f"a4_arcs_{group}.pkl"), "wb"))
+    if not only and os.path.exists(cpath):
+        os.remove(cpath)     # (the arcs are written: the cache is done with)
     print(f"{len(keep)} arcs ({len(segs) - len(keep)} found twice) from {nseeds} level points; "
           f"{len(bad)} traces failed")
     for b in bad[:20]:
