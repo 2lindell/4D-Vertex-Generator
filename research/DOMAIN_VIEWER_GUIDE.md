@@ -670,6 +670,11 @@ lists.
     own command line, which killed itself (exit 143).
   - **Edit a file that running jobs read again by writing a copy and moving it into place**, so no job reads it
     half-written.
+  - **Every long step must resume from a cache, the arcs included.** The arcs step once had none: a container
+    reset sent ixoic sheet 9's arcs (over ten hours) back to the start eight hours in. `a4_arcs.py` now appends
+    one record per finished curve (`a4_arcs_<sheet>_cache.pkl`, gitignored, removed once the arcs are written),
+    used only while the sheet's exact points are unchanged. With it a run can also be stopped and restarted at
+    will, for example with more processes (`A4_ARCS_PROCS`) once the other sheets are done.
   - A watch loop that restarts the steps every few minutes (`h4_atlas/ixoic_run.sh`, three sheets at a time) keeps a
     many-sheet build going across the 2-hour limit and container resets; the caches make each restart resume.
 - **Report what was checked.** Say what is unverified, and correct a wrong claim as soon as it is found.
