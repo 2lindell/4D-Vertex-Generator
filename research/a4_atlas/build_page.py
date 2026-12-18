@@ -86,7 +86,7 @@ FAMILIES["prism"] = {"title": "Polyhedral Prism Symmetry Domain", "out": "prism_
                                      + (" (shown twice: mirrored in x₃ = 0)" if _PP_BASE[k][0] == "[3,3,2]" else "")}
                                     for k, n, b, o in _PP]}
 # (oxitic lines no list had, found on the exact map: names suggested to the community, research/oxitic_new_lines.md)
-CHIPS = {"pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
+CHIPS = {"ixitic": "10 chambers = 1 domain", "pennic": "chamber = 1 domain", "kipennic": "chamber = ½ domain", "decaic": "chamber = 2 domains (the swap)",
          "iodecaic": "chamber = 1 domain", "kidecaic": "chamber = 1 domain",
          "tessic": "chamber = 1 domain", "kitessic": "chamber = ½ domain", "tessipyritic": "chamber = ½ domain",
          "demitessic": "D4 chamber = 1 domain",
@@ -732,6 +732,9 @@ def add_uniform(d, path, prefix, g, base=False):
         elif base and mine:
             e = min(mine, key=lambda e: np.abs(np.subtract(e["q"], u["q"])).max())
             e.update(q=u["q"], beta=u["beta"], seed=u["seed"], how=how)
+            for t in d["types"]:                # (and its row in the key gives that seed)
+                if t["id"] == u["id"] and t.get("seed") != u["seed"]:
+                    t.update(seed=u["seed"], beta=u["beta"], example="uniform seed (all edges equal)")
         else:
             d["examples"].append({"id": u["id"], "q": u["q"], "beta": u["beta"], "seed": u["seed"],
                                   "kind": u["kind"], "how": how})

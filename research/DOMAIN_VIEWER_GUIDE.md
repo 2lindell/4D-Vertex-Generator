@@ -654,6 +654,11 @@ lists.
   - Check the results against what is known: every Wythoffian uniform should be found under the full group; the snub
     is missing under the rotation group (it is not uniform there); and a subgroup's map finds only the uniform shapes
     its group keeps (ixitic: rox, tex and ex).
+- **In the web app** (app.py `render_page_tab`), Streamlit lays out every tab at once. Each viewer's frame starts as
+  a placeholder that opens the page only when its tab is first shown; loading them all together ran out of memory
+  and WebGL contexts, and the biggest (F4, H4) did not load except in their own tab.
+- **Domain chip.** Every map needs one (`CHIPS` in build_page.py): how many chambers the view shows per domain
+  (ixitic: 10 chambers = 1 domain, order 1440 of hyic's 14400).
 - **Viewer behaviour**, all fixed in the template; keep them:
   - Read the live camera from the scene before every redraw, so a click in the list never moves the view.
   - Turn off Plotly's automatic resize and redraw fully after a size change. Otherwise the surfaces catch the cursor in

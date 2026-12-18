@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 import sys
 import time
 import zipfile
@@ -1271,15 +1272,38 @@ PRISM_PAGE = Path(__file__).parent / "assets" / "prism_domain.html"
 SITE = "https://2lindell.github.io/4D-Vertex-Generator/"
 
 
+# A tab's frame starts as this placeholder and opens its page the first time the tab is shown (Streamlit
+# lays out every tab at once; a hidden tab's frame has no width). The page then lives in the same frame,
+# so it still reaches the app to grow the frame to its own height.
+LOAD_WHEN_SHOWN = """
+<p style="font: 14px system-ui, sans-serif; color: #888">Loading the viewer…</p>
+<script>
+(() => {
+  const open = () => {
+    if (window.innerWidth === 0) return false;
+    let base = document.baseURI;
+    try { base = window.parent.location.href; } catch (err) {}
+    window.location.replace(new URL(__PAGE__, base).href);
+    return true;
+  };
+  if (!open()) {
+    const timer = setInterval(() => { if (open()) clearInterval(timer); }, 250);
+  }
+})();
+</script>
+"""
+
+
 def render_page_tab(page: Path, caption: str) -> None:
     """A symmetry domain page (built in research/), shown in the tab at the page's own height."""
     st.caption(caption)
     # the page grows its frame to its own height (it reaches the frame from the same origin),
     # so the app's scroll bar is the only one
     if sys.platform == "emscripten":
-        # in the browser build (GitHub Pages) the page is served next to the app
+        # in the browser build (GitHub Pages) the page is served next to the app; its frame loads it only
+        # once its tab is shown, so the big viewers (and their WebGL plots) never all load at once
         st.markdown(f"[Open it in its own tab]({page.name})")
-        components.iframe(page.name, height=1100)
+        components.html(LOAD_WHEN_SHOWN.replace("__PAGE__", json.dumps(page.name)), height=1100)
     elif page.exists():
         components.html(page.read_text(encoding="utf-8"), height=1100)
     else:
