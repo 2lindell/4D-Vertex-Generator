@@ -711,10 +711,12 @@ UNIFORM_HOW = {"uniform": "uniform seed: all edges equal, every face regular, ev
                "scaliform": "scaliform seed: all edges equal, some cells not uniform"}
 
 
-def add_uniform(d, path, prefix, g):
+def add_uniform(d, path, prefix, g, base=False):
     """The map's uniform and scaliform seeds (../uniform_seeds.py: <prefix>_uniform_<group>.json or
     <group>_uniform.json beside the map), added to its example seeds: one that falls on an example seed already
-    there marks that seed, the others are seeds of their own (kind: uniform or scaliform)."""
+    there marks that seed, the others are seeds of their own (kind: uniform or scaliform). On the family's base
+    (Wythoffian) symmetry the uniform seed is the shape's seed: it moves the shape's nearest example seed to it,
+    with no square beside it."""
     here = os.path.dirname(path)
     src = next((p for p in (os.path.join(here, f"{prefix}_uniform_{g}.json"), os.path.join(here, f"{g}_uniform.json"))
                 if os.path.exists(p)), None)
@@ -723,9 +725,13 @@ def add_uniform(d, path, prefix, g):
     for u in json.load(open(src))["seeds"]:
         how = UNIFORM_HOW[u["kind"]] + (" (one point of a curve of them)" if u.get("family") else "")
         same = [e for e in d["examples"] if e["id"] == u["id"] and np.abs(np.subtract(e["q"], u["q"])).max() < 1e-5]
+        mine = [e for e in d["examples"] if e["id"] == u["id"] and not e.get("kind")]
         if same:
             for e in same:
                 e["how"] = how
+        elif base and mine:
+            e = min(mine, key=lambda e: np.abs(np.subtract(e["q"], u["q"])).max())
+            e.update(q=u["q"], beta=u["beta"], seed=u["seed"], how=how)
         else:
             d["examples"].append({"id": u["id"], "q": u["q"], "beta": u["beta"], "seed": u["seed"],
                                   "kind": u["kind"], "how": how})
@@ -744,7 +750,7 @@ def main(fam="a4"):
             continue
         d = json.load(open(path))
         g = s["key"]
-        add_uniform(d, path, FAM.get("prefix", ""), g)
+        add_uniform(d, path, FAM.get("prefix", ""), g, base=g == FAM["symmetries"][0]["key"])
         for dim in [*DIM_N, "flat"]:
             members = [t for t in d["types"] if t["dim"] == dim]
             for k, t in enumerate(members):

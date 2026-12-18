@@ -647,7 +647,9 @@ lists.
   its faces and cells flat; without mirrors (ixitic) the seed itself is the unknown. A point is kept only if the
   classifier reads the same key there. All edges equal makes it scaliform; uniform also needs regular faces and
   uniform cells. The page marks an example seed that is one of these, and adds the others as squares.
-  - Never replace a map's own example seed with one of these; add it.
+  - Never replace a map's own example seed with one of these on a subgroup's map; add it.
+  - On the family's base (Wythoffian) symmetry, the first in its list, the uniform seed is the shape's seed: it
+    moves the shape's example seed there, with no square beside it (icoic's gidpii had both).
   - A second family's key is the arrangement key plus a letter, so compare the first 12 characters.
   - Check the results against what is known: every Wythoffian uniform should be found under the full group; the snub
     is missing under the rotation group (it is not uniform there); and a subgroup's map finds only the uniform shapes
