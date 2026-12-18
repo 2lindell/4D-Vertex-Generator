@@ -701,6 +701,14 @@ lists.
     will, for example with more processes (`A4_ARCS_PROCS`) once the other sheets are done.
   - A watch loop that restarts the steps every few minutes (`h4_atlas/ixoic_run.sh`, three sheets at a time) keeps a
     many-sheet build going across the 2-hour limit and container resets; the caches make each restart resume.
+  - **The gluing step resumes from its reading caches too.** `sphere` writes each sheet's readings to
+    `h4_atlas/exact/<name>_reads_<sheet>.pkl` (written aside, then renamed). Ixoic's gluing ran four days, and the
+    machine rebooted twice (all processes gone, uptime 0). Each time: check every reads cache still loads, append a
+    "restarted after reboot" line to the log, and start the same command again. The finished sheets replayed to the
+    same counts in minutes, and the sheet being read carried on from its cache. Its last sheet (52,632 faces) grew
+    its cache by about 0.2 MB an hour, so a file's size, not the log, shows a long sheet is still moving.
+  - **A waiter that watches a detached run needs its own timeout set**, up to the 2-hour maximum; left at the
+    default it is stopped after 30 minutes, and nothing then reports the run finishing.
 - **Report what was checked.** Say what is unverified, and correct a wrong claim as soon as it is found.
 
 ---
