@@ -648,6 +648,11 @@ lists.
     PAGE_PACK=contic,kicontic,iocontic,oxitic`.
   - h4: `PAGE_DIGITS=4 PAGE_PACK=ixitic`.
   - prism: `PAGE_DIGITS=5 PAGE_PACK=<all 14 groups>`.
+- **Formal names** (`pages/formal_names.py [symmetry ...]`). It matches each map shape to `pages/4D isogonals.txt` by
+  vertices, cells / faces / edges and edge classes, and writes `pages/formal_names.json` (and a report,
+  `formal_names.md`); `build_page.py` shows the name under the shape's own. Variants alike in every count are named
+  "variant 1 or 2", not guessed: the list's Greek-letter aliases do not follow the viewers' lettering. Rerun it after a
+  map changes, then rebuild the page with its settings.
 - **Uniform and scaliform seeds** (`uniform_seeds.py <family>`; `ixitic` and `prism` too). For each shape, it looks
   on the shape's own locus for a seed where all edges are equal. The search holds the shape's mirror β at 0 and keeps
   its faces and cells flat; without mirrors (ixitic) the seed itself is the unknown. A point is kept only if the

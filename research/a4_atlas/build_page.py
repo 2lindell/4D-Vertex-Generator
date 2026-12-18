@@ -22,6 +22,10 @@ sys.path.insert(0, os.path.join(ROOT, "f4_atlas"))
 import f4_map as F4M  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "pages"))
 from symmetry_list import same_as  # noqa: E402  (each shape's name under its full symmetry)
+try:                                     # (the formal names list matched to the maps' shapes: pages/formal_names.py)
+    FORMAL = json.load(open(os.path.join(ROOT, "pages", "formal_names.json"), encoding="utf-8"))
+except FileNotFoundError:
+    FORMAL = {}
 
 # (every A4 symmetry: the ones not mapped yet are listed, greyed)
 SYMMETRIES = [
@@ -798,6 +802,9 @@ def main(fam="a4"):
             sa = same_as(t["id"])               # (its name under the full symmetry, from the community's list)
             if sa and sa["id"] != t["id"]:
                 t["same"] = sa
+            fn = FORMAL.get(g, {}).get(t["id"])   # (its formal name, from pages/4D isogonals.txt: pages/formal_names.py)
+            if fn:
+                t["formal"] = fn
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
                 f"{{ {' '.join(dark)} }} }}\n:root[data-theme=\"dark\"] {{ {' '.join(dark)} }}")
     out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])
