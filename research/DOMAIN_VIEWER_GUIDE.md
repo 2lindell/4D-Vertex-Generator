@@ -144,6 +144,12 @@ to its family's atlas.
   `h4_atlas/exact/ixoic_mirror_closure.json`). A blind closure (every surface of every sheet across every mirror,
   repeated until nothing changes) grew to thousands of surfaces. Compose the polynomials with
   `sympy.polys.rings` over the field; `sympy.expand` was far too slow on degree-12 surfaces.
+- **Repeat the targeted closure after the next gluing.** A surface added to one sheet can cross a mirror into
+  another sheet whose list lacks it. Ixoic's second gluing (with the 88) still had 68 glued faces reading another
+  shape and 38 unpartnered wall curves, which needed 12 more surfaces on four sheets, mostly round-1 surfaces carried
+  on. Test each curve against the glued sheet's whole list. A definition's `surfaces(i)` leaves out the four mirrors,
+  while the spec's list starts with them. One check skipped "the first four" of `surfaces(i)` and so reported 513
+  curves, not 38.
 - **Append new surfaces at the end of a sheet's list; never insert or reorder.** The curve step's caches are kept
   when the old list is a prefix of the new one (§1.2), so only what involves the new surfaces is computed.
 
