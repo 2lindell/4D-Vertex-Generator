@@ -66,7 +66,8 @@
     0.4872388283140085,
     0.2820682366611453,
     0.07689764500828207
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "gabotic",
@@ -133,7 +134,8 @@
     0.46520372523897713,
     0.24788504683814075,
     0.15366751117572988
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "gabiparc",
@@ -268,7 +270,8 @@
     0.437218006937012,
     0.18110162818704434,
     0.18110162818704434
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "sabiparc",
@@ -367,7 +370,8 @@
     0.5005139108534156,
     0.2502569554267078,
     0.0
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "mobcotic",
@@ -502,7 +506,8 @@
     0.5449453458959986,
     0.3333333333333334,
     0.12172132077066822
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "gobcotic",
@@ -603,7 +608,7 @@
    ],
    "R": 1.707106781186548,
    "orbits": 4,
-   "status": "minimum inside the shape",
+   "status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.70711 times the shortest edge)",
    "ring_check_rises": {
     "rises": true,
     "flat_directions": false
@@ -625,7 +630,16 @@
     0.48789971881293,
     0.2299980991343755,
     0.12579013733801517
-   ]
+   ],
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.000000000084713,
+      1.7071067810001637
+     ]
+    ]
+   }
   },
   {
    "name": "catbotic",
@@ -660,7 +674,7 @@
    ],
    "R": 1.5411961001461998,
    "orbits": 4,
-   "status": "minimum inside the shape",
+   "status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.5412 times the shortest edge)",
    "ring_check_rises": {
     "rises": true,
     "flat_directions": false
@@ -682,7 +696,16 @@
     0.41421356237309503,
     0.28358074572797975,
     0.18233600044759402
-   ]
+   ],
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.00000000018213,
+      1.5411961000547711
+     ]
+    ]
+   }
   },
   {
    "name": "bipec",
@@ -752,7 +775,8 @@
     0.6199144044217748,
     0.0,
     0.0
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "bitec",
@@ -822,7 +846,8 @@
     0.6666666666666664,
     0.3333333333333332,
     5.669778323024742e-16
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "mabric",
@@ -959,7 +984,8 @@
     0.5469181606780271,
     0.22654091966098644,
     0.22654091966098644
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "gabric",
@@ -1096,7 +1122,8 @@
     0.3763849673692339,
     0.3763849673692339,
     0.24723006526153232
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "tispic",
@@ -1132,7 +1159,7 @@
    ],
    "R": 1.4142135623730967,
    "orbits": 5,
-   "status": "minimum inside the shape (not unique: R is flat along the locus there)",
+   "status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.41421 times the shortest edge)",
    "ring_check_rises": {
     "rises": true,
     "flat_directions": true
@@ -1154,7 +1181,16 @@
     0.5469183149754692,
     0.09383643046082188,
     0.09383643046082188
-   ]
+   ],
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.0000000001277816,
+      1.4142135621327963
+     ]
+    ]
+   }
   },
   {
    "name": "tabcatic",
@@ -1224,7 +1260,8 @@
     0.5147186257614297,
     0.3137084989847604,
     0.1715728752538099
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "gippic",
@@ -1364,7 +1401,8 @@
     0.4142135623730951,
     0.19004279778911268,
     0.19004279778911268
-   ]
+   ],
+   "flat_family": null
   },
   {
    "name": "ticont",
@@ -1400,7 +1438,7 @@
    ],
    "R": 1.8477590650225615,
    "orbits": 4,
-   "status": "minimum inside the shape (not unique: R is flat along the locus there)",
+   "status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.84776 times the shortest edge)",
    "ring_check_rises": {
     "rises": true,
     "flat_directions": true
@@ -1422,7 +1460,16 @@
     0.41421356237309526,
     0.35115328253018574,
     0.23463315509671914
-   ]
+   ],
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.0000000003775327,
+      1.8477590643744453
+     ]
+    ]
+   }
   },
   {
    "name": "bicont",

@@ -486,6 +486,12 @@ def optimise(shape):
                     off = p
                     break
     ring = ring_check(b, q, loc_f, loc_g, zero, R) if inside and not on_edge else None
+    fam = None
+    if inside and not on_edge and R0 >= 1 + 1e-12 and R < R0 - 1e-12:
+        try:
+            fam = flat_family(b, Qs, loc_f, loc_g, zero, inside=lambda p: same_shape(p, seed, key0, tol))
+        except Exception:
+            fam = None
     if R0 < 1 + 1e-12:
         inside, on_edge, ring = True, False, None
         status = "uniform: every edge the same length (R = 1), the seed kept"
@@ -495,11 +501,11 @@ def optimise(shape):
     else:
         status = None
     res.update({"best": b.tolist(), "R": R, "orbits": len(Qs),
-                "status": status or (("minimum inside the shape" + (" (not unique: R is flat along the locus there)" if ring and ring["flat_directions"] else ""))
+                "status": status or (("minimum inside the shape" + (flat_text(fam) or (" (not unique: R is flat along the locus there)" if ring and ring["flat_directions"] else "")))
                            if inside and not on_edge else
                            "infimum on the shape's edge (a sign condition is active): not attained" if not edge_bisect else
                            "lower R on the shape's edge (found by bisection toward a lower R outside the shape; not one of its sign conditions)"),
-                "ring_check_rises": ring, "off_seed": np.asarray(off).tolist(), "off_R": float(np.sqrt(q(off).max() / q(off).min())),
+                "ring_check_rises": ring, "flat_family": fam, "off_seed": np.asarray(off).tolist(), "off_R": float(np.sqrt(q(off).max() / q(off).min())),
                 "seconds": round(time.time() - t0, 1)})
     # (a seed on mirrors whose shape crosses them (bitutid, potbatid: lines through the simplex's edge): with its zero
     #  betas kept zero it cannot move; again with them free, its surfaces through the seed as the locus)
@@ -575,6 +581,103 @@ def ring_check(b, q, loc_f, loc_g, zero, R):
         elif Rp < R + 1e-11:
             flat += 1
     return {"rises": worse == 0, "flat_directions": flat > 0}
+
+
+def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=6000):
+    """Is the minimum at b one of a family of equally even seeds? The ring check's random steps find a flat direction
+    on a line, but on a wall or in a region the flat set is a curve (or more) through b, which random directions miss
+    (tetbotid, petbotid: R stays 1+sqrt3/3, 1+sqrt2/2 while one edge runs between the shortest and the longest). Here:
+    the directions along which every longest and every shortest edge keep their ratios to first order (on the locus,
+    the mirrors kept), each then followed with Newton steps that hold those ratios exactly, while the other edges stay
+    strictly between and the shape is the same (inside(p)). Returns None (unique) or {"dimension": k, "free_edges":
+    [[lo, hi] per edge orbit not at either end, as a multiple of the shortest edge, over the followed family]}."""
+    b = np.asarray(b, float)
+    b = b / b.sum()
+    Qs = [np.asarray(Q, float) for Q in Qs]
+    q = lambda p: np.array([p @ Q @ p for Q in Qs])
+    q0 = q(b)
+    hi, lo = q0.max(), q0.min()
+    if hi - lo < 1e-12 * hi:
+        return None
+    L = [i for i in range(len(Qs)) if q0[i] > hi * (1 - 1e-8)]
+    S = [i for i in range(len(Qs)) if q0[i] < lo * (1 + 1e-8)]
+    act = L + S
+    rest = [i for i in range(len(Qs)) if i not in act]
+    target = {i: q0[i] / q0[S[0]] for i in act}
+    target.update({i: hi / lo for i in L})
+    target.update({i: 1.0 for i in S})
+
+    def eqs(p):
+        f = [p.sum() - 1] + [p[k] for k in zero] + [fi(*p) for fi in loc_f]
+        f += [(p @ Qs[i] @ p) - target[i] * (p @ Qs[S[0]] @ p) for i in act if i != S[0]]
+        J = [np.ones(4)] + [np.eye(4)[k] for k in zero] + [np.array([gi(*p) for gi in g], float) for g in loc_g]
+        J += [2 * Qs[i] @ p - target[i] * 2 * Qs[S[0]] @ p for i in act if i != S[0]]
+        return np.array(f, float), np.array(J, float)
+
+    def tangent(p):
+        _, J = eqs(p)
+        u, s, vt = np.linalg.svd(J)
+        rank = int((s > 1e-9 * max(s.max(), 1.0)).sum())
+        return vt[rank:]
+
+    def correct(p):
+        for _ in range(40):
+            f, J = eqs(p)
+            if np.abs(f).max() < 1e-14:
+                return p
+            p = p - np.linalg.lstsq(J, f, rcond=None)[0]
+        f, _ = eqs(p)
+        return p if np.abs(f).max() < 1e-12 else None
+
+    def good(p):
+        if p is None or p.min() < -1e-15 or (inside is not None and not inside(p)):
+            return False
+        qs = q(p)
+        if any(qs[i] >= qs[L[0]] * (1 - 1e-10) or qs[i] <= qs[S[0]] * (1 + 1e-10) for i in rest):
+            return False
+        return abs(np.sqrt(qs.max() / qs.min()) - np.sqrt(hi / lo)) < 1e-9 * np.sqrt(hi / lo)
+
+    T = tangent(b)
+    if not len(T):
+        return None
+    span = {i: [q0[i] / lo, q0[i] / lo] for i in rest}
+    moved = False
+    for d0 in T:
+        for sgn in (1, -1):
+            p, d, h = b.copy(), sgn * d0, step
+            for _ in range(max_steps):
+                p2 = correct(p + h * d)
+                if not good(p2):
+                    if h < 1e-10:                        # (the family's end, to about 1e-10)
+                        break
+                    h /= 2
+                    continue
+                T2 = tangent(p2)
+                if not len(T2):
+                    break
+                d2 = T2.T @ (T2 @ (p2 - p))
+                if np.linalg.norm(d2) < 1e-15:
+                    break
+                d, p, moved = d2 / np.linalg.norm(d2), p2, True
+                qs = q(p) / q(p)[S[0]]
+                for i in rest:
+                    span[i] = [min(span[i][0], qs[i]), max(span[i][1], qs[i])]
+            if len(T) > 1:
+                break
+    if not moved:
+        return None
+    return {"dimension": len(T), "free_edges": [[float(np.sqrt(a)), float(np.sqrt(c))] for a, c in span.values()]}
+
+
+def flat_text(fam):
+    """The status note for a family of minima."""
+    if not fam:
+        return ""
+    k = fam["dimension"]
+    s = "; ".join(f"{a:.6g} to {c:.6g}" for a, c in fam["free_edges"])
+    return (f" (not unique: a {k}-parameter family of equally even seeds" +
+            (f"; the free edge{'s' if len(fam['free_edges']) > 1 else ''} run{'' if len(fam['free_edges']) > 1 else 's'} "
+             f"from {s} times the shortest edge" if fam["free_edges"] else "") + ")")
 
 
 def polish(b, Qs, loc, zero, active):

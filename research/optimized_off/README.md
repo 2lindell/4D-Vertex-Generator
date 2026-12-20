@@ -2,7 +2,7 @@
 
 The most even seed of each shape: the one that minimises R = longest edge / shortest edge (decaic_atlas/optimize_seeds.py, as swirlprism_atlas/exact_seeds.py; contic_atlas/optimize_seeds.py runs it on the contic groups). Edge lengths squared are quadratic forms in beta; the minimum is found on the shape's locus (its mirror / wall equations) while every sign condition of the shape holds, then the active equations are solved (40 digits for the decaic family; double precision for the contic family, whose forms carry sqrt2).
 
-* **minimum inside the shape**: attained; R rises at every point of a ring of small steps round it on the locus ('not unique': R is flat along some direction there, a curve of equally even seeds).
+* **minimum inside the shape**: attained; R rises at every point of a ring of small steps round it on the locus. 'not unique: a k-parameter family': along k directions every longest and every shortest edge keep their ratios, so R stays at its minimum while the other edges (the free edges) run between the shortest and the longest; the family is followed to its ends (a free edge reaching the shortest or the longest, or the shape's edge) and the free edges' ranges given as multiples of the shortest edge; the seed written is one point of it (decaic_atlas/optimize_seeds.flat_family; recheck_flat.py re-checked the stored minima: the old ring check's random steps found such a direction on a line but missed it on a wall or in a region: tetbotid, petbotid, pitbotic, catbotic).
 * **infimum on the shape's edge**: R falls all the way to the shape's boundary (often a mirror, where a snub becomes the Wythoffian shape): never attained by the shape itself. Its .off uses a seed just inside (column 'off seed', with its R).
 * **no progress**: no feasible step from the seed was found; the seed is kept.
 * Snub-group shapes on the mirrors are the full group's shapes (same orbits): their files are in the full group's folder.
@@ -23,8 +23,8 @@ Folders (tessic family: seed vectors in R^4, the B4 frame, vertices the signed p
 | mabipard | wall (2) | 3.000000 | 1.7207592201 | minimum inside the shape | [0.3874258867, 0.0, 0.3874258867, 0.2251482266] | same | mabipard_120v_120c_opt.off |
 | sabipard | wall (2) | 3.500000 | 1.3538893679 | minimum inside the shape | [0.2697032567, 0.0, 0.3651483717, 0.3651483717] | same | sabipard_120v_140c_opt.off |
 | gobcated | wall (2) | 9.000000 | 4.0000000000 | infimum on the shape's edge (a sign condition is active): not attained | [0.1666666667, 0.1666666667, 0.6666666667, 0.0] | [0.166583333, 0.1666666667, 0.6667500003, 0.0] (4.002501) | gobcated_120v_120c_opt.off |
-| petbotid | wall (2) | 1.767767 | 1.7071067812 | minimum inside the shape | [0.3963146941, 0.1603926828, 0.2738074364, 0.1694851868] | same | petbotid_240v_50c_opt.off |
-| tetbotid | wall (2) | 1.732051 | 1.5773502692 | minimum inside the shape | [0.2376286257, 0.1753932606, 0.4363276016, 0.1506505121] | same | tetbotid_240v_60c_opt.off |
+| petbotid | wall (2) | 1.767767 | 1.7071067812 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.70711 times the shortest edge) | [0.3963146941, 0.1603926828, 0.2738074364, 0.1694851868] | same | petbotid_240v_50c_opt.off |
+| tetbotid | wall (2) | 1.732051 | 1.5773502692 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.57735 times the shortest edge) | [0.2376286257, 0.1753932606, 0.4363276016, 0.1506505121] | same | tetbotid_240v_60c_opt.off |
 | bited | line (1) | 5.000000 | 1.1832159566 | minimum inside the shape | [0.5, 0.5, 0.0, 0.0] | same | bited_40v_120c_opt.off |
 | biped | line (1) | 13.000000 | 2.2909944487 | minimum inside the shape | [0.696140478, 0.0, 0.0, 0.303859522] | same | biped_40v_60c_opt.off |
 | bimted | line (1) | 3.000000 | 2.5811388301 | minimum inside the shape | [-0.0, 0.2792407799, 0.7207592201, 0.0] | same | bimted_60v_30c_opt.off |
@@ -33,9 +33,9 @@ Folders (tessic family: seed vectors in R^4, the B4 frame, vertices the signed p
 | sabred | line (1) | 1.426935 | 1.2909944487 | minimum inside the shape | [0.5, 0.0, 0.5, 0.0] | same | sabred_60v_100c_opt.off |
 | tabipard | line (1) | 7.505553 | 1.5773502692 | minimum inside the shape | [0.3660254038, 0.0, 0.4019237886, 0.2320508076] | same | tabipard_120v_60c_opt.off |
 | gippid | line (1) | 11.000000 | 1.0000000000 | minimum inside the shape | [0.25, 0.25, 0.25, 0.25] | same | gippid_120v_30c_opt.off |
-| tadeca | line (1) | 2.000000 | 1.7320508076 | minimum inside the shape (not unique: R is flat along the locus there) | [0.1342942076, 0.2314115848, 0.6342942076, 0.0] | same | tadeca_120v_40c_opt.off |
+| tadeca | line (1) | 2.000000 | 1.7320508076 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.73205 times the shortest edge) | [0.1342942076, 0.2314115848, 0.6342942076, 0.0] | same | tadeca_120v_40c_opt.off |
 | tabcated | line (1) | 8.838835 | 1.7071067812 | minimum inside the shape | [0.3431457505, 0.2426406871, 0.4142135624, 0.0] | same | tabcated_120v_50c_opt.off |
-| tispid | line (1) | 1.500000 | 1.4142135624 | minimum inside the shape (not unique: R is flat along the locus there) | [0.5857869049, 0.0, 0.1715738097, 0.2426392854] | same | tispid_120v_50c_opt.off |
+| tispid | line (1) | 1.500000 | 1.4142135624 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.41421 times the shortest edge) | [0.5857869049, 0.0, 0.1715738097, 0.2426392854] | same | tispid_120v_50c_opt.off |
 | bideca | point (0) | 1.290994 | 1.2909944487 | point (no freedom) | [1.0, 0.0, 0.0, 0.0] | same | bideca_10v_30c_opt.off |
 | spid | point (0) | 1.000000 | 1.0000000000 | point (no freedom) | [0.5, 0.0, 0.0, 0.5] | same | spid_20v_30c_opt.off |
 | apid | point (0) | 1.581139 | 1.5811388301 | point (no freedom) | [0.0, 0.0, 1.0, 0.0] | same | apid_20v_30c_opt.off |
@@ -103,19 +103,19 @@ Folders (tessic family: seed vectors in R^4, the B4 frame, vertices the signed p
 | mobcotic | wall (2) | 3.919689 | 1.7071067812 | infimum on the shape's edge (a sign condition is active): not attained | [0.3431457505, 0.2426406871, 0.4142135624, -0.0] | [0.3429692678, 0.2427313816, 0.4142993506, 0.0] (1.708339) | mobcotic_1152v_864c_opt.off |
 | sobcotic | wall (2) | 1.470127 | 1.2293022136 | minimum inside the shape | [0.3554330191, 0.3554330191, 0.2891339617, -0.0] | same | sobcotic_1152v_1248c_opt.off |
 | gobcotic | wall (2) | 4.653010 | 4.4142135624 | infimum on the shape's edge (a sign condition is active): not attained | [0.1559037582, 0.1559037582, 0.6881924837, -0.0] | [0.1558952675, 0.1559145223, 0.6881902102, 0.0] (4.414439) | gobcotic_1152v_1056c_opt.off |
-| pitbotic | wall (2) | 1.767767 | 1.7071067812 | minimum inside the shape | [0.3964466324, 0.160188585, 0.2734590197, 0.169905763] | same | pitbotic_2304v_384c_opt.off |
-| catbotic | wall (2) | 1.735674 | 1.5411961001 | minimum inside the shape | [0.2273851233, 0.1762309769, 0.4488458134, 0.1475380864] | same | catbotic_2304v_528c_opt.off |
+| pitbotic | wall (2) | 1.767767 | 1.7071067812 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.70711 times the shortest edge) | [0.3964466324, 0.160188585, 0.2734590197, 0.169905763] | same | pitbotic_2304v_384c_opt.off |
+| catbotic | wall (2) | 1.735674 | 1.5411961001 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.5412 times the shortest edge) | [0.2273851233, 0.1762309769, 0.4488458134, 0.1475380864] | same | catbotic_2304v_528c_opt.off |
 | bipec | line (1) | 19.485281 | 2.3065629649 | minimum inside the shape | [0.6975711606, 0.0, 0.0, 0.3024288394] | same | bipec_288v_528c_opt.off |
 | bitec | line (1) | 5.828427 | 1.1278643263 | minimum inside the shape | [0.5, 0.5, 0.0, -0.0] | same | bitec_384v_1056c_opt.off |
 | mabric | line (1) | 3.736189 | 2.0000000000 | infimum on the shape's edge (a sign condition is active): not attained | [0.6666666667, 0.0, 0.3333333333, 0.0] | [0.6667888632, 0.0, 0.3332111368, 0.0] (2.001100) | mabric_576v_1248c_opt.off |
 | sabric | line (1) | 2.356048 | 1.3065629649 | minimum inside the shape | [0.5, 0.0, 0.5, 0.0] | same | sabric_576v_864c_opt.off |
 | gabric | line (1) | 7.828427 | 3.4142135624 | infimum on the shape's edge (a sign condition is active): not attained | [0.2265409197, 0.0, 0.7734590803, 0.0] | [0.2264276486, 0.0, 0.7735723514, 0.0] (3.416422) | gabric_576v_1056c_opt.off |
 | bimtec | line (1) | 3.000000 | 2.7071067812 | minimum inside the shape | [0.0, 0.2697521434, 0.7302478566, -0.0] | same | bimtec_576v_192c_opt.off |
-| tispic | line (1) | 1.500000 | 1.4142135624 | minimum inside the shape (not unique: R is flat along the locus there) | [0.5857865445, 0.0, 0.1715730889, 0.2426403666] | same | tispic_1152v_384c_opt.off |
+| tispic | line (1) | 1.500000 | 1.4142135624 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.41421 times the shortest edge) | [0.5857865445, 0.0, 0.1715730889, 0.2426403666] | same | tispic_1152v_384c_opt.off |
 | tabcatic | line (1) | 10.010408 | 1.7071067812 | minimum inside the shape | [0.3431457505, 0.2426406871, 0.4142135624, -0.0] | same | tabcatic_1152v_384c_opt.off |
 | gippic | line (1) | 7.828427 | 1.0000000000 | minimum inside the shape | [0.25, 0.25, 0.25, 0.25] | same | gippic_1152v_240c_opt.off |
 | tabiparc | line (1) | 8.044318 | 1.5411961001 | minimum inside the shape | [0.3511533024, 0.0, 0.421002037, 0.2278446606] | same | tabiparc_1152v_528c_opt.off |
-| ticont | line (1) | 2.207107 | 1.8477590650 | minimum inside the shape (not unique: R is flat along the locus there) | [0.1233086785, 0.2278445794, 0.6488467421, 0.0] | same | ticont_1152v_336c_opt.off |
+| ticont | line (1) | 2.207107 | 1.8477590650 | minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edge runs from 1 to 1.84776 times the shortest edge) | [0.1233086785, 0.2278445794, 0.6488467421, 0.0] | same | ticont_1152v_336c_opt.off |
 | bicont | point (0) | 1.306563 | 1.3065629649 | point (no freedom) | [1.0, 0.0, 0.0, 0.0] | same | bicont_48v_288c_opt.off |
 | spic | point (0) | 1.000000 | 1.0000000000 | point (no freedom) | [0.5, 0.0, 0.0, 0.5] | same | spic_144v_240c_opt.off |
 | bamic | point (0) | 1.707107 | 1.7071067812 | point (no freedom) | [0.0, 0.0, 1.0, 0.0] | same | bamic_192v_192c_opt.off |

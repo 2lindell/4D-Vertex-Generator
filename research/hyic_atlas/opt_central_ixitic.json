@@ -39,7 +39,8 @@
    "opt_off": "optimized_off/ixitic/stotathi_1440v_1440c_opt.off",
    "opt_R": 3.139124394836198,
    "central_off": "central_off/ixitic/stotathi_1440v_1440c_central.off",
-   "central_R": 5.414093388592859
+   "central_R": 5.414093388592859,
+   "flat_family": null
   },
   {
    "name": "sagypsobtady",
@@ -199,7 +200,8 @@
    "opt_off": "optimized_off/ixitic/sisbethi_or_unnamed_2_1440v_5040c_opt.off",
    "opt_R": 1.8140980120068435,
    "central_off": "central_off/ixitic/sisbethi_or_unnamed_2_1440v_5040c_central.off",
-   "central_R": 2.526023907093695
+   "central_R": 2.526023907093695,
+   "flat_family": null
   },
   {
    "name": "ixitic_wall_03",
@@ -283,7 +285,8 @@
    "opt_off": "optimized_off/ixitic/tisthi_480v_1440c_opt.off",
    "opt_R": 1.3946421831897606,
    "central_off": "central_off/ixitic/tisthi_480v_1440c_central.off",
-   "central_R": 4.534567884457923
+   "central_R": 4.534567884457923,
+   "flat_family": null
   },
   {
    "name": "sagyptady",
@@ -326,7 +329,8 @@
    "opt_off": "optimized_off/ixitic/sagyptady_480v_2160c_opt.off",
    "opt_R": 1.847759065022753,
    "central_off": "central_off/ixitic/sagyptady_480v_2160c_central.off",
-   "central_R": 3.0776835371757123
+   "central_R": 3.0776835371757123,
+   "flat_family": null
   },
   {
    "name": "ratehi",
@@ -539,7 +543,8 @@
    "opt_off": "optimized_off/ixitic/gypsobtady_1440v_3360c_opt.off",
    "opt_R": 1.931942239897152,
    "central_off": "central_off/ixitic/gypsobtady_1440v_3360c_central.off",
-   "central_R": 5.304353744332941
+   "central_R": 5.304353744332941,
+   "flat_family": null
   },
   {
    "name": "ixitic_region_08",
@@ -1068,7 +1073,8 @@
    "opt_off": "optimized_off/ixitic/tasthi_1440v_240c_opt.off",
    "opt_R": 3.2360679775005217,
    "central_off": "central_off/ixitic/tasthi_1440v_240c_central.off",
-   "central_R": 3.2360679775004657
+   "central_R": 3.2360679775004657,
+   "flat_family": null
   },
   {
    "name": "giserthi",
@@ -1308,7 +1314,8 @@
    "opt_off": "optimized_off/ixitic/ixitic_wall_01_1440v_960c_opt.off",
    "opt_R": 1.4142135623735588,
    "central_off": "central_off/ixitic/ixitic_wall_01_1440v_960c_central.off",
-   "central_R": 1.6880392747179995
+   "central_R": 1.6880392747179995,
+   "flat_family": null
   },
   {
    "name": "mastethi",
@@ -1335,7 +1342,7 @@
     0.23876533815850437,
     0.03664801685460079
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 1.38665 to 1.59223; 2.07275 to 2.12351; 2.94246 to 2.96744; 4.22868 to 4.6768; 2.51317 to 3.03429 times the shortest edge)",
    "central": [
     0.1045818838362,
     0.7908362323276,
@@ -1349,7 +1356,32 @@
    "opt_off": "optimized_off/ixitic/mastethi_1440v_3120c_opt.off",
    "opt_R": 4.751780236073298,
    "central_off": "central_off/ixitic/mastethi_1440v_3120c_central.off",
-   "central_R": 3.6566391874763537
+   "central_R": 3.6566391874763537,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.3866486398574887,
+      1.5922312054234105
+     ],
+     [
+      2.072745274930919,
+      2.123509072895907
+     ],
+     [
+      2.942456020378016,
+      2.967439051412238
+     ],
+     [
+      4.228684465121552,
+      4.676801180819967
+     ],
+     [
+      2.513173646317171,
+      3.0342929800938254
+     ]
+    ]
+   }
   },
   {
    "name": "ixitic_wall_10",
@@ -1390,7 +1422,8 @@
    "opt_off": "optimized_off/ixitic/ixitic_wall_10_1440v_3600c_opt.off",
    "opt_R": 4.050251468500711,
    "central_off": "central_off/ixitic/ixitic_wall_10_1440v_3600c_central.off",
-   "central_R": 5.979486550620719
+   "central_R": 5.979486550620719,
+   "flat_family": null
   },
   {
    "name": "ixitic_wall_12",
@@ -1471,7 +1504,8 @@
    "opt_off": "optimized_off/ixitic/ixitic_wall_13_1440v_5760c_opt.off",
    "opt_R": 3.905744165742073,
    "central_off": "central_off/ixitic/ixitic_wall_13_1440v_5760c_central.off",
-   "central_R": 4.245755534892953
+   "central_R": 4.245755534892953,
+   "flat_family": null
   },
   {
    "name": "hidhi",
@@ -1560,7 +1594,8 @@
    "opt_off": "optimized_off/ixitic/gagyptady_480v_2160c_opt.off",
    "opt_R": 2.1140632856126755,
    "central_off": "central_off/ixitic/gagyptady_480v_2160c_central.off",
-   "central_R": 2.1708203932502426
+   "central_R": 2.1708203932502426,
+   "flat_family": null
   },
   {
    "name": "sartethi",
@@ -1644,7 +1679,8 @@
    "opt_off": "optimized_off/ixitic/sestuthi_1440v_1920c_opt.off",
    "opt_R": 1.9512130120951814,
    "central_off": "central_off/ixitic/sestuthi_1440v_1920c_central.off",
-   "central_R": 3.618033988750718
+   "central_R": 3.618033988750718,
+   "flat_family": null
   },
   {
    "name": "matethi",
@@ -1931,7 +1967,8 @@
    "opt_off": "optimized_off/ixitic/ixitic_wall_14_1440v_7200c_opt.off",
    "opt_R": 4.375624568054075,
    "central_off": "central_off/ixitic/ixitic_wall_14_1440v_7200c_central.off",
-   "central_R": 4.993159557310668
+   "central_R": 4.993159557310668,
+   "flat_family": null
   },
   {
    "name": "ixitic_wall_15",
@@ -2013,7 +2050,8 @@
    "opt_off": "optimized_off/ixitic/awosbitdy_1440v_6480c_opt.off",
    "opt_R": 4.382063927592335,
    "central_off": "central_off/ixitic/awosbitdy_1440v_6480c_central.off",
-   "central_R": 5.168136972838479
+   "central_R": 5.168136972838479,
+   "flat_family": null
   }
  ]
 }

@@ -23,7 +23,7 @@
     0.3387605764311374,
     0.0793512802846001
    ],
-   "optimized_status": "minimum inside the shape; continued across the mirror into sheet oxb: R 1.432848",
+   "optimized_status": "minimum inside the shape (not unique: a 2-parameter family of equally even seeds; the free edges run from 1.24484 to 1.51318; 1.78366 to 1.9316; 1.15175 to 1.45872; 1.28637 to 1.81108; 1.49046 to 1.69207; 1.50786 to 1.9316 times the shortest edge); continued across the mirror into sheet oxb: R 1.432848",
    "central": [
     0.5098974789030057,
     0.06588111191674849,
@@ -47,7 +47,36 @@
     "ox: R 1.503463 on mirror b2 = 0",
     "oxb: R 1.432848 (minimum inside the shape)"
    ],
-   "optimized_sheet": "oxb"
+   "optimized_sheet": "oxb",
+   "flat_family": {
+    "dimension": 2,
+    "free_edges": [
+     [
+      1.244837496819489,
+      1.5131768399033885
+     ],
+     [
+      1.7836632380545905,
+      1.9315990629088355
+     ],
+     [
+      1.1517469367022581,
+      1.4587163882440968
+     ],
+     [
+      1.2863650274101277,
+      1.8110825082658706
+     ],
+     [
+      1.4904580021502638,
+      1.6920716596971328
+     ],
+     [
+      1.5078606740925313,
+      1.931599062838436
+     ]
+    ]
+   }
   },
   {
    "group": "oxitic",
@@ -791,7 +820,8 @@
    "central_counts": [
     576,
     336
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -836,7 +866,8 @@
    "central_counts": [
     576,
     384
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -935,7 +966,8 @@
     "ox: R 2.414214 on mirror b2 = 0",
     "oxb: R 1.206271 (minimum inside the shape)"
    ],
-   "optimized_sheet": "oxb"
+   "optimized_sheet": "oxb",
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -978,7 +1010,8 @@
    "central_counts": [
     576,
     864
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1023,7 +1056,8 @@
    "central_counts": [
     576,
     1008
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1161,7 +1195,8 @@
     "ox: R 1.561338 (minimum inside the shape)",
     "oxb: R 1.561338 (minimum inside the shape)",
     "ox: R 1.561338 (minimum inside the shape)"
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1384,7 +1419,8 @@
    "central_counts": [
     576,
     1968
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1474,7 +1510,8 @@
    "central_counts": [
     576,
     2112
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1519,7 +1556,8 @@
    "central_counts": [
     576,
     2112
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -1875,7 +1913,8 @@
    "central_counts": [
     576,
     2688
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -2053,7 +2092,8 @@
    "central_counts": [
     192,
     1248
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -2099,7 +2139,8 @@
    "central_counts": [
     288,
     528
-   ]
+   ],
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -2331,7 +2372,8 @@
     576,
     1824
    ],
-   "central_R": 4.425170900077818
+   "central_R": 4.425170900077818,
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -2378,7 +2420,8 @@
     576,
     1248
    ],
-   "central_R": 8.584692890870395
+   "central_R": 8.584692890870395,
+   "flat_family": null
   },
   {
    "group": "oxitic",
@@ -2425,7 +2468,8 @@
     576,
     1536
    ],
-   "central_R": 4.584971268181049
+   "central_R": 4.584971268181049,
+   "flat_family": null
   },
   {
    "group": "oxitic",
