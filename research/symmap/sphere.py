@@ -55,7 +55,25 @@ class Reader:
 
     def read(self, pts):
         keys = [tuple(np.round(np.asarray(p, float), 12)) for p in pts]
-        todo = sorted({k for k in keys if k not in self.cache})
+        tried = self.cache.setdefault("__tried__", set())
+        # (a point reading nothing at the first tolerance is read again at the next ones: on ixoic's 2880-vertex hulls
+        #  near-coplanar cells made 1e-7 call the hull ambiguous at ~1000 faces' points, which 1e-9 reads (the A4
+        #  pipeline's own tolerance). A point read at every tolerance is listed in "__tried__" and kept as it is)
+        for t, tol in enumerate(READ_TOLS):
+            if t == 0:
+                todo = sorted({k for k in keys if k not in self.cache})
+            else:
+                todo = sorted({k for k in keys if self.cache.get(k) is None and k not in tried})
+            if todo:
+                self._read(todo, tol)
+        new = {k for k in keys if self.cache.get(k) is None and k not in tried}
+        if new:
+            tried |= new
+            pickle.dump(self.cache, open(self.path + ".tmp", "wb"))
+            os.replace(self.path + ".tmp", self.path)
+        return [self.cache[k] for k in keys]
+
+    def _read(self, todo, tol):
         # (read by SYMMAP_PROCS worker processes (4 by default) where there are many: a reading takes the orbit's
         #  hull, 3 s on ixoic's 2880 points, and a sheet needs one per face and two per piece. The cache stays here,
         #  written after each chunk)
@@ -69,8 +87,8 @@ class Reader:
         try:
             for i in range(0, len(todo), 64):
                 chunk = todo[i:i + 64]
-                rs = (pool.map(_classify_one, [list(c) for c in chunk], chunksize=1) if pool is not None
-                      else self.SP.classify([list(c) for c in chunk]))
+                rs = (pool.map(_classify_one, [(list(c), tol) for c in chunk], chunksize=1) if pool is not None
+                      else self.SP.classify([list(c) for c in chunk], tol=tol))
                 for k, r in zip(chunk, rs):
                     self.cache[k] = r
                 os.makedirs(os.path.dirname(self.path), exist_ok=True)
@@ -80,14 +98,15 @@ class Reader:
             if pool is not None:
                 pool.close()
                 pool.join()
-        return [self.cache[k] for k in keys]
 
 
 _CLS = None
+READ_TOLS = (1e-7, 1e-8, 1e-9)
 
 
-def _classify_one(pt):
-    return _CLS([pt])[0]
+def _classify_one(a):
+    pt, tol = a
+    return _CLS([pt], tol=tol)[0]
 
 
 def _spec(S, i):

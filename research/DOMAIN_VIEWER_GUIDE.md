@@ -295,6 +295,10 @@ This is the swirlprism 3-sphere method. **Use whole pieces, never probe votes.**
 - **Reading a piece.** Read it at two side points, each moved up to 1e-3 inside while the piece's signs still hold.
   Near-flat hull faces gave wrong readings 3e-6 from a wall. The two readings must agree. Skip a point that reads
   nothing, rather than counting it as a second shape.
+- **Read again where a point reads nothing.** The hull test reads at 1e-7 first; a point it calls ambiguous is read
+  again at 1e-8, then 1e-9 (`sphere.Reader`, `READ_TOLS`). Ixoic's 2880-vertex orbits have near-coplanar cells, and
+  1e-7 alone left 1061 faces reading nothing; on sheet 0, 242 of its 250 such points read at the finer tolerances.
+  A reading at 1e-7 is never changed.
 - **Wall.** A face is a wall when its reading differs from its pieces' region. Walls are solved together until nothing
   changes. A curve is an edge only where another wall is actually there (`a4_walls.py`).
 - **Region.** A region is a union-find component of pieces joined across faces that are not walls.
