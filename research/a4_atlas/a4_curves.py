@@ -764,10 +764,52 @@ def meets(C, log=print, digits=30):
             mc[d["k"]] = d["v"]
     mf = open(mc_path, "a") if mc_path else None
 
+    ih = lambda b: hashlib.sha256(C[b]["ideal"].encode()).hexdigest()[:16]     # noqa: E731
+    _cv = {}
+
+    def _on_curve(b, p):
+        """Is the point p (a cached meet) on curve b: every generator of its ideal zero there, to 1e-6 of its
+        gradient (a point of another curve is off by 1e-2 to 1)."""
+        import numpy as np
+        if b not in _cv:
+            import a4_arcs
+            _cv[b] = a4_arcs.Curve(C[b]["ideal"])
+        x = np.array([float(v) for v in p["beta"]])
+        F, J = _cv[b].F(x), _cv[b].Jac(x)
+        return bool(np.all(np.abs(F) <= 1e-6 * (np.linalg.norm(J, axis=1) + 1e-12)))
+
+    def _cached(a, ck):
+        """The cached meets of curve a with each partner named as it is now, or None to solve them again. A record
+        names its partner by the hash of its ideal; one of the old form, by its index, which a sheet whose curves were
+        renumbered since (surfaces added) gives to another curve: 252 of sheet 1's 1982 meet points so went to
+        curves they are not on, and the arcs ran through them (a line through the chamber, curve 371, joined to two
+        points off it). An old record is kept where its point is on the curve it names, else given to the one
+        partner it is on; a point on none or on two sends curve a back to be solved."""
+        by_h = {ih(b): b for b in pairs[a]}
+        out = []
+        for rec in mc[ck]:
+            if len(rec) == 3:
+                b = by_h.get(rec[2])
+                if b is None:
+                    return None
+                out.append((b, rec[1]))
+                continue
+            b, p = rec
+            if b in pairs[a] and _on_curve(b, p):
+                out.append((b, p))
+                continue
+            cand = [c for c in pairs[a] if c != b and _on_curve(c, p)]
+            if len(cand) != 1:
+                return None
+            out.append((cand[0], p))
+        return out
+
     def job(a):
         ck = hashlib.sha256((C[a]["ideal"] + "|" + ";".join(C[b]["ideal"] for b in pairs[a])).encode()).hexdigest()
         if ck in mc:
-            return a, [(b, p) for b, p in mc[ck]]
+            got = _cached(a, ck)
+            if got is not None:
+                return a, got
         body = ['LIB "solve.lib";', ring(),
                 G_of(C[a]["ideal"]), "ideal J; int i; int k; int ii; int jj; def R;"]
         if NVAR == 5:
@@ -809,8 +851,8 @@ def meets(C, log=print, digits=30):
                                             "exact": parts[2:6]}))
         if mc_path:
             with lock:
-                mc[ck] = got
-                mf.write("\n" + json.dumps({"k": ck, "v": got}) + "\n")   # (on a line of its own after a cut one)
+                mc[ck] = [(b, p, ih(b)) for b, p in got]
+                mf.write("\n" + json.dumps({"k": ck, "v": mc[ck]}) + "\n")   # (on a line of its own after a cut one)
                 mf.flush()
         return a, got
     n = 0
