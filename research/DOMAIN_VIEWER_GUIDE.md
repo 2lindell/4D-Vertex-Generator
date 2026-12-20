@@ -221,7 +221,11 @@ to its family's atlas.
     on nor holds a piece of, every point where they meet is a crossing of each with that surface, which the
     points step has (§1.3, `a4_oncheck.py` checks it): 72–96% of pairs skip, and on five finished sheets every
     one of ~90,000 points those pairs gave was in both curves already. The cache is one line per curve, keyed by
-    a hash (keyed by the ideals and rewritten whole, it reached 4 GB and every curve waited minutes on it);
+    a hash (keyed by the ideals and rewritten whole, it reached 4 GB and every curve waited minutes on it).
+    **Each cached meet names its partner by its ideal's hash, never by its index:** adding surfaces renumbers the
+    curves, and cached points went to curves they are not on (5086 on ixoic sheet 5). The arcs of a line then ran
+    through them off its surface (sheet 1 curve 371 left the mirror), so a face of the glued sheet held two shapes.
+    Check: every point of every curve lies on the curve's own surfaces;
   - **arcs**: Newton's rows are scaled to norm 1 (unscaled, a basis with 1e32 coefficients swamped b1+…+b4 = 1
     and only 1e-8 steps were taken: a trace ran for hours); points within 1e-6 are one, the copy found most
     often kept, and no level falls between L values within 1e-6 (where many curves meet, the point is a root of
