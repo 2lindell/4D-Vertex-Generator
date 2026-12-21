@@ -8,7 +8,7 @@ viewer's classes; such an entry is matched by the vertices, counts and the set o
 
     python formal_names.py [symmetry ...]     # writes formal_names.json and formal_names.md
 
-formal_names.json: {symmetry: {shape id: formal name}}; build_page.py shows the name beside the shape's own.
+formal_names.json: {symmetry: {shape id: formal name}}; build_page.py shows it in place of the shape's own full name.
 """
 from __future__ import annotations
 

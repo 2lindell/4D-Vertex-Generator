@@ -803,8 +803,8 @@ def main(fam="a4"):
             if sa and sa["id"] != t["id"]:
                 t["same"] = sa
             fn = FORMAL.get(g, {}).get(t["id"])   # (its formal name, from pages/4D isogonals.txt: pages/formal_names.py)
-            if fn:
-                t["formal"] = fn
+            if fn:                              #  replaces the shape's own full name, in the same title case
+                t["name"] = " ".join(w if w == "or" else w[:1].upper() + w[1:] for w in fn.split(" "))
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
                 f"{{ {' '.join(dark)} }} }}\n:root[data-theme=\"dark\"] {{ {' '.join(dark)} }}")
     out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])
