@@ -174,7 +174,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_region_sidwesbited_2880v_12000c_seed.off",
    "seed_R": 4.299240182628833,
    "opt_off": "optimized_off/ixoic/sidwesbited_2880v_12000c_opt.off",
-   "opt_R": 1.6279984470290998
+   "opt_R": 1.6279984470290998,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_07",
@@ -454,7 +455,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_region_25_2880v_16320c_seed.off",
    "seed_R": 10.854541534059326,
    "opt_off": "optimized_off/ixoic/ixoic_region_25_2880v_16320c_opt.off",
-   "opt_R": 2.3094507141928786
+   "opt_R": 2.3094507141928786,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_28",
@@ -489,7 +491,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_region_28_2880v_17760c_seed.off",
    "seed_R": 5.710786108022313,
    "opt_off": "optimized_off/ixoic/ixoic_region_28_2880v_17760c_opt.off",
-   "opt_R": 2.2227165381851335
+   "opt_R": 2.2227165381851335,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_29",
@@ -1259,7 +1262,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_ditapbutitid_2880v_7680c_seed.off",
    "seed_R": 5.980549018448643,
    "opt_off": "optimized_off/ixoic/ditapbutitid_2880v_7680c_opt.off",
-   "opt_R": 1.6674070778241676
+   "opt_R": 1.6674070778241676,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_17",
@@ -1364,7 +1368,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_gycbituted_2880v_8640c_seed.off",
    "seed_R": 8.2801313921728,
    "opt_off": "optimized_off/ixoic/gycbituted_2880v_8640c_opt.off",
-   "opt_R": 2.676074747223589
+   "opt_R": 2.676074747223589,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_21",
@@ -1399,7 +1404,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_21_2880v_8640c_seed.off",
    "seed_R": 10.400427268625364,
    "opt_off": "optimized_off/ixoic/ixoic_wall_21_2880v_8640c_opt.off",
-   "opt_R": 3.813657928794295
+   "opt_R": 3.813657928794295,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_24",
@@ -1469,7 +1475,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_29_2880v_10080c_seed.off",
    "seed_R": 27.07040537557647,
    "opt_off": "optimized_off/ixoic/ixoic_wall_29_2880v_10080c_opt.off",
-   "opt_R": 2.9877380271559
+   "opt_R": 2.9877380271559,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_34",
@@ -2729,7 +2736,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_region_67_2880v_20640c_seed.off",
    "seed_R": 7.57679058748127,
    "opt_off": "optimized_off/ixoic/ixoic_region_67_2880v_20640c_opt.off",
-   "opt_R": 3.9407634053144833
+   "opt_R": 3.9407634053144833,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_68",
@@ -3324,7 +3332,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_54_2880v_12000c_seed.off",
    "seed_R": 7.050558055670155,
    "opt_off": "optimized_off/ixoic/ixoic_wall_54_2880v_12000c_opt.off",
-   "opt_R": 2.107538533381719
+   "opt_R": 2.107538533381719,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_65",
@@ -4917,7 +4926,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_117_2880v_13440c_seed.off",
    "seed_R": 4.319707461350331,
    "opt_off": "optimized_off/ixoic/ixoic_wall_117_2880v_13440c_opt.off",
-   "opt_R": 3.8374243942934454
+   "opt_R": 3.8374243942934454,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_183",
@@ -5497,7 +5507,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_region_59_2880v_20160c_seed.off",
    "seed_R": 10.332442169401837,
    "opt_off": "optimized_off/ixoic/ixoic_region_59_2880v_20160c_opt.off",
-   "opt_R": 5.17259763334764
+   "opt_R": 5.17259763334764,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_70",
@@ -7208,7 +7219,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_108_2880v_9600c_seed.off",
    "seed_R": 4.333799799354784,
    "opt_off": "optimized_off/ixoic/ixoic_wall_108_2880v_9600c_opt.off",
-   "opt_R": 3.3440905546154753
+   "opt_R": 3.3440905546154753,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_133",
@@ -7658,7 +7670,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_67_2880v_13440c_seed.off",
    "seed_R": 11.170765004666553,
    "opt_off": "optimized_off/ixoic/ixoic_wall_67_2880v_13440c_opt.off",
-   "opt_R": 5.130756170460511
+   "opt_R": 5.130756170460511,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_71",
@@ -8064,7 +8077,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_106_2880v_8160c_seed.off",
    "seed_R": 23.240810174756966,
    "opt_off": "optimized_off/ixoic/ixoic_wall_106_2880v_8160c_opt.off",
-   "opt_R": 4.98342484648453
+   "opt_R": 4.98342484648453,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_107",
@@ -9240,7 +9254,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_130_2880v_14400c_seed.off",
    "seed_R": 14.71829074498115,
    "opt_off": "optimized_off/ixoic/ixoic_wall_130_2880v_14400c_opt.off",
-   "opt_R": 5.180126581189675
+   "opt_R": 5.180126581189675,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_134",
@@ -11177,7 +11192,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_105_2880v_7200c_seed.off",
    "seed_R": 19.398093770656722,
    "opt_off": "optimized_off/ixoic/ixoic_wall_105_2880v_7200c_opt.off",
-   "opt_R": 1.6495250955299747
+   "opt_R": 1.6495250955299747,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_110",
@@ -11633,7 +11649,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_139_2880v_14880c_seed.off",
    "seed_R": 6.8651838824854385,
    "opt_off": "optimized_off/ixoic/ixoic_wall_139_2880v_14880c_opt.off",
-   "opt_R": 3.9596130939924357
+   "opt_R": 3.9596130939924357,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_142",
@@ -12454,7 +12471,7 @@
     0.1929217475951851,
     0.5855746710601212
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 21.3255 to 21.3256; 51.8877 to 51.8877; 60.4972 to 60.4972; 94.8407 to 94.8407; 61.6704 to 61.6705; 60.8545 to 60.8545; 21.5034 to 21.5035; 88.4483 to 88.4483; 95.2997 to 95.2997; 95.7503 to 95.7503; 51.0283 to 51.0283 times the shortest edge)",
    "central": [
     0.10174670384808222,
     0.10521949009642088,
@@ -12466,7 +12483,56 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_208_2880v_18720c_seed.off",
    "seed_R": 807.7606771389976,
    "opt_off": "optimized_off/ixoic/ixoic_wall_208_2880v_18720c_opt.off",
-   "opt_R": 107.11265704120775
+   "opt_R": 107.11265704120775,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      21.32553133165744,
+      21.325644125562373
+     ],
+     [
+      51.88771398070493,
+      51.88772453275528
+     ],
+     [
+      60.49719666380445,
+      60.49723991277416
+     ],
+     [
+      94.84067464677231,
+      94.8406798235382
+     ],
+     [
+      61.67044135605961,
+      61.67048264761969
+     ],
+     [
+      60.85445677621929,
+      60.85449842872308
+     ],
+     [
+      21.503398597133422,
+      21.503511914813185
+     ],
+     [
+      88.44828125614033,
+      88.44828335311357
+     ],
+     [
+      95.29965023727642,
+      95.29965570260798
+     ],
+     [
+      95.75031897892356,
+      95.75032473725157
+     ],
+     [
+      51.02833017268185,
+      51.02834092299526
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_wall_211",
@@ -12555,7 +12621,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_03_2880v_4080c_seed.off",
    "seed_R": 6.349587754032301,
    "opt_off": "optimized_off/ixoic/ixoic_wall_03_2880v_4080c_opt.off",
-   "opt_R": 3.6955181300459703
+   "opt_R": 3.6955181300459703,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_05",
@@ -12595,7 +12662,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_05_2880v_4320c_seed.off",
    "seed_R": 4.489864206284566,
    "opt_off": "optimized_off/ixoic/ixoic_wall_05_2880v_4320c_opt.off",
-   "opt_R": 2.9195461904252986
+   "opt_R": 2.9195461904252986,
+   "flat_family": null
   },
   {
    "name": "gabertatid",
@@ -12636,7 +12704,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_gabertatid_2880v_5520c_seed.off",
    "seed_R": 9.310505914658043,
    "opt_off": "optimized_off/ixoic/gabertatid_2880v_5520c_opt.off",
-   "opt_R": 2.1140632855820956
+   "opt_R": 2.1140632855820956,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_15",
@@ -12663,7 +12732,7 @@
     0.0,
     0.8661003638720915
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 4.80929 to 4.80929; 18.2298 to 18.2298; 16.9369 to 16.9369; 6.06554 to 6.06554; 18.2504 to 18.2504; 5.17928 to 5.17928; 6.10145 to 6.10146; 5.17928 to 5.17928; 13.8358 to 13.8358 times the shortest edge)",
    "central": [
     0.13591622010493415,
     0.05293832812176598,
@@ -12675,7 +12744,48 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_15_2880v_7680c_seed.off",
    "seed_R": 21.47201538246367,
    "opt_off": "optimized_off/ixoic/ixoic_wall_15_2880v_7680c_opt.off",
-   "opt_R": 18.59475606492713
+   "opt_R": 18.59475606492713,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      4.809291309669567,
+      4.809293787573267
+     ],
+     [
+      18.229842232332754,
+      18.22984250853877
+     ],
+     [
+      16.936929872250136,
+      16.93693017499427
+     ],
+     [
+      6.06553530213085,
+      6.065537999173549
+     ],
+     [
+      18.250402198214168,
+      18.250402617803303
+     ],
+     [
+      5.179277289403908,
+      5.179279760148528
+     ],
+     [
+      6.1014534764964345,
+      6.101456157662129
+     ],
+     [
+      5.179277289403599,
+      5.179279760148219
+     ],
+     [
+      13.835818138655846,
+      13.835819529136902
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_wall_23",
@@ -12714,7 +12824,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_23_2880v_9120c_seed.off",
    "seed_R": 2.9950154343586006,
    "opt_off": "optimized_off/ixoic/ixoic_wall_23_2880v_9120c_opt.off",
-   "opt_R": 2.8492220407664637
+   "opt_R": 2.8492220407664637,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_33",
@@ -12756,7 +12867,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_33_2880v_10560c_seed.off",
    "seed_R": 3.15096587088238,
    "opt_off": "optimized_off/ixoic/ixoic_wall_33_2880v_10560c_opt.off",
-   "opt_R": 2.925589814257813
+   "opt_R": 2.925589814257813,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_49",
@@ -12800,7 +12912,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_49_2880v_12000c_seed.off",
    "seed_R": 4.697747514451414,
    "opt_off": "optimized_off/ixoic/ixoic_wall_49_2880v_12000c_opt.off",
-   "opt_R": 2.678587014845025
+   "opt_R": 2.678587014845025,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_106",
@@ -12919,7 +13032,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_39_2880v_10800c_seed.off",
    "seed_R": 4.002189766878631,
    "opt_off": "optimized_off/ixoic/ixoic_wall_39_2880v_10800c_opt.off",
-   "opt_R": 3.9062796000220312
+   "opt_R": 3.9062796000220312,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_42",
@@ -12962,7 +13076,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_42_2880v_11520c_seed.off",
    "seed_R": 10.356112539693099,
    "opt_off": "optimized_off/ixoic/ixoic_wall_42_2880v_11520c_opt.off",
-   "opt_R": 4.095063907783843
+   "opt_R": 4.095063907783843,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_161",
@@ -13406,7 +13521,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_04_2880v_4080c_seed.off",
    "seed_R": 10.956698880515544,
    "opt_off": "optimized_off/ixoic/ixoic_wall_04_2880v_4080c_opt.off",
-   "opt_R": 8.524426506331245
+   "opt_R": 8.524426506331245,
+   "flat_family": null
   },
   {
    "name": "ixoic_wall_08",
@@ -13528,7 +13644,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_69_2880v_13440c_seed.off",
    "seed_R": 13.49077191471113,
    "opt_off": "optimized_off/ixoic/ixoic_wall_69_2880v_13440c_opt.off",
-   "opt_R": 5.232343750747046
+   "opt_R": 5.232343750747046,
+   "flat_family": null
   },
   {
    "name": "ixoic_region_125",
@@ -13647,7 +13764,7 @@
     0.08263264479048647,
     0.5945811405686947
    ],
-   "optimized_status": "minimum inside the shape (not unique: R is flat along the locus there)",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 1.78179 to 1.78179; 1.60234 to 2.22312; 1 to 1.38743; 1.67794 to 2.32802; 1.53519 to 1.84933; 1.64731 to 1.97866 times the shortest edge)",
    "central": [
     0.0,
     0.6303461742949926,
@@ -13659,7 +13776,36 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_wall_09_2880v_6240c_seed.off",
    "seed_R": 12.977702085089613,
    "opt_off": "optimized_off/ixoic/ixoic_wall_09_2880v_6240c_opt.off",
-   "opt_R": 2.328019209080703
+   "opt_R": 2.328019209080703,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      1.7817887630852376,
+      1.7817887630852396
+     ],
+     [
+      1.6023377895300452,
+      2.223124928007213
+     ],
+     [
+      1.0000000001053568,
+      1.3874258865813143
+     ],
+     [
+      1.677941309589193,
+      2.328019208842878
+     ],
+     [
+      1.5351944795437589,
+      1.8493282009993557
+     ],
+     [
+      1.647314232267941,
+      1.97865585670349
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_wall_47",
@@ -13852,7 +13998,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_sobtated_960v_4320c_seed.off",
    "seed_R": 1.9995314965421158,
    "opt_off": "optimized_off/ixoic/sobtated_960v_4320c_opt.off",
-   "opt_R": 1.2476927536486841
+   "opt_R": 1.2476927536486841,
+   "flat_family": null
   },
   {
    "name": "gobtated",
@@ -13893,7 +14040,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_gobtated_960v_7200c_seed.off",
    "seed_R": 11.090533356989297,
    "opt_off": "optimized_off/ixoic/gobtated_960v_7200c_opt.off",
-   "opt_R": 3.4205882552785027
+   "opt_R": 3.4205882552785027,
+   "flat_family": null
   },
   {
    "name": "potbatid",
@@ -13992,7 +14140,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_sagypbittid_1440v_3600c_seed.off",
    "seed_R": 1.9832052116329593,
    "opt_off": "optimized_off/ixoic/sagypbittid_1440v_3600c_opt.off",
-   "opt_R": 1.9423856528295111
+   "opt_R": 1.9423856528295111,
+   "flat_family": null
   },
   {
    "name": "gagypbittid",
@@ -14074,7 +14223,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_31_2880v_9120c_seed.off",
    "seed_R": 5.350549068989593,
    "opt_off": "optimized_off/ixoic/ixoic_line_31_2880v_9120c_opt.off",
-   "opt_R": 3.5535962401318373
+   "opt_R": 3.5535962401318373,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_48",
@@ -14156,7 +14306,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_sagypsobted_1440v_3600c_seed.off",
    "seed_R": 2287.8882263035093,
    "opt_off": "optimized_off/ixoic/sagypsobted_1440v_3600c_opt.off",
-   "opt_R": 1.1623621230885686
+   "opt_R": 1.1623621230885686,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_10",
@@ -14197,7 +14348,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_10_2880v_2880c_seed.off",
    "seed_R": 89.66027675707224,
    "opt_off": "optimized_off/ixoic/ixoic_line_10_2880v_2880c_opt.off",
-   "opt_R": 1.4902211983652884
+   "opt_R": 1.4902211983652884,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_16",
@@ -14238,7 +14390,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_16_2880v_4800c_seed.off",
    "seed_R": 9.458237543665652,
    "opt_off": "optimized_off/ixoic/ixoic_line_16_2880v_4800c_opt.off",
-   "opt_R": 6.765874735807534
+   "opt_R": 6.765874735807534,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_18",
@@ -14279,7 +14432,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_18_2880v_5520c_seed.off",
    "seed_R": 5.85450798008843,
    "opt_off": "optimized_off/ixoic/ixoic_line_18_2880v_5520c_opt.off",
-   "opt_R": 3.0566231469884726
+   "opt_R": 3.0566231469884726,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_22",
@@ -14320,7 +14474,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_22_2880v_7680c_seed.off",
    "seed_R": 9.070519580722337,
    "opt_off": "optimized_off/ixoic/ixoic_line_22_2880v_7680c_opt.off",
-   "opt_R": 6.139877697461644
+   "opt_R": 6.139877697461644,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_23",
@@ -14361,7 +14516,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_23_2880v_7680c_seed.off",
    "seed_R": 9.476859821447517,
    "opt_off": "optimized_off/ixoic/ixoic_line_23_2880v_7680c_opt.off",
-   "opt_R": 6.865627794525871
+   "opt_R": 6.865627794525871,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_29",
@@ -14431,7 +14587,7 @@
     0.12232720323082737,
     0.7386951335077309
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 2.48489 to 2.4849; 3.31854 to 3.31854; 1.96007 to 1.96007; 5.16402 to 5.16402; 5.59417 to 5.59417; 1.53141 to 1.53141; 1.22652 to 1.22653; 3.97939 to 3.97939 times the shortest edge)",
    "central": [
     0.059020227447038616,
     0.09113614706047601,
@@ -14443,7 +14599,44 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_32_2880v_9120c_seed.off",
    "seed_R": 6.04762864505283,
    "opt_off": "optimized_off/ixoic/ixoic_line_32_2880v_9120c_opt.off",
-   "opt_R": 6.046309009641866
+   "opt_R": 6.046309009641866,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      2.4848940267314314,
+      2.4848952784807206
+     ],
+     [
+      3.318544241710487,
+      3.318544275197409
+     ],
+     [
+      1.960069018861216,
+      1.9600704350452713
+     ],
+     [
+      5.164015628260686,
+      5.164015832025792
+     ],
+     [
+      5.594166382265762,
+      5.594167029588964
+     ],
+     [
+      1.531408224581461,
+      1.5314094686952628
+     ],
+     [
+      1.2265236776120194,
+      1.2265253321888756
+     ],
+     [
+      3.9793886638737526,
+      3.9793899717438372
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_line_35",
@@ -14566,7 +14759,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_38_2880v_10080c_seed.off",
    "seed_R": 4.870835830130463,
    "opt_off": "optimized_off/ixoic/ixoic_line_38_2880v_10080c_opt.off",
-   "opt_R": 4.062762057244649
+   "opt_R": 4.062762057244649,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_45",
@@ -14607,7 +14801,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_45_2880v_10560c_seed.off",
    "seed_R": 13.757936523845165,
    "opt_off": "optimized_off/ixoic/ixoic_line_45_2880v_10560c_opt.off",
-   "opt_R": 5.870751023204732
+   "opt_R": 5.870751023204732,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_54",
@@ -14730,7 +14925,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_56_2880v_11280c_seed.off",
    "seed_R": 6.577852846367169,
    "opt_off": "optimized_off/ixoic/ixoic_line_56_2880v_11280c_opt.off",
-   "opt_R": 4.102692613996436
+   "opt_R": 4.102692613996436,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_57",
@@ -14894,7 +15090,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_69_2880v_12000c_seed.off",
    "seed_R": 15.382113247617616,
    "opt_off": "optimized_off/ixoic/ixoic_line_69_2880v_12000c_opt.off",
-   "opt_R": 6.522324905514072
+   "opt_R": 6.522324905514072,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_70",
@@ -15140,7 +15337,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_79_2880v_12000c_seed.off",
    "seed_R": 8.82624931008816,
    "opt_off": "optimized_off/ixoic/ixoic_line_79_2880v_12000c_opt.off",
-   "opt_R": 8.753977990427922
+   "opt_R": 8.753977990427922,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_80",
@@ -15181,7 +15379,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_80_2880v_12000c_seed.off",
    "seed_R": 8.475612922206114,
    "opt_off": "optimized_off/ixoic/ixoic_line_80_2880v_12000c_opt.off",
-   "opt_R": 8.069286337897527
+   "opt_R": 8.069286337897527,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_82",
@@ -15386,7 +15585,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_gagypsobted_1440v_5760c_seed.off",
    "seed_R": 6.116942871924114,
    "opt_off": "optimized_off/ixoic/gagypsobted_1440v_5760c_opt.off",
-   "opt_R": 2.124045024299545
+   "opt_R": 2.124045024299545,
+   "flat_family": null
   },
   {
    "name": "gypsobted",
@@ -15427,7 +15627,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_gypsobted_1440v_3360c_seed.off",
    "seed_R": 2.1241459743318196,
    "opt_off": "optimized_off/ixoic/gypsobted_1440v_3360c_opt.off",
-   "opt_R": 1.9407510351760255
+   "opt_R": 1.9407510351760255,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_42",
@@ -15632,7 +15833,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_14_2880v_4080c_seed.off",
    "seed_R": 6.65348668843678,
    "opt_off": "optimized_off/ixoic/ixoic_line_14_2880v_4080c_opt.off",
-   "opt_R": 2.325140769937357
+   "opt_R": 2.325140769937357,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_15",
@@ -15673,7 +15875,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_15_2880v_4800c_seed.off",
    "seed_R": 3.1268069901018696,
    "opt_off": "optimized_off/ixoic/ixoic_line_15_2880v_4800c_opt.off",
-   "opt_R": 2.7017996824010764
+   "opt_R": 2.7017996824010764,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_20",
@@ -15714,7 +15917,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_20_2880v_6480c_seed.off",
    "seed_R": 4.33724947139857,
    "opt_off": "optimized_off/ixoic/ixoic_line_20_2880v_6480c_opt.off",
-   "opt_R": 3.590294829136427
+   "opt_R": 3.590294829136427,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_44",
@@ -15755,7 +15959,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_44_2880v_10560c_seed.off",
    "seed_R": 15.957680418463697,
    "opt_off": "optimized_off/ixoic/ixoic_line_44_2880v_10560c_opt.off",
-   "opt_R": 5.489963535733828
+   "opt_R": 5.489963535733828,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_74",
@@ -16028,7 +16233,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_gyptabtutid_2880v_3840c_seed.off",
    "seed_R": 31.03973263591192,
    "opt_off": "optimized_off/ixoic/gyptabtutid_2880v_3840c_opt.off",
-   "opt_R": 3.073788848660333
+   "opt_R": 3.073788848660333,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_21",
@@ -16069,7 +16275,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_21_2880v_6720c_seed.off",
    "seed_R": 5.589248860083593,
    "opt_off": "optimized_off/ixoic/ixoic_line_21_2880v_6720c_opt.off",
-   "opt_R": 4.276870790523861
+   "opt_R": 4.276870790523861,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_37",
@@ -16151,7 +16358,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_11_2880v_3600c_seed.off",
    "seed_R": 17.487385795327707,
    "opt_off": "optimized_off/ixoic/ixoic_line_11_2880v_3600c_opt.off",
-   "opt_R": 2.395284263823119
+   "opt_R": 2.395284263823119,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_12",
@@ -16192,7 +16400,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_12_2880v_3840c_seed.off",
    "seed_R": 13.605869444484501,
    "opt_off": "optimized_off/ixoic/ixoic_line_12_2880v_3840c_opt.off",
-   "opt_R": 4.6560384181619
+   "opt_R": 4.6560384181619,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_19",
@@ -16274,7 +16483,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_24_2880v_7680c_seed.off",
    "seed_R": 12.855629671904314,
    "opt_off": "optimized_off/ixoic/ixoic_line_24_2880v_7680c_opt.off",
-   "opt_R": 8.037419780689373
+   "opt_R": 8.037419780689373,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_26",
@@ -16356,7 +16566,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_27_2880v_8400c_seed.off",
    "seed_R": 20.547287299597485,
    "opt_off": "optimized_off/ixoic/ixoic_line_27_2880v_8400c_opt.off",
-   "opt_R": 4.5248554571333495
+   "opt_R": 4.5248554571333495,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_28",
@@ -16397,7 +16608,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_28_2880v_9120c_seed.off",
    "seed_R": 10.913104394133741,
    "opt_off": "optimized_off/ixoic/ixoic_line_28_2880v_9120c_opt.off",
-   "opt_R": 8.453310043113518
+   "opt_R": 8.453310043113518,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_30",
@@ -16520,7 +16732,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_39_2880v_10080c_seed.off",
    "seed_R": 11.581824203785748,
    "opt_off": "optimized_off/ixoic/ixoic_line_39_2880v_10080c_opt.off",
-   "opt_R": 6.742958366267144
+   "opt_R": 6.742958366267144,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_40",
@@ -16602,7 +16815,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_41_2880v_10560c_seed.off",
    "seed_R": 7.347059099808871,
    "opt_off": "optimized_off/ixoic/ixoic_line_41_2880v_10560c_opt.off",
-   "opt_R": 7.176423177602969
+   "opt_R": 7.176423177602969,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_43",
@@ -16713,7 +16927,7 @@
     0.17698776996334248,
     0.11937279632809022
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 4.55091 to 4.55092; 12.094 to 12.094; 12.1783 to 12.1783; 3.03482 to 3.03483; 2.45506 to 2.45506; 13.392 to 13.392; 4.54862 to 4.54862; 14.6381 to 14.6381; 8.79033 to 8.79033 times the shortest edge)",
    "central": [
     0.3234184701179562,
     0.40878987748897255,
@@ -16725,7 +16939,48 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_47_2880v_10560c_seed.off",
    "seed_R": 19.65331383875239,
    "opt_off": "optimized_off/ixoic/ixoic_line_47_2880v_10560c_opt.off",
-   "opt_R": 15.59305282370113
+   "opt_R": 15.59305282370113,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      4.550914018537365,
+      4.55091827692901
+     ],
+     [
+      12.09399136335944,
+      12.093991667189325
+     ],
+     [
+      12.178281545890114,
+      12.178281982772756
+     ],
+     [
+      3.034822980834782,
+      3.0348268301783663
+     ],
+     [
+      2.455057417640724,
+      2.455061419650894
+     ],
+     [
+      13.391985898638344,
+      13.391987834469822
+     ],
+     [
+      4.548617286702748,
+      4.548621529329319
+     ],
+     [
+      14.638127881454563,
+      14.638129848472255
+     ],
+     [
+      8.790332085034457,
+      8.790334937369881
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_line_49",
@@ -16971,7 +17226,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_59_2880v_11520c_seed.off",
    "seed_R": 6.811720254561443,
    "opt_off": "optimized_off/ixoic/ixoic_line_59_2880v_11520c_opt.off",
-   "opt_R": 5.972414808187887
+   "opt_R": 5.972414808187887,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_60",
@@ -17053,7 +17309,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_61_2880v_11520c_seed.off",
    "seed_R": 12.28777471027498,
    "opt_off": "optimized_off/ixoic/ixoic_line_61_2880v_11520c_opt.off",
-   "opt_R": 11.801374465671756
+   "opt_R": 11.801374465671756,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_62",
@@ -17340,7 +17597,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_81_2880v_12000c_seed.off",
    "seed_R": 6.712763978590943,
    "opt_off": "optimized_off/ixoic/ixoic_line_81_2880v_12000c_opt.off",
-   "opt_R": 6.701880257367588
+   "opt_R": 6.701880257367588,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_84",
@@ -17369,7 +17627,7 @@
     0.12453447182452068,
     0.15150908777748487
    ],
-   "optimized_status": "minimum inside the shape",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 8.64756 to 8.64758; 23.4707 to 23.4707; 23.508 to 23.508; 5.54527 to 5.54529; 5.03353 to 5.03355; 20.2198 to 20.2198; 26.2246 to 26.2246; 8.65637 to 8.65639; 13.2654 to 13.2654; 27.8335 to 27.8336; 17.4281 to 17.4281 times the shortest edge)",
    "central": [
     0.5930078104480548,
     0.11864559893771383,
@@ -17381,7 +17639,56 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_84_2880v_13440c_seed.off",
    "seed_R": 36.499219236598215,
    "opt_off": "optimized_off/ixoic/ixoic_line_84_2880v_13440c_opt.off",
-   "opt_R": 30.04804729964821
+   "opt_R": 30.04804729964821,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      8.647558273681561,
+      8.647581226524713
+     ],
+     [
+      23.470670453523173,
+      23.47067268922339
+     ],
+     [
+      23.507954800340407,
+      23.50795739855319
+     ],
+     [
+      5.545273089591587,
+      5.5452941020625595
+     ],
+     [
+      5.033531116415225,
+      5.033552340183729
+     ],
+     [
+      20.219771766656017,
+      20.219789974154658
+     ],
+     [
+      26.224621323462724,
+      26.224631038681814
+     ],
+     [
+      8.6563672026393,
+      8.656390116372837
+     ],
+     [
+      13.265431386981229,
+      13.265433602791147
+     ],
+     [
+      27.83354380639488,
+      27.833554607028045
+     ],
+     [
+      17.428055446854813,
+      17.428070256727377
+     ]
+    ]
+   }
   },
   {
    "name": "awosbited",
@@ -17422,7 +17729,8 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_awosbited_1440v_6480c_seed.off",
    "seed_R": 1061.126107073997,
    "opt_off": "optimized_off/ixoic/awosbited_1440v_6480c_opt.off",
-   "opt_R": 4.3820639275925055
+   "opt_R": 4.3820639275925055,
+   "flat_family": null
   },
   {
    "name": "ixoic_line_25",
@@ -17451,7 +17759,7 @@
     0.02195899146156863,
     0.2301945668853737
    ],
-   "optimized_status": "minimum inside the shape (not unique: R is flat along the locus there)",
+   "optimized_status": "minimum inside the shape (not unique: a 1-parameter family of equally even seeds; the free edges run from 21.0947 to 21.0947; 5.9959 to 5.99591; 5.94929 to 5.9493; 13.9293 to 13.9293; 18.049 to 18.049; 4.60009 to 4.60009; 5.03329 to 5.0333; 20.5043 to 20.5043 times the shortest edge)",
    "central": [
     0.1548877722483807,
     0.6217809060538231,
@@ -17463,7 +17771,44 @@
    "seed_off": "new_shapes/off/ixoic/ixoic_line_25_2880v_7680c_seed.off",
    "seed_R": 39.64194957164786,
    "opt_off": "optimized_off/ixoic/ixoic_line_25_2880v_7680c_opt.off",
-   "opt_R": 23.13396155335328
+   "opt_R": 23.13396155335328,
+   "flat_family": {
+    "dimension": 1,
+    "free_edges": [
+     [
+      21.094683831467563,
+      21.094687679732623
+     ],
+     [
+      5.995897422446308,
+      5.995905419169732
+     ],
+     [
+      5.949289763744379,
+      5.94929782311531
+     ],
+     [
+      13.929260831269577,
+      13.929265919893913
+     ],
+     [
+      18.04896741380679,
+      18.048968233456947
+     ],
+     [
+      4.600087148453781,
+      4.600094490958735
+     ],
+     [
+      5.0332931656868,
+      5.033300486622181
+     ],
+     [
+      20.504279958243924,
+      20.504283356091992
+     ]
+    ]
+   }
   },
   {
    "name": "ixoic_line_17",
