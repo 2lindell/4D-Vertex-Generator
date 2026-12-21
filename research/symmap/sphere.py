@@ -55,7 +55,8 @@ class Reader:
 
     def read(self, pts):
         keys = [tuple(np.round(np.asarray(p, float), 12)) for p in pts]
-        tried = self.cache.setdefault("__tried__", set())
+        tried = self.cache.setdefault("__tried__" if READ_TOLS == (1e-7, 1e-8, 1e-9) else f"__tried_{READ_TOLS[-1]:g}__",
+                                      set())
         # (a point reading nothing at the first tolerance is read again at the next ones: on ixoic's 2880-vertex hulls
         #  near-coplanar cells made 1e-7 call the hull ambiguous at ~1000 faces' points, which 1e-9 reads (the A4
         #  pipeline's own tolerance). A point read at every tolerance is listed in "__tried__" and kept as it is)
@@ -101,7 +102,10 @@ class Reader:
 
 
 _CLS = None
-READ_TOLS = (1e-7, 1e-8, 1e-9)
+READ_TOLS = (1e-7, 1e-8, 1e-9, 1e-10, 1e-11)
+# (1e-10 and 1e-11 added Dec 21: ixoic points 1e-3 off a chamber mirror read nothing at 1e-9 and read one shape at
+#  1e-11 and 1e-12; they made pieces "read as two shapes" and faces "read nothing". Points tried at the old three
+#  tolerances only are read again at all of them: "__tried__" is kept per tolerance list)
 
 
 def _classify_one(a):
@@ -233,11 +237,21 @@ def sheet_map(S, i):
             "names": SP.names}
 
 
-def in_face(F, k, y):
-    """Is y (on the domain's face k) inside face F lying in that face? (two coordinates of the face's plane)"""
+def in_face(F, k, y, segments=None):
+    """Is y (on the domain's face k) inside face F lying in that face? (two coordinates of the face's plane)
+    segments: the sheet's map segments; the outline is then the face's cycle of whole traced segments. The stored
+    "loop" is thinned, and on ixoic a sliver face 5e-4 wide between two curves meeting at both ends took in points
+    up to 0.02 outside it: 8 of the 19 glued faces reading another shape were glued to a wrong face that way."""
     from a4_facepoint import _inside
     keep = [m for m in range(4) if m != k][:2]
-    L = np.asarray(F["loop"], float)[:, keep]
+    if segments is not None and F.get("cycle"):
+        P = []
+        for sg, fw in F["cycle"]:
+            Q = np.asarray(segments[sg]["pts"], float)
+            P.extend((Q if fw else Q[::-1])[:-1])
+        L = np.asarray(P)[:, keep]
+    else:
+        L = np.asarray(F["loop"], float)[:, keep]
     if not _inside(L, np.asarray(y, float)[keep]):
         return False
     return not any(_inside(np.asarray(h, float)[:, keep], np.asarray(y, float)[keep]) for h in F.get("holes", []))
@@ -267,6 +281,7 @@ def main(S, sheets=None):
     def union(a, b):
         par[find(a)] = find(b)
     walls = []                                          # (sheet, face, wall key, its two pieces' regions)
+    SEGS = {}                                           # (each glued sheet's map segments, for whole face outlines)
     for i, s in T.items():
         for p in s["region"]:
             find((i, p))
@@ -308,7 +323,9 @@ def main(S, sheets=None):
                 continue
             t = T[j]
             y = s["pts"][fi] if A is None else np.asarray(A, float) @ s["pts"][fi]
-            host = [h for h in t["pts"] if t["faces"][h]["surface"] == k2 and in_face(t["faces"][h], k2, y)]
+            if j not in SEGS:
+                SEGS[j] = _exactmap(S, j)["segments"]
+            host = [h for h in t["pts"] if t["faces"][h]["surface"] == k2 and in_face(t["faces"][h], k2, y, SEGS[j])]
             if len(host) != 1:
                 report["glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)"].append(
                     (i, fi, k, j, len(host)))
