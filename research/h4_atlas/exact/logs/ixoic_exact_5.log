@@ -62,3 +62,5 @@ ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/
 ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
 ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log)
 === sheet 5 exit 0 Mon Dec 21 03:08:15 UTC 2026
+=== sheet 5 forced exact start Mon Dec 21 22:08:59 UTC 2026
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
