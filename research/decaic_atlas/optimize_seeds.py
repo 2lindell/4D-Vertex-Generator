@@ -591,7 +591,7 @@ def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=600
     the mirrors kept), each then followed with Newton steps that hold those ratios exactly, while the other edges stay
     strictly between and the shape is the same (inside(p)). Returns None (unique) or {"dimension": k, "free_edges":
     [[lo, hi] per edge orbit not at either end, as a multiple of the shortest edge, over the followed family]}.
-    A followed set that stays within 1e-5 of b counts as unique (see the end)."""
+    A followed set whose free edges change by under 0.1 percent counts as unique (see the end)."""
     b = np.asarray(b, float)
     b = b / b.sum()
     Qs = [np.asarray(Q, float) for Q in Qs]
@@ -667,9 +667,11 @@ def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=600
             if len(T) > 1:
                 break
     # At a smooth isolated minimum the first-order test always finds a direction (R's gradient is tied to the
-    # constraints there), and R only grows at second order along it, so the followed 'family' stops within ~1e-6
-    # of b (ixoic lines and slivers): that is no family. A real one runs a visible distance.
-    if not moved or far < 1e-5:
+    # constraints there), and R only grows at second order along it, so Newton steps of ~1e-6 pass the 1e-9 test and
+    # the walk creeps (ixoic lines and slivers: the free edges change by < 1e-5). A real family changes them visibly
+    # (tetbotid, petbotid, ixoic_wall_09: by 10 to 60 percent); with no free edge, it must move 1e-3 in beta.
+    width = max(((np.sqrt(c) - np.sqrt(a)) / np.sqrt(a) for a, c in span.values()), default=None)
+    if not moved or (width < 1e-3 if width is not None else far < 1e-3):
         return None
     return {"dimension": len(T), "free_edges": [[float(np.sqrt(a)), float(np.sqrt(c))] for a, c in span.values()]}
 
