@@ -1,0 +1,51 @@
+pyritocubic (pyritochonnic, 200):
+6N: subsymmetrical bisnub cubic honeycomb (N+N pyritohedral icosahedra, 6N digonal disphenoids)
+12N: cantic snub cubic honeycomb (N pyritosnub cubes, N pyritohedral icosahedra, 6N wedges)
+24N: subsymmetrical cantic bisnub cubic honeycomb (N+N pyritosnub cubes, 3N+3N cuboids, 6N rectangular frustums)
+
+pyritosnub cubic (chonnipyritic, 226):
+12N: snub rectified cubic honeycomb (N snub cubes, N pyritohedral icosahedra, 3N tetragonal disphenoids, 12N sphenoids)
+24N: pyritosnub cubic honeycomb (N snub cubes, N pyritosnub cubes, 3N square prisms, 3N rectangular trapezoprisms, 12N wedges)
+
+tetrahedral (cytchonnic, 215):
+12N: runcicantic snub cubic honeycomb (N truncated tetrahedra, N rhombitetratetrahedra, 3N rectangular trapezoprisms, 4N triangular cupolas, 3N tetragonal disphenoids)
+24N: subsymmetrical great birhombitetrahedral honeycomb (N+N great birhombitetrahedra, 4N ditrigonal frustums, 3N+3N rectangular trapezoprisms)
+
+pyritobicubic (batchipyritic, 223):
+3N: bisnub cubic honeycomb (N pyritohedral icosahedra, 3N tetragonal disphenoids) (1:√6/2 ~ 1:1.22474)
+12N: small cantic snub bicubic honeycomb (N pyritohedral icosahedra, 3N rectangular trapezoprisms, 4N triangular gyroprisms, 12N isosceles trapezoidal pyramids, 3N tetragonal disphenoids)
+12N: great cantic snub bicubic honeycomb (N pyritohedral icosahedra, 4N triangular gyroprisms, 6N wedges, 12N isosceles trapezoidal pyramids, 3N+3N tetragonal disphenoids)
+12N: small transitional cantic snub bicubic honeycomb (N pyritohedral icosahedra, 3N expanded tetragonal disphenoids, 4N triangular prisms, 3N tetragonal disphenoids) (1:√6/2 ~ 1:1.22474)
+12N: great transitional cantic snub bicubic honeycomb (N pyritohedral icosahedra, 6N rectangular antifrustums, 4N triangular gyroprisms, 3N tetragonal disphenoids) (asymptotic 1:√2 ~ 1:1.41421)
+12N: cantic bisnub cubic honeycomb (N pyritosnub cubes, 3N square prisms, 3N rectangular trapezoprisms)
+
+bipyritocubic (pyritobatchic, 204):
+12N: snub bimesocubic honeycomb (N pyritohedral icosahedra, 4N triangular antiprisms, 12N sphenoids) (1:√(8+2√3)/2 ~ 1:1.69293)
+12N: bicantisnub cubic honeycomb (N pyritohedral icosahedra, 4N triangular antiprisms, 6N wedges, 12N isosceles trapezoidal pyramids) (1:(5+3√101)/34 ~ 1:1.03381)
+12N: subsymmetrical rectified bitruncated cubic honeycomb (N pyritohedrally rectified truncated octahedra, 6N digonal disphenoids) (1:√6/2 ~ 1:1.22474)
+24N: subsymmetrical transitional biprismatorhombatocubic honeycomb (N pyritohedrally expanded truncated octahedra, 3N cuboids, 6N rectangular frustums) (1:(3+√6)/3 ~ 1:1.81650)
+
+bitetrahedral (dicytatic, 224):
+4N: biprismatosnub cubic honeycomb (2N triangular antiprisms, N tetrahedra, 3N tetragonal disphenoids, 12N sphenoids, 12N phyllic disphenoids) (1:√(21+6√6)/3 ~ 1:1.99156)
+12N: (N truncated tetrahedra, 2N ditrigonal trapezoprisms, 2N triangular antiprisms, 12N isosceles trapezoidal pyramids, 3N tetragonal disphenoids, 6N rhombic disphenoids) (asymptotic 1:√2)
+12N: transitional bitruncatotetrahedral honeycomb (N truncated tetrahedra, 2N rectified ditrigonal trapezoprisms, 2N triangular antiprisms, 3N tetragonal disphenoids) (1:√2 ~ 1:1.41421)
+12N: transitional birhombatotetrahedral honeycomb (N orthoaligned great rhombitetratetrahedra, 2N triangular antiprisms, 3N tetragonal disphenoids, 12N isosceles trapezoidal pyramids) (1:√(18+12√2)/3 ~ 1:1.97120)
+12N: great birhombitetrahedral honeycomb (N great rhombitetratetrahedra, 2N ditrigonal trapezoprisms, 3N rectangular trapezoprisms) (1:2)
+12N: rectified bitruncated cubic honeycomb (N rectified truncated octahedra, 6N tetragonal disphenoids) (1:√6/2 ~ 1:1.22474)
+24N: subsymmetrical small bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 2N+2N ditrigonal trapezoprisms, 3N rectangular trapezoprisms, 12N skew wedges, 6N rhombic disphenoids)
+24N: subsymmetrical transitional bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 2N+2N ditrigonal trapezoprisms, 3N rectangular trapezoparallelohedra)
+
+alternate bitetrahedral (cytbatchic, 217):
+4N: snub biprismatocubic honeycomb (N tetrahedra, 3N+6N tetragonal disphenoids, 4N triangular pyramids, 12N sphenoids) (1:√17/3 ~ 1:1.37437)
+12N: (N rhombitetratetrahedra, 4N triangular antipodiums, 6N wedges, 12N isosceles trapezoidal pyramids, 3N+6N tetragonal disphenoids)
+12N: prismatorhombisnub bicubic honeycomb (N truncated tetrahedra, 4N triangular cupolas, 12N isosceles trapezoidal pyramids, 3N+6N tetragonal disphenoids) (1:1)
+12N: small birhombatocubic honeycomb (N cuboctahedra, 6N square antipodiums, 4N triangular antiprisms, 6N tetragonal disphenoids) (1:√(340+136√2)/17 ~ 1:1.35720)
+12N: snub transitional biprismatorhombatocubic honeycomb (N cupola-augmented truncated tetrahedra, 12N skew wedges, 3N+6N tetragonal disphenoids) (1:√2 ~ 1:1.41421)
+24N: subsymmetrical small bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 4N ditrigonal frustums, 12N skew wedges, 3N rectangular trapezoprisms, 6N tetragonal disphenoids)
+24N: subsymmetrical transitional bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 4N ditrigonal frustums, 3N rectangular trapezoparallelohedra)
+
+ionic bitetrahedral (iodicytatic, 228):
+6N: snub bitetrahedral honeycomb (N snub tetrahedra, 2N triangular antiprisms, 3N tetragonal disphenoids, 12N irregular tetrahedra) (1:√21/3 ~ 1:1.52753)
+
+bitetrahedral-octahedral (cytatic, 227):
+N: bitetrahedral honeycomb (N tetrahedra, 2N triangular antiprisms) (1:2√6/3 ~ 1:1.63299)
