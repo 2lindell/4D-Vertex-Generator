@@ -590,7 +590,8 @@ def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=600
     the directions along which every longest and every shortest edge keep their ratios to first order (on the locus,
     the mirrors kept), each then followed with Newton steps that hold those ratios exactly, while the other edges stay
     strictly between and the shape is the same (inside(p)). Returns None (unique) or {"dimension": k, "free_edges":
-    [[lo, hi] per edge orbit not at either end, as a multiple of the shortest edge, over the followed family]}."""
+    [[lo, hi] per edge orbit not at either end, as a multiple of the shortest edge, over the followed family]}.
+    A followed set that stays within 1e-5 of b counts as unique (see the end)."""
     b = np.asarray(b, float)
     b = b / b.sum()
     Qs = [np.asarray(Q, float) for Q in Qs]
@@ -641,7 +642,7 @@ def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=600
     if not len(T):
         return None
     span = {i: [q0[i] / lo, q0[i] / lo] for i in rest}
-    moved = False
+    moved, far = False, 0.0
     for d0 in T:
         for sgn in (1, -1):
             p, d, h = b.copy(), sgn * d0, step
@@ -659,12 +660,16 @@ def flat_family(b, Qs, loc_f, loc_g, zero, inside=None, step=1e-3, max_steps=600
                 if np.linalg.norm(d2) < 1e-15:
                     break
                 d, p, moved = d2 / np.linalg.norm(d2), p2, True
+                far = max(far, float(np.abs(p - b).max()))
                 qs = q(p) / q(p)[S[0]]
                 for i in rest:
                     span[i] = [min(span[i][0], qs[i]), max(span[i][1], qs[i])]
             if len(T) > 1:
                 break
-    if not moved:
+    # At a smooth isolated minimum the first-order test always finds a direction (R's gradient is tied to the
+    # constraints there), and R only grows at second order along it, so the followed 'family' stops within ~1e-6
+    # of b (ixoic lines and slivers): that is no family. A real one runs a visible distance.
+    if not moved or far < 1e-5:
         return None
     return {"dimension": len(T), "free_edges": [[float(np.sqrt(a)), float(np.sqrt(c))] for a, c in span.values()]}
 

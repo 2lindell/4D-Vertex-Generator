@@ -58,7 +58,12 @@ JOBS = ([("decaic_atlas", "DECAIC_SUB", f"decaic_atlas/optimized_seeds{t}.json",
         + [("hyic_atlas", "HYIC_SUB", f"hyic_atlas/opt_central_{g}.json", None, HY) for g in ("ixitic", "ixoic")])
 
 
-def wanted(st):
+ONLY = set(filter(None, os.environ.get("RECHECK_ONLY", "").split(",")))   # (names: re-check just these, families too)
+
+
+def wanted(st, name=None):
+    if ONLY:
+        return name in ONLY and st.startswith("minimum inside the shape")
     return st.startswith("minimum inside the shape") and "family of equally even" not in st
 
 
@@ -77,7 +82,7 @@ def main():
         d = json.load(open(p))
         by = {}
         for i, r in enumerate(d["shapes"]):
-            if wanted(r.get(K["status"], "")) and float(r.get("R") or 0) > 1 + 1e-9:
+            if wanted(r.get(K["status"], ""), r["name"]) and float(r.get("R") or 0) > 1 + 1e-9:
                 by.setdefault(r.get("sheet") or sub, []).append(i)
         for sh, idx in by.items():
             rows = []
@@ -106,6 +111,8 @@ def main():
                     continue
                 r["flat_family"] = u["fam"]
                 st = r[K["status"]]
+                if " (not unique: a " in st and "family of equally even" in st:
+                    st = "minimum inside the shape" + st[st.index(")", st.index(" (not unique: a ")) + 1:]
                 if u["fam"]:
                     st = st.replace(OLD_NOTE, "")
                     head = "minimum inside the shape"
