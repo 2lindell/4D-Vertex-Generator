@@ -1,0 +1,64 @@
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 57, in main
+    steps.run(S, sheets)
+  File "/home/user/4D-Vertex-Generator/research/symmap/steps.py", line 67, in run
+    raise RuntimeError(f"{g}: {st} failed (exit {r.returncode}); see {lp}")
+RuntimeError: ixoic5: curves failed (exit -15); see /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 57, in main
+    steps.run(S, sheets)
+  File "/home/user/4D-Vertex-Generator/research/symmap/steps.py", line 67, in run
+    raise RuntimeError(f"{g}: {st} failed (exit {r.returncode}); see {lp}")
+RuntimeError: ixoic5: curves failed (exit -15); see /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+ixoic5: curves done
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log)
+=== sheet 5 forced exact start Fri Dec 18 12:20:34 UTC 2026
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+=== sheet 5 forced exact start Fri Dec 18 23:41:23 UTC 2026
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log)
+=== sheet 5 exit 0 Sat Dec 19 02:44:03 UTC 2026
+=== sheet 5 forced exact start Sun Dec 20 15:41:22 UTC 2026
+ixoic5: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_curves.log)
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log)
+=== sheet 5 exit 0 Mon Dec 21 03:08:15 UTC 2026
