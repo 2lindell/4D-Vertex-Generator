@@ -23,6 +23,7 @@ ROOT = os.path.dirname(HERE)
 LIST = os.path.join(HERE, "4D isogonals.txt")
 OUT_JSON = os.path.join(HERE, "formal_names.json")
 OUT_MD = os.path.join(HERE, "formal_names.md")
+DRIVE = os.path.join(HERE, "formal_names_drive.json")  # (each shape's list code checked against its Drive .off file)
 ASSETS = os.path.join(os.path.dirname(ROOT), "assets")
 # (the viewer pages and the list's symmetries they hold, in letter order)
 VIEWERS = {"f4_domain.html": ["contic", "iocontic", "kicontic", "oxitic", "toxitic"],
@@ -175,7 +176,9 @@ def main(argv):
     md = ["# Formal names matched to the viewers", "",
           "From pages/4D isogonals.txt, by pages/formal_names.py: each viewer shape and the list entry with the same "
           "vertices, cells / faces / edges and edge classes.", ""]
+    drive = json.load(open(DRIVE)) if os.path.exists(DRIVE) else {}
     for s in syms:
+        dv = drive.get(s, {})
         res = settle_ties(match(s, maps[s], lst.get(s, [])))
         got = {}
         md += [f"## {s}", "", "| shape | dim | vertices | formal name | how |", "|---|---|---|---|---|"]
@@ -185,6 +188,12 @@ def main(argv):
                 got[t["id"]] = e["name"]
                 used[e["line"]].append(t["id"])
                 md.append(f"| {t['id']} | {t['dim']} | {t['vertices']} | {e['name']} | {how} |")
+            elif isinstance(e, list) and dv.get(t["id"], {}).get("entry") in [x["name"] for x in e]:
+                x = [x for x in e if x["name"] == dv[t["id"]]["entry"]][0]
+                got[t["id"]] = x["name"]
+                used[x["line"]].append(t["id"])
+                md.append(f"| {t['id']} | {t['dim']} | {t['vertices']} | {x['name']} | {how}; the variant settled by "
+                          f"the Drive file {dv[t['id']]['code']}.off (same {'face lattice' if dv[t['id']]['by'] == 'lattice' else 'vertex set'}) |")
             elif isinstance(e, list) and variant_stem(e) and len({tuple(x.get("classes") or ()) for x in e}) == 1:
                 got[t["id"]] = variant_stem(e)
                 md.append(f"| {t['id']} | {t['dim']} | {t['vertices']} | {got[t['id']]} | {how}: the variants are "

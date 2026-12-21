@@ -1,0 +1,832 @@
+{
+ "_about": "Each viewer shape with a list code, checked against the Drive .off file of that code (Isogonals/4D symmetries/<Symmetry>/<code>.off): 'lattice' = same face lattice (Weisfeiler-Lehman hash of the vertex/edge/face/cell incidence graph of the file and of the hull of the shape's seed orbit); 'vertices' = the file's vertex set is the orbit of the shape's seed (same frame), used where the variants have the same lattice. By drive_offcheck.py.",
+ "kidecaic": {
+  "abosid": {
+   "code": "kideca-120-1",
+   "entry": "small biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "abybosid": {
+   "code": "kideca-120-21",
+   "entry": "bipyramidal biomnisnub decachoron variant 3",
+   "by": "lattice"
+  },
+  "adwebosid": {
+   "code": "kideca-120-17",
+   "entry": "great biomnisnub decachoron variant 5",
+   "by": "lattice"
+  },
+  "apbosid": {
+   "code": "kideca-120-4",
+   "entry": "gyropodial biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "apybosid": {
+   "code": "kideca-120-23",
+   "entry": "small trapezopyramidal biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "bebosid": {
+   "code": "kideca-120-15",
+   "entry": "medial biomnisnub decachoron variant 5",
+   "by": "lattice"
+  },
+  "bebybosid": {
+   "code": "kideca-120-22",
+   "entry": "bipyramidal biomnisnub decachoron variant 4",
+   "by": "lattice"
+  },
+  "bedwebosid": {
+   "code": "kideca-120-18",
+   "entry": "great biomnisnub decachoron variant 6",
+   "by": "lattice"
+  },
+  "bepybosid": {
+   "code": "kideca-120-24",
+   "entry": "small trapezopyramidal biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "debosid": {
+   "code": "kideca-120-14",
+   "entry": "medial biomnisnub decachoron variant 4",
+   "by": "lattice"
+  },
+  "debybosid": {
+   "code": "kideca-120-20",
+   "entry": "bipyramidal biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "dedwebosid": {
+   "code": "kideca-120-10",
+   "entry": "great biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "depybosid": {
+   "code": "kideca-120-25",
+   "entry": "small trapezopyramidal biomnisnub decachoron variant 3",
+   "by": "lattice"
+  },
+  "ebosid": {
+   "code": "kideca-120-5",
+   "entry": "medial biomnisnub decachoron variant 6",
+   "by": "lattice"
+  },
+  "edwebosid": {
+   "code": "kideca-120-12",
+   "entry": "great biomnisnub decachoron variant 3",
+   "by": "lattice"
+  },
+  "epybosid": {
+   "code": "kideca-120-30",
+   "entry": "great trapezopyramidal biomnisnub decachoron variant 4",
+   "by": "lattice"
+  },
+  "gabosid": {
+   "code": "kideca-120-13",
+   "entry": "medial biomnisnub decachoron variant 3",
+   "by": "lattice"
+  },
+  "gabybosid": {
+   "code": "kideca-120-19",
+   "entry": "bipyramidal biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "gadwebosid": {
+   "code": "kideca-120-3",
+   "entry": "great biomnisnub decachoron variant 4",
+   "by": "lattice"
+  },
+  "gapybosid": {
+   "code": "kideca-120-26",
+   "entry": "small trapezopyramidal biomnisnub decachoron variant 4",
+   "by": "lattice"
+  },
+  "gawbosid": {
+   "code": "kideca-120-32",
+   "entry": "antiwedged biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "gigwebosid": {
+   "code": "kideca-120-8",
+   "entry": "great gyrowedged biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "hebosid": {
+   "code": "kideca-120-11",
+   "entry": "medial biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "hepybosid": {
+   "code": "kideca-120-28",
+   "entry": "great trapezopyramidal biomnisnub decachoron variant 2",
+   "by": "lattice"
+  },
+  "petbosid": {
+   "code": "kideca-120-6",
+   "entry": "prismatic transitional biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "sawbosid": {
+   "code": "kideca-120-31",
+   "entry": "antiwedged biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "sigwebosid": {
+   "code": "kideca-120-9",
+   "entry": "small gyrowedged biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "tetbosid": {
+   "code": "kideca-120-7",
+   "entry": "tetrahedral transitional biomnisnub decachoron",
+   "by": "lattice"
+  },
+  "thepybosid": {
+   "code": "kideca-120-27",
+   "entry": "great trapezopyramidal biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "zebosid": {
+   "code": "kideca-120-2",
+   "entry": "medial biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "zedwebosid": {
+   "code": "kideca-120-16",
+   "entry": "great biomnisnub decachoron variant 1",
+   "by": "lattice"
+  },
+  "zepybosid": {
+   "code": "kideca-120-29",
+   "entry": "great trapezopyramidal biomnisnub decachoron variant 3",
+   "by": "lattice"
+  }
+ },
+ "iodecaic": {
+  "bipyosbid": {
+   "code": "iodeca-120-6",
+   "entry": "bipyramidal omnisnub bidecachoron",
+   "by": "lattice"
+  },
+  "gosbid": {
+   "code": "iodeca-120-3",
+   "entry": "great omnisnub bidecachoron",
+   "by": "lattice"
+  },
+  "mosbid": {
+   "code": "iodeca-120-2",
+   "entry": "medial omnisnub bidecachoron",
+   "by": "lattice"
+  },
+  "petosbid": {
+   "code": "iodeca-120-4",
+   "entry": "prismatic transitional omnisnub bidecachoron",
+   "by": "lattice"
+  },
+  "sosbid": {
+   "code": "iodeca-120-1",
+   "entry": "small omnisnub bidecachoron",
+   "by": "lattice"
+  },
+  "tetosbid": {
+   "code": "iodeca-120-5",
+   "entry": "tetrahedral transitional omnisnub bidecachoron",
+   "by": "lattice"
+  }
+ },
+ "iocontic": {
+  "bipyosbic": {
+   "code": "iocont-1152-6",
+   "entry": "bipyramidal omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  },
+  "catosbic": {
+   "code": "iocont-1152-5",
+   "entry": "cubic transitional omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  },
+  "gosbic": {
+   "code": "iocont-1152-3",
+   "entry": "great omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  },
+  "mosbic": {
+   "code": "iocont-1152-2",
+   "entry": "medial omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  },
+  "petosbic": {
+   "code": "iocont-1152-4",
+   "entry": "prismatic transitional omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  },
+  "sosbic": {
+   "code": "iocont-1152-1",
+   "entry": "small omnisnub bitetracontoctachoron",
+   "by": "lattice"
+  }
+ },
+ "toxitic": {
+  "sebtidi": {
+   "code": "tox-288-1",
+   "entry": "subsymmetrical snub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  }
+ },
+ "kicontic": {
+  "abosc": {
+   "code": "kicont-1152-1",
+   "entry": "small biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "abybosc": {
+   "code": "kicont-1152-21",
+   "entry": "bipyramidal biomnisnub tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "adwebosc": {
+   "code": "kicont-1152-17",
+   "entry": "great biomnisnub tetracontoctachoron variant 5",
+   "by": "lattice"
+  },
+  "apbosc": {
+   "code": "kicont-1152-4",
+   "entry": "gyropodial biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "apybosc": {
+   "code": "kicont-1152-23",
+   "entry": "small trapezopyramidal biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "bebosc": {
+   "code": "kicont-1152-15",
+   "entry": "medial biomnisnub tetracontoctachoron variant 5",
+   "by": "lattice"
+  },
+  "bebybosc": {
+   "code": "kicont-1152-22",
+   "entry": "bipyramidal biomnisnub tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "bedwebosc": {
+   "code": "kicont-1152-18",
+   "entry": "great biomnisnub tetracontoctachoron variant 6",
+   "by": "lattice"
+  },
+  "bepybosc": {
+   "code": "kicont-1152-24",
+   "entry": "small trapezopyramidal biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "catbosc": {
+   "code": "kicont-1152-7",
+   "entry": "cubic transitional biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "debosc": {
+   "code": "kicont-1152-14",
+   "entry": "medial biomnisnub tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "debybosc": {
+   "code": "kicont-1152-20",
+   "entry": "bipyramidal biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "dedwebosc": {
+   "code": "kicont-1152-10",
+   "entry": "great biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "depybosc": {
+   "code": "kicont-1152-25",
+   "entry": "small trapezopyramidal biomnisnub tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "ebosc": {
+   "code": "kicont-1152-5",
+   "entry": "medial biomnisnub tetracontoctachoron variant 6",
+   "by": "lattice"
+  },
+  "edwebosc": {
+   "code": "kicont-1152-12",
+   "entry": "great biomnisnub tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "epybosc": {
+   "code": "kicont-1152-30",
+   "entry": "great trapezopyramidal biomnisnub tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "gabosc": {
+   "code": "kicont-1152-13",
+   "entry": "medial biomnisnub tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "gabybosc": {
+   "code": "kicont-1152-19",
+   "entry": "bipyramidal biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "gadwebosc": {
+   "code": "kicont-1152-3",
+   "entry": "great biomnisnub tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "gapybosc": {
+   "code": "kicont-1152-26",
+   "entry": "small trapezopyramidal biomnisnub tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "gawbosc": {
+   "code": "kicont-1152-32",
+   "entry": "antiwedged biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "gigawbosc": {
+   "code": "kicont-1152-8",
+   "entry": "great gyrowedged biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "hebosc": {
+   "code": "kicont-1152-11",
+   "entry": "medial biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "hepybosc": {
+   "code": "kicont-1152-28",
+   "entry": "great trapezopyramidal biomnisnub tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "petbosc": {
+   "code": "kicont-1152-6",
+   "entry": "prismatic transitional biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "sawbosc": {
+   "code": "kicont-1152-31",
+   "entry": "antiwedged biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "sigawbosc": {
+   "code": "kicont-1152-9",
+   "entry": "small gyrowedged biomnisnub tetracontoctachoron",
+   "by": "lattice"
+  },
+  "thepybosc": {
+   "code": "kicont-1152-27",
+   "entry": "great trapezopyramidal biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "zebosc": {
+   "code": "kicont-1152-2",
+   "entry": "medial biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "zedwebosc": {
+   "code": "kicont-1152-16",
+   "entry": "great biomnisnub tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "zepybosc": {
+   "code": "kicont-1152-29",
+   "entry": "great trapezopyramidal biomnisnub tetracontoctachoron variant 3",
+   "by": "lattice"
+  }
+ },
+ "oxitic": {
+  "abiostbitac": {
+   "code": "oxi-576-48",
+   "entry": "small bipyramidal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "adwosbitac": {
+   "code": "oxi-576-4",
+   "entry": "great omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "alaposbitac": {
+   "code": "oxi-576-1",
+   "entry": "small gyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "alosbitic": {
+   "code": "oxi-576-28",
+   "entry": "small omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "apyosbitac": {
+   "code": "oxi-576-15",
+   "entry": "frustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "awtotisbetic": {
+   "code": "oxi-576-24",
+   "entry": "antiwedged ambofrustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "baposbitac": {
+   "code": "oxi-576-13",
+   "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "bebiostbitac": {
+   "code": "oxi-576-49",
+   "entry": "medial bipyramidal omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "bedwosbitac": {
+   "code": "oxi-576-33",
+   "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "bepyosbitac": {
+   "code": "oxi-576-21",
+   "entry": "frustal gyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "bosbitic": {
+   "code": "oxi-576-11",
+   "entry": "small omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "daposbitac": {
+   "code": "oxi-576-26",
+   "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "dawtitosbitac": {
+   "code": "oxi-576-39",
+   "entry": "triapiculatofrustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "debiostbitac": {
+   "code": "oxi-576-51",
+   "entry": "medial bipyramidal omnisnub bitetrahedral tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "dedwosbitac": {
+   "code": "oxi-576-32",
+   "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "depyosbitac": {
+   "code": "oxi-576-46",
+   "entry": "medial trapezopyramidal omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "dosbitic": {
+   "code": "oxi-576-29",
+   "entry": "medial omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "ebiostbitac": {
+   "code": "oxi-576-52",
+   "entry": "great bipyramidal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "edwosbitac": {
+   "code": "oxi-576-14",
+   "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "epaposbitac": {
+   "code": "oxi-576-27",
+   "entry": "great gyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "eposbitic": {
+   "code": "oxi-576-31",
+   "entry": "medial omnisnub bitetrahedral tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "epyosbitac": {
+   "code": "oxi-576-45",
+   "entry": "medial trapezopyramidal omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "gabiostbitac": {
+   "code": "oxi-576-50",
+   "entry": "medial bipyramidal omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "gabtutic": {
+   "code": "oxi-576-5",
+   "entry": "great bitruncatotetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "gadwosbitac": {
+   "code": "oxi-576-34",
+   "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 4",
+   "by": "lattice"
+  },
+  "gaposbitac": {
+   "code": "oxi-576-25",
+   "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "gapyosbitac": {
+   "code": "oxi-576-44",
+   "entry": "small trapezopyramidal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "gatatosbitac": {
+   "code": "oxi-576-38",
+   "entry": "bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "gatawosbitac": {
+   "code": "oxi-576-23",
+   "entry": "tetrapyramidal antiwedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "gawosbitac": {
+   "code": "oxi-576-41",
+   "entry": "great antiwedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "gigwosbitic": {
+   "code": "oxi-576-9",
+   "entry": "gyrowedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "gitatosbitac": {
+   "code": "oxi-576-6",
+   "entry": "bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "gosbitic": {
+   "code": "oxi-576-30",
+   "entry": "medial omnisnub bitetrahedral tetracontoctachoron variant 3",
+   "by": "lattice"
+  },
+  "gotosbitac": {
+   "code": "oxi-576-8",
+   "entry": "octahedral omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "hedwosbitac": {
+   "code": "oxi-576-36",
+   "entry": "great grand omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  },
+  "hepyosbitac": {
+   "code": "oxi-576-47",
+   "entry": "great trapezopyramidal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "megwosbitic": {
+   "code": "oxi-576-19",
+   "entry": "trapezogyrowedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "mitatosbitac": {
+   "code": "oxi-576-7",
+   "entry": "great ambofrustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "motosbitac": {
+   "code": "oxi-576-42",
+   "entry": "biapiculatotetrahedral omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "pytatosbitac": {
+   "code": "oxi-576-18",
+   "entry": "elongatogyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "sabtutic": {
+   "code": "oxi-576-2",
+   "entry": "small bitruncatotetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "sawosbitac": {
+   "code": "oxi-576-40",
+   "entry": "small antiwedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "sigwosbitic": {
+   "code": "oxi-576-16",
+   "entry": "gyrowedged gyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "sotosbitac": {
+   "code": "oxi-576-22",
+   "entry": "biapiculatotetrahedral gyropodial omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "stawosbitac": {
+   "code": "oxi-576-20",
+   "entry": "transitional antiwedged omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "stitosbetic": {
+   "code": "oxi-576-12",
+   "entry": "small ambofrustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "tagywosbitac": {
+   "code": "oxi-576-17",
+   "entry": "gyrowedged ambofrustal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "tatbitutic": {
+   "code": "oxi-576-10",
+   "entry": "transitional bitruncatotetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "thedwosbitac": {
+   "code": "oxi-576-37",
+   "entry": "great grand omnisnub bitetrahedral tetracontoctachoron variant 2",
+   "by": "lattice"
+  },
+  "zedwosbitac": {
+   "code": "oxi-576-35",
+   "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 5",
+   "by": "lattice"
+  },
+  "zepyosbitac": {
+   "code": "oxi-576-43",
+   "entry": "bi-trapezopyramidal omnisnub bitetrahedral tetracontoctachoron",
+   "by": "lattice"
+  },
+  "zosbitic": {
+   "code": "oxi-576-3",
+   "entry": "medial omnisnub bitetrahedral tetracontoctachoron variant 1",
+   "by": "lattice"
+  }
+ },
+ "ixitic": {
+  "apysbethi": {
+   "code": "ixi-1440-24",
+   "entry": "small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1",
+   "by": "vertices"
+  },
+  "asbethi": {
+   "code": "ixi-1440-7",
+   "entry": "small snub tetratetrahedral diacositetracontachoron variant 1",
+   "by": "vertices"
+  },
+  "bepysbethi": {
+   "code": "ixi-1440-33",
+   "entry": "small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 2",
+   "by": "vertices"
+  },
+  "besbethi": {
+   "code": "ixi-1440-32",
+   "entry": "small snub tetratetrahedral diacositetracontachoron variant 2",
+   "by": "vertices"
+  },
+  "bipysbethi": {
+   "code": "ixi-1440-23",
+   "entry": "bipyramidal snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "depysbethi": {
+   "code": "ixi-1440-29",
+   "entry": "frustal snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "desbethi": {
+   "code": "ixi-1440-8",
+   "entry": "medial snub tetratetrahedral diacositetracontachoron variant 1",
+   "by": "lattice"
+  },
+  "epysbethi": {
+   "code": "ixi-1440-25",
+   "entry": "medial trapezopyramidal snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "esbethi": {
+   "code": "ixi-1440-9",
+   "entry": "medial snub tetratetrahedral diacositetracontachoron variant 2",
+   "by": "lattice"
+  },
+  "gadwisbethi": {
+   "code": "ixi-1440-14",
+   "entry": "great grand snub tetratetrahedral diacositetracontachoron",
+   "by": "lattice"
+  },
+  "gapisbethi": {
+   "code": "ixi-1440-15",
+   "entry": "great gyropodial snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "gapysbethi": {
+   "code": "ixi-1440-28",
+   "entry": "antiwedged snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "gasbethi": {
+   "code": "ixi-1440-3",
+   "entry": "small snub tetratetrahedral diacositetracontachoron variant 3",
+   "by": "lattice"
+  },
+  "gastethi": {
+   "code": "ixi-1440-22",
+   "entry": "snub tetrahedral-transitional hecatonicosachoron variant 2",
+   "by": "lattice"
+  },
+  "gastuthi": {
+   "code": "ixi-1440-20",
+   "entry": "great snub truncatotetrahedral hecatonicosachoron variant 2",
+   "by": "lattice"
+  },
+  "giserthi": {
+   "code": "ixi-1440-16",
+   "entry": "great snub rhombitetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "gistuthi": {
+   "code": "ixi-1440-19",
+   "entry": "great snub truncatotetrahedral hecatonicosachoron variant 1",
+   "by": "lattice"
+  },
+  "gypsbethi": {
+   "code": "ixi-1440-27",
+   "entry": "octahedral snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "hesbethi": {
+   "code": "ixi-1440-11",
+   "entry": "great snub tetratetrahedral diacositetracontachoron variant 1",
+   "by": "lattice"
+  },
+  "madwisbethi": {
+   "code": "ixi-1440-13",
+   "entry": "grand snub tetratetrahedral diacositetracontachoron variant 2",
+   "by": "lattice"
+  },
+  "mastethi": {
+   "code": "ixi-1440-21",
+   "entry": "snub tetrahedral-transitional hecatonicosachoron variant 1",
+   "by": "lattice"
+  },
+  "mestuthi": {
+   "code": "ixi-1440-18",
+   "entry": "medial snub truncatotetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "misrethi": {
+   "code": "ixi-1440-1",
+   "entry": "small snub rhombitetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "prisbethi": {
+   "code": "ixi-1440-30",
+   "entry": "frustal gyropodial snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "pystuthi": {
+   "code": "ixi-1440-34",
+   "entry": "trapezopyramidal snub truncatotetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "sadwisbethi": {
+   "code": "ixi-1440-12",
+   "entry": "grand snub tetratetrahedral diacositetracontachoron variant 1",
+   "by": "lattice"
+  },
+  "sapisbethi": {
+   "code": "ixi-1440-6",
+   "entry": "small gyropodial snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "sartethi": {
+   "code": "ixi-1440-5",
+   "entry": "snub rhombitetratetrahedral-transitional hecatonicosachoron",
+   "by": "lattice"
+  },
+  "sestuthi": {
+   "code": "ixi-1440-17",
+   "entry": "small snub truncatotetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "stotathi": {
+   "code": "ixi-1440-2",
+   "entry": "snub truncatotetrahedral-transitional hecatonicosachoron",
+   "by": "lattice"
+  },
+  "tasthi": {
+   "code": "ixi-1440-4",
+   "entry": "truncatosnub tetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "tatsbethi": {
+   "code": "ixi-1440-31",
+   "entry": "triangular transitional snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "zepysbethi": {
+   "code": "ixi-1440-26",
+   "entry": "great trapezopyramidal snub tetratetrahedral hecatonicosachoron",
+   "by": "lattice"
+  },
+  "zesbethi": {
+   "code": "ixi-1440-10",
+   "entry": "great snub tetratetrahedral diacositetracontachoron variant 2",
+   "by": "lattice"
+  }
+ }
+}

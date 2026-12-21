@@ -138,8 +138,8 @@ From pages/4D isogonals.txt, by pages/formal_names.py: each viewer shape and the
 
 | shape | dim | vertices | formal name | how |
 |---|---|---|---|---|
-| asbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| besbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| asbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 1 | several entries; the variant settled by the Drive file ixi-1440-7.off (same vertex set) |
+| besbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 2 | several entries; the variant settled by the Drive file ixi-1440-32.off (same vertex set) |
 | desbethi | region | 1440 | medial snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
 | esbethi | region | 1440 | medial snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | gadwisbethi | region | 1440 | great grand snub tetratetrahedral diacositetracontachoron | counts and edge classes |
@@ -155,9 +155,9 @@ From pages/4D isogonals.txt, by pages/formal_names.py: each viewer shape and the
 | sagypsobtady | region | 1440 | subsymmetrical small gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | sapisbethi | region | 1440 | small gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | zesbethi | region | 1440 | great snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
-| apysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| apysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1 | several entries; the variant settled by the Drive file ixi-1440-24.off (same vertex set) |
 | awosbitdy | wall | 1440 | subsymmetrical antiwedged snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
-| bepysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| bepysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 2 | several entries; the variant settled by the Drive file ixi-1440-33.off (same vertex set) |
 | bipysbethi | wall | 1440 | bipyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | depysbethi | wall | 1440 | frustal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | epysbethi | wall | 1440 | medial trapezopyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
@@ -203,41 +203,41 @@ List entries no viewer shape matched:
 | abosc | region | 1152 | small biomnisnub tetracontoctachoron | counts and edge classes |
 | zedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 1 | counts and edge classes |
 | apbosc | region | 1152 | gyropodial biomnisnub tetracontoctachoron | counts and edge classes |
-| zebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| dedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| zebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-2.off (same face lattice) |
+| dedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-10.off (same face lattice) |
 | gabosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 3 | counts and edge classes |
 | gadwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 4 | counts and edge classes |
 | debosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 4 | counts and edge classes |
 | adwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 5 | counts and edge classes |
-| hebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| edwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| hebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-11.off (same face lattice) |
+| edwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file kicont-1152-12.off (same face lattice) |
 | bebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 5 | counts and edge classes |
 | ebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 6 | counts and edge classes |
 | bedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 6 | counts and edge classes |
-| gabybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| apybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| debybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| thepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| gabybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-19.off (same face lattice) |
+| apybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-23.off (same face lattice) |
+| debybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-20.off (same face lattice) |
+| thepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-27.off (same face lattice) |
 | catbosc | wall | 1152 | cubic transitional biomnisnub tetracontoctachoron | counts and edge classes |
-| bebybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| depybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| gapybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
+| bebybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 4 | several entries; the variant settled by the Drive file kicont-1152-22.off (same face lattice) |
+| depybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file kicont-1152-25.off (same face lattice) |
+| gapybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 4 | several entries; the variant settled by the Drive file kicont-1152-26.off (same face lattice) |
 | gabiparc | wall | 1152 | great biprismatorhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
-| abybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| zepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
+| abybosc | wall | 1152 | bipyramidal biomnisnub tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file kicont-1152-21.off (same face lattice) |
+| zepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file kicont-1152-29.off (same face lattice) |
 | gigawbosc | wall | 1152 | great gyrowedged biomnisnub tetracontoctachoron | counts and edge classes |
 | gobcotic | wall | 1152 | great bicantitruncatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
-| hepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| hepybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-28.off (same face lattice) |
 | mabiparc | wall | 1152 | medial biprismatorhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | mobcotic | wall | 1152 | medial bicantitruncatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | petbosc | wall | 1152 | prismatic transitional biomnisnub tetracontoctachoron | counts and edge classes |
 | sabiparc | wall | 1152 | small biprismatorhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | sigawbosc | wall | 1152 | small gyrowedged biomnisnub tetracontoctachoron | counts and edge classes |
 | sobcotic | wall | 1152 | small bicantitruncatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
-| epybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| bepybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| gawbosc | line | 1152 | antiwedged biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| sawbosc | line | 1152 | antiwedged biomnisnub tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| epybosc | wall | 1152 | great trapezopyramidal biomnisnub tetracontoctachoron variant 4 | several entries; the variant settled by the Drive file kicont-1152-30.off (same face lattice) |
+| bepybosc | wall | 1152 | small trapezopyramidal biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-24.off (same face lattice) |
+| gawbosc | line | 1152 | antiwedged biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-32.off (same face lattice) |
+| sawbosc | line | 1152 | antiwedged biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-31.off (same face lattice) |
 | tabcatic | line | 1152 | transitional bicantitruncatotetracontoctachoron | counts only, nearest to its own name |
 | tabiparc | line | 1152 | transitional biprismatorhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | ticont | line | 1152 | truncated tetracontoctachoron | counts and edge sizes (subsymmetrical) |
@@ -263,41 +263,41 @@ List entries no viewer shape matched:
 | abosid | region | 120 | small biomnisnub decachoron | counts and edge classes |
 | zedwebosid | region | 120 | great biomnisnub decachoron variant 1 | counts and edge classes |
 | apbosid | region | 120 | gyropodial biomnisnub decachoron | counts and edge classes |
-| zebosid | region | 120 | medial biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| dedwebosid | region | 120 | great biomnisnub decachoron variant 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| zebosid | region | 120 | medial biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-2.off (same face lattice) |
+| dedwebosid | region | 120 | great biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-10.off (same face lattice) |
 | gabosid | region | 120 | medial biomnisnub decachoron variant 3 | counts and edge classes |
 | gadwebosid | region | 120 | great biomnisnub decachoron variant 4 | counts and edge classes |
 | debosid | region | 120 | medial biomnisnub decachoron variant 4 | counts and edge classes |
 | adwebosid | region | 120 | great biomnisnub decachoron variant 5 | counts and edge classes |
-| hebosid | region | 120 | medial biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| edwebosid | region | 120 | great biomnisnub decachoron variant 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| hebosid | region | 120 | medial biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-11.off (same face lattice) |
+| edwebosid | region | 120 | great biomnisnub decachoron variant 3 | several entries; the variant settled by the Drive file kideca-120-12.off (same face lattice) |
 | bebosid | region | 120 | medial biomnisnub decachoron variant 5 | counts and edge classes |
 | ebosid | region | 120 | medial biomnisnub decachoron variant 6 | counts and edge classes |
 | bedwebosid | region | 120 | great biomnisnub decachoron variant 6 | counts and edge classes |
-| gabybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| apybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| debybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| thepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| bebybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| depybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| gapybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| abybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| zepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
+| gabybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-19.off (same face lattice) |
+| apybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-23.off (same face lattice) |
+| debybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-20.off (same face lattice) |
+| thepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-27.off (same face lattice) |
+| bebybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 4 | several entries; the variant settled by the Drive file kideca-120-22.off (same face lattice) |
+| depybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 3 | several entries; the variant settled by the Drive file kideca-120-25.off (same face lattice) |
+| gapybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 4 | several entries; the variant settled by the Drive file kideca-120-26.off (same face lattice) |
+| abybosid | wall | 120 | bipyramidal biomnisnub decachoron variant 3 | several entries; the variant settled by the Drive file kideca-120-21.off (same face lattice) |
+| zepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 3 | several entries; the variant settled by the Drive file kideca-120-29.off (same face lattice) |
 | gigwebosid | wall | 120 | great gyrowedged biomnisnub decachoron | counts and edge classes |
-| hepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| hepybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-28.off (same face lattice) |
 | petbosid | wall | 120 | prismatic transitional biomnisnub decachoron | counts and edge classes |
 | sigwebosid | wall | 120 | small gyrowedged biomnisnub decachoron | counts and edge classes |
 | tetbosid | wall | 120 | tetrahedral transitional biomnisnub decachoron | counts and edge classes |
-| epybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 3 or 4 | several entries: the variants are alike in every count, so which is which is not settled |
-| bepybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| epybosid | wall | 120 | great trapezopyramidal biomnisnub decachoron variant 4 | several entries; the variant settled by the Drive file kideca-120-30.off (same face lattice) |
+| bepybosid | wall | 120 | small trapezopyramidal biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-24.off (same face lattice) |
 | gabipard | wall | 120 | great biprismatorhombatodecachoron | counts and edge classes |
 | gobcated | wall | 120 | great bicantitruncatodecachoron | counts and edge classes |
 | mabipard | wall | 120 | medial biprismatorhombatodecachoron | counts and edge classes |
 | mobcated | wall | 120 | medial bicantitruncatodecachoron | counts and edge classes |
 | sabipard | wall | 120 | small biprismatorhombatodecachoron | counts and edge classes |
 | sobcated | wall | 120 | small bicantitruncatodecachoron | counts and edge classes |
-| gawbosid | line | 120 | antiwedged biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
-| sawbosid | line | 120 | antiwedged biomnisnub decachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| gawbosid | line | 120 | antiwedged biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-32.off (same face lattice) |
+| sawbosid | line | 120 | antiwedged biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-31.off (same face lattice) |
 | snad | line | 60 | snub decachoron | counts and edge classes |
 | bimted | line | 60 | bimesotruncatodecachoron | counts and edge classes |
 | biped | line | 40 | biprismatodecachoron | counts and edge classes |
@@ -323,13 +323,13 @@ List entries no viewer shape matched:
 | zosbitic | region | 576 | medial omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
 | alaposbitac | region | 576 | small gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | adwosbitac | region | 576 | great omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| baposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 or 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| baposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file oxi-576-13.off (same face lattice) |
 | epaposbitac | region | 576 | great gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| daposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 or 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| daposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file oxi-576-26.off (same face lattice) |
 | dosbitic | region | 576 | medial omnisnub bitetrahedral tetracontoctachoron variant 2 | counts and edge classes |
 | bosbitic | region | 576 | small omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
 | edwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
-| gaposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 or 2 or 3 | several entries: the variants are alike in every count, so which is which is not settled |
+| gaposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file oxi-576-25.off (same face lattice) |
 | dedwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 2 | counts and edge classes |
 | bedwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 3 | counts and edge classes |
 | gadwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 4 | counts and edge classes |
@@ -352,9 +352,9 @@ List entries no viewer shape matched:
 | ebiostbitac | wall | 576 | great bipyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | gabtutic | wall | 576 | great bitruncatotetrahedral tetracontoctachoron | counts and edge classes |
 | gapyosbitac | wall | 576 | small trapezopyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| gatatosbitac | wall | 576 | bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| gatatosbitac | wall | 576 | bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file oxi-576-38.off (same face lattice) |
 | gawosbitac | wall | 576 | great antiwedged omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| gitatosbitac | wall | 576 | bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 1 or 2 | several entries: the variants are alike in every count, so which is which is not settled |
+| gitatosbitac | wall | 576 | bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file oxi-576-6.off (same face lattice) |
 | gotosbitac | wall | 576 | octahedral omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | hepyosbitac | wall | 576 | great trapezopyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | mabertetic | wall | 576 | subsymmetrical small birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
