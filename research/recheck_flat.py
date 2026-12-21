@@ -118,8 +118,10 @@ def main():
                     head = "minimum inside the shape"
                     r[K["status"]] = head + u["text"] + st[len(head):]
                     report.append((f, r["name"], r["kind"], u["fam"]))
-                elif OLD_NOTE in st:
-                    print(f"{f} {r['name']}: the old check called it flat, the new one does not (kept)", flush=True)
+                else:
+                    if OLD_NOTE in st:
+                        print(f"{f} {r['name']}: the old check called it flat, the new one does not (kept)", flush=True)
+                    r[K["status"]] = st            # (a family note from an earlier pass is dropped)
                 print(f"{f} {r['name']}: {r[K['status']][:150]}", flush=True)
         json.dump(d, open(p, "w"), indent=1)
     print("\nfamilies:")
