@@ -27,8 +27,8 @@ of its edges: "5568,4^6,3^4"), the listed cell orbits (sizes) deciding where sev
 | Thedwosbitac | Theta Disphenoidal Omnisnub Bitetrahedral 48 | 1f09ced335b9 |  | region | 556688 12,4^8,3^4 |
 | Alosbitic | Alpha omnisnub Bitetrahedral 48 | 22386f50729d |  | region | 55677,4^7,33 |
 | Gosbitic | Gamma Omnisnub Bitetrahedral 48 | 4546bbe66243 |  | region | 6^4 77,55,4^4,3^4 |
-| Sabertetic | Small Birhombitetratetrahedral 48 | 7443559f1ee3 | mabertetic | wall | 4^10 |
-| Mabertetic | Medial Birhombitetratetrahedral 48 | 8da3f28a95bc | sabertetic | wall | 4^4,3^6 |
+| Sabertetic | Small Birhombitetratetrahedral 48 | 8da3f28a95bc | sabertetic | wall | 4^4,3^6 |
+| Mabertetic | Medial Birhombitetratetrahedral 48 | 7443559f1ee3 | mabertetic | wall | 4^10 |
 | Gabertetic | Great Birhombitetratetrahedral 48 | 89590d9cc67a | gabertetic | wall | 55,4^4,3^4 |
 | Tetosbitac | Tetrahedral Transitional Omnisnub Bitetrahedral 48 | c41b4cd39c7a | snoc_oxitic | wall | 4^3,3^ |
 | Sabtutic | Small Bitruncatotetrahedral 48 | e39f8da091ec | sabtutic | wall | 4^8,33 |
