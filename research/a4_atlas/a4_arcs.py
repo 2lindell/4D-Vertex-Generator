@@ -488,19 +488,30 @@ def main(group):
     #  or meets it only in points: it lies on it when the surface vanishes at three of its traced points, to the
     #  trace's accuracy (a piece not on it meets it in finitely many points, never at three chosen ones), and then
     #  it is listed among the arc's own surfaces)
+    #  (the test is made for all arcs of one curve at once, each surface's value and gradient evaluated on every
+    #  probe in one array call: one call per point took hours on ixoic sheet 5, ~400000 arcs; the same test)
     added = 0
+    by_curve = {}
     for s_ in segs:
-        dk = [int(t) for t in curves[s_["curve"]].get("degenerate", []) if str(t).isdigit()]
-        if not dk:
-            continue
-        Q = np.asarray(s_["pts"], float)
-        probe = [Q[len(Q) // 4], Q[len(Q) // 2], Q[3 * len(Q) // 4]]
+        if any(str(t).isdigit() for t in curves[s_["curve"]].get("degenerate", [])):
+            by_curve.setdefault(s_["curve"], []).append(s_)
+    for c_, grp in by_curve.items():
+        dk = [int(t) for t in curves[c_].get("degenerate", []) if str(t).isdigit()]
+        P = np.array([[Q[len(Q) // 4], Q[len(Q) // 2], Q[3 * len(Q) // 4]]
+                      for Q in (np.asarray(s_["pts"], float) for s_ in grp)])          # (arcs, 3 probes, 4)
+        X = P.reshape(-1, 4).T
+        m = X.shape[1]
         for k in dk:
-            if k in s_["on"]:
+            todo = [j for j, s_ in enumerate(grp) if k not in s_["on"]]
+            if not todo:
                 continue
-            if all(abs(SURFS[k].f(x)) <= 1e-8 * max(np.linalg.norm(SURFS[k].g(x)), 1e-12) for x in probe):
-                s_["on"] = set(s_["on"]) | {k}
-                added += 1
+            fv = np.broadcast_to(np.asarray(SURFS[k]._f(*X), float), (m,))
+            gv = np.stack([np.broadcast_to(np.asarray(gi(*X), float), (m,)) for gi in SURFS[k]._g])
+            ok = (np.abs(fv) <= 1e-8 * np.maximum(np.sqrt((gv * gv).sum(axis=0)), 1e-12)).reshape(-1, 3).all(axis=1)
+            for j in todo:
+                if ok[j]:
+                    grp[j]["on"] = set(grp[j]["on"]) | {k}
+                    added += 1
     if added:
         print(f"  {added} arcs of curves kept whole found on a further surface", flush=True)
     # (an arc found twice: kept once. From two levels of one curve, or from two curves whose ideals differ but share
