@@ -71,3 +71,6 @@ ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ix
 === container restarted ~02:10 UTC Dec 23; resuming arcs from cache
 === sheet 5 resume arcs+faces Wed Dec 23 02:14:03 UTC 2026
 ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
+=== sheet 5 arcs stopped 07:15 UTC in the degenerate-surface test (hours, one call per probe); a4_arcs.py now tests per curve in one array call (1edba189); rerun from the cache
+=== sheet 5 resume arcs+faces Wed Dec 23 07:11:49 UTC 2026
+ixoic5: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_arcs.log)
