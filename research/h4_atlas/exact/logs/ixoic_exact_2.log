@@ -63,3 +63,6 @@ ixoic2: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/i
 ixoic2: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic2_curves.log)
 === 23:41 UTC: queue A done; sheets 3 8 7 moved to their own queue (C) to run beside sheet 2; this sheet's run continues (PID 18240)
 ixoic2: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic2_arcs.log)
+ixoic2: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic2_faces.log)
+=== sheet 2 exit 1 Thu Dec 24 12:35:52 UTC 2026
+=== (correction) sheet 2 finished fine: faces written 12:35:29 (34913 faces on 73 surfaces); the 'exit 1' above came from a broken check in the watcher script, not the run
