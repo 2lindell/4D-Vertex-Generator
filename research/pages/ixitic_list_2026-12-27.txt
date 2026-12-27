@@ -1,5 +1,5 @@
 Tehi	Tetrahedral 120	ixitic	120	5^12	3^20
-Sagyptady	Small Gyroprismatic Tetrahedral Dis120	Ixitic	480	6^6,4^9	4^6,33,3^12
+Sagyptady	Small Gyroprismatic Tetrahedral Dis120	Ixitic	480	6^6,4^3,3^6	4^6,33,3^12
 Gagyptady	Great Gyroprismatic Tetrahedral Dis120	Ixitic	480	8^3,4^6,3^6	4^6,33,3^12
 Tisthi	Tetrahedral Snub Tetrahedral 120	Ixitic	480	6^3,4^3,3^6	5^3,3^9,33
 Hidhi	120diminished 120	Ixitic	480	3^6	4^3,33
@@ -47,6 +47,6 @@ Bepysbethi	Beta Pyramidic Snub Bitetrahedral 120	Ixitic	1440	56,44,3^7	55,4^3,3^
 Tatehi	Truncated Tetrahedral 120	Ixitic	1440	5,3^5	5,3^5
 Sartethi	Snub Rhombatotetrahedral-Transitional 120	Ixitic	1440	4^4,3^4	544,3^5
 Tasthi	Truncatosnub Tetrahedral 120	Ixitic	1440	3^4	3^4
-Ratosbethi	Rectangular Transitional Snub Bitetrahedral 120	Ixitic	1440	44,3^8	55,4^4,33
+Ratosbitdy	Rectangular Transitional Snub Bitetrahedral Dis120	Ixitic	1440	44,3^8	55,4^4,33
 Tetsobtady	Tetrahedral Transitional Snub Bitetrahedral Dis120	Ixitic	1440	44,3^4	44,3^4
 Pystuthi	Pyramidic Snub Truncatotetrahedral 120	Ixitic	1440	557,4^4,3^5	5,4^4,3^9

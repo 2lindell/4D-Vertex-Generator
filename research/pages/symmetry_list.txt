@@ -279,7 +279,7 @@ Kihyic		[5,3,3]+
 Snixhi	Snub 600-120	Kihyic	7200	444,3^6	5544,3^4	Monic	3	120 snids	600 snits	720 pegyps	1200 trigyps			7200 irr. tets
 Ixitic		5[3+,4,3+]
 Tehi	Tetrahedral 120	ixitic	120	5^12	3^20	Kitettic	0	120 tets	480 tripies						Ex												
-Sagyptady	Small Gyroprismatic Tetrahedral Dis120	Ixitic	480	6^6,4^9	4^6,33,3^12	Kitrippyric	1	120x2 tets	480 trigypos	720x2 phydows					Sagybted												
+Sagyptady	Small Gyroprismatic Tetrahedral Dis120	Ixitic	480	6^6,4^3,3^6	4^6,33,3^12	Kitrippyric	1	120x2 tets	480 trigypos	720x2 phydows					Sagybted												
 Gagyptady	Great Gyroprismatic Tetrahedral Dis120	Ixitic	480	8^3,4^6,3^6	4^6,33,3^12	Kitrippyric	1	120x2 tets	480 trigypos	720x2 phydows					Gagybted												
 Tisthi	Tetrahedral Snub Tetrahedral 120	Ixitic	480	6^3,4^3,3^6	5^3,3^9,33	Kitrippyric	1	120 snits, 120 tets	480 tripies	720 phydows																	
 Hidhi	120diminished 120	Ixitic	480	3^6	4^3,33	Kitrippyric	0	120 teddids, 120 tets																			
@@ -327,7 +327,7 @@ Bepysbethi	Beta Pyramidic Snub Bitetrahedral 120	Ixitic	1440	56,44,3^7	55,4^3,3^
 Tatehi	Truncated Tetrahedral 120	Ixitic	1440	5,3^5	5,3^5	Monic	1	120 snits, 120 tuts	480 tatripies						Tex												
 Sartethi	Snub Rhombatotetrahedral-Transitional 120	Ixitic	1440	4^4,3^4	544,3^5	Monic	1	120 ratets, 120 dazsnits		720 phydows, 720 wedges									ixi-1440-5								
 Tasthi	Truncatosnub Tetrahedral 120	Ixitic	1440	3^4	3^4	Monic	1	120 titkats, 120 tuts											ixi-1440-4								
-Ratosbethi	Rectangular Transitional Snub Bitetrahedral 120	Ixitic	1440	44,3^8	55,4^4,33	Monic	1	120x2 snits	480 tripos	720 rectaps																	
+Ratosbitdy	Rectangular Transitional Snub Bitetrahedral Dis120	Ixitic	1440	44,3^8	55,4^4,33	Monic	1	120x2 snits	480 tripos	720 rectaps					Ratosbited												
 Tetsobtady	Tetrahedral Transitional Snub Bitetrahedral Dis120	Ixitic	1440	44,3^4	44,3^4	Monic	1	120x2 etuts		720 phydows					Tetsobted												
 Pystuthi	Pyramidic Snub Truncatotetrahedral 120	Ixitic	1440	557,4^4,3^5	5,4^4,3^9	Monic	1	120 snits, 120 tuts	480 gytricus	720x2 phydows		1440 trapyrs															
 Dopic		[5,3,2]

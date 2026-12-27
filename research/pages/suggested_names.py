@@ -17,9 +17,6 @@ SUGGESTED = {
                          "Suggested from ixoic Gagypsobted (1440 vertices, edges 88,4^8,3^4), the same polychoron on "
                          "the ixoic half-turn line through this region; the list's other ixoic and ixitic twins are "
                          "named the same way."),
-    "ixitic_line_01": ("Regposbitdy", "Rectangular Gyroprismatic Snub Bitetrahedral Dis120",
-                       "Suggested from ixoic Regposbitad (1440 vertices, edges 44,3^8), the same polychoron at a point of "
-                       "this line where its symmetry doubles to ixoic; named as Awosbited's twin Awosbitdy."),
 }
 
 # (atlas name -> note on a relation that does not give a name)

@@ -34,7 +34,7 @@ Sabgypsobted	Small Bigyroprismatic Snub Bitetrahedral 240	Ixoic	1440	88,4^7,3^6	
 Gabgypsobted	Great Bigyroprismatic Snub Bitetrahedral 240	Ixoic	1440	5568,4^5,3^6	55,4^4,3^12	Espyric		240 snits	480x2 trigyps			1440 phydows	2880 irr. tets						ixo-1440-6
 		Ixoic	1440	4^7,3^4 ?		Espyric
 Magypsobted	Medial Gyroprismatic Snub Bitetrahedral 240	Ixoic	1440	66,5^4,4^4,3^4	55,44,3^14	Espyric		240 snits	480 trigyps	720 rhodows		1440 phydows	2880 irr. tets		Ixitic				ixo-1440-5
-Regposbitad	Rectangular Gyroprismatic Snub Bitetrahedral 240	Ixoic	1440	44,3^8	55,4^4,33	Espyric		240 snits	480 trips	720 rectaps									ixo-1440-11
+Ratosbited	Rectangular Transitional Snub Bitetrahedral 240	Ixoic	1440	44,3^8	55,4^4,33	Espyric		240 snits	480 trips	720 rectaps									ixo-1440-11
 
 Sidwesbited	Small Disphenoidal Snub Bitetrahedral 240	Ixoic	2880	555566,4^5,33	544,3^15	Monic		240 snits	480x2 trigyps	720 rhodows		1440x3 phydows	2880x2 irr. tets						ixo-2880-3
 Gycbituted	Gyrocupolaic Bitruncatotetrahedral 240	Ixoic	2880	8,4^9,33	4^5,3^8	Monic		240 tuts	480x2 trigyps	720 rhodows	960 gytricus	1440x2 hphydows	2880 irr. tets						ixo-2880-7
