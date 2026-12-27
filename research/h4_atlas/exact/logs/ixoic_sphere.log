@@ -139,3 +139,51 @@ sheet 5: 45608 faces, 15678 pieces, 55 regions read; 2 pieces read as two shapes
 sheet 6: 8399 faces, 2862 pieces, 54 regions read; 3 pieces read as two shapes
 sheet 7: 5168 faces, 1753 pieces, 29 regions read; 4 pieces read as two shapes
 sheet 8: 5817 faces, 2019 pieces, 31 regions read; 5 pieces read as two shapes
+=== run 11 restarted from no readings (new container: readings caches lost) Sun Dec 27 06:28:22 UTC 2026
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 59, in main
+    sphere.main(S, sheets)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sphere.py", line 267, in main
+    T[i] = sheet_map(S, i)
+           ~~~~~~~~~^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sphere.py", line 152, in sheet_map
+    SP = _spec(S, i)
+  File "/home/user/4D-Vertex-Generator/research/symmap/sphere.py", line 118, in _spec
+    return exactspec.get(S.sheets[i])
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/a4_atlas/exactspec.py", line 512, in get
+    _CACHE[group] = _symmap_spec(group) or (
+                    ~~~~~~~~~~~~^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/a4_atlas/exactspec.py", line 507, in _symmap_spec
+    return spec_for_group(group)
+  File "/home/user/4D-Vertex-Generator/research/symmap/hooks.py", line 16, in spec_for_group
+    return spec_for(S, i)
+  File "/home/user/4D-Vertex-Generator/research/symmap/spec.py", line 104, in spec_for
+    cache[text] = factor(e, B, d)
+                  ~~~~~~^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/spec.py", line 46, in factor
+    out = subprocess.run(["Singular", "-q", fh.name], capture_output=True, text=True, check=True).stdout
+          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1992, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'Singular'
+=== run 11 restarted (Singular installed) Sun Dec 27 06:30:06 UTC 2026
