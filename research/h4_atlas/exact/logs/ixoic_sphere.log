@@ -187,3 +187,5 @@ Traceback (most recent call last):
     raise child_exception_type(errno_num, err_msg, err_filename)
 FileNotFoundError: [Errno 2] No such file or directory: 'Singular'
 === run 11 restarted (Singular installed) Sun Dec 27 06:30:06 UTC 2026
+sheet 0: 5541 faces, 2005 pieces, 39 regions read; 3 pieces read as two shapes
+sheet 1: 1587 faces, 480 pieces, 15 regions read
