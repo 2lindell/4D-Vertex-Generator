@@ -1,0 +1,52 @@
+Tehi	Tetrahedral 120	ixitic	120	5^12	3^20
+Sagyptady	Small Gyroprismatic Tetrahedral Dis120	Ixitic	480	6^6,4^9	4^6,33,3^12
+Gagyptady	Great Gyroprismatic Tetrahedral Dis120	Ixitic	480	8^3,4^6,3^6	4^6,33,3^12
+Tisthi	Tetrahedral Snub Tetrahedral 120	Ixitic	480	6^3,4^3,3^6	5^3,3^9,33
+Hidhi	120diminished 120	Ixitic	480	3^6	4^3,33
+Ratehi	Rectified Tetrahedral 120	Ixitic	720	3^10	55,4^5
+Sabtedy	Snub Bitetrahedral Dis120	Ixitic	720	5^4,3^8	5^4,3^8
+Matethi	Ambotruncatotetrahedral 120	Ixitic	720	3^6	4^3,33
+Magypsobtady	Medial Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,44,3^8	55,4^4,3^6
+Gagypsobtady	Great Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14
+Sagypsobtady	Small Gyroprismatic Snub Bitetrahedral Dis120	Ixitic	1440	4^9,33	55,44,3^8
+Sapisbethi	Small Antipodial Snub Bitetrahedral 120	Ixitic	1440	445568,3^8	55,4^4,3^10
+Gasbethi	Gamma Snub Bitetrahedral 120	Ixitic	1440	5568,4^3,3^6	55,44,3^12
+Gapisbethi	Great Antipodial Snub Bitetrahedral 120	Ixitic	1440	66 10,4^4,3^8	55,4^4,3^12
+Esbethi	Epsilon Snub Bitetrahedral 120	Ixitic	1440	88,4^8,3^4	55,44,3^14
+Zesbethi	Zeta Snub Bitetrahedral 120	Ixitic	1440	468,5^6,3^6	55,44,3^16
+Hesbethi	Eta Snub Bitetrahedral 120	Ixitic	1440	5^4 10,4^6,3^4	55,44,3^16
+Thesbethi	Theta Snub Bitetrahedral 120	Ixitic	1440	556668,4^6,3^4	55,44,3^18
+Isbethi	Iota Snub Bitetrahedral 120	Ixitic	1440	5566668,4^3,3^6	55,44,3^18
+Madwisbethi	Medial Disphenoidal Snub Bitetrahedral 120	Ixitic	1440	555577 12,4^5,3^6	55,44,3^22
+Sadwisbethi	Small Disphenoidal Snub Bitetrahedral 120	Ixitic	1440	666 12,5^4,4^4,3^6	55,44,3^22
+Gadwisbethi	Great Disphenoidal Snub Bitetrahedral 120	Ixitic	1440	699 14,4^10,3^6	55,44,3^26
+Desbethi	Delta Snub Bitetrahedral 120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14
+Asbethi	Alpha Snub Bitetrahedral 120	Ixitic	1440	68,4^7,3^4	55,44,3^12
+Besbethi	Beta Snub Bitetrahedral 120	Ixitic	1440	68,4^7,3^4	55,44,3^12
+Awosbitdy	Antiwedged Snub bitetrahedral Dis120	Ixitic	1440	88 12,4^4,3^10	55,4^4,3^16
+Gastethi	Great Snub Tetrahedral Transitional 120	Ixitic	1440	6,4^4,3^6	655,3^8
+Gastuthi	Grand Snub Truncatotetrahedral 120	Ixitic	1440	55668,4^5,3^4	5,4^3,3^15
+Giserthi	Great Snub Rhombatotetrahedral 120	Ixitic	1440	556,4^6,3^4	5,4^5,3^9
+Sastethi	Small Snub Tetrahedral Transitional 120	Ixitic	1440	4^7,3^4	655,3^8
+Mestuthi	Medial Snub Truncatotetrahedral 120	Ixitic	1440	8,4^6,3^4	5,4^3,3^9
+Siserthi	Small Snub Rhombatotetrahedral 120	Ixitic	1440	4^4,3^6	5,4^5,3^3
+Stitosbethi	Small Triangular Transitional Snub Bitetrahedral 120	Ixitic	1440	55,3^8	55,4^3,3^4
+Sestuthi	Small Snub Truncatotetrahedral 120	Ixitic	1440	64,3^8	5,4^5,3^3
+Stotathi	Snub Truncatotetrahedral Transitional 120	Ixitic	1440	44,3^6	5,4^3,3^3
+Apysbethi	Alpha Pyramidic Snub Bitetrahedral 120	Ixitic	1440	56,44,3^7	55,4^3,3^6
+Sawosbethi	Small Antiwedged Snub Bitetrahedral 120	Ixitic	1440	8,4^3,3^8	55,4^4,3^6
+Gitatosbethi	Great Triangular Transitional Snub Bitetrahedral 120	Ixitic	1440	7,4^3,3^7	55,4^3,3^6
+Gawosbethi	Great Antiwedged Snub Bitetrahedral 120	Ixitic	1440	4558,3^8	55,4^3,3^8
+Osbethi	Octahedral Snub Bitetrahedral 120	Ixitic	1440	6,4^6,3^6	55,4^5,3^6
+Gapysbethi	Gamma Pyramidic Snub Bitetrahedral 120	Ixitic	1440	8,5^4,4^4,3^4	554,3^14
+Depysbethi	Delta Pyramidic Snub Bitetrahedral 120	Ixitic	1440	7,5^4,4^4,3^5	55,4^3,3^12
+Gestuthi	Great Snub Truncatotetrahedral 120	Ixitic	1440	68,5^4,4^4,3^4	5,4^3,3^15
+Bipysbethi	Bipyramidic Snub Bitetrahedral 120	Ixitic	1440	77 12, 4^7,3^8	55,4^5,3^16
+Epysbethi	Epsilon Pyramidic Snub Bitetrahedral 120	Ixitic	1440	66 11,4^8,3^5	55,4^3,3^16
+Bepysbethi	Beta Pyramidic Snub Bitetrahedral 120	Ixitic	1440	56,44,3^7	55,4^3,3^6
+Tatehi	Truncated Tetrahedral 120	Ixitic	1440	5,3^5	5,3^5
+Sartethi	Snub Rhombatotetrahedral-Transitional 120	Ixitic	1440	4^4,3^4	544,3^5
+Tasthi	Truncatosnub Tetrahedral 120	Ixitic	1440	3^4	3^4
+Ratosbethi	Rectangular Transitional Snub Bitetrahedral 120	Ixitic	1440	44,3^8	55,4^4,33
+Tetsobtady	Tetrahedral Transitional Snub Bitetrahedral Dis120	Ixitic	1440	44,3^4	44,3^4
+Pystuthi	Pyramidic Snub Truncatotetrahedral 120	Ixitic	1440	557,4^4,3^5	5,4^4,3^9
