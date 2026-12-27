@@ -683,7 +683,7 @@
    "entry": "bipyramidal snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "depysbethi": {
+  "gapysbethi": {
    "code": "ixi-1440-29",
    "entry": "frustal snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -693,7 +693,7 @@
    "entry": "medial snub tetratetrahedral diacositetracontachoron variant 1",
    "by": "lattice"
   },
-  "epysbethi": {
+  "depysbethi": {
    "code": "ixi-1440-25",
    "entry": "medial trapezopyramidal snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -713,7 +713,7 @@
    "entry": "great gyropodial snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "gapysbethi": {
+  "sawosbethi": {
    "code": "ixi-1440-28",
    "entry": "antiwedged snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -738,12 +738,12 @@
    "entry": "great snub rhombitetratetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "gistuthi": {
+  "gestuthi": {
    "code": "ixi-1440-19",
    "entry": "great snub truncatotetrahedral hecatonicosachoron variant 1",
    "by": "lattice"
   },
-  "gypsbethi": {
+  "osbethi": {
    "code": "ixi-1440-27",
    "entry": "octahedral snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -758,7 +758,7 @@
    "entry": "grand snub tetratetrahedral diacositetracontachoron variant 2",
    "by": "lattice"
   },
-  "mastethi": {
+  "sastethi": {
    "code": "ixi-1440-21",
    "entry": "snub tetrahedral-transitional hecatonicosachoron variant 1",
    "by": "lattice"
@@ -768,12 +768,12 @@
    "entry": "medial snub truncatotetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "misrethi": {
+  "siserthi": {
    "code": "ixi-1440-1",
    "entry": "small snub rhombitetratetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "prisbethi": {
+  "gawosbethi": {
    "code": "ixi-1440-30",
    "entry": "frustal gyropodial snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -813,12 +813,12 @@
    "entry": "truncatosnub tetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "tatsbethi": {
+  "gitatosbethi": {
    "code": "ixi-1440-31",
    "entry": "triangular transitional snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
   },
-  "zepysbethi": {
+  "epysbethi": {
    "code": "ixi-1440-26",
    "entry": "great trapezopyramidal snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"

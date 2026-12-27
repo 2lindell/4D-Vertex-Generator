@@ -143,43 +143,43 @@ From pages/4D isogonals.txt, by pages/formal_names.py: each viewer shape and the
 | desbethi | region | 1440 | medial snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
 | esbethi | region | 1440 | medial snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | gadwisbethi | region | 1440 | great grand snub tetratetrahedral diacositetracontachoron | counts and edge classes |
-| gagypsobtady | region | 1440 | subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts and edge sizes (subsymmetrical) |
+| gasbitady | region | 1440 | subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts and edge sizes (subsymmetrical) |
 | gapisbethi | region | 1440 | great gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | gasbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 3 | counts and edge classes |
-| gigypsobtady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
-| gypsobtady | region | 1440 | subsymmetrical gyropodial snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
+| gesbitady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
+| apsobtedy | region | 1440 | subsymmetrical gyropodial snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | hesbethi | region | 1440 | great snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
 | madwisbethi | region | 1440 | grand snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
-| magypsobtady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
+| mesbitady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
 | sadwisbethi | region | 1440 | grand snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
-| sagypsobtady | region | 1440 | subsymmetrical small gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
+| sesbitady | region | 1440 | subsymmetrical small gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | sapisbethi | region | 1440 | small gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | zesbethi | region | 1440 | great snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | apysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1 | several entries; the variant settled by the Drive file ixi-1440-24.off (same vertex set) |
 | awosbitdy | wall | 1440 | subsymmetrical antiwedged snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | bepysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 2 | several entries; the variant settled by the Drive file ixi-1440-33.off (same vertex set) |
 | bipysbethi | wall | 1440 | bipyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
-| depysbethi | wall | 1440 | frustal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
-| epysbethi | wall | 1440 | medial trapezopyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
-| gapysbethi | wall | 1440 | antiwedged snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| gapysbethi | wall | 1440 | frustal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| depysbethi | wall | 1440 | medial trapezopyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| sawosbethi | wall | 1440 | antiwedged snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | gastethi | wall | 1440 | snub tetrahedral-transitional hecatonicosachoron variant 2 | counts and edge classes |
 | gastuthi | wall | 1440 | great snub truncatotetrahedral hecatonicosachoron variant 2 | counts and edge classes |
 | giserthi | wall | 1440 | great snub rhombitetratetrahedral hecatonicosachoron | counts and edge classes |
-| gistuthi | wall | 1440 | great snub truncatotetrahedral hecatonicosachoron variant 1 | counts and edge classes |
-| gypsbethi | wall | 1440 | octahedral snub tetratetrahedral hecatonicosachoron | counts and edge classes |
-| mastethi | wall | 1440 | snub tetrahedral-transitional hecatonicosachoron variant 1 | counts and edge classes |
+| gestuthi | wall | 1440 | great snub truncatotetrahedral hecatonicosachoron variant 1 | counts and edge classes |
+| osbethi | wall | 1440 | octahedral snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| sastethi | wall | 1440 | snub tetrahedral-transitional hecatonicosachoron variant 1 | counts and edge classes |
 | mestuthi | wall | 1440 | medial snub truncatotetrahedral hecatonicosachoron | counts and edge classes |
-| misrethi | wall | 1440 | small snub rhombitetratetrahedral hecatonicosachoron | counts and edge classes |
-| petsobtady | wall | 1440 | subsymmetrical prismatic transitional snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
-| prisbethi | wall | 1440 | frustal gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| siserthi | wall | 1440 | small snub rhombitetratetrahedral hecatonicosachoron | counts and edge classes |
+| stitosbethi | wall | 1440 | subsymmetrical prismatic transitional snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
+| gawosbethi | wall | 1440 | frustal gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | sestuthi | wall | 1440 | small snub truncatotetrahedral hecatonicosachoron | counts and edge classes |
 | stotathi | wall | 1440 | snub truncatotetrahedral-transitional hecatonicosachoron | counts and edge classes |
-| tatsbethi | wall | 1440 | triangular transitional snub tetratetrahedral hecatonicosachoron | counts and edge classes |
-| zepysbethi | wall | 1440 | great trapezopyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| gitatosbethi | wall | 1440 | triangular transitional snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| epysbethi | wall | 1440 | great trapezopyramidal snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | gagyptady | line | 480 | gyroprismatic bitetrahedral diacositetracontachoron variant 2 | counts and edge sizes (subsymmetrical) |
 | pystuthi | line | 1440 | trapezopyramidal snub truncatotetrahedral hecatonicosachoron | counts and edge classes |
 | ratehi | line | 720 | subsymmetrical rectified hexacosichoron | counts and edge sizes (subsymmetrical) |
-| regposbitdy | line | 1440 | subsymmetrical rectangular-gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
+| ratosbitdy | line | 1440 | subsymmetrical rectangular-gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | sabtedy | line | 720 | subsymmetrical snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | sagyptady | line | 480 | gyroprismatic bitetrahedral diacositetracontachoron variant 1 | counts and edge sizes (subsymmetrical) |
 | sartethi | line | 1440 | snub rhombitetratetrahedral-transitional hecatonicosachoron | counts and edge classes |
