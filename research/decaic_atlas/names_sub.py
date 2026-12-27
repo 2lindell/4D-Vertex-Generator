@@ -24,7 +24,7 @@ DEG = {"deca": 0, "spid": 0, "bideca": 0, "apid": 0, "respid": 0, "redeca": 0, "
        "bimted": 1, "mabred": 1, "sabred": 1, "gabred": 1, "tispid": 1, "tabipard": 1, "tadeca": 1, "tabcated": 1,
        "sabipard": 2, "mabipard": 2, "gabipard": 2, "sobcated": 2, "mobcated": 2, "gobcated": 2}
 # (name: (degrees, vertices, cells))
-OWN = {"ki": {"snad": (1, 60, 90), "sabosid": (3, 120, 440), "mebosid": (3, 120, 560), "apbosid": (3, 120, 420),
+OWN = {"ki": {"snad": (1, 60, 90), "sabosid": (3, 120, 440), "mebosid": (3, 120, 560), "gypbosid": (3, 120, 420),
               "gabosid": (3, 120, 560), "sigwebosid": (2, 120, 290), "gigwebosid": (2, 120, 320),
               "tetbosid": (2, 120, 240), "petbosid": (2, 120, 230)},
        "io": {"gippid": (1, 120, 30), "sosbid": (3, 120, 380), "gosbid": (3, 120, 360), "tetosbid": (2, 120, 180),

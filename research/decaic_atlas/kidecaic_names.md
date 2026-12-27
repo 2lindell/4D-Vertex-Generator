@@ -15,7 +15,7 @@ walls 10-20, 23, lines 25, 26). That is the order the letters follow wherever th
 | Abosid | sabosid | 558,4^7,33 | same | 5,44,3^13 | same |
 | Bebosid | mebosid | 5568 10,4^3,3^6 | same | 5,44,3^17 | same |
 | Gabosid | gabosid | 5568 10,4^3,3^6 | same | 5,44,3^17 | same |
-| Apbosid | apbosid | 88,4^5,3^6 | same | 5,4^4,3^11 | same |
+| Gypbosid | gypbosid | 88,4^5,3^6 | same | 5,4^4,3^11 | same |
 | Debosid | region 01 | 6688,4^6,3^4 | same | 5,44,3^17 | same |
 | Adwebosid | region 02 | 68 10 10,4^6,3^6 | same | 5,44,3^21 | same |
 | Bedwebosid | region 03 | 6^3 10 10,4^5,3^6 | same | 5,44,3^21 | same (as region 07: by order) |

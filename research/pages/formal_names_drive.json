@@ -16,7 +16,7 @@
    "entry": "great biomnisnub decachoron variant 5",
    "by": "lattice"
   },
-  "apbosid": {
+  "gypbosid": {
    "code": "kideca-120-4",
    "entry": "gyropodial biomnisnub decachoron",
    "by": "lattice"
@@ -249,7 +249,7 @@
    "entry": "great biomnisnub tetracontoctachoron variant 5",
    "by": "lattice"
   },
-  "apbosc": {
+  "gypbosc": {
    "code": "kicont-1152-4",
    "entry": "gyropodial biomnisnub tetracontoctachoron",
    "by": "lattice"
@@ -406,7 +406,7 @@
    "entry": "great omnisnub bitetrahedral tetracontoctachoron",
    "by": "lattice"
   },
-  "alaposbitac": {
+  "agyposbitac": {
    "code": "oxi-576-1",
    "entry": "small gyropodial omnisnub bitetrahedral tetracontoctachoron",
    "by": "lattice"
@@ -426,7 +426,7 @@
    "entry": "antiwedged ambofrustal omnisnub bitetrahedral tetracontoctachoron",
    "by": "lattice"
   },
-  "baposbitac": {
+  "begyposbitac": {
    "code": "oxi-576-13",
    "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1",
    "by": "lattice"
@@ -451,7 +451,7 @@
    "entry": "small omnisnub bitetrahedral tetracontoctachoron variant 1",
    "by": "lattice"
   },
-  "daposbitac": {
+  "degyposbitac": {
    "code": "oxi-576-26",
    "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 3",
    "by": "lattice"
@@ -491,7 +491,7 @@
    "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 1",
    "by": "lattice"
   },
-  "epaposbitac": {
+  "egyposbitac": {
    "code": "oxi-576-27",
    "entry": "great gyropodial omnisnub bitetrahedral tetracontoctachoron",
    "by": "lattice"
@@ -521,7 +521,7 @@
    "entry": "grand omnisnub bitetrahedral tetracontoctachoron variant 4",
    "by": "lattice"
   },
-  "gaposbitac": {
+  "gagyposbitac": {
    "code": "oxi-576-25",
    "entry": "medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 2",
    "by": "lattice"
@@ -708,7 +708,7 @@
    "entry": "great grand snub tetratetrahedral diacositetracontachoron",
    "by": "lattice"
   },
-  "gapisbethi": {
+  "gagypsbethi": {
    "code": "ixi-1440-15",
    "entry": "great gyropodial snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"
@@ -788,7 +788,7 @@
    "entry": "grand snub tetratetrahedral diacositetracontachoron variant 1",
    "by": "lattice"
   },
-  "sapisbethi": {
+  "sagypsbethi": {
    "code": "ixi-1440-6",
    "entry": "small gyropodial snub tetratetrahedral hecatonicosachoron",
    "by": "lattice"

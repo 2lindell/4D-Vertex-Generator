@@ -2,7 +2,7 @@
 oxitic_suggested.md), built the way the list builds its own names, as ixoic_suggest.py does for the ixoics.
 
 The list names an oxitic shape from its cells: the 48-cell orbit gives the stem (snits: Omnisnub Bitetrahedral, as
-Sosbitic; ratets: Birhombitetrahedral, as Sabretic; tuts: Bitruncatotetrahedral, as Sabtutic), the other cells
+Sosbitic; ratets: Birhombatotetrahedral, as Sabretic; tuts: Bitruncatotetrahedral, as Sabtutic), the other cells
 give the modifiers, and Small / Medial / Great / Grand tell apart shapes whose cells read the same. Each rule below is
 read off the list entries named in it. Every shape is first put in the page's words (describe.py, CONTIC_SUB = ox or
 oxb, cached in oxitic_described.json). Within one stem and set of modifiers the shapes are taken in the atlas's order
@@ -18,7 +18,7 @@ pyramids; Gosbitic is in the plain series), so new shapes join the list's series
 (Gadwosbitac), follows Great. A listed name lettered anew in a Greek series, or a name suggested earlier, is kept in
 the record (listed as ..., suggested earlier as ...) and shown on the page beside the new one. Lower-symmetry copies
 of contic shapes are named as the list names its own (sabric, Small Birhombato48 -> sabretic, Small
-Birhombitetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
+Birhombatotetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
 word the project approved (2026-12-02), as the list's Cubic, Prismatic and Triangular Transitional.
 
     python oxitic_suggest.py          (python oxitic_suggest.py describe: first describe every oxitic shape)
@@ -48,7 +48,7 @@ RAW = {"6-faced cells (6 vertices: 4 3-gons + 2 4-gons)": "antiwedges",
 
 # (48 cell -> stem, its abbreviations without and with a modifier: Sosbitic / Sidwosbitac, Sabretic, Sabtutic)
 STEM = {"snits": ("Omnisnub Bitetrahedral", "osbitic", "osbitac"),
-        "ratets": ("Birhombitetrahedral", "bretic", "bretic"),
+        "ratets": ("Birhombatotetrahedral", "bretic", "bretic"),
         "tuts": ("Bitruncatotetrahedral", "tutic", "bitutic")}
 
 # (modifier -> abbreviation, the list entries it is read from)
@@ -159,7 +159,7 @@ def norm(full):
 # (names suggested earlier, before this script: key -> (short, full))
 EARLIER = {"ad5cf8734ce2": ("Depyosbitac", "Delta Pyramidic Omnisnub Bitetrahedral 48")}
 
-# (lower-symmetry copies of contic shapes, named as the list names its own: Birhombato48 -> Birhombitetrahedral
+# (lower-symmetry copies of contic shapes, named as the list names its own: Birhombato48 -> Birhombatotetrahedral
 #  48 (sabric -> sabretic, mabric -> mabretic, gabric -> gabretic), so Tetracontoctachoron -> Tetratetrahedral 48)
 HAND = {"b771df7d9ae6": ("Tagywosbitac", "Transitional Gyrowedged Omnisnub Bitetrahedral Tetracontoctachoron",
                          "Its full name is the community's (Transitional Gyrowedged Omnisnub Bitetrahedral "
@@ -168,7 +168,7 @@ HAND = {"b771df7d9ae6": ("Tagywosbitac", "Transitional Gyrowedged Omnisnub Bitet
         "c41b4cd39c7a": ("Snotetic", "Snub Tetratetrahedral 48",
                          "Suggested for the oxitic copy of snoc (Snub Tetracontoctachoron), as the list names its other "
                          "oxitic copies of contic shapes: sabric (Small Birhombato48) is sabretic (Small "
-                         "Birhombitetrahedral 48), mabric mabretic and gabric gabretic; so snoc's copy is "
+                         "Birhombatotetrahedral 48), mabric mabretic and gabric gabretic; so snoc's copy is "
                          "Snub Tetratetrahedral 48, short Snotetic (sno- as in snoc, -tetic as in sabretic). It "
                          "was snoc_oxitic (Snub Tetracontoctachoron, oxitic version).")}
 

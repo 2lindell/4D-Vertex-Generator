@@ -317,7 +317,7 @@
    ]
   },
   {
-   "name": "apbosid",
+   "name": "gypbosid",
    "kind": "region",
    "degrees": 3,
    "locus": [],
@@ -370,7 +370,7 @@
    "off_R": 2.2690709348102827,
    "seconds": 17.8,
    "piece": 0,
-   "off": "optimized_off/kidecaic/apbosid_120v_420c_opt.off",
+   "off": "optimized_off/kidecaic/gypbosid_120v_420c_opt.off",
    "vertices": 120,
    "cells": 420,
    "seed_vector": [

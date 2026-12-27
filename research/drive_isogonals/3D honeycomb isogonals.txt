@@ -9,7 +9,7 @@ pyritosnub cubic (chonnipyritic, 226):
 
 tetrahedral (cytchonnic, 215):
 12N: runcicantic snub cubic honeycomb (N truncated tetrahedra, N rhombitetratetrahedra, 3N rectangular trapezoprisms, 4N triangular cupolas, 3N tetragonal disphenoids)
-24N: subsymmetrical great birhombitetrahedral honeycomb (N+N great birhombitetrahedra, 4N ditrigonal frustums, 3N+3N rectangular trapezoprisms)
+24N: subsymmetrical great birhombatotetrahedral honeycomb (N+N great birhombitetrahedra, 4N ditrigonal frustums, 3N+3N rectangular trapezoprisms)
 
 pyritobicubic (batchipyritic, 223):
 3N: bisnub cubic honeycomb (N pyritohedral icosahedra, 3N tetragonal disphenoids) (1:√6/2 ~ 1:1.22474)
@@ -30,7 +30,7 @@ bitetrahedral (dicytatic, 224):
 12N: (N truncated tetrahedra, 2N ditrigonal trapezoprisms, 2N triangular antiprisms, 12N isosceles trapezoidal pyramids, 3N tetragonal disphenoids, 6N rhombic disphenoids) (asymptotic 1:√2)
 12N: transitional bitruncatotetrahedral honeycomb (N truncated tetrahedra, 2N rectified ditrigonal trapezoprisms, 2N triangular antiprisms, 3N tetragonal disphenoids) (1:√2 ~ 1:1.41421)
 12N: transitional birhombatotetrahedral honeycomb (N orthoaligned great rhombitetratetrahedra, 2N triangular antiprisms, 3N tetragonal disphenoids, 12N isosceles trapezoidal pyramids) (1:√(18+12√2)/3 ~ 1:1.97120)
-12N: great birhombitetrahedral honeycomb (N great rhombitetratetrahedra, 2N ditrigonal trapezoprisms, 3N rectangular trapezoprisms) (1:2)
+12N: great birhombatotetrahedral honeycomb (N great rhombitetratetrahedra, 2N ditrigonal trapezoprisms, 3N rectangular trapezoprisms) (1:2)
 12N: rectified bitruncated cubic honeycomb (N rectified truncated octahedra, 6N tetragonal disphenoids) (1:√6/2 ~ 1:1.22474)
 24N: subsymmetrical small bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 2N+2N ditrigonal trapezoprisms, 3N rectangular trapezoprisms, 12N skew wedges, 6N rhombic disphenoids)
 24N: subsymmetrical transitional bicantitruncatocubic honeycomb (N great rhombitetratetrahedra, 2N+2N ditrigonal trapezoprisms, 3N rectangular trapezoparallelohedra)

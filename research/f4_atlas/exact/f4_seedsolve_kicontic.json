@@ -29,7 +29,7 @@
  "regions placed": [
   "abosc",
   "adwebosc",
-  "apbosc",
+  "gypbosc",
   "bebosc",
   "bedwebosc",
   "debosc",
@@ -81,11 +81,11 @@
  "arcs whose faces' order changes nearer the arc (count)": 6,
  "region seeds placed with a doubt": [
   [
-   "apbosc",
+   "gypbosc",
    "rays disagree: 2 cells"
   ],
   [
-   "apbosc",
+   "gypbosc",
    "rays disagree: 2 cells"
   ],
   [

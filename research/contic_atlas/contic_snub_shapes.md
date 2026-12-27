@@ -18,7 +18,7 @@ Matched by edge valences: the contic counts are exactly 9.6 = 1152/120 times the
 | new | region | 680 | {3: 360, 4: 360, 6: 60, 8: 60, 10: 120} | found | 6432 | edge survey |
 | new | region | 680 | {3: 360, 4: 300, 6: 180, 10: 120} | found | 6432 | edge survey |
 | new | region | 560 | {3: 120, 4: 600, 8: 60, 10: 60} | found | 5280 | map |
-| apbosid | region | 420 | {3: 360, 4: 300, 8: 120} | found | 3936 | map |
+| gypbosid | region | 420 | {3: 360, 4: 300, 8: 120} | found | 3936 | map |
 | sabosid | region | 440 | {3: 120, 4: 420, 5: 120, 8: 60} | found | 4128 | map |
 | mebosid / gabosid | region | 560 | {3: 360, 4: 180, 5: 120, 6: 60, 8: 60, 10: 60} | found | 5280 | map |
 | new | region | 560 | {3: 240, 4: 420, 6: 60, 8: 60, 10: 60} | found | 5280 | map |

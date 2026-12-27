@@ -6,7 +6,7 @@ Results: the curved-wall map (snub_map.py), with every wall shape reclassified o
 |---|---|---|
 | shared with decaic (on the mirrors: same orbits) | 22 | 22 |
 | on the gippid line | snad | gippid |
-| on the list, own regions | 4 (sabosid, apbosid, mebosid, gabosid) | 2 (sosbid, gosbid) |
+| on the list, own regions | 4 (sabosid, gypbosid, mebosid, gabosid) | 2 (sosbid, gosbid) |
 | on the list, own walls | 4 (sigwebosid, gigwebosid, tetbosid, petbosid) | 2 (tetosbid, petosbid) |
 | **total on the list** | **31** (all found) | **27** (all found) |
 | new regions | 11 (9 on the map; 1 from the dense edge survey; 1 from the closure check) | 1 |
@@ -26,7 +26,7 @@ Seeds and .off files for the new ones: ../new_shapes/new_shapes.md; optimized se
 | **new region 2** | region | 120 | 680 | {3: 360, 4: 360, 6: 60, 8: 60, 10: 120} |  | [0.050072, 0.150119, 0.774416, 0.025393] |
 | **new region 3** | region | 120 | 680 | {3: 360, 4: 300, 6: 180, 10: 120} |  | [0.050072, 0.324912, 0.599623, 0.025393] |
 | **new region 4** | region | 120 | 560 | {3: 120, 4: 600, 8: 60, 10: 60} |  | [0.050072, 0.349882, 0.574653, 0.025393] |
-| apbosid | region | 120 | 420 | {3: 360, 4: 300, 8: 120} |  | [0.050072, 0.449764, 0.474771, 0.025393] |
+| gypbosid | region | 120 | 420 | {3: 360, 4: 300, 8: 120} |  | [0.050072, 0.449764, 0.474771, 0.025393] |
 | sabosid | region | 120 | 440 | {3: 120, 4: 420, 5: 120, 8: 60} |  | [0.050072, 0.474734, 0.449801, 0.025393] |
 | gabosid | region | 120 | 560 | {3: 360, 4: 180, 5: 120, 6: 60, 8: 60, 10: 60} |  | [0.075043, 0.449764, 0.449801, 0.025393] |
 | **new region 5** | region | 120 | 560 | {3: 240, 4: 420, 6: 60, 8: 60, 10: 60} |  | [0.424628, 0.100178, 0.125185, 0.350009] |
@@ -66,7 +66,7 @@ Seeds and .off files for the new ones: ../new_shapes/new_shapes.md; optimized se
 
 snub_closure.py walks out of every region (up to 4 spread starting points, 24 directions) to where the polytope changes, and checks the change: the domain's edge (a mirror or the fold), or a known region beyond across a known wall shape. Ends within 1e-6 of a mirror or the fold are the domain's edge.
 
-* **Kidecaic** (final run: 15 regions, 16 wall shapes, 1320 walks): every region closed -- 1011 ends on recorded walls, 309 on the domain's edge, none open. Earlier runs found the two shapes that were missing: the quartic wall between region 10 and a 560-cell region, and a tiny region (380 cells, with 120 square pyramids) in the corner where the gabosid-like region, a 560-cell region and apbosid meet; with them recorded, nothing is open. The tiny region's walks (24, from one start) all end on the recorded quadric wall b1 b2 = b3 b4.
+* **Kidecaic** (final run: 15 regions, 16 wall shapes, 1320 walks): every region closed -- 1011 ends on recorded walls, 309 on the domain's edge, none open. Earlier runs found the two shapes that were missing: the quartic wall between region 10 and a 560-cell region, and a tiny region (380 cells, with 120 square pyramids) in the corner where the gabosid-like region, a 560-cell region and gypbosid meet; with them recorded, nothing is open. The tiny region's walks (24, from one start) all end on the recorded quadric wall b1 b2 = b3 b4.
 * **Iodecaic** (3 regions, 288 walks): every region closed by recorded walls and the domain's edge.
 
 Region counts are what dense sampling and these walks find, not an exact enumeration: a region thinner than the sampling could still be missing.

@@ -98,7 +98,7 @@
    "atlas_name": "region_03_1152v_5280c"
   },
   {
-   "name": "apbosc",
+   "name": "gypbosc",
    "kind": "region",
    "degrees": 3,
    "locus": [],
@@ -118,7 +118,7 @@
    "start_depth": 0.002312631935828966,
    "status": "deepest point of the shape",
    "boundaries": 11,
-   "off": "central_off/kicontic/apbosc_1152v_3936c_central.off",
+   "off": "central_off/kicontic/gypbosc_1152v_3936c_central.off",
    "vertices": 1152,
    "cells": 3936,
    "seed_vector": [

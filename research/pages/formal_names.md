@@ -144,16 +144,16 @@ From pages/4D isogonals.txt, by pages/formal_names.py: each viewer shape and the
 | esbethi | region | 1440 | medial snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | gadwisbethi | region | 1440 | great grand snub tetratetrahedral diacositetracontachoron | counts and edge classes |
 | gasbitady | region | 1440 | subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts and edge sizes (subsymmetrical) |
-| gapisbethi | region | 1440 | great gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| gagypsbethi | region | 1440 | great gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | gasbethi | region | 1440 | small snub tetratetrahedral diacositetracontachoron variant 3 | counts and edge classes |
 | gesbitady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
-| apsobtedy | region | 1440 | subsymmetrical gyropodial snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
+| gypsobtedy | region | 1440 | subsymmetrical gyropodial snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
 | hesbethi | region | 1440 | great snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
 | madwisbethi | region | 1440 | grand snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | mesbitady | region | 1440 | ? subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 1 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 2 / subsymmetrical great gyroprismatic snub bitetrahedral diacositetracontachoron variant 3 | counts only |
 | sadwisbethi | region | 1440 | grand snub tetratetrahedral diacositetracontachoron variant 1 | counts and edge classes |
 | sesbitady | region | 1440 | subsymmetrical small gyroprismatic snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
-| sapisbethi | region | 1440 | small gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
+| sagypsbethi | region | 1440 | small gyropodial snub tetratetrahedral hecatonicosachoron | counts and edge classes |
 | zesbethi | region | 1440 | great snub tetratetrahedral diacositetracontachoron variant 2 | counts and edge classes |
 | apysbethi | wall | 1440 | small trapezopyramidal snub tetratetrahedral hecatonicosachoron variant 1 | several entries; the variant settled by the Drive file ixi-1440-24.off (same vertex set) |
 | awosbitdy | wall | 1440 | subsymmetrical antiwedged snub bitetrahedral diacositetracontachoron | counts and edge sizes (subsymmetrical) |
@@ -202,7 +202,7 @@ List entries no viewer shape matched:
 |---|---|---|---|---|
 | abosc | region | 1152 | small biomnisnub tetracontoctachoron | counts and edge classes |
 | zedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 1 | counts and edge classes |
-| apbosc | region | 1152 | gyropodial biomnisnub tetracontoctachoron | counts and edge classes |
+| gypbosc | region | 1152 | gyropodial biomnisnub tetracontoctachoron | counts and edge classes |
 | zebosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file kicont-1152-2.off (same face lattice) |
 | dedwebosc | region | 1152 | great biomnisnub tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file kicont-1152-10.off (same face lattice) |
 | gabosc | region | 1152 | medial biomnisnub tetracontoctachoron variant 3 | counts and edge classes |
@@ -262,7 +262,7 @@ List entries no viewer shape matched:
 |---|---|---|---|---|
 | abosid | region | 120 | small biomnisnub decachoron | counts and edge classes |
 | zedwebosid | region | 120 | great biomnisnub decachoron variant 1 | counts and edge classes |
-| apbosid | region | 120 | gyropodial biomnisnub decachoron | counts and edge classes |
+| gypbosid | region | 120 | gyropodial biomnisnub decachoron | counts and edge classes |
 | zebosid | region | 120 | medial biomnisnub decachoron variant 1 | several entries; the variant settled by the Drive file kideca-120-2.off (same face lattice) |
 | dedwebosid | region | 120 | great biomnisnub decachoron variant 2 | several entries; the variant settled by the Drive file kideca-120-10.off (same face lattice) |
 | gabosid | region | 120 | medial biomnisnub decachoron variant 3 | counts and edge classes |
@@ -321,15 +321,15 @@ List entries no viewer shape matched:
 | shape | dim | vertices | formal name | how |
 |---|---|---|---|---|
 | zosbitic | region | 576 | medial omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
-| alaposbitac | region | 576 | small gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
+| agyposbitac | region | 576 | small gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | adwosbitac | region | 576 | great omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| baposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file oxi-576-13.off (same face lattice) |
-| epaposbitac | region | 576 | great gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| daposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file oxi-576-26.off (same face lattice) |
+| begyposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file oxi-576-13.off (same face lattice) |
+| egyposbitac | region | 576 | great gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
+| degyposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 3 | several entries; the variant settled by the Drive file oxi-576-26.off (same face lattice) |
 | dosbitic | region | 576 | medial omnisnub bitetrahedral tetracontoctachoron variant 2 | counts and edge classes |
 | bosbitic | region | 576 | small omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
 | edwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
-| gaposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file oxi-576-25.off (same face lattice) |
+| gagyposbitac | region | 576 | medial gyropodial omnisnub bitetrahedral tetracontoctachoron variant 2 | several entries; the variant settled by the Drive file oxi-576-25.off (same face lattice) |
 | dedwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 2 | counts and edge classes |
 | bedwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 3 | counts and edge classes |
 | gadwosbitac | region | 576 | grand omnisnub bitetrahedral tetracontoctachoron variant 4 | counts and edge classes |

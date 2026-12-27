@@ -162,7 +162,7 @@
    ]
   },
   {
-   "name": "apbosid",
+   "name": "gypbosid",
    "kind": "region",
    "degrees": 3,
    "locus": [],
@@ -182,7 +182,7 @@
    "start_depth": 0.008011954383179481,
    "status": "deepest point of the shape",
    "boundaries": 11,
-   "off": "central_off/kidecaic/apbosid_120v_420c_central.off",
+   "off": "central_off/kidecaic/gypbosid_120v_420c_central.off",
    "vertices": 120,
    "cells": 420,
    "seed_vector": [

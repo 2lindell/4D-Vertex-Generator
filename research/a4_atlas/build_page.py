@@ -163,7 +163,7 @@ def notes(g, d):
                "so the A4 chamber is one fundamental domain; the swap maps the group to itself, so a seed and its swap "
                "image (β read backwards) make the same polychoron, and the map is symmetric under β → (β4, β3, β2, β1). "
                "Its polychora are chiral: a mirror image of the chamber gives their mirror images.",
-               "Its map is much finer than iodecaic's: 14 regions (abosid fills about half the chamber, apbosid a "
+               "Its map is much finer than iodecaic's: 14 regions (abosid fills about half the chamber, gypbosid a "
                "fifth, gabosid and bebosid most of the rest; several are thin slivers), 16 walls on planes and "
                "quadric and quartic surfaces, and three lines: snad all along the swap's axis, and the crossing lines "
                "sawbosid and gawbosid, where two surfaces meet.",

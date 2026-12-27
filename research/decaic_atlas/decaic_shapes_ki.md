@@ -7,7 +7,7 @@
 | name | kind (degrees) | vertices | cells | pieces | seed beta | example face lies on |
 |---|---|---|---|---|---|---|
 | UNMATCHED | region (3) | 120 | 680: 10x12v(20x3) + 40x6v(8x3) + 630x4v(4x3) | 1 | (5609, 140, 371, 1272) | (open region) |
-| apbosid | region (3) | 120 | 420: 10x12v(20x3) + 80x6v(8x3) + 330x4v(4x3) | 1 | (3879, 2905, 7347, 1885) | (open region) |
+| gypbosid | region (3) | 120 | 420: 10x12v(20x3) + 80x6v(8x3) + 330x4v(4x3) | 1 | (3879, 2905, 7347, 1885) | (open region) |
 | mebosid/gabosid | region (3) | 120 | 560: 10x12v(20x3) + 40x6v(8x3) + 510x4v(4x3) | 1 | (2605, 214, 313, 36) | (open region) |
 | mebosid/gabosid | region (3) | 120 | 560: 10x12v(20x3) + 40x6v(8x3) + 510x4v(4x3) | 1 | (147406, 244589, 522716, 105385) | (open region) |
 | mebosid/gabosid | region (3) | 120 | 560: 10x12v(20x3) + 40x6v(8x3) + 510x4v(4x3) | 2 | (1166, 7501, 7900, 1097) | (open region) |

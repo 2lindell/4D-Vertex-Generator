@@ -184,7 +184,7 @@
    ]
   },
   {
-   "name": "apbosc",
+   "name": "gypbosc",
    "kind": "region",
    "degrees": 3,
    "locus": [],
@@ -237,7 +237,7 @@
    "off_R": 2.3906149652598394,
    "seconds": 84.0,
    "piece": 0,
-   "off": "optimized_off/kicontic/apbosc_1152v_3936c_opt.off",
+   "off": "optimized_off/kicontic/gypbosc_1152v_3936c_opt.off",
    "vertices": 1152,
    "cells": 3936,
    "seed_vector": [

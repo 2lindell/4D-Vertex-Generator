@@ -2835,7 +2835,7 @@ kidecaic:
 120 (r): great biomnisnub decachoron variant 4 (680/1520/960, 10-10-6-6-5-4-4-4-3-3-3) = kideca-120-3 = delta disphenoidal biomnisnub decachoron
 120 (r): great biomnisnub decachoron variant 5 (680/1520/960, 10-8-8-6-6-4-4-4-3-3-3) = kideca-120-17 = epsilon disphenoidal biomnisnub decachoron
 120 (r): great biomnisnub decachoron variant 6 (680/1520/960, 10-8-6-6-6-5-4-4-3-3-3) = kideca-120-18 = zeta disphenoidal biomnisnub decachoron
-120 (r): gyropodial biomnisnub decachoron (420/1080/780, 8-8-4-4-4-4-3-3-3) = kideca-120-4 = antipodial biomnisnub decachoron
+120 (r): gyropodial biomnisnub decachoron (420/1080/780, 8-8-4-4-4-4-3-3-3) = kideca-120-4 = gyropodial biomnisnub decachoron
 120 (w): bipyramidal biomnisnub decachoron variant 1 (440/1160/840, 8-8-6-4-4-4-3-3-3-3) = kideca-120-19 = alpha bipyramidal biomnisnub decachoron
 120 (w): bipyramidal biomnisnub decachoron variant 2 (440/1160/840, 8-8-6-4-4-4-3-3-3-3) = kideca-120-20 = beta bipyramidal biomnisnub decachoron
 120 (w): bipyramidal biomnisnub decachoron variant 3 (440/1160/840, 8-8-4-4-4-4-4-3-3-3) = kideca-120-21 = gamma bipyramidal biomnisnub decachoron
@@ -2952,7 +2952,7 @@ kicontic:
 1152 (r): great biomnisnub tetracontoctachoron variant 4 (6432/14496/9216, 10-10-6-6-5-4-4-4-3-3-3) = kicont-1152-3 = delta disphenoidal biomnisnub tetracontoctachoron
 1152 (r): great biomnisnub tetracontoctachoron variant 5 (6432/14496/9216, 10-8-8-6-6-4-4-4-3-3-3) = kicont-1152-17 = epsilon disphenoidal biomnisnub tetracontoctachoron
 1152 (r): great biomnisnub tetracontoctachoron variant 6 (6432/14496/9216, 10-8-6-6-6-5-4-4-3-3-3) = kicont-1152-18 = zeta disphenoidal biomnisnub tetracontoctachoron
-1152 (r): gyropodial biomnisnub tetracontoctachoron (3936/10272/7488, 8-8-4-4-4-4-3-3-3) = kicont-1152-4 = antipodial biomnisnub tetracontoctachoron
+1152 (r): gyropodial biomnisnub tetracontoctachoron (3936/10272/7488, 8-8-4-4-4-4-3-3-3) = kicont-1152-4 = gyropodial biomnisnub tetracontoctachoron
 1152 (w): bipyramidal biomnisnub tetracontoctachoron variant 1 (4128/11040/8064, 8-8-6-4-4-4-3-3-3-3) = kicont-1152-19 = alpha bipyramidal biomnisnub tetracontoctachoron
 1152 (w): bipyramidal biomnisnub tetracontoctachoron variant 2 (4128/11040/8064, 8-8-6-4-4-4-3-3-3-3) = kicont-1152-20 = beta bipyramidal biomnisnub tetracontoctachoron
 1152 (w): bipyramidal biomnisnub tetracontoctachoron variant 3 (4128/11040/8064, 8-8-4-4-4-4-4-3-3-3) = kicont-1152-21 = gamma bipyramidal biomnisnub tetracontoctachoron

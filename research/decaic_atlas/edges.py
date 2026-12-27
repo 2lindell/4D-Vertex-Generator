@@ -2,7 +2,7 @@ import json, re, sys, collections
 sys.path.insert(0,'.')
 import group as G
 LIST = {"ki": {"sabosid": {3:120,5:120,8:60,4:420}, "mebosid/gabosid": {3:360,4:180,5:120,6:60,8:60,10:60},
-               "apbosid": {3:360,4:300,8:120}, "sigwebosid": {3:300,4:300,7:60}, "gigwebosid": {3:240,4:360,8:60},
+               "gypbosid": {3:360,4:300,8:120}, "sigwebosid": {3:300,4:300,7:60}, "gigwebosid": {3:240,4:360,8:60},
                "tetbosid": {3:300,4:120,5:60,6:60}, "petbosid": {3:420,4:60,5:60,6:60}},
         "io": {"sosbid": {3:120,4:300,5:240}, "gosbid": {3:360,4:60,5:240,6:60}, "tetosbid": {3:240,4:240},
                "petosbid": {3:360,4:180}}}[G.SUB]

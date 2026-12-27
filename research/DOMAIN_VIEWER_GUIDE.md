@@ -626,7 +626,7 @@ lists.
   - **Series words**: one shape alone takes no size word. Two take Small and Great; three, Small, Medial and Great.
     Four take Small, Medial, Great and Grand, with Great written Gi- and Grand Ga-. Past four, use Greek letters:
     A-, Be-, Ga-, De-, E-, Ze-, He-, The-…
-  - **Series splits (oxitic)**: antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex), disphenoidal
+  - **Series splits (oxitic)**: gyropodial, formerly antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex), disphenoidal
     (17 or more) and pyramidic, each its own series. Check that a split fits the family's own list before using it:
     the ixoic list's disphenoidals are defined by cells.
   - **Twins**: a shape that is also isogonal under a related group takes that group's name in its own form (ixoic 240

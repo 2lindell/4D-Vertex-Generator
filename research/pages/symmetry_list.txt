@@ -18,8 +18,8 @@ Deca	Decachoron	Decaic	30	3^4	3^4	disphic	0	10 tuts							Kipennic, Pennic, Kide
 Bited	Bitruncatodecachoron	Decaic	40	6,4^9	4^3,3,3^9	Trippyric	1	10 tets		20 traps	30 tedows		60 didows		Kidecaic, Iodecaic															
 Biped	Biprismatodecachoron	Decaic	40	6,5^3,3^3	3,3^9	Trippyric	1	10 tets	20 trips		30 rectas				Kidecaic, Iodecaic															
 Bimted	Bimesotruncatodecachoron	Decaic	60	4^3,33	3^6	Rectpyric	1	10 tuts		20 ditras					Kidecaic, Iodecaic															
-Sabred	Small Birhombatodecachoron	Decaic	60	4^10	4^4,3^8	Rectpyric	1	10 octs	20 trips	20 traps	30 tedows		60 rectpyrs		Kidecaic, Iodecaic															
-Mabred	Medial Birhombatodecachoron	Decaic	60	4^4,3^6	4^7,33	Rectpyric	1	10 octs		20 traps	30 tedows	40 trapos			Kidecaic, Iodecaic															
+Mabred	Medial Birhombatodecachoron	Decaic	60	4^10	4^4,3^8	Rectpyric	1	10 octs	20 trips	20 traps	30 tedows		60 rectpyrs		Kidecaic, Iodecaic															
+Sabred	Small Birhombatodecachoron	Decaic	60	4^4,3^6	4^7,33	Rectpyric	1	10 octs		20 traps	30 tedows	40 trapos			Kidecaic, Iodecaic															
 Gabred	Great Birhombatodecachoron	Decaic	60	55,4^4,3^4	4^5,3^6	Rectpyric	1	10 ratets		20 traps	30 tedows		60 rectpyrs		Kidecaic, Iodecaic															
 Respid	Rectified Spid	Decaic	60	3^8	4^6	Rectpyric	0	10 octs	20 retrips	20 traps					Kidecaic, Iodecaic															
 Redeca	Rectified Decachoron	Decaic	60	3^6	4^3,33	Rectpyric	0	10 retuts			30 tedows				Kidecaic, Iodecaic															
@@ -43,7 +43,7 @@ Snad	Snub Decachoron	Kidecaic	60	4^3,3^6	55,44,3^4	Espyric	1	10 snits	20 trigyps
 Abosid	Alpha Biomnisnub Decachoron	Kidecaic	120	558,4^7,33	5,44,3^13	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x2 irr. tets																
 zebosid	Zeta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x3 irr. tets																
 Hebosid	Eta Biomnisnub Decachoron	Kidecaic	120	5568 10,4^3,3^6	5,44,3^17	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x3 irr. tets																
-Apbosid	Antipodial Biomnisnub Decachoron	Kidecaic	120	88,4^5,3^6	5,4^4,3^11	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows	40 trigypos	60 phydows	120x2 irr. tets																
+Gypbosid	Gyropodial Biomnisnub Decachoron	Kidecaic	120	88,4^5,3^6	5,4^4,3^11	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows	40 trigypos	60 phydows	120x2 irr. tets																
 Gabosid	Gamma Biomnisnub Decachoron	Kidecaic	120	6688,4^6,3^4	5,44,3^17	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x3 irr. tets																
 Zedwebosid	Zeta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	68 10 10,4^6,3^6	5,44,3^21	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x4 irr. tets																
 Dedwebosid	Delta Disphenoidal Biomnisnub Decachoron	Kidecaic	120	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3	10 snits	20 trigyps	20 trigyps	30 rhodows		60x2 phydows	120x4 irr. tets																
@@ -130,8 +130,8 @@ Cont	Tetracontoctachoron	Contic	288	3^4	3^4	Disphic	0	48 tics							Kicontic, Io
 Bipec	Biprismato48	Contic	288	8,5^4,3^4	4,3^12	Squippyric	1	48 octs	192 trips		288 rectas				Kicontic, Iocontic, Oxitic, 3-scubic															
 Bitec	Bitruncato48	Contic	384	6,4^9	4^3,3,3^9	Trippyric	1	48 cubes		144 squaps	288 tedows		576 didows		Kicontic, Iocontic, 4-scubic															
 Bimtec	Bimesotruncato48	Contic	576	4^3,33	3^6	Rectpyric	1	48 tics		144 ditetas					Kicontic, Iocontic, Oxitic															
-Sabric	Small Birhombato48	Contic	576	4^10	4^4,3^8	Rectpyric	1	48 coes	192 trips	144 squaps	288 tedows		576 rectpyrs		Kicontic, Iocontic, Oxitic															
-Mabric	Medial Birhombato48	Contic	576	4^4,3^6	4^7,33	Rectpyric	1	48 coes		144 squaps	288 tedows	384 trapos			Kicontic, Iocontic, Oxitic															
+Mabric	Medial Birhombato48	Contic	576	4^10	4^4,3^8	Rectpyric	1	48 coes	192 trips	144 squaps	288 tedows		576 rectpyrs		Kicontic, Iocontic, Oxitic															
+Sabric	Small Birhombato48	Contic	576	4^4,3^6	4^7,33	Rectpyric	1	48 coes		144 squaps	288 tedows	384 trapos			Kicontic, Iocontic, Oxitic															
 Gabric	Great Birhombato48	Contic	576	55,4^4,3^4	4^5,3^6	Rectpyric	1	48 sircoes		144 squaps	288 tedows		576 rectpyrs		Kicontic, Iocontic, Oxitic															
 Respic	Rectified Spic	Contic	576	3^8	4^6	Rectpyric	0	48 coes	192 retrips	144 squaps					Kicontic, Iocontic, Oxitic															
 Recont	Rectified Cont	Contic	576	3^6	4^3,33	Rectpyric	0	48 retics			288 tedows				Kicontic, Iocontic, Oxitic															
@@ -155,7 +155,7 @@ Snoc	Snub Tetracontoctachoron	Kicontic	576	4^3,3^6	55,44,3^4	Espyric	1	48 snics	
 Abosc	Alpha Biomnisnub 48	Kicontic	1152	558,4^7,33	5,44,3^13	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x2 irr. tets																
 zebosc	Zeta Biomnisnub 48	Kicontic	1152	5568 10,4^3,3^6	5,44,3^17	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x3 irr. tets																
 Hebosc	Eta Biomnisnub 48	Kicontic	1152	5568 10,4^3,3^6	5,44,3^17	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x3 irr. tets																
-Apbosc	Antipodial Biomnisnub 48	Kicontic	1152	88,4^5,3^6	5,4^4,3^11	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows	384 trigypos	576 phydows	1152x2 irr. tets																
+Gypbosc	Gyropodial Biomnisnub 48	Kicontic	1152	88,4^5,3^6	5,4^4,3^11	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows	384 trigypos	576 phydows	1152x2 irr. tets																
 Gabosc	Gamma Biomnisnub 48	Kicontic	1152	6688,4^6,3^4	5,44,3^17	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x3 irr. tets																
 Zedwebosc	Zeta Disphenoidal Biomnisnub 48	Kicontic	1152	68 10 10,4^6,3^6	5,44,3^21	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x4 irr. tets																
 Dedwebosc	Delta Disphenoidal Biomnisnub 48	Kicontic	1152	6^3 10 10,4^5,3^6	5,44,3^21	Monic	3	48 snics	192 trigyps	144 squigyps	288 rhodows		576x2 phydows	1152x4 irr. tets																
@@ -201,15 +201,15 @@ Sebtidi	Snub Bitetrahedral Dis24	Toxitic	288	4^5,3^6	55,4^4,3^4	Monic	3	24x2 sni
 Oxitic		[[3+,4,3+]]
 Bitac	Bitetrahedral 48	Oxitic	192	8^3,6^3,4^9	33,3^24	kitrippyric	1	48 tets	192 tripies	144 rhodows	288 phydows		576 irr. tets		4-spyritic															
 Sebtic	Snub Bitetrahedral 48	Oxitic	288	4^5,3^6	55,4^4,3^4	Espyric	1	48 snits	192 trigypos		288 phydows				Toxitic															
-Alaposbitac	Alpha Antipodial Omnisnub Bitetrahedral 48	Oxitic	576	556,4^5,3^4	5,4^4,3^9	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576 irr. tets																	
-Baposbitac	Beta Antipodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
-Gaposbitac	Gamma Antipodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
-Daposbitac	Delta Antipodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
+Agyposbitac	Alpha Gyropodial Omnisnub Bitetrahedral 48	Oxitic	576	556,4^5,3^4	5,4^4,3^9	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576 irr. tets																	
+Begyposbitac	Beta Gyropodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
+Gagyposbitac	Gamma Gyropodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
+Degyposbitac	Delta Gyropodial Omnisnub Bitetrahedral 48	Oxitic	576	5568,4^6,3^4	5,4^4,3^13	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x2 phydows		576x2 irr. tets																	
 Bosbitic	Beta Omnisnub Bitetrahedral 48	Oxitic	576	555568,4^6,33	544,3^17	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x3 irr. tets																	
 Zosbitic	Zeta Omnisnub Bitetrahedral 48	Oxitic	576	55668 10,4^6,3^4	544,3^21	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x4 irr. tets																	
 Adwosbitac	Alpha Disphenoidal Omnisnub Bitetrahedral 48	Oxitic	576	5577 12,4^10,33	544,3^23	Monic	3	48 snits	192 trigypos	144 rhodows	288x3 phydows		576x4 irr. tets																	
 Edwosbitac	Epsilon Disphenoidal Omnisnub Bitetrahedral 48	Oxitic	576	6^6 12,4^7,3^4	544,3^25	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x5 irr. tets																	
-Epaposbitac	Epsilon Antipodial Omnisnub Bitetrahedral 48	Oxitic	576	55666 12,4^5,3^6	5,4^4,3^19	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x3 phydows		576x3 irr. tets																	
+Egyposbitac	Epsilon Gyropodial Omnisnub Bitetrahedral 48	Oxitic	576	55666 12,4^5,3^6	5,4^4,3^19	Monic	3	48 snits	192x2 trigypos	144 rhodows	288x3 phydows		576x3 irr. tets																	
 Dosbitic	Delta Omnisnub Bitetrahedral 48	Oxitic	576	6^4 8,55,4^7,33	544,3^21	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x4 irr. tets																	
 Eposbitic	Epsilon Omnisnub Bitetrahedral 48	Oxitic	576	5566688,4^5,3^4	544,3^21	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x4 irr. tets																	
 Dedwosbitac	Delta Disphenoidal Omnisnub Bitetrahedral 48	Oxitic	576	6688 10,5^4,4^3,3^6	544,3^25	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x5 irr. tets																	
@@ -220,9 +220,9 @@ Hedwosbitac	Eta Disphenoidal Omnisnub Bitetrahedral 48	Oxitic	576	666688 10,55,4
 Thedwosbitac	Theta Disphenoidal Omnisnub Bitetrahedral 48	Oxitic	576	556688 12,4^8,3^4	544,3^27	Monic	3	48 snits	192 trigypos	144 rhodows	288x3 phydows		576x5 irr. tets																	
 Alosbitic	Alpha omnisnub Bitetrahedral 48	Oxitic	576	55677,4^7,33	544,3^17	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x3 irr. tets																	
 Gosbitic	Gamma Omnisnub Bitetrahedral 48	Oxitic	576	6^4 77,55,4^4,3^4	544,3^21	Monic	3	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x4 irr. tets																	
-Sabretic	Small Birhombitetrahedral 48	Oxitic	576	4^4,3^6	4^7,33	Monic	2	48 ratets	192x2 trigypos	144 rectaps	288 phydows				Sabric															
-Mabretic	Medial Birhombitetrahedral 48	Oxitic	576	4^10	4^4,3^8	Monic	2	48 ratets	192 tripos	144 rectaps	288 phydows		576 trapyrs		Mabric															
-Gabretic	Great Birhombitetrahedral 48	Oxitic	576	55,4^4,3^4	4^5,3^6	Monic	2	48 pysnics		144 rectaps	288 phydows		576 trapyrs		Gabric															
+Mabretic	Medial Birhombatotetrahedral 48	Oxitic	576	4^10	4^4,3^8	Monic	2	48 ratets	192 tripos	144 rectaps	288 phydows		576 trapyrs		Mabric															
+Sabretic	Small Birhombatotetrahedral 48	Oxitic	576	4^4,3^6	4^7,33	Monic	2	48 ratets	192x2 trigypos	144 rectaps	288 phydows				Sabric															
+Gabretic	Great Birhombatotetrahedral 48	Oxitic	576	55,4^4,3^4	4^5,3^6	Monic	2	48 pysnics		144 rectaps	288 phydows		576 trapyrs		Gabric															
 Tetosbitac	Tetrahedral Transitional Omnisnub Bitetrahedral 48	Oxitic	576	4^3,3^6	55,44,3^4	Monic	2	48 snics	192 trigypos		288x2 phydows				Snoc															
 Sabtutic	Small Bitruncatotetrahedral 48	Oxitic	576	4^8,33	4^4,3^7	Monic	2	48 tuts	192 trigypos, 192 gytricus	144 rhodows	288x2 phydows																			
 Stitosbetic	Small Triangular Transitional Omnisnub Bitetrahedral 48	Oxitic	576	5,4^6,3^3	5,4^3,3^7	Monic	2	48 snits	192 gyroteddis	144 rhodows	288 phydows		576 irr. tets																	
@@ -250,8 +250,8 @@ Debiostbitac	Delta Bipyramidic Omnisnub Bitetrahedral 48	Oxitic	576	66668,4^5,3^
 Gawosbitac	Great Antiwedged Omnisnub Bitetrahedral 48	Oxitic	576	677 10,4^6,3^6	5,4^4,3^17	Monic	2	48 snits	192 trigypos	144 rhodows	288 phydows, 288 hexflanges		576x2 irr. tets, 576 trapyrs																	
 Hepyosbitac	Eta Pyramidic Omnisnub Bitetrahedral 48	Oxitic	576	677 10,5^3,4^5,3^5	5,4^3,3^21	Monic	2	48 snits	192 trigypos	144 rhodows	288x2 phydows		576x3 irr. tets, 576 trapyrs																	
 Abiostbitac	Alpha Bipyramidic Omnisnub Bitetrahedral 48	Oxitic	576	5566,4^6,3^4	5,4^5,3^11	Monic	2	48 snits	192 trigypos	144 rhodows	288x2 phydows		576 irr. tets, 576 skew notches																	
-Totabretic	Triangular Transitional Birhombitetrahedral 48	Oxitic	576	3^8	4^6	Monic	1	48 ratets	192 retrips	144 rectaps					Respic															
-Tetabretic	Tetrahedral Transitional Birhombitetrahedral 48	Oxitic	576	3^6	4^3,33	Monic	1	48 retics			288 phydows				Recont															
+Totabretic	Triangular Transitional Birhombatotetrahedral 48	Oxitic	576	3^8	4^6	Monic	1	48 ratets	192 retrips	144 rectaps					Respic															
+Tetabretic	Tetrahedral Transitional Birhombatotetrahedral 48	Oxitic	576	3^6	4^3,33	Monic	1	48 retics			288 phydows				Recont															
 Tatbitutic	Triangular Transitional Bitruncatotetrahedral 48	Oxitic	576	4^4,3^4	4^4,3^4	Monic	1	48 tuts	192 semirectified tricus	144 rhodows	288 phydows																			
 Tagywosbitac	Transitional Gyrowedged Omnisnub Bitetrahedral 48	Oxitic	576	4,3^8	55,4^3,33	Monic	1	48 snits	192 gyroteddis		288 gyrowedges																			
 Megwosbitic	Medial Gyrowedged Omnisnub Bitetrahedral 48	Oxitic	576	5558,4^3,3^7	5,4^6,3^9	Monic	1	48 snits	192 trigypos	144 rhodows	288 phydows		576 irr. tets, 576 gyrowedges																	
@@ -286,14 +286,14 @@ Hidhi	120diminished 120	Ixitic	480	3^6	4^3,33	Kitrippyric	0	120 teddids, 120 tet
 Ratehi	Rectified Tetrahedral 120	Ixitic	720	3^10	55,4^5	Espyric	1	120 snits, 120 octs	480 trigypos						Rox															
 Sabtedy	Snub Bitetrahedral Dis120	Ixitic	720	5^4,3^8	5^4,3^8	Espyric	1	120x2 snits				1440 irr. tets			Sobted															
 Matethi	Ambotruncatotetrahedral 120	Ixitic	720	3^6	4^3,33	Espyric	0	120 tuts, 120 retuts																						
-Apsobtedy	Antipodial Snub Bitetrahedral Dis120	Ixitic	1440	66,44,3^8	55,4^4,3^6	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440 irr. tets			Apsobted															
+Gypsobtedy	Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,44,3^8	55,4^4,3^6	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440 irr. tets			Gypsobted															
 Mesbitady	Medial Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x2 irr. tets			Mesbited															
 Sesbitady	Small Snub Bitetrahedral Dis120	Ixitic	1440	4^9,33	55,44,3^8	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440 irr. tets			Sasbited															
 Gesbitady	Great Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x2 irr. tets			Gesbited															
 Gasbitady	Grand Snub Bitetrahedral Dis120	Ixitic	1440	88,4^8,3^4	55,44,3^14	Monic	3	120x2 snist	480 trigypos	720 phydows		1440x3  irr. tets			Gasbited															
-Sapisbethi	Small Antipodial Snub Bitetrahedral 120	Ixitic	1440	445568,3^8	55,4^4,3^10	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440x2 irr. tets							ixi-1440-6											
+Sagypsbethi	Small Gyropodial Snub Bitetrahedral 120	Ixitic	1440	445568,3^8	55,4^4,3^10	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440x2 irr. tets							ixi-1440-6											
 Gasbethi	Gamma Snub Bitetrahedral 120	Ixitic	1440	5568,4^3,3^6	55,44,3^12	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440x2 irr. tets							ixi-1440-3											
-Gapisbethi	Great Antipodial Snub Bitetrahedral 120	Ixitic	1440	66 10,4^4,3^8	55,4^4,3^12	Monic	3	120x2 snist	480x2 trigypos	720x2 phydows		1440x2 irr. tets																		
+Gagypsbethi	Great Gyropodial Snub Bitetrahedral 120	Ixitic	1440	66 10,4^4,3^8	55,4^4,3^12	Monic	3	120x2 snist	480x2 trigypos	720x2 phydows		1440x2 irr. tets																		
 Desbethi	Delta Snub Bitetrahedral 120	Ixitic	1440	468,5^6,3^6	55,44,3^16	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440x3 irr. tets																		
 Esbethi	Epsilon Snub Bitetrahedral 120	Ixitic	1440	5^4 10,4^6,3^4	55,44,3^16	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440x3 irr. tets																		
 Zesbethi	Zeta Snub Bitetrahedral 120	Ixitic	1440	556668,4^6,3^4	55,44,3^18	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x3 irr. tets																		

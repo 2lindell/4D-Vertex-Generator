@@ -1,29 +1,29 @@
 {
- "_about": "oxitic map ids and names from the community's list (symmetry_list.txt, 2026-12-06), matched by oxitic_match.py on vertex counts and edge profiles; the two lines the exact map found matched by their edge profiles; the birhombitetrahedral shapes renamed by the list of 2026-12-27 (Mabretic etc.; Small and Medial by the data: 4^10 Mabretic, 4^4,3^6 Sabretic)",
+ "_about": "oxitic map ids and names from the community's list (symmetry_list.txt, 2026-12-06), matched by oxitic_match.py on vertex counts and edge profiles; the two lines the exact map found matched by their edge profiles; the birhombatotetrahedral shapes renamed by the list of 2026-12-27 (Mabretic etc.; Small and Medial by the data: 4^10 Mabretic, 4^4,3^6 Sabretic)",
  "rename": {
   "b577195e5701": [
    "Zosbitic",
    "Zeta Omnisnub Bitetrahedral 48"
   ],
   "fdec102036a1": [
-   "Alaposbitac",
-   "Alpha Antipodial Omnisnub Bitetrahedral 48"
+   "Agyposbitac",
+   "Alpha Gyropodial Omnisnub Bitetrahedral 48"
   ],
   "a2f01eef519b": [
    "Adwosbitac",
    "Alpha Disphenoidal Omnisnub Bitetrahedral 48"
   ],
   "51ee8ceff001": [
-   "Baposbitac",
-   "Beta Antipodial Omnisnub Bitetrahedral 48"
+   "Begyposbitac",
+   "Beta Gyropodial Omnisnub Bitetrahedral 48"
   ],
   "a54766660444": [
-   "Epaposbitac",
-   "Epsilon Antipodial Omnisnub Bitetrahedral 48"
+   "Egyposbitac",
+   "Epsilon Gyropodial Omnisnub Bitetrahedral 48"
   ],
   "64745339a7a1": [
-   "Daposbitac",
-   "Delta Antipodial Omnisnub Bitetrahedral 48"
+   "Degyposbitac",
+   "Delta Gyropodial Omnisnub Bitetrahedral 48"
   ],
   "0e9339f3a320": [
    "Dosbitic",
@@ -38,8 +38,8 @@
    "Epsilon Disphenoidal Omnisnub Bitetrahedral 48"
   ],
   "e910898ef869": [
-   "Gaposbitac",
-   "Gamma Antipodial Omnisnub Bitetrahedral 48"
+   "Gagyposbitac",
+   "Gamma Gyropodial Omnisnub Bitetrahedral 48"
   ],
   "2a7c00d22f50": [
    "Dedwosbitac",
@@ -123,23 +123,23 @@
   ],
   "8da3f28a95bc": [
    "Sabretic",
-   "Small Birhombitetrahedral 48"
+   "Small Birhombatotetrahedral 48"
   ],
   "7443559f1ee3": [
    "Mabretic",
-   "Medial Birhombitetrahedral 48"
+   "Medial Birhombatotetrahedral 48"
   ],
   "89590d9cc67a": [
    "Gabretic",
-   "Great Birhombitetrahedral 48"
+   "Great Birhombatotetrahedral 48"
   ],
   "6f4a50387244": [
    "Totabretic",
-   "Triangular Transitional Birhombitetrahedral 48"
+   "Triangular Transitional Birhombatotetrahedral 48"
   ],
   "223f1e4ac3a9": [
    "Tetabretic",
-   "Tetrahedral Transitional Birhombitetrahedral 48"
+   "Tetrahedral Transitional Birhombatotetrahedral 48"
   ]
  },
  "by_key": true
