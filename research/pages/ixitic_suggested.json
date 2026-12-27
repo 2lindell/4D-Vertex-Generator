@@ -1,210 +1,158 @@
 {
- "_about": "Suggested names for the atlas's ixitic shapes the list (symmetry_list.txt, 2026-12-06) does not name, built as the list builds its own: an ixoic twin's name with 240 made Dis120 (-dy); otherwise a Tetrahedral 120 name (-thi) by its cells, a series of more than three lettered Alpha, Beta, ... (naming_rules.md). Listed names are kept as they are. Series split and ordered as the oxitic list of 2026-12-06 does: Antipodial (two trigypo orbits), plain (16 or fewer edges at a vertex) and Disphenoidal (17 or more), Pyramidic; Small, Medial, Great (and Grand, the fourth) up to four, lettered Alpha, Beta, ... over four, ordered by edges at a vertex, then the largest edge valences. renames: listed shapes the order names otherwise (the listed name kept beside).",
+ "_about": "Ixitic names: the accepted list (hyic_list.txt, the list of 2026-12-27) matched to the exact map's shapes by vertices, edges at a vertex and cells (matched); atlas entries renamed for a pending choice (relabel); and suggested names where the list names nothing or the match waits on a choice (suggested).",
  "matched": {
   "ixitic_region_08": [
-   "Gisbethi",
-   "its vertex figure (two pentagons, four squares, ten triangles: 55,4^4,3^10) is the list's Gisbethi's, whose two figure columns look swapped (and its edge column 445568,3^6 a 3^8 short: the vertex figure needs 56 = 8+6+5+5+4+4+3x8)"
+   "Sapisbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (445568,3^8) and cells as the exact map's shape"
   ],
   "sisbethi_or_unnamed_2": [
-   "Sisbethi",
-   "of the two atlas regions with Sisbethi's vertex figure (55,44,3^12) and dualcell, this one's edges (8, 6, 5, 5, 4, 4, 4, 3x6) share ten of the list's eleven (55668,44,3^4, which sums to 50 where its vertex figure needs 54); the other (8, 6, 4x7, 3x4) shares eight"
+   "Gasbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5568,4^3,3^6) and cells as the exact map's shape"
+  ],
+  "sisbethi_or_unnamed_1": [
+   "Asbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (68,4^7,3^4) and cells as the exact map's shape (family A of the arrangement it shares with Besbethi; the list lists the two alike)"
+  ],
+  "ixitic_region_24b": [
+   "Besbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (68,4^7,3^4) and cells as the exact map's shape (family B)"
+  ],
+  "ixitic_region_11": [
+   "Gapisbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66 10,4^4,3^8) and cells as the exact map's shape"
+  ],
+  "ixitic_region_16": [
+   "Zesbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (468,5^6,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_region_17": [
+   "Hesbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5^4 10,4^6,3^4) and cells as the exact map's shape"
+  ],
+  "ixitic_region_18": [
+   "Thesbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (556668,4^6,3^4) and cells as the exact map's shape"
+  ],
+  "ixitic_region_19": [
+   "Isbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5566668,4^3,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_region_20": [
+   "Madwisbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (555577 12,4^5,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_region_21": [
+   "Sadwisbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (666 12,5^4,4^4,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_region_22": [
+   "Gadwisbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (699 14,4^10,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_03": [
+   "Apysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (56,44,3^7) and cells as the exact map's shape (family A of the arrangement it shares with Bepysbethi)"
+  ],
+  "ixitic_wall_03b": [
+   "Bepysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (56,44,3^7) and cells as the exact map's shape (family B)"
+  ],
+  "ixitic_wall_04": [
+   "Sawosbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (8,4^3,3^8) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_05": [
+   "Gitatosbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (7,4^3,3^7) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_08": [
+   "Gawosbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (4558,3^8) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_09": [
+   "Osbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (6,4^6,3^6) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_11": [
+   "Gapysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (8,5^4,4^4,3^4) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_12": [
+   "Depysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (7,5^4,4^4,3^5) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_15": [
+   "Epysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66 11,4^8,3^5) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_14": [
+   "Bipysbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (77 12,4^7,3^8) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_13": [
+   "Gestuthi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (68,5^4,4^4,3^4) and cells as the exact map's shape"
+  ],
+  "ixitic_wall_10": [
+   "Pystuthi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (557,4^4,3^5) and cells as the exact map's shape (1440 square pyramids; the page's earlier description of it came from an atlas seed reading as Gestuthi's shape)"
+  ],
+  "ixitic_wall_01": [
+   "Tetsobtady",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (44,3^4) and cells as the exact map's shape"
+  ],
+  "gypsobtady": [
+   "Magypsobtady",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66,44,3^8) and cells as the exact map's shape"
+  ],
+  "petsobtady": [
+   "Stitosbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (55,3^8) and cells as the exact map's shape"
+  ],
+  "misrethi": [
+   "Siserthi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (4^4,3^6) and cells as the exact map's shape"
+  ],
+  "mastethi": [
+   "Sastethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (4^7,3^4) and cells as the exact map's shape"
   ]
  },
  "duplicates": {},
  "suggested": {
-  "ixitic_region_24": {
-   "short": "Asbethi",
-   "full": "Alpha Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_region_16": {
-   "short": "Desbethi",
-   "full": "Delta Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_region_17": {
-   "short": "Esbethi",
-   "full": "Epsilon Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_region_18": {
-   "short": "Zesbethi",
-   "full": "Zeta Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_region_19": {
-   "short": "Hesbethi",
-   "full": "Eta Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_region_21": {
-   "short": "Sadwisbethi",
-   "full": "Small Disphenoidal Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Disphenoidal Snub Bitetrahedral 120 series (17 or more edges at a vertex, as the oxitic Disphenoidal series, Adwosbitac ... Thedwosbitac, splits off the plain one): three shapes, so Small, Medial, Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): regions 21, 20, 22.",
-   "confidence": "medium"
-  },
-  "ixitic_region_20": {
-   "short": "Madwisbethi",
-   "full": "Medial Disphenoidal Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Disphenoidal Snub Bitetrahedral 120 series (17 or more edges at a vertex, as the oxitic Disphenoidal series, Adwosbitac ... Thedwosbitac, splits off the plain one): three shapes, so Small, Medial, Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): regions 21, 20, 22.",
-   "confidence": "medium"
-  },
-  "ixitic_region_22": {
-   "short": "Gadwisbethi",
-   "full": "Great Disphenoidal Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Disphenoidal Snub Bitetrahedral 120 series (17 or more edges at a vertex, as the oxitic Disphenoidal series, Adwosbitac ... Thedwosbitac, splits off the plain one): three shapes, so Small, Medial, Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): regions 21, 20, 22.",
-   "confidence": "medium"
-  },
-  "ixitic_region_11": {
-   "short": "Gapisbethi",
-   "full": "Great Antipodial Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Antipodial Snub Bitetrahedral 120 series (two orbits of 480 trigypos, as the oxitic Antipodial series, Alaposbitac ... Epaposbitac, has two of 192): two shapes, Small and Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Gisbethi, region 11.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_03": {
-   "short": "Apysbethi",
-   "full": "Alpha Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_04": {
-   "short": "Gapysbethi",
-   "full": "Gamma Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_11": {
-   "short": "Depysbethi",
-   "full": "Delta Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_12": {
-   "short": "Epysbethi",
-   "full": "Epsilon Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_15": {
-   "short": "Zepysbethi",
-   "full": "Zeta Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_13": {
-   "short": "Gistuthi",
-   "full": "Great Snub Truncatotetrahedral 120",
-   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes, so Small, Medial, Great and Grand as the oxitic list names a series of four (Stitosbetic, Mitatosbitac, Gitatosbitac, Gatatosbitac), ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sestuthi (10 edges), Medial Mestuthi (11), Great wall 13 (14: 8, 6, 5), Grand the listed Gastuthi (14: 8, 6, 6); Great written Gi-, Grand Ga-, as there.",
-   "confidence": "medium"
-  },
-  "ixitic_region_23": {
-   "short": "Gigypsobtady",
-   "full": "Great Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (medium confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-; its ixoic twin (612fa060af7c) is unnamed and would be Gigypsobted.",
-   "confidence": "medium"
-  },
   "ixitic_region_12": {
    "short": "Gagypsobtady",
    "full": "Grand Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (high confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-.",
+   "why": "Suggested name (high confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-. The list of 2026-12-27 gives this shape's data (edges 88,4^8,3^4) as Esbethi, Epsilon Snub Bitetrahedral 120; whether it is a 120 or a Dis120 is not settled yet.",
    "confidence": "high"
-  },
-  "ixitic_wall_10": {
-   "short": "Pystuthi",
-   "full": "Pyramidic Snub Truncatotetrahedral 120",
-   "why": "Suggested name (medium confidence): the Snub Truncatotetrahedral 120 series' cells (snits, tuts, gytricus) with 1440 square pyramids.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_08": {
-   "short": "Prisbethi",
-   "full": "Prismatic Snub Bitetrahedral 120",
-   "why": "Suggested name (low confidence): 480 trips (and phyllic disphenoids) beside the snits and trigypos; the only one with trips alone.",
-   "confidence": "low"
-  },
-  "ixitic_wall_14": {
-   "short": "Bipysbethi",
-   "full": "Bipyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (low confidence): 1440 triangular bipyramids beside the snits and trigypos (the oxitic Bipyramidic series, Abiostbitac, ..., has the like).",
-   "confidence": "low"
-  },
-  "ixitic_wall_09": {
-   "short": "Gypsbethi",
-   "full": "Gyroprismatic Snub Bitetrahedral 120",
-   "why": "Suggested name (low confidence): a second orbit of trigypos, 720 of them, beside the snits and 480 trigypos; it has no ixoic twin, so no Dis120 name.",
-   "confidence": "low"
-  },
-  "ixitic_wall_05": {
-   "short": "Tatsbethi",
-   "full": "Triangular Transitional Snub Bitetrahedral 120",
-   "why": "Suggested name (low confidence): 480 eleven-faced cells (9 vertices, 8 triangles and 3 squares) beside the two orbits of snits, as the oxitic Triangular Transitional shapes (Gitatosbitac, ...) have their tribaps.",
-   "confidence": "low"
   },
   "ixitic_line_01": {
    "short": "Regposbitdy",
    "full": "Rectangular Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (high confidence): the same polychoron as the ixoic list's Regposbitad; the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy).",
+   "why": "Suggested name (high confidence): the same polychoron as the ixoic list's Regposbitad; the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy). The list of 2026-12-27 gives this shape's data (edges 44,3^8) as Ratosbethi, Rectangular Transitional Snub Bitetrahedral 120; whether it is a 120 or a Dis120 is not settled yet.",
    "confidence": "high"
   },
-  "ixitic_wall_01": {
-   "short": "Tetsobtady",
-   "full": "Tetrahedral Transitional Snub Bitetrahedral Dis120",
-   "why": "Suggested name (high confidence): it becomes the ixoic list's Tetsobted where its two orbits of 120 etuts become equal; the list names an ixitic polychoron that is also ixoic by its ixoic name, 240 made Dis120 (Sagypsobted / Sagypsobtady, Petsobted / Petsobtady, Awosbited / Awosbitdy).",
-   "confidence": "high"
+  "gagypsobtady_or_desbethi_1": {
+   "short": "Gagypsobtady or Desbethi 1",
+   "full": "Great Gyropodial Snub Bitetrahedral Dis120 or Delta Snub Bitetrahedral 120",
+   "why": "The list of 2026-12-27 has two rows, Gagypsobtady and Desbethi, with identical data (edges 66,5^4,4^4,3^4, vertex figure 55,44,3^14, the same cells), and the exact map has two regions with those counts: this one, the same polychoron as the ixoic line 85a06f9fec4f (taken for the ixoic list's Magypsobted by the ixoic match), and region 23. Which is which is not settled yet."
   },
-  "ixitic_region_24b": {
-   "short": "Besbethi",
-   "full": "Beta Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
-  },
-  "ixitic_wall_03b": {
-   "short": "Bepysbethi",
-   "full": "Beta Pyramidic Snub Bitetrahedral 120",
-   "why": "Suggested name (medium confidence): the Pyramidic Snub Bitetrahedral 120 series (square pyramids; with trips too, as the oxitic Bepyosbitac has tripos): six shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha wall 3 (family A), Beta wall 3b (family B), Gamma wall 4, Delta wall 11, Epsilon wall 12, Zeta wall 15. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "confidence": "medium"
+  "gagypsobtady_or_desbethi_2": {
+   "short": "Gagypsobtady or Desbethi 2",
+   "full": "Great Gyropodial Snub Bitetrahedral Dis120 or Delta Snub Bitetrahedral 120",
+   "why": "The list of 2026-12-27 has two rows, Gagypsobtady and Desbethi, with identical data (edges 66,5^4,4^4,3^4, vertex figure 55,44,3^14, the same cells), and the exact map has two regions with those counts: this one (atlas region 23, the same polychoron as the ixoic list's unnamed entry 555566,4^4,3^4, 612fa060af7c) and the region taken earlier for Magypsobtady. Which is which is not settled yet."
   }
  },
- "not_found": {
-  "Sastithi": "120 snits, 120 gysnits, 720x2 disphs, 1440 irr. tets (edges 4^6,3^5): no atlas shape has these"
- },
+ "not_found": {},
  "relabel": {
-  "sisbethi_or_unnamed_1": [
-   "ixitic_region_24",
-   "the other atlas region with Sisbethi's vertex figure and dualcell (see Sisbethi), not the list's"
+  "magypsobtady": [
+   "gagypsobtady_or_desbethi_1",
+   "one of the two exact-map regions the list of 2026-12-27 gives as Gagypsobtady and Desbethi (identical rows)"
+  ],
+  "ixitic_region_23": [
+   "gagypsobtady_or_desbethi_2",
+   "the other of the two"
   ]
  },
- "renames": {
-  "sisbethi": {
-   "short": "Gasbethi",
-   "full": "Gamma Snub Bitetrahedral 120",
-   "why": "Suggested rename (medium confidence): the plain Snub Bitetrahedral 120 series (two orbits of 120 snits, one of 480 trigypos, irregular tets; 16 or fewer edges at a vertex, as the oxitic plain Omnisnub series, Alosbitic ... Zosbitic): seven shapes, so lettered, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Alpha region 24 (family A), Beta region 24b (family B), Gamma Sisbethi, Delta region 16, Epsilon region 17, Zeta region 18, Eta region 19. Regions 24 and 24b (and walls 3 and 3b) have one arrangement, every count and edge valence alike, but are two shapes: no element of Ixoic carries the one onto the other (h4_atlas/ixitic_pieces.py), so they are consecutive (rule 4), family A first (its cells can be made the more even, largest about 20 times the smallest; family B's snits stay far larger). Adding family B moved the letters after it.",
-   "listed": [
-    "Sisbethi",
-    "Small Snub Bitetrahedral 120"
-   ]
-  },
-  "gisbethi": {
-   "short": "Sapisbethi",
-   "full": "Small Antipodial Snub Bitetrahedral 120",
-   "why": "Suggested rename (medium confidence): the Antipodial Snub Bitetrahedral 120 series (two orbits of 480 trigypos, as the oxitic Antipodial series, Alaposbitac ... Epaposbitac, has two of 192): two shapes, Small and Great, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Gisbethi, region 11.",
-   "listed": [
-    "Gisbethi",
-    "Great Snub Bitetrahedral 120"
-   ]
-  },
-  "gastuthi": {
-   "short": "Gastuthi",
-   "full": "Grand Snub Truncatotetrahedral 120",
-   "why": "Suggested rename (medium confidence): the Snub Truncatotetrahedral 120 series (snits, tuts and 480 gytricus): four shapes, so Small, Medial, Great and Grand as the oxitic list names a series of four (Stitosbetic, Mitatosbitac, Gitatosbitac, Gatatosbitac), ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sestuthi (10 edges), Medial Mestuthi (11), Great wall 13 (14: 8, 6, 5), Grand the listed Gastuthi (14: 8, 6, 6); Great written Gi-, Grand Ga-, as there.",
-   "listed": [
-    "Gastuthi",
-    "Great Snub Truncatotetrahedral 120"
-   ]
-  }
- }
+ "renames": {}
 }
