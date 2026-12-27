@@ -190,3 +190,5 @@ FileNotFoundError: [Errno 2] No such file or directory: 'Singular'
 sheet 0: 5541 faces, 2005 pieces, 39 regions read; 3 pieces read as two shapes
 sheet 1: 1587 faces, 480 pieces, 15 regions read
 sheet 2: 34790 faces, 12322 pieces, 75 regions read; 136 pieces read as two shapes
+sheet 3: 8914 faces, 2709 pieces, 49 regions read; 5 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
