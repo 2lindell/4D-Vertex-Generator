@@ -496,11 +496,16 @@ def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
             t_ = todo.pop()
             Q = np.asarray(t_["pts"], float)
             hit = None
+            # (all the arc's steps looked up at once: one query per step took over 50 minutes on ixoic sheet 5)
+            H_ = np.linalg.norm(Q[1:] - Q[:-1], axis=1)
+            SAG = np.maximum(1e-6, 0.05 * H_)
+            near = tP.query_ball_point((Q[1:] + Q[:-1]) / 2, H_ / 2 + SAG)
             for m in range(len(Q) - 1):                 # (segment m .. m+1, the end ones too)
+                if not near[m]:
+                    continue
                 A_, B_ = Q[m], Q[m + 1]
-                h = np.linalg.norm(B_ - A_)
-                sag = max(1e-6, 0.05 * h)
-                for pi in tP.query_ball_point((A_ + B_) / 2, h / 2 + sag):
+                h, sag = H_[m], SAG[m]
+                for pi in sorted(near[m]):
                     if pi in t_["ends"] or min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) <= 1e-6:
                         continue
                     tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
