@@ -120,37 +120,23 @@
   "ixitic_line_01": [
    "Ratosbitdy",
    "the list of 2026-12-27 (revised) names it Ratosbitdy, Rectangular Transitional Snub Bitetrahedral Dis120: the same vertices and edges at a vertex (44,3^8) as the exact map's line, and the same polychoron as the ixoic list's Ratosbited (formerly Regposbitad), 240 made Dis120"
+  ],
+  "magypsobtady": [
+   "Gigypsobtady",
+   "the list's Gyropodial rows of 2026-12-27 (revised): Great Gyropodial Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4. Great and Grand have identical data and so do the two exact-map regions; this one (the same polychoron as the ixoic line 85a06f9fec4f, first of the two along the line of the 180-class half-turns) is taken as Great, the naming rule leaving shapes of the same structure in any order"
+  ],
+  "ixitic_region_23": [
+   "Gagypsobtady",
+   "the list's Gyropodial rows of 2026-12-27 (revised): Grand Gyropodial Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4, identical to Great; this region (the same polychoron as the ixoic line 612fa060af7c, second of the two along the line) is taken as Grand"
+  ],
+  "ixitic_region_12": [
+   "Esbethi",
+   "the list of 2026-12-27 names it: the same vertices and edges at a vertex (88,4^8,3^4) and vertex figure (55,44,3^14) as the exact map's region 12, the only row with that data; the same polychoron as the ixoic list's Gagypsobted (line 7880b9e5cd1a)"
   ]
  },
  "duplicates": {},
- "suggested": {
-  "ixitic_region_12": {
-   "short": "Gagypsobtady",
-   "full": "Grand Gyroprismatic Snub Bitetrahedral Dis120",
-   "why": "Suggested name (high confidence): the Gyroprismatic Snub Bitetrahedral Dis120 series (the ixoic Gyroprismatic Snub Bitetrahedral 240 shapes' twins, named with them): four shapes, so Small, Medial, Great and Grand, ordered by the naming rule as the oxitic list is (edges at a vertex, then the largest edge valences in turn, smallest first): Small Sagypsobtady (11 edges), Medial Magypsobtady and Great region 23 (14, the same edges: either order), Grand region 12 (14: 8, 8), whose twin is the ixoic list's Gagypsobted (Great there, Grand by this order); Great written Gi-, Grand Ga-. The list of 2026-12-27 gives this shape's data (edges 88,4^8,3^4) as Esbethi, Epsilon Snub Bitetrahedral 120; whether it is a 120 or a Dis120 is not settled yet.",
-   "confidence": "high"
-  },
-  "gagypsobtady_or_desbethi_1": {
-   "short": "Gagypsobtady or Desbethi 1",
-   "full": "Great Gyropodial Snub Bitetrahedral Dis120 or Delta Snub Bitetrahedral 120",
-   "why": "The list of 2026-12-27 has two rows, Gagypsobtady and Desbethi, with identical data (edges 66,5^4,4^4,3^4, vertex figure 55,44,3^14, the same cells), and the exact map has two regions with those counts: this one, the same polychoron as the ixoic line 85a06f9fec4f (taken for the ixoic list's Magypsobted by the ixoic match), and region 23. Which is which is not settled yet."
-  },
-  "gagypsobtady_or_desbethi_2": {
-   "short": "Gagypsobtady or Desbethi 2",
-   "full": "Great Gyropodial Snub Bitetrahedral Dis120 or Delta Snub Bitetrahedral 120",
-   "why": "The list of 2026-12-27 has two rows, Gagypsobtady and Desbethi, with identical data (edges 66,5^4,4^4,3^4, vertex figure 55,44,3^14, the same cells), and the exact map has two regions with those counts: this one (atlas region 23, the same polychoron as the ixoic list's unnamed entry 555566,4^4,3^4, 612fa060af7c) and the region taken earlier for Magypsobtady. Which is which is not settled yet."
-  }
- },
+ "suggested": {},
  "not_found": {},
- "relabel": {
-  "magypsobtady": [
-   "gagypsobtady_or_desbethi_1",
-   "one of the two exact-map regions the list of 2026-12-27 gives as Gagypsobtady and Desbethi (identical rows)"
-  ],
-  "ixitic_region_23": [
-   "gagypsobtady_or_desbethi_2",
-   "the other of the two"
-  ]
- },
+ "relabel": {},
  "renames": {}
 }

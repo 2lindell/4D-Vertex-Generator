@@ -287,8 +287,9 @@ Ratehi	Rectified Tetrahedral 120	Ixitic	720	3^10	55,4^5	Espyric	1	120 snits, 120
 Sabtedy	Snub Bitetrahedral Dis120	Ixitic	720	5^4,3^8	5^4,3^8	Espyric	1	120x2 snits				1440 irr. tets			Sobted												
 Matethi	Ambotruncatotetrahedral 120	Ixitic	720	3^6	4^3,33	Espyric	0	120 tuts, 120 retuts																			
 Magypsobtady	Medial Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,44,3^8	55,4^4,3^6	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440 irr. tets			Magypsobted												
-Gagypsobtady	Great Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x2 irr. tets			Gagypsoted												
-Sagypsobtady	Small Gyroprismatic Snub Bitetrahedral Dis120	Ixitic	1440	4^9,33	55,44,3^8	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440 irr. tets			Sagypsobted												
+Gigypsobtady	Great Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x2 irr. tets			Gigypsoted												
+Sagypsobtady	Small Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	4^9,33	55,44,3^8	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440 irr. tets			Sagypsobted												
+Gagypsobtady	Grand Gyropodial Snub Bitetrahedral Dis120	Ixitic	1440	66,5^4,4^4,3^4	55,44,3^14	Monic	3	120x2 snits	480 trigypos	720x3 phydows		1440x2 irr. tets			Gagypsoted												
 Sapisbethi	Small Antipodial Snub Bitetrahedral 120	Ixitic	1440	445568,3^8	55,4^4,3^10	Monic	3	120x2 snits	480x2 trigypos	720 phydows		1440x2 irr. tets							ixi-1440-6								
 Gasbethi	Gamma Snub Bitetrahedral 120	Ixitic	1440	5568,4^3,3^6	55,44,3^12	Monic	3	120x2 snits	480 trigypos	720x2 phydows		1440x2 irr. tets							ixi-1440-3								
 Gapisbethi	Great Antipodial Snub Bitetrahedral 120	Ixitic	1440	66 10,4^4,3^8	55,4^4,3^12	Monic	3	120x2 snist	480x2 trigypos	720x2 phydows		1440x2 irr. tets															
