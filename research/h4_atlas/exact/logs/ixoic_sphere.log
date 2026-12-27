@@ -130,3 +130,8 @@ sheet 9: 72008 faces, 24845 pieces, 77 regions read; 173 pieces read as two shap
 569 region volumes (173 shapes), 25189 wall faces (404 shapes); checks: {'faces reading nothing (sheet, face)': 164, 'faces reading nothing between two regions (sheet, face)': 48, 'glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)': 2, 'glued faces reading another shape (sheet, face, sheet, face)': 25, 'pieces read as two shapes (sheet: count)': 8}
 === run 10 exit 0 Sun Dec 27 01:09:44 UTC 2026
 === run 11 start (arcs re-cut: chain-sag cuts) Sun Dec 27 03:40:32 UTC 2026
+sheet 0: 5541 faces, 2005 pieces, 39 regions read; 3 pieces read as two shapes
+sheet 1: 1587 faces, 480 pieces, 15 regions read
+sheet 2: 34790 faces, 12322 pieces, 75 regions read; 136 pieces read as two shapes
+sheet 3: 8914 faces, 2709 pieces, 49 regions read; 5 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
