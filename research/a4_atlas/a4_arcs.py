@@ -327,6 +327,33 @@ _JOBS, _PTS = [], []
 SURFS = None
 
 
+def _load_written(path):
+    """A written pickle, or its gzipped copy, or that copy split into parts <path>.gz.part0, .part1, ... (as kept in
+    git where over GitHub's file limit)."""
+    import gzip
+    import io
+    if os.path.exists(path):
+        return pickle.load(open(path, "rb"))
+    if os.path.exists(path + ".gz"):
+        return pickle.load(gzip.open(path + ".gz", "rb"))
+    parts, k = [], 0
+    while os.path.exists(f"{path}.gz.part{k}"):
+        parts.append(open(f"{path}.gz.part{k}", "rb").read())
+        k += 1
+    return pickle.load(gzip.GzipFile(fileobj=io.BytesIO(b"".join(parts))))
+
+
+def _on_curve(x, on, tol=1e-7):
+    """Is x on the curve of surfaces on: each vanishing at x, to tol times its gradient's length (x's distance from
+    it, near it)."""
+    for k in on:
+        f = SURFS[int(k)].f(x)
+        g = np.linalg.norm(SURFS[int(k)].g(x))
+        if abs(f) > tol * max(g, 1e-12):
+            return False
+    return True
+
+
 def _job(i):
     c, cur, kid = _JOBS[i]
     try:
@@ -346,6 +373,15 @@ def main(group):
     SURFS = [E.Surf(e, n) for n, e in zip(SP.names, SP.exprs)]
     D = exactspec.load_curves(group)
     curves = D["curves"]
+    only = os.environ.get("A4_ARCS_ONLY")
+    cpath = DP(f"a4_arcs_{group}_cache.pkl")
+    if os.environ.get("A4_ARCS_RECUT"):
+        # (the stage after the traces run again on the sheet's written arcs: their cuts at the map's exact points,
+        #  the further surfaces of curves kept whole, the arcs found twice. Each is the same on arcs already through
+        #  it, so a fix there is applied without tracing the curves again (ixoic sheet 9's traces take over ten hours))
+        X0 = _load_written(DP(f"a4_arcs_{group}.pkl"))
+        print(f"  re-cut: {len(X0['segments'])} written arcs, {len(X0['points'])} exact points", flush=True)
+        return _finish(group, D, curves, X0["points"], [dict(s_) for s_ in X0["segments"]], [], 0, None, cpath)
     # (every exact point once)
     allp, owner = [], []
     for c, cur in enumerate(curves):
@@ -394,7 +430,6 @@ def main(group):
     print(f"  {len(Pts)} exact points", flush=True)
     t0 = time.time()
     jobs = [(c, curves[c], sorted(known_of[c])) for c in sorted(known_of)]
-    only = os.environ.get("A4_ARCS_ONLY")
     if only:
         jobs = [j for j in jobs if j[0] in {int(x) for x in only.split(",")}]
 
@@ -406,7 +441,6 @@ def main(group):
     #  only when the sheet's exact points, which its point ids refer to, and the curve's own points are unchanged)
     import hashlib
     fp = hashlib.sha1(np.round(np.array(Pts), 12).tobytes()).hexdigest()
-    cpath = DP(f"a4_arcs_{group}_cache.pkl")
     cached = {}
     if os.path.exists(cpath) and not only:
         with open(cpath, "rb") as fh:
@@ -441,6 +475,12 @@ def main(group):
         segs += o
         bad += b
         nseeds += k
+    return _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath)
+
+
+def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
+    """The traced arcs (segs) cut at the exact points they run through, the further surfaces of curves kept whole
+    marked, arcs found twice kept once; written to a4_arcs_<group>.pkl."""
     # (an arc running through an exact point of the map is cut there: a curve's own points are where the surfaces
     #  cross it, and a curve kept whole (A4_WHOLE_PAIR) can lack a point of another curve sharing one of its pieces
     #  (ixitic sheet 3 kept whole: a line traced once whole by one curve and once in two by another, the cut point
@@ -456,16 +496,22 @@ def main(group):
             t_ = todo.pop()
             Q = np.asarray(t_["pts"], float)
             hit = None
-            for m in range(1, len(Q) - 2):              # (segment m .. m+1, away from the arc's ends)
+            for m in range(len(Q) - 1):                 # (segment m .. m+1, the end ones too)
                 A_, B_ = Q[m], Q[m + 1]
                 h = np.linalg.norm(B_ - A_)
-                for pi in tP.query_ball_point((A_ + B_) / 2, h / 2 + 1e-9):
-                    if pi in t_["ends"]:
+                sag = max(1e-6, 0.05 * h)
+                for pi in tP.query_ball_point((A_ + B_) / 2, h / 2 + sag):
+                    if pi in t_["ends"] or min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) <= 1e-6:
                         continue
                     tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
-                    # (on the arc: within 1e-6 of its traced chain, the chain's sag between steps)
-                    if np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi]) < 1e-6 and \
-                            min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) > 1e-6:
+                    d_ = np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi])
+                    # (on the arc: on its traced chain to 1e-6, or beside it within the chain's sag between steps
+                    #  and on the arc's curve, its surfaces vanishing there. The sag passes 1e-6 where the steps are
+                    #  long: on ixoic sheet 5 a line on 48 surfaces was traced once whole by a round-5 curve and once
+                    #  in three by two others, its two cut points 1.7e-6 and 2.7e-6 from the whole arc's chain; uncut,
+                    #  the whole arc and the three were kept both, and every surface through the line had a face of
+                    #  no area between them, reading nothing. And the first and last steps were skipped)
+                    if d_ < 1e-6 or (d_ < sag and _on_curve(PA[pi], curves[t_["curve"]]["on"])):
                         hit = (m, pi)
                         break
                 if hit:
