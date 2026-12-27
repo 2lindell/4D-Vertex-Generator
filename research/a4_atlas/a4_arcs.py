@@ -490,46 +490,48 @@ def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
     PA = np.array([np.asarray(q, float) for q in Pts])
     tP = _KDT(PA)
     cut_segs, ncut = [], 0
-    for s_ in segs:
-        todo = [s_]
-        while todo:
-            t_ = todo.pop()
-            Q = np.asarray(t_["pts"], float)
-            hit = None
-            # (all the arc's steps looked up at once: one query per step took over 50 minutes on ixoic sheet 5)
-            H_ = np.linalg.norm(Q[1:] - Q[:-1], axis=1)
-            SAG = np.maximum(1e-6, 0.05 * H_)
-            near = tP.query_ball_point((Q[1:] + Q[:-1]) / 2, H_ / 2 + SAG)
-            for m in range(len(Q) - 1):                 # (segment m .. m+1, the end ones too)
-                if not near[m]:
-                    continue
-                A_, B_ = Q[m], Q[m + 1]
-                h, sag = H_[m], SAG[m]
-                for pi in sorted(near[m]):
-                    if pi in t_["ends"] or min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) <= 1e-6:
-                        continue
-                    tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
-                    d_ = np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi])
-                    # (on the arc: on its traced chain to 1e-6, or beside it within the chain's sag between steps
-                    #  and on the arc's curve, its surfaces vanishing there. The sag passes 1e-6 where the steps are
-                    #  long: on ixoic sheet 5 a line on 48 surfaces was traced once whole by a round-5 curve and once
-                    #  in three by two others, its two cut points 1.7e-6 and 2.7e-6 from the whole arc's chain; uncut,
-                    #  the whole arc and the three were kept both, and every surface through the line had a face of
-                    #  no area between them, reading nothing. And the first and last steps were skipped)
-                    if d_ < 1e-6 or (d_ < sag and _on_curve(PA[pi], curves[t_["curve"]]["on"])):
-                        hit = (m, pi)
-                        break
-                if hit:
-                    break
-            if hit is None:
-                cut_segs.append(t_)
+    for t_ in segs:
+        Q = np.asarray(t_["pts"], float)
+        # (all the arc's steps looked up at once, and every point it runs through found in one pass, then the arc
+        #  cut at all of them in order along it: one query per step, and the halves searched again after each cut,
+        #  took over an hour on ixoic sheet 5)
+        H_ = np.linalg.norm(Q[1:] - Q[:-1], axis=1)
+        SAG = np.maximum(1e-6, 0.05 * H_)
+        near = tP.query_ball_point((Q[1:] + Q[:-1]) / 2, H_ / 2 + SAG)
+        hits = {}
+        for m in range(len(Q) - 1):                     # (segment m .. m+1, the end ones too)
+            if not near[m]:
                 continue
-            m, pi = hit
-            ncut += 1
-            Qa = np.vstack([Q[:m + 1], PA[pi]])
-            Qb = np.vstack([PA[pi], Q[m + 1:]])
-            todo.append(dict(t_, ends=(t_["ends"][0], pi), pts=Qa))
-            todo.append(dict(t_, ends=(pi, t_["ends"][1]), pts=Qb))
+            A_, B_ = Q[m], Q[m + 1]
+            h, sag = H_[m], SAG[m]
+            for pi in near[m]:
+                if pi in t_["ends"] or pi in hits or \
+                        min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) <= 1e-6:
+                    continue
+                tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
+                d_ = np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi])
+                # (on the arc: on its traced chain to 1e-6, or beside it within the chain's sag between steps and
+                #  on the arc's curve, its surfaces vanishing there. The sag passes 1e-6 where the steps are long: on
+                #  ixoic sheet 5 a line on 48 surfaces was traced once whole by a round-5 curve and once in three by
+                #  two others, its two cut points 1.7e-6 and 2.7e-6 from the whole arc's chain; uncut, the whole arc
+                #  and the three were kept both, and every surface through the line had a face of no area between
+                #  them, reading nothing. And the first and last steps were skipped)
+                if d_ < 1e-6 or (d_ < sag and _on_curve(PA[pi], curves[t_["curve"]]["on"])):
+                    hits[pi] = (m, float(tt))
+        if not hits:
+            cut_segs.append(t_)
+            continue
+        ncut += len(hits)
+        order = sorted(hits, key=lambda q: hits[q])
+        start_i, start_p, prev = 0, None, t_["ends"][0]
+        for pi in order:
+            m, _ = hits[pi]
+            body = Q[start_i:m + 1]
+            piece = np.vstack(([start_p] if start_p is not None else []) + [body, PA[pi][None, :]]) \
+                if start_p is not None else np.vstack([body, PA[pi][None, :]])
+            cut_segs.append(dict(t_, ends=(prev, pi), pts=piece))
+            start_i, start_p, prev = m + 1, PA[pi], pi
+        cut_segs.append(dict(t_, ends=(prev, t_["ends"][1]), pts=np.vstack([start_p[None, :], Q[start_i:]])))
     if ncut:
         print(f"  {ncut} arcs cut at an exact point they ran through", flush=True)
     segs = cut_segs
