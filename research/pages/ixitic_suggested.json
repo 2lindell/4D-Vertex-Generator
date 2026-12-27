@@ -22,20 +22,20 @@
    "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66 10,4^4,3^8) and cells as the exact map's shape"
   ],
   "ixitic_region_16": [
-   "Zesbethi",
-   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (468,5^6,3^6) and cells as the exact map's shape"
+   "Desbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (468,5^6,3^6) and cells as the exact map's shape (final ixitic list of 2026-12-27; formerly Zesbethi)"
   ],
   "ixitic_region_17": [
-   "Hesbethi",
-   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5^4 10,4^6,3^4) and cells as the exact map's shape"
+   "Esbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5^4 10,4^6,3^4) and cells as the exact map's shape (final ixitic list of 2026-12-27; formerly Hesbethi)"
   ],
   "ixitic_region_18": [
-   "Thesbethi",
-   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (556668,4^6,3^4) and cells as the exact map's shape"
+   "Zesbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (556668,4^6,3^4) and cells as the exact map's shape (final ixitic list of 2026-12-27; formerly Thesbethi)"
   ],
   "ixitic_region_19": [
-   "Isbethi",
-   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5566668,4^3,3^6) and cells as the exact map's shape"
+   "Hesbethi",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (5566668,4^3,3^6) and cells as the exact map's shape (final ixitic list of 2026-12-27; formerly Isbethi)"
   ],
   "ixitic_region_20": [
    "Madwisbethi",
@@ -102,8 +102,8 @@
    "the list of 2026-12-27 names it: the same vertices, edges at a vertex (44,3^4) and cells as the exact map's shape"
   ],
   "gypsobtady": [
-   "Magypsobtady",
-   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66,44,3^8) and cells as the exact map's shape"
+   "Apsobtedy",
+   "the list of 2026-12-27 names it: the same vertices, edges at a vertex (66,44,3^8) and cells as the exact map's shape (final ixitic list of 2026-12-27; formerly Magypsobtady)"
   ],
   "petsobtady": [
    "Stitosbethi",
@@ -122,16 +122,20 @@
    "the list of 2026-12-27 (revised) names it Ratosbitdy, Rectangular Transitional Snub Bitetrahedral Dis120: the same vertices and edges at a vertex (44,3^8) as the exact map's line, and the same polychoron as the ixoic list's Ratosbited (formerly Regposbitad), 240 made Dis120"
   ],
   "magypsobtady": [
-   "Gigypsobtady",
-   "the list's Gyropodial rows of 2026-12-27 (revised): Great Gyropodial Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4. Great and Grand have identical data and so do the two exact-map regions; this one (the same polychoron as the ixoic line 85a06f9fec4f, first of the two along the line of the 180-class half-turns) is taken as Great, the naming rule leaving shapes of the same structure in any order"
+   "Mesbitady",
+   "the final ixitic list of 2026-12-27: Medial Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4. Medial and Great have identical data, as do the two exact-map regions; this one (the same polychoron as the ixoic line 85a06f9fec4f, ixoic list Magypsobted, ixo-1440-5, the formal list's great gyroprismatic variant 1; first of the two along the line of the 180-class half-turns) is taken as Medial, the naming rule leaving shapes of the same structure in any order"
   ],
   "ixitic_region_23": [
-   "Gagypsobtady",
-   "the list's Gyropodial rows of 2026-12-27 (revised): Grand Gyropodial Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4, identical to Great; this region (the same polychoron as the ixoic line 612fa060af7c, second of the two along the line) is taken as Grand"
+   "Gesbitady",
+   "the final ixitic list of 2026-12-27: Great Snub Bitetrahedral Dis120, edges 66,5^4,4^4,3^4, identical to Medial; this region (the same polychoron as the ixoic line 612fa060af7c, unnamed on the ixoic list; second of the two along the line) is taken as Great"
   ],
   "ixitic_region_12": [
-   "Esbethi",
-   "the list of 2026-12-27 names it: the same vertices and edges at a vertex (88,4^8,3^4) and vertex figure (55,44,3^14) as the exact map's region 12, the only row with that data; the same polychoron as the ixoic list's Gagypsobted (line 7880b9e5cd1a)"
+   "Gasbitady",
+   "the final ixitic list of 2026-12-27: Grand Snub Bitetrahedral Dis120, edges 88,4^8,3^4, vertex figure 55,44,3^14, the only row with that data; the same polychoron as the ixoic list's Gagypsobted (line 7880b9e5cd1a, ixo-1440-12, the formal list's great gyroprismatic variant 3)"
+  ],
+  "sagypsobtady": [
+   "Sesbitady",
+   "the final ixitic list of 2026-12-27: Small Snub Bitetrahedral Dis120 (formerly Sagypsobtady), edges 4^9,33; the same polychoron as the ixoic list's Sagypsobted"
   ]
  },
  "duplicates": {},
