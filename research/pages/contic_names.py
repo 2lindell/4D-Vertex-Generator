@@ -98,9 +98,9 @@ OXITIC = {
     "thedwosbitac": ("Theta Disphenoidal Omnisnub Bitetrahedral 48", ""),
     "alosbitic": ("Alpha omnisnub Bitetrahedral 48", ""),
     "gosbitic": ("Gamma Omnisnub Bitetrahedral 48", ""),
-    "sabertetic": ("Small Birhombitetratetrahedral 48", "a lower-symmetry sabric"),
-    "mabertetic": ("Medial Birhombitetratetrahedral 48", "a lower-symmetry mabric"),
-    "gabertetic": ("Great Birhombitetratetrahedral 48", "a lower-symmetry gabric"),
+    "sabretic": ("Small Birhombitetrahedral 48", "a lower-symmetry sabric"),
+    "mabretic": ("Medial Birhombitetrahedral 48", "a lower-symmetry mabric"),
+    "gabretic": ("Great Birhombitetrahedral 48", "a lower-symmetry gabric"),
     "tetosbitac": ("Tetrahedral Transitional Omnisnub Bitetrahedral 48", "a lower-symmetry snoc"),
     "sabtutic": ("Small Bitruncatotetrahedral 48", ""),
     "stitosbetic": ("Small Triangular Transitional Omnisnub Bitetrahedral 48", ""),
@@ -128,8 +128,8 @@ OXITIC = {
     "gawosbitac": ("Great Antiwedged Omnisnub Bitetrahedral 48", ""),
     "hepyosbitac": ("Eta Pyramidic Omnisnub Bitetrahedral 48", ""),
     "abiostbitac": ("Alpha Bipyramidic Omnisnub Bitetrahedral 48", ""),
-    "totabertetic": ("Triangular Transitional Birhombitetratetrahedral 48", "a lower-symmetry respic"),
-    "tetabertetic": ("Tetrahedral Transitional Birhombitetratetrahedral 48", "a lower-symmetry recont"),
+    "totabretic": ("Triangular Transitional Birhombitetrahedral 48", "a lower-symmetry respic"),
+    "tetabretic": ("Tetrahedral Transitional Birhombitetrahedral 48", "a lower-symmetry recont"),
     "tatbitutic": ("Triangular Transitional Bitruncatotetrahedral 48", ""),
     "tagywosbitac": ("Transitional Gyrowedged Omnisnub Bitetrahedral 48", ""),
     "megwosbitic": ("Medial Gyrowedged Omnisnub Bitetrahedral 48", ""),
@@ -141,11 +141,11 @@ OXITIC = {
 
 # (notes added to an entry's text on the Icoic and Contic Isogonals page)
 OXITIC_NOTES = {
-    "tetabertetic": "It is a curve in the mirror β4 = 0: all 12 of its equations meet the "
-                    "mirror in one straight line, β1 + (1 - √2/2)(β2 - β3) = 0, between the mirror walls gabertetic "
-                    "and sabertetic.",
-    "totabertetic": "It is a curve in the mirror β4 = 0, where stitosbetic's quadric meets "
-                    "the mirror, between the mirror walls mabertetic and sabertetic.",
+    "tetabretic": "It is a curve in the mirror β4 = 0: all 12 of its equations meet the "
+                    "mirror in one straight line, β1 + (1 - √2/2)(β2 - β3) = 0, between the mirror walls gabretic "
+                    "and sabretic.",
+    "totabretic": "It is a curve in the mirror β4 = 0, where stitosbetic's quadric meets "
+                    "the mirror, between the mirror walls mabretic and sabretic.",
     "tatbitutic": "It is a curve in the mirror β2 = 0: all 5 of its equations meet the "
                   "mirror in one conic, between the mirror walls gabtutic and sabtutic.",
     "hepyosbitac": "It is the wall between Ladwosbitac and Mudwosbitac, on Gapyosbitac's quadric: the flat moment of a "

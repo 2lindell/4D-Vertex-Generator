@@ -348,7 +348,7 @@ List entries no viewer shape matched:
 | zepyosbitac | wall | 576 | bi-trapezopyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | abiostbitac | wall | 576 | small bipyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | epyosbitac | wall | 576 | medial trapezopyramidal omnisnub bitetrahedral tetracontoctachoron variant 1 | counts and edge classes |
-| gabertetic | wall | 576 | subsymmetrical great birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
+| gabretic | wall | 576 | subsymmetrical great birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | ebiostbitac | wall | 576 | great bipyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | gabtutic | wall | 576 | great bitruncatotetrahedral tetracontoctachoron | counts and edge classes |
 | gapyosbitac | wall | 576 | small trapezopyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
@@ -357,11 +357,11 @@ List entries no viewer shape matched:
 | gitatosbitac | wall | 576 | bigyrofrustal omnisnub bitetrahedral tetracontoctachoron variant 1 | several entries; the variant settled by the Drive file oxi-576-6.off (same face lattice) |
 | gotosbitac | wall | 576 | octahedral omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | hepyosbitac | wall | 576 | great trapezopyramidal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| sabertetic | wall | 576 | subsymmetrical small birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
+| sabretic | wall | 576 | subsymmetrical small birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | gigwosbitic | wall | 576 | gyrowedged omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | mitatosbitac | wall | 576 | great ambofrustal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | motosbitac | wall | 576 | biapiculatotetrahedral omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| mabertetic | wall | 576 | subsymmetrical medial birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
+| mabretic | wall | 576 | subsymmetrical medial birhombatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | sabtutic | wall | 576 | small bitruncatotetrahedral tetracontoctachoron | counts and edge classes |
 | sawosbitac | wall | 576 | small antiwedged omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | sigwosbitic | wall | 576 | gyrowedged gyropodial omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
@@ -377,8 +377,8 @@ List entries no viewer shape matched:
 | tagywosbitac | line | 576 | gyrowedged ambofrustal omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
 | tatbitutic | line | 576 | transitional bitruncatotetrahedral tetracontoctachoron | counts and edge classes |
 | stawosbitac | line | 576 | transitional antiwedged omnisnub bitetrahedral tetracontoctachoron | counts and edge classes |
-| tetabertetic | line | 576 | subsymmetrical rectified tetracontoctachoron | counts and edge sizes (subsymmetrical) |
-| totabertetic | line | 576 | subsymmetrical rectified small prismatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
+| tetabretic | line | 576 | subsymmetrical rectified tetracontoctachoron | counts and edge sizes (subsymmetrical) |
+| totabretic | line | 576 | subsymmetrical rectified small prismatotetracontoctachoron | counts and edge sizes (subsymmetrical) |
 | bipec | line | 288 | biprismatotetracontoctachoron | counts and edge classes |
 | sebtic | line | 288 | snub bitetrahedral tetracontoctachoron | counts and edge classes |
 | bitac | line | 192 | bitetrahedral tetracontoctachoron | counts and edge classes |

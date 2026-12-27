@@ -69,7 +69,7 @@ def locus(s, surfaces):
     if min(b) < 1e-12 and (s["kind"] == "line" or not on):
         return []                                  # (on a mirror face or edge: the zero betas stay zero)
     return on                                      # (a wall on a mirror face that a map surface also crosses there
-                                                   #  keeps that surface too, or every step leaves it: tetabertetic)
+                                                   #  keeps that surface too, or every step leaves it: tetabretic)
 
 
 def job(s):

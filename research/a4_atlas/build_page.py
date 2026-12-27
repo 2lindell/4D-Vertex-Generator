@@ -22,10 +22,6 @@ sys.path.insert(0, os.path.join(ROOT, "f4_atlas"))
 import f4_map as F4M  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "pages"))
 from symmetry_list import same_as  # noqa: E402  (each shape's name under its full symmetry)
-try:                                     # (the formal names list matched to the maps' shapes: pages/formal_names.py)
-    FORMAL = json.load(open(os.path.join(ROOT, "pages", "formal_names.json"), encoding="utf-8"))
-except FileNotFoundError:
-    FORMAL = {}
 
 # (every A4 symmetry: the ones not mapped yet are listed, greyed)
 SYMMETRIES = [
@@ -109,13 +105,13 @@ OXITIC_COMMON = [
     "(f4_atlas/f4_signmap.py). Each shape is marked at a point near the middle of its piece, read to confirm it.",
     "<b>Names.</b> The community's agreed list (research/pages/oxitic_list.txt), matched by vertices and the edges at "
     "a vertex (research/pages/oxitic_match.py).",
-    "<b>Curves in a mirror.</b> Tetabertetic, totabertetic and tatbitutic are curves in a mirror, each between two of "
+    "<b>Curves in a mirror.</b> Tetabretic, totabretic and tatbitutic are curves in a mirror, each between two of "
     "the mirror's walls, drawn as lines.",
     "<b>Two lines the exact map found.</b> Gatawosbitac (where the bipyramidic sheet crosses the octahedral transitional "
     "one) and Awtotisbetic (where the octahedral and triangular transitional sheets cross), as the list of 2026-12-06 "
     "names them (matched by their edge profiles).",
     "<b>Names under the full symmetry.</b> A shape that is a higher symmetry's polychoron carries that name too: "
-    "sabertetic = sabric, tetosbitac = snoc.",
+    "sabretic = sabric, tetosbitac = snoc.",
     "So the map has 19 regions, 30 walls, 13 lines and 4 points."]
 
 
@@ -802,9 +798,8 @@ def main(fam="a4"):
             sa = same_as(t["id"])               # (its name under the full symmetry, from the community's list)
             if sa and sa["id"] != t["id"]:
                 t["same"] = sa
-            fn = FORMAL.get(g, {}).get(t["id"])   # (its formal name, from pages/4D isogonals.txt: pages/formal_names.py)
-            if fn:                              #  replaces the shape's own full name, in the same title case
-                t["name"] = " ".join(w if w == "or" else w[:1].upper() + w[1:] for w in fn.split(" "))
+            # (formal names from pages/4D isogonals.txt are kept apart in pages/formal_names.json, an alternative
+            #  naming that the viewers do not show: the shapes keep the names of the community's list)
     type_css = (f":root {{ {' '.join(light)} }}\n@media (prefers-color-scheme: dark) {{ :root:not([data-theme=\"light\"]) "
                 f"{{ {' '.join(dark)} }} }}\n:root[data-theme=\"dark\"] {{ {' '.join(dark)} }}")
     out = os.environ.get("PAGE_OUT") or os.path.join(ROOT, "..", "assets", FAM["out"])

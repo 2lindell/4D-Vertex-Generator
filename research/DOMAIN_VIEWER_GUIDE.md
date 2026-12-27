@@ -537,8 +537,8 @@ Shown when the wall is selected (`f4_curved.shells_outlines`; template lines 284
   or lie on an outer face of the domain (where the region goes on across the glue). Report any other edge: it is a
   missing face (`sheets.py` prints the open edges per region).
 - **Faces of the domain are never a region's boundary.** Where a region carries on past a mirror or a fold, it is
-  open there: no fill on any face. A face shows only where a real wall lies in it (sabertetic, mabertetic and
-  gabertetic lie in β1 = 0; megwosbitic and sigwosbitic in the fold b2 = b4).
+  open there: no fill on any face. A face shows only where a real wall lies in it (sabretic, mabretic and
+  gabretic lie in β1 = 0; megwosbitic and sigwosbitic in the fold b2 = b4).
 - **Walls in a face.** A wall whose copy lies in a face of the domain is added, and assigned to the region beside it,
   even where the domain's own data have none of it there. Megwosbitic was missing for exactly this reason.
 - **A region's outline**, shown when it is selected:

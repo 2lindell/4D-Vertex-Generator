@@ -305,10 +305,10 @@ def f4_shapes(group):
 
 
 # (three of the atlas's oxitic "walls" are curves in a mirror, each where two of the mirror's walls meet: their seeds lie
-#  on the mirror and on a second surface (totabertetic: beta4 = 0 and the quadric of stitosbetic), and every point
-#  beside them in the mirror reads one of the two walls (tetabertetic: gabertetic | sabertetic; totabertetic:
-#  mabertetic | sabertetic; tatbitutic: gabtutic | sabtutic). In the map they are lines)
-MIRROR_CURVES = {"tetabertetic", "totabertetic", "tatbitutic"}
+#  on the mirror and on a second surface (totabretic: beta4 = 0 and the quadric of stitosbetic), and every point
+#  beside them in the mirror reads one of the two walls (tetabretic: gabretic | sabretic; totabretic:
+#  mabretic | sabretic; tatbitutic: gabtutic | sabtutic). In the map they are lines)
+MIRROR_CURVES = {"tetabretic", "totabretic", "tatbitutic"}
 
 
 def oxitic_shapes(W):

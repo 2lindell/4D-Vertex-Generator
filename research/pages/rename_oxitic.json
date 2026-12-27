@@ -1,5 +1,5 @@
 {
- "_about": "oxitic map ids and names from the community's list (symmetry_list.txt, 2026-12-06), matched by oxitic_match.py on vertex counts and edge profiles; the two lines the exact map found matched by their edge profiles",
+ "_about": "oxitic map ids and names from the community's list (symmetry_list.txt, 2026-12-06), matched by oxitic_match.py on vertex counts and edge profiles; the two lines the exact map found matched by their edge profiles; the birhombitetrahedral shapes renamed by the list of 2026-12-27 (Mabretic etc.; Small and Medial by the data: 4^10 Mabretic, 4^4,3^6 Sabretic)",
  "rename": {
   "b577195e5701": [
    "Zosbitic",
@@ -122,12 +122,24 @@
    "Great Transitional Antiwedged Omnisnub Bitetrahedral 48"
   ],
   "8da3f28a95bc": [
-   "Sabertetic",
-   "Small Birhombitetratetrahedral 48"
+   "Sabretic",
+   "Small Birhombitetrahedral 48"
   ],
   "7443559f1ee3": [
-   "Mabertetic",
-   "Medial Birhombitetratetrahedral 48"
+   "Mabretic",
+   "Medial Birhombitetrahedral 48"
+  ],
+  "89590d9cc67a": [
+   "Gabretic",
+   "Great Birhombitetrahedral 48"
+  ],
+  "6f4a50387244": [
+   "Totabretic",
+   "Triangular Transitional Birhombitetrahedral 48"
+  ],
+  "223f1e4ac3a9": [
+   "Tetabretic",
+   "Tetrahedral Transitional Birhombitetrahedral 48"
   ]
  },
  "by_key": true

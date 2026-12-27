@@ -21,8 +21,8 @@ Total 63 shapes.
 
 | shape | mirror | its equations restricted to the mirror | between |
 |---|---|---|---|
-| tetabertetic | b4 = 0 | all 12 share the line b1 + (1 − √2/2)(b2 − b3) = 0 | gabertetic, sabertetic |
-| totabertetic | b4 = 0 | its one quadric is stitosbetic's: stitosbetic's surface meeting the mirror | mabertetic, sabertetic |
+| tetabretic | b4 = 0 | all 12 share the line b1 + (1 − √2/2)(b2 − b3) = 0 | gabretic, sabretic |
+| totabretic | b4 = 0 | its one quadric is stitosbetic's: stitosbetic's surface meeting the mirror | mabretic, sabretic |
 | tatbitutic | b2 = 0 | all 5 share one conic | gabtutic, sabtutic |
 
 The atlas found them in its survey of the mirror faces and counted them as walls there.
@@ -56,16 +56,16 @@ the fold. All lie on mirrors, so both sheets share them.
 
 | wall | vertices | cells | where | sheets |
 |---|---|---|---|---|
-| tetabertetic | 576 | 336 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
-| totabertetic | 576 | 384 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
+| tetabretic | 576 | 336 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
+| totabretic | 576 | 384 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
 | tatbitutic | 576 | 672 | face b2 = 0, face b3 = 0, line b1 = b4, b2 = 0, line b1 = b4, b3 = 0 | ox, oxb |
 | snoc_oxitic | 576 | 816 | on b1 - sqrt(2)*b2/2 + b2 - b3 + sqrt(2)*b3/2 - b4…; face b2 = 0 | ox |
-| sabertetic | 576 | 864 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
+| sabretic | 576 | 864 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
 | (unnamed wall b86bc6) | 576 | 1008 | on b2 - b3… | ox |
-| gabertetic | 576 | 1056 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
+| gabretic | 576 | 1056 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
 | sabtutic | 576 | 1152 | face b2 = 0, face b3 = 0, line b1 = b4, b2 = 0, line b1 = b4, b3 = 0 | ox, oxb |
 | stitosbetic | 576 | 1248 | on b1**2 - sqrt(2)*b1*b2 + b1*b2 - 2*b1*b3 - b1*b4 + b2**2 - b2…; on b1*b3 - sqrt(2)*b1*b4/2 + b1*b4 - sqrt(2)*b2*b3/2 + b2*b3 - …; face b2 = 0; face b2 = 0, fold b1 = b4 | ox, oxb |
-| mabertetic | 576 | 1248 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
+| mabretic | 576 | 1248 | face b4 = 0, line b2 = b4 = 0 | ox, oxb |
 | (unnamed wall d43bc4) | 576 | 1728 | on b1*b2 + sqrt(2)*b1*b3/2 - sqrt(2)*b2*b4/2 - b3*b4… | ox |
 | (unnamed wall 0f3812) | 576 | 1728 | on b1*b3 - sqrt(2)*b2*b4 + b2*b4 - 2*b3*b4 + sqrt(2)*b3*b4… | ox |
 | mitatosbitac | 576 | 1824 | on b1**2 - sqrt(2)*b1*b2 + b1*b2 - 2*b1*b3 - b1*b4 + b2**2 - b2… | ox |

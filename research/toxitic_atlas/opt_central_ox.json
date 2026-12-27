@@ -768,7 +768,7 @@
   },
   {
    "group": "oxitic",
-   "name": "tetabertetic",
+   "name": "tetabretic",
    "kind": "wall",
    "degrees": 2,
    "key": "223f1e4ac3a9",
@@ -810,13 +810,13 @@
    ],
    "depth": 142510.91587647382,
    "central_status": "no deeper point found: the seed itself",
-   "opt_off": "optimized_off/oxitic/tetabertetic_576v_336c_opt.off",
+   "opt_off": "optimized_off/oxitic/tetabretic_576v_336c_opt.off",
    "opt_counts": [
     576,
     336
    ],
    "off_R": 2.132241882311906,
-   "central_off": "central_off/oxitic/tetabertetic_576v_336c_central.off",
+   "central_off": "central_off/oxitic/tetabretic_576v_336c_central.off",
    "central_counts": [
     576,
     336
@@ -825,7 +825,7 @@
   },
   {
    "group": "oxitic",
-   "name": "totabertetic",
+   "name": "totabretic",
    "kind": "wall",
    "degrees": 2,
    "key": "6f4a50387244",
@@ -856,13 +856,13 @@
    ],
    "depth": 218615.11339772132,
    "central_status": "deepest point of the shape",
-   "opt_off": "optimized_off/oxitic/totabertetic_576v_384c_opt.off",
+   "opt_off": "optimized_off/oxitic/totabretic_576v_384c_opt.off",
    "opt_counts": [
     576,
     384
    ],
    "off_R": 3.671423035346892,
-   "central_off": "central_off/oxitic/totabertetic_576v_384c_central.off",
+   "central_off": "central_off/oxitic/totabretic_576v_384c_central.off",
    "central_counts": [
     576,
     384
@@ -971,7 +971,7 @@
   },
   {
    "group": "oxitic",
-   "name": "sabertetic",
+   "name": "sabretic",
    "kind": "wall",
    "degrees": 2,
    "key": "8da3f28a95bc",
@@ -1000,13 +1000,13 @@
    ],
    "depth": 0.37969470982934206,
    "central_status": "deepest point of the shape; seams (mirrors / fold that do not bound the shape) not counted",
-   "opt_off": "optimized_off/oxitic/sabertetic_576v_864c_opt.off",
+   "opt_off": "optimized_off/oxitic/sabretic_576v_864c_opt.off",
    "opt_counts": [
     576,
     864
    ],
    "off_R": 1.3065629648763804,
-   "central_off": "central_off/oxitic/sabertetic_576v_864c_central.off",
+   "central_off": "central_off/oxitic/sabretic_576v_864c_central.off",
    "central_counts": [
     576,
     864
@@ -1061,7 +1061,7 @@
   },
   {
    "group": "oxitic",
-   "name": "gabertetic",
+   "name": "gabretic",
    "kind": "wall",
    "degrees": 2,
    "key": "89590d9cc67a",
@@ -1090,13 +1090,13 @@
    ],
    "depth": 0.17646992451346155,
    "central_status": "deepest point of the shape; seams (mirrors / fold that do not bound the shape) not counted",
-   "opt_off": "optimized_off/oxitic/gabertetic_576v_1056c_opt.off",
+   "opt_off": "optimized_off/oxitic/gabretic_576v_1056c_opt.off",
    "opt_counts": [
     576,
     1056
    ],
    "off_R": 3.414218533540962,
-   "central_off": "central_off/oxitic/gabertetic_576v_1056c_central.off",
+   "central_off": "central_off/oxitic/gabretic_576v_1056c_central.off",
    "central_counts": [
     576,
     1056
@@ -1200,7 +1200,7 @@
   },
   {
    "group": "oxitic",
-   "name": "mabertetic",
+   "name": "mabretic",
    "kind": "wall",
    "degrees": 2,
    "key": "7443559f1ee3",
@@ -1229,13 +1229,13 @@
    ],
    "depth": 0.009880882316211205,
    "central_status": "no deeper point found: the seed itself; seams (mirrors / fold that do not bound the shape) not counted",
-   "opt_off": "optimized_off/oxitic/mabertetic_576v_1248c_opt.off",
+   "opt_off": "optimized_off/oxitic/mabretic_576v_1248c_opt.off",
    "opt_counts": [
     576,
     1248
    ],
    "off_R": 15.782434946555005,
-   "central_off": "central_off/oxitic/mabertetic_576v_1248c_central.off",
+   "central_off": "central_off/oxitic/mabretic_576v_1248c_central.off",
    "central_counts": [
     576,
     1248

@@ -30,7 +30,7 @@ Otatosbitac is where the octahedral transitional sheet (Gotosbitac on one side, 
 
 - Edges: 576+576+576 trigonic, 288+288+288 tetragonic, 576 pentagonic and 288 octagonic (a 12-faced dualcell).
 - Faces: 192+192 equits, 576 irregular quadrilaterals and six types of 576 scalene triangles.
-- Its 192 retrips have 9 vertices each: 8 triangles and 3 squares, as in Totabertetic.
+- Its 192 retrips have 9 vertices each: 8 triangles and 3 squares, as in Totabretic.
 - Next to Sotosbitac (558,4^3,3^8; 1728 cells), its counts fit each pair of Sotosbitac's 192x2 trigypos fusing into one retrip and the 288 irr. octs flattening into hexflanges. That loses two trigonic edges at each vertex.
 - Key on the exact map: `3398d34513d3`.
 

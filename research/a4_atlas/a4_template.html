@@ -197,7 +197,7 @@ const SHAPE_MAPS = { ixitic: "ixitic_shape_map.html" };   // (research/symmap/sh
     let D = null, byId = {}, state = { sel: new Set() }, pinned = false;
     const color = (t) => css(t.color);
     const label = (t) => t.id;
-    // (the same polychoron's name under its full symmetry, from the community's list: "sabertetic = sabric")
+    // (the same polychoron's name under its full symmetry, from the community's list: "sabretic = sabric")
     const sameAs = (t) => (t && t.same ? ` = ${t.same.id}` : "");
     const visibleFor = (id) => !state.sel.size || state.sel.has(id);
 

@@ -39,7 +39,7 @@ def describe(sub, items):
 
 
 # (oxitic shapes the atlas listed as walls that are curves in a mirror, between two of its walls: lines)
-MIRROR_CURVES = {"tetabertetic", "totabertetic", "tatbitutic"}
+MIRROR_CURVES = {"tetabretic", "totabretic", "tatbitutic"}
 
 
 def tol(kind, snub):

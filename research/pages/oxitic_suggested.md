@@ -1,7 +1,7 @@
 # Suggested names for unnamed oxitic shapes
 
 The list names an oxitic shape from its cells: the 48-cell orbit gives the stem (snits: Omnisnub Bitetrahedral, as
-Sosbitic; ratets: Birhombitetratetrahedral, as Sabertetic; tuts: Bitruncatotetrahedral, as Sabtutic), the other cells
+Sosbitic; ratets: Birhombitetrahedral, as Sabretic; tuts: Bitruncatotetrahedral, as Sabtutic), the other cells
 give the modifiers, and Small / Medial / Great / Grand tell apart shapes whose cells read the same. Each rule below is
 read off the list entries named in it. Every shape is first put in the page's words (describe.py, CONTIC_SUB = ox or
 oxb, cached in oxitic_described.json). Within one stem and set of modifiers the shapes are taken in the atlas's order
@@ -16,8 +16,8 @@ series takes its words from a listed shape in it where there is one (Awosbitac i
 pyramids; Gosbitic is in the plain series), so new shapes join the list's series; Grand, the list's fourth size word
 (Gadwosbitac), follows Great. A listed name lettered anew in a Greek series, or a name suggested earlier, is kept in
 the record (listed as ..., suggested earlier as ...) and shown on the page beside the new one. Lower-symmetry copies
-of contic shapes are named as the list names its own (sabric, Small Birhombato48 -> sabertetic, Small
-Birhombitetratetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
+of contic shapes are named as the list names its own (sabric, Small Birhombato48 -> sabretic, Small
+Birhombitetrahedral 48). The three walls with tricapped triangular prisms (14-faced cells of nine vertices) are Tricapped Transitional, a
 word the project approved (2026-12-02), as the list's Cubic, Prismatic and Triangular Transitional.
 
 | suggested | full name | atlas name | atlas key | kind | vertices | cells (list words, orbits) |

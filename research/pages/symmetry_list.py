@@ -3,7 +3,7 @@ headed by the symmetry's name and bracket).
 
 Columns: name, full name, symmetry, vertices, vertex figure, edge figure, ..., then at index 15 either the
 subsymmetries a fully symmetric shape also has (symmetry names: "Kipennic, 1,2-swapturn, ...") or, for a shape of a
-subsymmetry, the name of the same shape under its full symmetry ("Sabric" for sabertetic under oxitic).
+subsymmetry, the name of the same shape under its full symmetry ("Sabric" for sabretic under oxitic).
 
     entries()          -> {name (lower case): {"name", "full", "symmetry", "vertices", "same": name or None}}
     same_as(name)      -> {"id", "name", "symmetry"} of the full-symmetry version, or None
