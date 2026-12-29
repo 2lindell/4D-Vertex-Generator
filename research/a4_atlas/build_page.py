@@ -794,7 +794,8 @@ def main(fam="a4"):
         d["notes"] = (FAM["notes"](g, maps, syms) if "notes" in FAM else notes(g, maps) if fam == "a4" else notes_prism(g, maps, syms) if fam == "prism" else notes_f4(g, maps, syms) if fam == "f4"
                       else notes_h4(g, maps, syms) if fam == "h4" else notes_b4d4(g, maps, syms))
         for t in d["types"]:
-            t["shared"] = [names[h] for h in maps if h != g and t["id"] in ids[h]]
+            t["shared"] = (FAM["shared"](g, t, [h for h in maps if h != g and t["id"] in ids[h]], names)
+                           if "shared" in FAM else [names[h] for h in maps if h != g and t["id"] in ids[h]])
             sa = same_as(t["id"])               # (its name under the full symmetry, from the community's list)
             if sa and sa["id"] != t["id"]:
                 t["same"] = sa

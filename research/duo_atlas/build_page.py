@@ -124,19 +124,58 @@ def notes_duo(g, maps, syms):
                 "edges in different classes of the group): it has one name and two ids.",
                 "Ids: x and the first digits of the shape's arrangement key (one id for one polychoron on every map "
                 "of the page).",
+                "Markers: each shape is marked at the point of equal β of its place (the uniform points of the "
+                "reflection group whose chamber is drawn), except where the pair's duoprism group (its Wythoffian "
+                "symmetry) has a uniform point there: then every map of the pair marks that place at it (uniform.py; "
+                "read again on each map). Each map adds its own shapes' uniform and scaliform points beside the "
+                "markers (squares), never in place of them.",
                 "Degenerate (flat): on the circle edges and at the corners the images make a polygon."]},
             {"title": "Status", "status": True, "items": [
                 "Mapped: the groups without the swap of the two circles. The swap groups (p = q) depend on the "
                 "radii too: their maps are to come."]}]
 
 
+def shared(g, t, others, names):
+    """The "also under" note: the pair's other symmetries with the same polychoron, then how many maps of other
+    pairs have it (a polygon is on nearly every map: none listed)."""
+    if t.get("dim") == "flat":
+        return []
+    pr = g.split("_")[1:3]
+    mine = [h for h in others if h.split("_")[1:3] == pr]
+    rest = {tuple(h.split("_")[1:3]) for h in others if h.split("_")[1:3] != pr}
+    out = [names[h] + (f" ({h.split('_')[0]} family)" if h.split("_")[0] != g.split("_")[0] else "") for h in mine]
+    if rest:
+        out.append(f"{len(rest)} other polygon pair{'s' if len(rest) > 1 else ''}")
+    return out
+
+
+_add_uniform = BP.add_uniform
+
+
+def add_uniform(d, path, prefix, g, base=False):
+    """uniform.py's markers: first the main symmetry's (dippic's) uniform points for each place ("moves"), then the
+    map's own uniform and scaliform points (added beside the markers, never replacing them)."""
+    src = path.replace("_map.json", "_uniform.json")
+    if os.path.exists(src):
+        for mv in json.load(open(src)).get("moves", []):
+            for e in d["examples"]:
+                if e["id"] == mv["id"] and max(abs(a - b) for a, b in zip(e["q"], mv["from"])) < 1e-6:
+                    e.update(q=mv["q"], beta=mv["beta"], seed=mv["seed"])
+            for t in d["types"]:
+                if t["id"] == mv["id"]:
+                    t.update(seed=mv["seed"], beta=mv["beta"],
+                             example="the uniform point of the pair's duoprism group (all edges equal there)")
+    _add_uniform(d, path, prefix, g, base=False)
+
+
 def main():
+    BP.add_uniform = add_uniform
     syms = symmetries()
     BP.FAMILIES["duo"] = {"title": "Duoprism and Duoantiprism Symmetry Domain", "out": "duo_domain.html",
                           "dir": os.path.join(HERE, "maps"), "chamber": "duo",
                           "path": lambda key: next(s["path"] for s in syms if s["key"] == key),
                           "symmetries": [{k: v for k, v in s.items() if k != "path"} for s in syms],
-                          "notes": notes_duo}
+                          "notes": notes_duo, "shared": shared}
     BP.main("duo")
 
 
