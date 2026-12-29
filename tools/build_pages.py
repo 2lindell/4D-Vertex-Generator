@@ -164,7 +164,8 @@ def build(out: Path) -> list[str]:
     shutil.copy2(ROOT / "assets" / "a4_domain.html", out / "a4_domain.html")
     # ... and the B4, D4, F4, H4 and polyhedral prism Symmetry Domains (the same viewer: research/a4_atlas/build_page.py
     #     b4 d4 f4 h4 prism)
-    for name in ("b4_domain.html", "d4_domain.html", "f4_domain.html", "h4_domain.html", "prism_domain.html"):
+    for name in ("b4_domain.html", "d4_domain.html", "f4_domain.html", "h4_domain.html", "prism_domain.html",
+                 "duo_domain.html"):
         shutil.copy2(ROOT / "assets" / name, out / name)
     # ... and the Pennic and Decaic Isogonals page (research/pages/make_decaic_page.py), served on its own
     shutil.copy2(ROOT / "assets" / "decaic_isogonals.html", out / "decaic_isogonals.html")

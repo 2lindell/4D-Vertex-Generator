@@ -99,6 +99,20 @@ def readings(G, p, q):
     return {"chamber": [[str(m1), str(w1)], [str(m2), str(w2)]], "mirrors": ab, "shapes": out}, g
 
 
+def same_across(g, which, y, f1, f2, w):
+    """A zero line of one determinant at angle y (the other angle as at the seed f1, f2): the polychoron read just
+    before it, on it and just after it (at three radii), the same? (Four points of a cell meeting a plane while the
+    cell's hyperplane stays: the five-point determinant changes sign with no change of the hull.)"""
+    keys = set()
+    for d in (-1, 0, 1):
+        for r in (Fr(1, 5), Fr(1, 2), Fr(4, 5)):
+            a = float(y) + d * float(w) * 1e-3
+            th, ps = (a, f2) if which == 0 else (f1, a)
+            dd = g.describe(seed(th, ps, r))
+            keys.add(None if dd is None else dd["key"])
+    return len(keys) == 1 and None not in keys
+
+
 def certify(G, g, p, q):
     """Every neighbouring-cell row at the region's seed: its determinant f(U) g(V) (rank 1) with its lines' places off
     the open chamber; and at each face's seed (one angle fixed at its mirror): the determinant in the free angle, its
@@ -139,11 +153,20 @@ def certify(G, g, p, q):
                 for x in C.line_roots(c, M, which):
                     for y in ((x, (x + Fr(1, 2)) % 1) if isinstance(x, Fr) else (x, (x + 0.5) % 1)):
                         inside = (m < y < m + w) if isinstance(y, Fr) else (float(m) + 1e-12 < y < float(m + w) - 1e-12)
+                        if inside and fix != (None, None) and not C.sign_change(c, M, which, y):
+                            stats["touch"] = stats.get("touch", 0) + 1
+                            continue           # (a double zero: the five points meet a hyperplane and part again)
+                        if inside and same_across(g, which, y, f1, f2, w1 if which == 0 else w2):
+                            stats["same"] = stats.get("same", 0) + 1
+                            continue           # (the same polychoron on both sides and on it: no wall)
                         if inside:
                             ok = False
                             notes.append(f"row {row} at {(str(f1), str(f2))}: a zero {'th' if which == 0 else 'ps'}"
                                          f" = {y} inside")
-    notes.append(f"{stats['exact']} determinants checked exactly, {stats['one sign']} of one sign")
+    notes.append(f"{stats['exact']} determinants checked exactly, {stats['one sign']} of one sign"
+                 + (f", {stats['touch']} zeros on a face that only touch" if stats.get("touch") else "")
+                 + (f", {stats['same']} lines crossing with the same polychoron on both sides and on them"
+                    if stats.get("same") else ""))
     return ok, notes
 
 

@@ -125,3 +125,21 @@ def one_sign(c, M, box, n=41, seed=0):
     W = (V * np.exp(-1j * np.angle(V[i]))).real
     tol = 1e-9 * abs(V).max()
     return not ((W > tol).any() and (W < -tol).any())
+
+
+def sign_change(c, M, which, y, eps=1e-8):
+    """The determinant (one free angle, c's other power fixed) on either side of its zero y (turns): True when it
+    changes sign there (50 digits), False when it only touches zero."""
+    mp.mp.dps = 50
+    zeta = mp.exp(2j * mp.pi / M)
+    vals = []
+    for s in (-1, 1):
+        a = mp.mpf(float(y)) + s * eps
+        tot = 0
+        for k, P in c.items():
+            coef = sum(int(cc) * zeta ** mon[0] for mon, cc in zip(P.monoms(), P.coeffs()))
+            tot += coef * mp.exp(2j * mp.pi * k[which] * a)
+        vals.append(tot)
+    ph = mp.arg(vals[0]) if abs(vals[0]) > 0 else 0
+    r = [mp.re(v * mp.exp(-1j * ph)) for v in vals]
+    return r[0] * r[1] < 0

@@ -7202,7 +7202,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "fullrefl_p2mm",
@@ -7499,7 +7500,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "fullrefl_p2mg",
@@ -7701,7 +7703,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "flip",
@@ -7764,7 +7767,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "fullrefl_p2gg",
@@ -7842,7 +7846,8 @@
        "1/4"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "refl_cm",
@@ -7920,7 +7925,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    },
    {
     "key": "refl_pg",
@@ -8076,7 +8082,8 @@
        "3/4"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,2"
    }
   ]
  },
@@ -9829,7 +9836,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    },
    {
     "key": "fullrefl_p2mg",
@@ -10172,7 +10180,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    },
    {
     "key": "fullrefl_p2gg",
@@ -10250,7 +10259,8 @@
        "1/6"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    },
    {
     "key": "refl_cm",
@@ -10328,7 +10338,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    },
    {
     "key": "refl_cm",
@@ -10406,7 +10417,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    },
    {
     "key": "refl_pg",
@@ -10624,7 +10636,8 @@
        "1/6"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,3"
    }
   ]
  },
@@ -12223,7 +12236,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    },
    {
     "key": "fullrefl_p2mg",
@@ -12566,7 +12580,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    },
    {
     "key": "fullrefl_p2gg",
@@ -12644,7 +12659,8 @@
        "1/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    },
    {
     "key": "refl_cm",
@@ -12722,7 +12738,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    },
    {
     "key": "refl_cm",
@@ -12800,7 +12817,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    },
    {
     "key": "refl_pg",
@@ -13018,7 +13036,8 @@
        "1/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,4"
    }
   ]
  },
@@ -14617,7 +14636,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    },
    {
     "key": "fullrefl_p2mg",
@@ -14960,7 +14980,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    },
    {
     "key": "fullrefl_p2gg",
@@ -15038,7 +15059,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    },
    {
     "key": "refl_cm",
@@ -15116,7 +15138,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    },
    {
     "key": "refl_cm",
@@ -15194,7 +15217,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    },
    {
     "key": "refl_pg",
@@ -15412,7 +15436,8 @@
        "3/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 2,5"
    }
   ]
  },
@@ -21390,7 +21415,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "fullrefl_p2mm",
@@ -21670,7 +21696,8 @@
        "5/6"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "fullrefl_c2mm",
@@ -21764,7 +21791,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "fullrefl_p2mg",
@@ -21966,7 +21994,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "flip",
@@ -22029,7 +22058,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "fullrefl_p2gg",
@@ -22107,7 +22137,8 @@
        "1/6"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "refl_cm",
@@ -22185,7 +22216,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    },
    {
     "key": "refl_pg",
@@ -22341,7 +22373,8 @@
        "5/6"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,3"
    }
   ]
  },
@@ -24094,7 +24127,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    },
    {
     "key": "fullrefl_p2mg",
@@ -24437,7 +24471,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    },
    {
     "key": "fullrefl_p2gg",
@@ -24515,7 +24550,8 @@
        "1/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    },
    {
     "key": "refl_cm",
@@ -24593,7 +24629,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    },
    {
     "key": "refl_cm",
@@ -24671,7 +24708,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    },
    {
     "key": "refl_pg",
@@ -24889,7 +24927,8 @@
        "1/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,4"
    }
   ]
  },
@@ -26488,7 +26527,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    },
    {
     "key": "fullrefl_p2mg",
@@ -26831,7 +26871,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    },
    {
     "key": "fullrefl_p2gg",
@@ -26909,7 +26950,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    },
    {
     "key": "refl_cm",
@@ -26987,7 +27029,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    },
    {
     "key": "refl_cm",
@@ -27065,7 +27108,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    },
    {
     "key": "refl_pg",
@@ -27283,7 +27327,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 3,5"
    }
   ]
  },
@@ -31585,7 +31630,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "fullrefl_p2mm",
@@ -31865,7 +31911,8 @@
        "7/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "fullrefl_c2mm",
@@ -31959,7 +32006,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "fullrefl_p2mg",
@@ -32161,7 +32209,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "flip",
@@ -32224,7 +32273,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "fullrefl_p2gg",
@@ -32302,7 +32352,8 @@
        "1/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "refl_cm",
@@ -32380,7 +32431,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    },
    {
     "key": "refl_pg",
@@ -32536,7 +32588,8 @@
        "7/8"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,4"
    }
   ]
  },
@@ -34289,7 +34342,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    },
    {
     "key": "fullrefl_p2mg",
@@ -34632,7 +34686,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    },
    {
     "key": "fullrefl_p2gg",
@@ -34710,7 +34765,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    },
    {
     "key": "refl_cm",
@@ -34788,7 +34844,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    },
    {
     "key": "refl_cm",
@@ -34866,7 +34923,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    },
    {
     "key": "refl_pg",
@@ -35084,7 +35142,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 4,5"
    }
   ]
  },
@@ -37710,7 +37769,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "fullrefl_p2mm",
@@ -37990,7 +38050,8 @@
        "9/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "fullrefl_c2mm",
@@ -38084,7 +38145,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "fullrefl_p2mg",
@@ -38286,7 +38348,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "flip",
@@ -38349,7 +38412,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "fullrefl_p2gg",
@@ -38427,7 +38491,8 @@
        "1/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "refl_cm",
@@ -38505,7 +38570,8 @@
        "0"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    },
    {
     "key": "refl_pg",
@@ -38661,7 +38727,8 @@
        "9/10"
       ]
      ]
-    ]
+    ],
+    "belongs": "duoantiprism 5,5"
    }
   ]
  },

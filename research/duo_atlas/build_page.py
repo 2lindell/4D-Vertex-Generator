@@ -93,7 +93,9 @@ def notes_duo(g, maps, syms):
     how = ["The groups of the family are found in duo_atlas/families.py: every Rastanawi–Rote class instance whose "
            "order divides the full group's, put inside it by a translation (and a symmetry of the square) where it "
            "fits, kept when its rotations on the two circles are the full group's (smaller polygons are smaller "
-           "families) and when it is in Bowers's ortho-toroidal kingdom; one of each conjugacy class.",
+           "families) and when it is in Bowers's ortho-toroidal kingdom; one of each conjugacy class. A group of the "
+           "P,Q-duoprism family (P, Q even) that also fits in the P/2,Q/2-duoantiprism's group is that family's "
+           "(duo_atlas/reassign.py).",
            "No curved wall (duo_atlas/certify.py): for every pair of neighbouring cells at a seed inside the chamber "
            "and on each face, the determinant of five orbit points is a Laurent polynomial in e^{2iθ}, e^{2iψ} with "
            "coefficients in Q(ζ); a 2 × 2 minor test in Z[ζ] shows it is a product of a function of θ and one of ψ "
@@ -103,7 +105,8 @@ def notes_duo(g, maps, syms):
            "The shapes are read at the chamber's centre, its four faces, its four edges between the circles, and its "
            "two circle edges and corners (flat: polygons), each at the point of equal β, and at a second radius.",
            "β are a seed's distances to the four faces, scaled to sum to 1. The seed is in the standard basis: "
-           f"paste it into the generator's Coordinates mode with <code>{m['generator']}</code>."]
+           "paste it into the generator's Coordinates mode with the Toroidal groups family, class "
+           f"<code>{du['key']}</code>, parameters {', '.join(map(str, du['params']))} (<code>{m['generator']}</code>)."]
     return [{"title": "The domain", "items": dom},
             {"title": "How the map was made", "items": how},
             {"title": "Names and markers", "items": [
