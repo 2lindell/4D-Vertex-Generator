@@ -95,12 +95,11 @@ def build(kind, p, q, gr):
     g = D.group_of(G)
     ok, notes = D.certify(G, g, p, q) if not any(free) else D.certify_free(G, g, p, q, (m1, w1), (m2, w2))
     Mb = betas(W)
-    TET = 0.47 * np.array([[1, 0, -1 / np.sqrt(2)], [-1, 0, -1 / np.sqrt(2)], [0, 1, 1 / np.sqrt(2)],
-                           [0, -1, 1 / np.sqrt(2)]]) / np.sqrt(1.5)
+    TET = D.tet(w1, w2)                # (the chamber true to shape: its two circle edges 2 sin(pi w), the rest sqrt 2)
 
     def chart(b):
         """The join chart: a seed x = (r1 e^{i th}, r2 e^{i ps}) at a = (th - m1)/w1, c = (ps - m2)/w2 and
-        t = r2^2 / (r1^2 + r2^2) is drawn at (1-t)((1-a) P0 + a P1) + t((1-c) P2 + c P3) in a regular tetrahedron:
+        t = r2^2 / (r1^2 + r2^2) is drawn at (1-t)((1-a) P0 + a P1) + t((1-c) P2 + c P3) in the chamber's own flat tetrahedron (D.tet):
         the chamber's faces (th or ps at a mirror) are its faces and its edges its edges, each exactly."""
         x = W @ np.asarray(b, float)
         r1, r2 = np.hypot(x[0], x[1]), np.hypot(x[2], x[3])
@@ -242,6 +241,8 @@ if __name__ == "__main__":
             fam = next((f for f in fams or [] if (f["kind"], f["p"], f["q"]) == (kind, p, q)), None) or \
                 F.family(kind, p, q)
             for gr in fam["groups"]:
+                if gr.get("belongs"):          # (the duoantiprism family's group: built there; reassign.py)
+                    continue
                 if any(k in gr["key"] for k in ("swap", "p4")):
                     print(kind, p, q, gr["key"], gr["params"], "(swap group: its map needs r too; later)")
                     continue

@@ -35,8 +35,6 @@ import families as F                                        # noqa: E402
 from uniform_seeds import _fingerprints                      # noqa: E402
 from four_d_vertex_generator.off import compute_convex_hull  # noqa: E402
 
-TET = 0.47 * np.array([[1, 0, -1 / np.sqrt(2)], [-1, 0, -1 / np.sqrt(2)], [0, 1, 1 / np.sqrt(2)],
-                       [0, -1, 1 / np.sqrt(2)]]) / np.sqrt(1.5)
 
 
 def x_of(th, ps, t):
@@ -142,6 +140,7 @@ def chart(u, ch):
     (m1, w1), (m2, w2) = ch
     th, ps, tt = u
     a, c = (th - m1) / w1, (ps - m2) / w2
+    TET = D.tet(w1, w2)
     return (1 - tt) * ((1 - a) * TET[0] + a * TET[1]) + tt * ((1 - c) * TET[2] + c * TET[3])
 
 

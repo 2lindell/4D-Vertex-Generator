@@ -10,6 +10,9 @@ import glob
 import json
 import os
 import sys
+from fractions import Fraction as Fr
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "a4_atlas"))
@@ -73,7 +76,11 @@ def notes_duo(g, maps, syms):
            "The map is drawn on the chamber of the reflections that map the group to itself: the tetrahedron with "
            f"corners c₁, c₁′ on the first circle at θ = {m1} and {m1} + {w1} turn and c₂, c₂′ on the second at "
            f"ψ = {m2} and {m2} + {w2} turn. Seeds that those reflections map to each other make congruent "
-           "polychora."
+           "polychora. It is drawn true to shape: the flat tetrahedron on those four points, its edge c₁c₁′ "
+           f"{2 * np.sin(np.pi * float(Fr(w1))):.4f} and c₂c₂′ {2 * np.sin(np.pi * float(Fr(w2))):.4f} long "
+           "against √2 for the four edges between the circles (the two polygons' angles, so the more different "
+           "the polygons the more lopsided the chamber). Inside it a seed sits at the share of each angle and of "
+           "r₂² that it has, so planes of β are not drawn flat."
            + (" No mirror bounds " + " or ".join(n for n, f in zip(("θ", "ψ"), free) if f) + ": the shape does not "
               "depend on that angle, and it is drawn over a " + " and ".join(f"1/{4 * pq} turn" for pq, f in
                                                                              zip((p, q), free) if f) + "."

@@ -34,6 +34,19 @@ import families as F                                 # noqa: E402
 I, Hm, Vm = T._I, T._H, T._V
 
 
+
+def tet(w1, w2, size=0.47):
+    """The chamber drawn true to shape: the flat tetrahedron on its four corners in R^4. c1, c1' are 2 pi w1 apart on
+    circle 1 (chord 2 sin(pi w1)), c2, c2' 2 pi w2 apart on circle 2, and every corner of one circle is at a right
+    angle to both of the other's (chord sqrt 2). The short edges' midpoints are cos(pi w1) and cos(pi w2) from the
+    origin on perpendicular planes, so the edges lie sqrt(cos^2 + cos^2) apart, crossed at right angles. Scaled so
+    its farthest corner is `size` from its centre."""
+    w1, w2 = float(w1), float(w2)
+    a, b = np.sin(np.pi * w1), np.sin(np.pi * w2)
+    h = np.hypot(np.cos(np.pi * w1), np.cos(np.pi * w2))
+    P = np.array([[a, 0, -h / 2], [-a, 0, -h / 2], [0, b, h / 2], [0, -b, h / 2]])
+    return size * P / np.linalg.norm(P, axis=1).max()
+
 def parse(gens):
     return [(tuple(map(tuple, A)), (Fr(t[0]), Fr(t[1]))) for A, t in gens]
 
