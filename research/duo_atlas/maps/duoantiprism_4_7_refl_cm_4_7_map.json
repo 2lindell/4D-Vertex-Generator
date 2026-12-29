@@ -116,7 +116,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 3,
 "locus": "",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[8v6f] + 14×[8v10f] + 56×[6v5f])"
+"name": "Square-Heptagonal Duotruncatoalterprism (heptagonals Truncated)"
 },
 {
 "id": "xda2267",
@@ -142,7 +142,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[16v10f])"
+"name": "Octagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x49bb6d",
@@ -168,7 +168,7 @@
 "edges": "56×3 + 56×3 + 112×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "56-vertex isogonal (8×[14v16f] + 14×[8v10f] + 56×[4v4f])"
+"name": "Square-Heptagonal Duoantiprism"
 },
 {
 "id": "8gon",

@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "4×[16v10f] + 4×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 32×4g + 32×4g",
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "64-vertex isogonal (4×[16v10f] + 4×[16v10f] + 8×[16v10f])"
+"name": "Subsymmetrical Octagonal Duoprism"
 },
 {
 "id": "x4827c5",
@@ -142,7 +142,7 @@
 "edges": "32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "32-vertex isogonal (4×[16v10f] + 8×[8v6f])"
+"name": "Square-Octagonal Duoprism (Sodip)"
 },
 {
 "id": "8gon",

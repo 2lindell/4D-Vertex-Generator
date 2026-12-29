@@ -116,7 +116,7 @@
 "edges": "56×4 + 56×4 + 56×6 + 112×3 + 112×3 + 112×5 + 112×5",
 "degrees": 3,
 "locus": "",
-"name": "112-vertex isogonal (8×[14v16f] + 8×[14v16f] + 14×[8v10f] + 14×[8v10f] + 56×[4v4f] + 112×[4v4f] + 112×[4v4f])"
+"name": "Snub Square-Heptagonal Prismantiprismoid"
 },
 {
 "id": "x18a0b2",
@@ -142,7 +142,7 @@
 "edges": "56×4 + 56×4 + 112×3 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "112-vertex isogonal (8×[28v30f] + 14×[8v10f] + 14×[8v10f] + 112×[4v4f])"
+"name": "Square-Tetradecagonal Duoantiprism"
 },
 {
 "id": "x18bdc0",
@@ -168,7 +168,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[8v6f] + 14×[8v10f] + 56×[6v5f])"
+"name": "Square-Heptagonal Duotruncatoalterprism (heptagonals Truncated)"
 },
 {
 "id": "x02cce1",
@@ -194,7 +194,7 @@
 "edges": "56×4 + 56×4 + 112×3 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "112-vertex isogonal (8×[14v16f] + 8×[14v16f] + 14×[16v18f] + 112×[4v4f])"
+"name": "Heptagonal-Octagonal Duoantiprism"
 },
 {
 "id": "x2a567f",
@@ -220,7 +220,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "112-vertex isogonal (8×[14v9f] + 8×[14v16f] + 14×[16v10f] + 56×[6v5f])"
+"name": "Square-Heptagonal Duotruncatoalterprism (squares Truncated)"
 },
 {
 "id": "x8663c3",
@@ -247,7 +247,7 @@
 "edges": "56×3 + 56×3 + 112×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "56-vertex isogonal (8×[14v16f] + 14×[8v10f] + 56×[4v4f])"
+"name": "Square-Heptagonal Duoantiprism"
 },
 {
 "id": "xcc8e92",
@@ -274,7 +274,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[16v10f])"
+"name": "Octagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x4c3c0e",
@@ -301,7 +301,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[16v10f])"
+"name": "Octagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x523078",
@@ -328,7 +328,7 @@
 "edges": "112×3 + 112×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "112-vertex isogonal (8×[28v16f] + 14×[16v10f])"
+"name": "Octagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "16gon",

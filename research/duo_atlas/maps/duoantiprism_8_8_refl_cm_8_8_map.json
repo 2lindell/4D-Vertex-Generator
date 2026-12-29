@@ -116,7 +116,7 @@
 "edges": "128×3 + 128×5 + 256×3 + 256×4",
 "degrees": 3,
 "locus": "",
-"name": "256-vertex isogonal (16×[16v10f] + 16×[16v18f] + 16×[32v18f] + 128×[6v5f])"
+"name": "Octagonal Duotruncatoalterprism"
 },
 {
 "id": "xd4eaa5",
@@ -142,7 +142,7 @@
 "edges": "128×3 + 128×3 + 256×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "256-vertex isogonal (16×[32v18f] + 16×[32v18f])"
+"name": "Hexadecagonal Duoprism"
 },
 {
 "id": "xa912c2",
@@ -168,7 +168,7 @@
 "edges": "128×3 + 128×3 + 256×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "128-vertex isogonal (16×[16v18f] + 16×[16v18f] + 128×[4v4f])"
+"name": "Octagonal Duoantiprism"
 },
 {
 "id": "32gon",

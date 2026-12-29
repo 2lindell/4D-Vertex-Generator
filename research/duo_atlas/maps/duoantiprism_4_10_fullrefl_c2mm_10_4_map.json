@@ -116,7 +116,7 @@
 "edges": "160×3 + 160×3 + 160×4 + 160×4 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "320-vertex isogonal (8×[40v22f] + 8×[40v22f] + 20×[16v10f] + 20×[16v10f] + 80×[8v6f])"
+"name": "Square-Decagonal Truncatoprismantiprismoid"
 },
 {
 "id": "x48cb1f",
@@ -142,7 +142,7 @@
 "edges": "160×3 + 160×3 + 160×3 + 160×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "320-vertex isogonal (8×[80v42f] + 20×[16v10f] + 20×[16v10f])"
+"name": "Octagonal-Tetracontagonal Duoprism"
 },
 {
 "id": "x2e8100",
@@ -168,7 +168,7 @@
 "edges": "80×3 + 80×5 + 160×3 + 160×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 20×[8v6f] + 20×[8v10f] + 80×[6v5f])"
+"name": "Square-Decagonal Duotruncatoalterprism (decagonals Truncated)"
 },
 {
 "id": "x061bb0",
@@ -194,7 +194,7 @@
 "edges": "160×3 + 160×3 + 160×3 + 160×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "320-vertex isogonal (8×[40v22f] + 8×[40v22f] + 20×[32v18f])"
+"name": "Hexadecagonal-Icosagonal Duoprism"
 },
 {
 "id": "x3ec64a",
@@ -220,7 +220,7 @@
 "edges": "80×3 + 80×5 + 160×3 + 160×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "160-vertex isogonal (8×[20v12f] + 8×[20v22f] + 20×[16v10f] + 80×[6v5f])"
+"name": "Square-Decagonal Duotruncatoalterprism (squares Truncated)"
 },
 {
 "id": "x97bcfd",
@@ -247,7 +247,7 @@
 "edges": "80×3 + 80×3 + 160×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "80-vertex isogonal (8×[20v22f] + 20×[8v10f] + 80×[4v4f])"
+"name": "Square-Decagonal Duoantiprism"
 },
 {
 "id": "xd89768",
@@ -274,7 +274,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 20×[16v10f])"
+"name": "Octagonal-Icosagonal Duoprism"
 },
 {
 "id": "x099019",
@@ -301,7 +301,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 20×[16v10f])"
+"name": "Octagonal-Icosagonal Duoprism"
 },
 {
 "id": "x7e783c",
@@ -328,7 +328,7 @@
 "edges": "160×3 + 160×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 20×[16v10f])"
+"name": "Octagonal-Icosagonal Duoprism"
 },
 {
 "id": "16gon",

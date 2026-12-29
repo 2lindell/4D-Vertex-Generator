@@ -116,7 +116,7 @@
 "edges": "18×3 + 18×4 + 18×4 + 18×5 + 36×3",
 "degrees": 3,
 "locus": "",
-"name": "36-vertex isogonal (3×[12v8f] + 3×[12v8f] + 6×[6v5f] + 6×[6v8f] + 18×[6v5f])"
+"name": "Triangular Duotruncatoalterprism"
 },
 {
 "id": "xf3507a",
@@ -142,7 +142,7 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "36-vertex isogonal (3×[24v14f] + 6×[6v5f] + 6×[6v5f])"
+"name": "Triangular-Dodecagonal Duoprism"
 },
 {
 "id": "x668819",
@@ -161,14 +161,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "3×[12v8f] + 3×[12v8f] + 6×[12v8f]",
 "faces": "6×6g + 6×6g + 18×4g + 18×4g",
 "edges": "18×3 + 18×3 + 18×3 + 18×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "36-vertex isogonal (3×[12v8f] + 3×[12v8f] + 6×[12v8f])"
+"name": "Subsymmetrical Hexagonal Duoprism"
 },
 {
 "id": "x1dafba",
@@ -187,14 +187,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "3×[6v8f] + 3×[6v8f] + 6×[6v8f] + 18×[4v4f]",
 "faces": "6×3g + 6×3g + 18×3g + 18×3g + 36×3g",
 "edges": "18×3 + 18×3 + 18×4 + 18×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "18-vertex isogonal (3×[6v8f] + 3×[6v8f] + 6×[6v8f] + 18×[4v4f])"
+"name": "Subsymmetrical Triangular Duoantiprism"
 },
 {
 "id": "x4ceebf",
@@ -222,7 +222,7 @@
 "edges": "18×3 + 18×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "18-vertex isogonal (3×[12v8f] + 6×[6v5f])"
+"name": "Triangular-Hexagonal Duoprism (Thiddip)"
 },
 {
 "id": "6gon",

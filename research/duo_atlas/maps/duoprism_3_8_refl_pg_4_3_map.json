@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 3,
 "locus": "",
-"name": "24-vertex isogonal (3×[8v10f] + 3×[8v10f] + 8×[6v8f] + 24×[4v4f])"
+"name": "Subsymmetrical Triangular-Square Duoantiprism"
 },
 {
 "id": "xdfcc1e",
@@ -142,7 +142,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "24-vertex isogonal (3×[16v10f] + 8×[6v5f])"
+"name": "Triangular-Octagonal Duoprism (Todip)"
 },
 {
 "id": "6gon",

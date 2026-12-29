@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "3×[12v8f] + 3×[12v8f] + 3×[12v8f] + 3×[12v8f]",
 "faces": "6×6g + 6×6g + 9×4g + 9×4g + 9×4g + 9×4g",
 "edges": "18×3 + 18×3 + 18×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "36-vertex isogonal (3×[12v8f] + 3×[12v8f] + 3×[12v8f] + 3×[12v8f])"
+"name": "Subsymmetrical Hexagonal Duoprism"
 },
 {
 "id": "xd50de7",
@@ -143,7 +143,7 @@
 "edges": "9×3 + 9×3 + 18×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "18-vertex isogonal (3×[6v5f] + 3×[6v5f] + 3×[12v8f])"
+"name": "Subsymmetrical Triangular-Hexagonal Duoprism"
 },
 {
 "id": "x8c502e",
@@ -163,14 +163,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "3×[6v5f] + 3×[6v5f]",
 "faces": "3×3g + 3×3g + 9×4g",
 "edges": "9×3 + 9×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "9-vertex isogonal (3×[6v5f] + 3×[6v5f])"
+"name": "Triangular Duoprism (Triddip)"
 },
 {
 "id": "6gon",

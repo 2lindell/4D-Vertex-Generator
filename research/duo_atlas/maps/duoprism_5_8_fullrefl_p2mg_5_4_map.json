@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×4 + 40×4 + 40×5 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "80-vertex isogonal (5×[16v10f] + 5×[16v10f] + 8×[10v7f] + 8×[10v12f] + 40×[6v5f])"
+"name": "Square-Pentagonal Duotruncatoalterprism (squares Truncated)"
 },
 {
 "id": "x5faaa3",
@@ -142,7 +142,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "80-vertex isogonal (5×[32v18f] + 8×[10v7f] + 8×[10v7f])"
+"name": "Pentagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x8fb82e",
@@ -168,7 +168,7 @@
 "edges": "40×3 + 40×3 + 40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "80-vertex isogonal (5×[16v10f] + 5×[16v10f] + 8×[20v12f])"
+"name": "Subsymmetrical Octagonal-Decagonal Duoprism"
 },
 {
 "id": "x835066",
@@ -194,7 +194,7 @@
 "edges": "40×3 + 40×3 + 40×4 + 40×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "40-vertex isogonal (5×[8v10f] + 5×[8v10f] + 8×[10v12f] + 40×[4v4f])"
+"name": "Subsymmetrical Square-Pentagonal Duoantiprism"
 },
 {
 "id": "x803082",
@@ -222,7 +222,7 @@
 "edges": "40×3 + 40×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "40-vertex isogonal (5×[16v10f] + 8×[10v7f])"
+"name": "Pentagonal-Octagonal Duoprism (Podip)"
 },
 {
 "id": "10gon",

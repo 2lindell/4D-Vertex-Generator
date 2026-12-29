@@ -116,7 +116,7 @@
 "edges": "280×3 + 280×3 + 280×4 + 280×4 + 280×4",
 "degrees": 3,
 "locus": "",
-"name": "560-vertex isogonal (14×[40v22f] + 14×[40v22f] + 20×[28v16f] + 20×[28v16f] + 140×[8v6f])"
+"name": "Heptagonal-Decagonal Truncatoprismantiprismoid"
 },
 {
 "id": "xd6acda",
@@ -142,7 +142,7 @@
 "edges": "280×3 + 280×3 + 280×3 + 280×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "560-vertex isogonal (14×[80v42f] + 20×[28v16f] + 20×[28v16f])"
+"name": "Tetradecagonal-Tetracontagonal Duoprism"
 },
 {
 "id": "x2d9ff6",
@@ -168,7 +168,7 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[14v9f] + 20×[14v16f] + 140×[6v5f])"
+"name": "Heptagonal-Decagonal Duotruncatoalterprism (decagonals Truncated)"
 },
 {
 "id": "x846753",
@@ -194,7 +194,7 @@
 "edges": "280×3 + 280×3 + 280×3 + 280×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "560-vertex isogonal (14×[40v22f] + 14×[40v22f] + 20×[56v30f])"
+"name": "Icosagonal-Icosioctagonal Duoprism"
 },
 {
 "id": "xc4fbdf",
@@ -220,7 +220,7 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "280-vertex isogonal (14×[20v12f] + 14×[20v22f] + 20×[28v16f] + 140×[6v5f])"
+"name": "Heptagonal-Decagonal Duotruncatoalterprism (heptagonals Truncated)"
 },
 {
 "id": "xad04c9",
@@ -247,7 +247,7 @@
 "edges": "140×3 + 140×3 + 280×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "140-vertex isogonal (14×[20v22f] + 20×[14v16f] + 140×[4v4f])"
+"name": "Heptagonal-Decagonal Duoantiprism"
 },
 {
 "id": "xcbb9a1",
@@ -274,7 +274,7 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[28v16f])"
+"name": "Tetradecagonal-Icosagonal Duoprism"
 },
 {
 "id": "x743e66",
@@ -301,7 +301,7 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[28v16f])"
+"name": "Tetradecagonal-Icosagonal Duoprism"
 },
 {
 "id": "xcd1b95",
@@ -328,7 +328,7 @@
 "edges": "280×3 + 280×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[28v16f])"
+"name": "Tetradecagonal-Icosagonal Duoprism"
 },
 {
 "id": "28gon",

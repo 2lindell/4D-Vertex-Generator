@@ -116,7 +116,7 @@
 "edges": "20×3 + 20×4 + 20×4 + 20×5 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "40-vertex isogonal (4×[10v7f] + 4×[10v12f] + 5×[8v6f] + 5×[8v6f] + 20×[6v5f])"
+"name": "Digonal-Pentagonal Duotruncatoalterprism (digonals Truncated)"
 },
 {
 "id": "x1f03e0",
@@ -142,7 +142,7 @@
 "edges": "20×3 + 20×3 + 20×3 + 20×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "40-vertex isogonal (4×[20v12f] + 5×[8v6f] + 5×[8v6f])"
+"name": "Subsymmetrical Square-Decagonal Duoprism"
 },
 {
 "id": "x86458c",
@@ -168,7 +168,7 @@
 "edges": "10×4 + 20×3 + 20×4 + 20×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "20-vertex isogonal (4×[10v12f] + 5×[4v4f] + 5×[4v4f] + 20×[4v4f])"
+"name": "Subsymmetrical Digonal-Pentagonal Duoantiprism"
 },
 {
 "id": "x914311",
@@ -194,7 +194,7 @@
 "edges": "20×3 + 20×3 + 40×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "40-vertex isogonal (4×[10v7f] + 4×[10v7f] + 5×[16v10f])"
+"name": "Pentagonal-Octagonal Duoprism (Podip)"
 },
 {
 "id": "x2063e0",
@@ -222,7 +222,7 @@
 "edges": "20×3 + 20×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "20-vertex isogonal (4×[10v7f] + 5×[8v6f])"
+"name": "Square-Pentagonal Duoprism (Squipdip)"
 },
 {
 "id": "8gon",

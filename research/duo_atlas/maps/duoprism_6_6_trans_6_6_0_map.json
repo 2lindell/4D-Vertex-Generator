@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "6×[12v8f] + 6×[12v8f]",
 "faces": "6×6g + 6×6g + 36×4g",
 "edges": "36×3 + 36×3",
 "degrees": 3,
 "locus": "",
-"name": "36-vertex isogonal (6×[12v8f] + 6×[12v8f])"
+"name": "Hexagonal Duoprism (Hiddip)"
 },
 {
 "id": "6gon",

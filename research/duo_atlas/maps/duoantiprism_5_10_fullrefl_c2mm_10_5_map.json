@@ -116,7 +116,7 @@
 "edges": "200×3 + 200×3 + 200×4 + 200×4 + 200×4",
 "degrees": 3,
 "locus": "",
-"name": "400-vertex isogonal (10×[40v22f] + 10×[40v22f] + 20×[20v12f] + 20×[20v12f] + 100×[8v6f])"
+"name": "Pentagonal-Decagonal Truncatoprismantiprismoid"
 },
 {
 "id": "xe0d258",
@@ -142,7 +142,7 @@
 "edges": "200×3 + 200×3 + 200×3 + 200×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "400-vertex isogonal (10×[80v42f] + 20×[20v12f] + 20×[20v12f])"
+"name": "Decagonal-Tetracontagonal Duoprism"
 },
 {
 "id": "xf675b3",
@@ -168,7 +168,7 @@
 "edges": "100×3 + 100×5 + 200×3 + 200×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "200-vertex isogonal (10×[40v22f] + 20×[10v7f] + 20×[10v12f] + 100×[6v5f])"
+"name": "Pentagonal-Decagonal Duotruncatoalterprism (decagonals Truncated)"
 },
 {
 "id": "xa3d3e2",
@@ -194,7 +194,7 @@
 "edges": "200×3 + 200×3 + 200×3 + 200×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "400-vertex isogonal (10×[40v22f] + 10×[40v22f] + 20×[40v22f])"
+"name": "Icosagonal Duoprism"
 },
 {
 "id": "xf4db20",
@@ -220,7 +220,7 @@
 "edges": "100×3 + 100×5 + 200×3 + 200×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "200-vertex isogonal (10×[20v12f] + 10×[20v22f] + 20×[20v12f] + 100×[6v5f])"
+"name": "Pentagonal-Decagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "x2fb77d",
@@ -247,7 +247,7 @@
 "edges": "100×3 + 100×3 + 200×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "100-vertex isogonal (10×[20v22f] + 20×[10v12f] + 100×[4v4f])"
+"name": "Pentagonal-Decagonal Duoantiprism"
 },
 {
 "id": "x7fa097",
@@ -274,7 +274,7 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "200-vertex isogonal (10×[40v22f] + 20×[20v12f])"
+"name": "Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "x8df46d",
@@ -301,7 +301,7 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "200-vertex isogonal (10×[40v22f] + 20×[20v12f])"
+"name": "Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "x41606f",
@@ -328,7 +328,7 @@
 "edges": "200×3 + 200×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "200-vertex isogonal (10×[40v22f] + 20×[20v12f])"
+"name": "Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "20gon",

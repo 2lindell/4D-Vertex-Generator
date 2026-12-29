@@ -116,7 +116,7 @@
 "edges": "72×3 + 72×3 + 72×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "144-vertex isogonal (4×[36v20f] + 4×[36v20f] + 9×[16v10f] + 9×[16v10f])"
+"name": "Subsymmetrical Octagonal-Octadecagonal Duoprism"
 },
 {
 "id": "xb989de",
@@ -142,7 +142,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "72-vertex isogonal (4×[36v20f] + 9×[8v6f] + 9×[8v6f])"
+"name": "Subsymmetrical Square-Octadecagonal Duoprism"
 },
 {
 "id": "x847187",
@@ -168,7 +168,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "72-vertex isogonal (4×[18v11f] + 4×[18v11f] + 9×[16v10f])"
+"name": "Subsymmetrical Octagonal-Enneagonal Duoprism"
 },
 {
 "id": "x09933c",
@@ -195,7 +195,7 @@
 "edges": "36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "36-vertex isogonal (4×[18v11f] + 9×[8v6f])"
+"name": "Square-Enneagonal Duoprism (Sendip)"
 },
 {
 "id": "8gon",

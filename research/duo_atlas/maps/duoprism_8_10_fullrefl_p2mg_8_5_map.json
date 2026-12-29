@@ -116,7 +116,7 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "160-vertex isogonal (8×[20v12f] + 8×[20v12f] + 10×[16v10f] + 10×[16v18f] + 80×[6v5f])"
+"name": "Pentagonal-Octagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "x787864",
@@ -142,7 +142,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 10×[16v10f] + 10×[16v10f])"
+"name": "Octagonal-Icosagonal Duoprism"
 },
 {
 "id": "xf92d79",
@@ -168,7 +168,7 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "160-vertex isogonal (8×[20v12f] + 8×[20v12f] + 10×[32v18f])"
+"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x01fbe9",
@@ -194,7 +194,7 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "80-vertex isogonal (8×[10v12f] + 8×[10v12f] + 10×[16v18f] + 80×[4v4f])"
+"name": "Subsymmetrical Pentagonal-Octagonal Duoantiprism"
 },
 {
 "id": "xbcbccd",
@@ -222,7 +222,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "16gon",

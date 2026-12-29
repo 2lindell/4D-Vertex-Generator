@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "120-vertex isogonal (10×[12v8f] + 10×[12v14f] + 12×[20v12f] + 60×[6v5f])"
+"name": "Pentagonal-Hexagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "x0fbc56",
@@ -142,7 +142,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "120-vertex isogonal (10×[24v14f] + 12×[20v12f])"
+"name": "Decagonal-Dodecagonal Duoprism"
 },
 {
 "id": "x1ad480",
@@ -168,7 +168,7 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "60-vertex isogonal (10×[12v14f] + 12×[10v12f] + 60×[4v4f])"
+"name": "Pentagonal-Hexagonal Duoantiprism"
 },
 {
 "id": "20gon",

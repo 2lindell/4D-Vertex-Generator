@@ -116,7 +116,7 @@
 "edges": "40×4 + 40×4 + 40×6 + 80×3 + 80×3 + 80×5 + 80×5",
 "degrees": 3,
 "locus": "",
-"name": "80-vertex isogonal (8×[10v12f] + 8×[10v12f] + 10×[8v10f] + 10×[8v10f] + 40×[4v4f] + 80×[4v4f] + 80×[4v4f])"
+"name": "Snub Square-Pentagonal Prismantiprismoid"
 },
 {
 "id": "xb3061c",
@@ -142,7 +142,7 @@
 "edges": "40×4 + 40×4 + 80×3 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "80-vertex isogonal (8×[20v22f] + 10×[8v10f] + 10×[8v10f] + 80×[4v4f])"
+"name": "Square-Decagonal Duoantiprism"
 },
 {
 "id": "x3303cf",
@@ -168,7 +168,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[8v6f] + 10×[8v10f] + 40×[6v5f])"
+"name": "Square-Pentagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "x6d4961",
@@ -194,7 +194,7 @@
 "edges": "40×4 + 40×4 + 80×3 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "80-vertex isogonal (8×[10v12f] + 8×[10v12f] + 10×[16v18f] + 80×[4v4f])"
+"name": "Pentagonal-Octagonal Duoantiprism"
 },
 {
 "id": "x320f02",
@@ -220,7 +220,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "80-vertex isogonal (8×[10v7f] + 8×[10v12f] + 10×[16v10f] + 40×[6v5f])"
+"name": "Square-Pentagonal Duotruncatoalterprism (squares Truncated)"
 },
 {
 "id": "x9fedb8",
@@ -247,7 +247,7 @@
 "edges": "40×3 + 40×3 + 80×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "40-vertex isogonal (8×[10v12f] + 10×[8v10f] + 40×[4v4f])"
+"name": "Square-Pentagonal Duoantiprism"
 },
 {
 "id": "xf86103",
@@ -274,7 +274,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "xb2db11",
@@ -301,7 +301,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "xefc112",
@@ -328,7 +328,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "16gon",

@@ -116,7 +116,7 @@
 "edges": "16×3 + 16×4 + 16×4 + 16×5 + 32×3",
 "degrees": 3,
 "locus": "",
-"name": "32-vertex isogonal (4×[8v6f] + 4×[8v6f] + 4×[8v6f] + 4×[8v10f] + 16×[6v5f])"
+"name": "Digonal-Square Duotruncatoalterprism (digonals Truncated)"
 },
 {
 "id": "xdc6c3b",
@@ -142,7 +142,7 @@
 "edges": "16×3 + 16×3 + 16×3 + 16×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "32-vertex isogonal (4×[8v6f] + 4×[8v6f] + 4×[16v10f])"
+"name": "Subsymmetrical Square-Octagonal Duoprism"
 },
 {
 "id": "x4f17eb",
@@ -161,14 +161,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "4×[4v4f] + 4×[4v4f] + 4×[8v10f] + 16×[4v4f]",
 "faces": "4×4g + 16×3g + 16×3g + 32×3g",
 "edges": "8×4 + 16×3 + 16×4 + 16×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "16-vertex isogonal (4×[4v4f] + 4×[4v4f] + 4×[8v10f] + 16×[4v4f])"
+"name": "Subsymmetrical Digonal-Square Duoantiprism"
 },
 {
 "id": "xad5fab",
@@ -194,7 +194,7 @@
 "edges": "16×3 + 16×3 + 32×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "32-vertex isogonal (4×[8v6f] + 4×[8v6f] + 4×[16v10f])"
+"name": "Square-Octagonal Duoprism (Sodip)"
 },
 {
 "id": "x3a73dd",
@@ -215,14 +215,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "4×[8v6f] + 4×[8v6f]",
 "faces": "4×4g + 4×4g + 16×4g",
 "edges": "16×3 + 16×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "16-vertex isogonal (4×[8v6f] + 4×[8v6f])"
+"name": "Tesseract (Tes)"
 },
 {
 "id": "8gon",

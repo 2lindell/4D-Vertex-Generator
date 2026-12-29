@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "3×[6v8f] + 3×[6v8f] + 6×[6v8f] + 18×[4v4f]",
 "faces": "6×3g + 6×3g + 18×3g + 18×3g + 18×3g + 18×3g",
 "edges": "18×3 + 18×3 + 18×4 + 18×4",
 "degrees": 3,
 "locus": "",
-"name": "18-vertex isogonal (3×[6v8f] + 3×[6v8f] + 6×[6v8f] + 18×[4v4f])"
+"name": "Subsymmetrical Triangular Duoantiprism"
 },
 {
 "id": "x4ceebf",
@@ -142,7 +142,7 @@
 "edges": "18×3 + 18×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "18-vertex isogonal (3×[12v8f] + 6×[6v5f])"
+"name": "Triangular-Hexagonal Duoprism (Thiddip)"
 },
 {
 "id": "6gon",

@@ -116,7 +116,7 @@
 "edges": "64×3 + 64×3 + 64×4 + 64×4 + 64×4",
 "degrees": 3,
 "locus": "",
-"name": "128-vertex isogonal (8×[16v10f] + 8×[16v10f] + 8×[16v10f] + 8×[16v10f] + 32×[8v6f])"
+"name": "Square Truncatoprismantiprismoid"
 },
 {
 "id": "x46c916",
@@ -143,7 +143,7 @@
 "edges": "64×3 + 64×3 + 64×3 + 64×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "128-vertex isogonal (8×[16v10f] + 8×[16v10f] + 8×[32v18f])"
+"name": "Octagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x39942d",
@@ -170,7 +170,7 @@
 "edges": "32×3 + 32×5 + 64×3 + 64×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "64-vertex isogonal (8×[8v6f] + 8×[8v10f] + 8×[16v10f] + 32×[6v5f])"
+"name": "Square Duotruncatoalterprism"
 },
 {
 "id": "x55794f",
@@ -190,14 +190,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "8×[8v10f] + 8×[8v10f] + 32×[4v4f]",
 "faces": "8×4g + 8×4g + 64×3g + 64×3g",
 "edges": "32×3 + 32×3 + 64×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "32-vertex isogonal (8×[8v10f] + 8×[8v10f] + 32×[4v4f])"
+"name": "Square Duoantiprism"
 },
 {
 "id": "x925c1d",
@@ -219,14 +219,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "8×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 64×4g",
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "64-vertex isogonal (8×[16v10f] + 8×[16v10f])"
+"name": "Octagonal Duoprism (Odip)"
 },
 {
 "id": "x4db35a",
@@ -246,14 +246,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "8×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 32×4g + 32×4g",
 "edges": "64×3 + 64×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "64-vertex isogonal (8×[16v10f] + 8×[16v10f])"
+"name": "Octagonal Duoprism (Odip)"
 },
 {
 "id": "16gon",

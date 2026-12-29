@@ -116,7 +116,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "160-vertex isogonal (8×[20v12f] + 8×[20v12f] + 10×[32v18f])"
+"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "xbcbccd",
@@ -142,7 +142,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "16gon",

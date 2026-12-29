@@ -116,7 +116,7 @@
 "edges": "108×3 + 108×3 + 108×3 + 108×3",
 "degrees": 3,
 "locus": "",
-"name": "216-vertex isogonal (6×[36v20f] + 6×[36v20f] + 9×[24v14f] + 9×[24v14f])"
+"name": "Subsymmetrical Dodecagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x2bf141",
@@ -142,7 +142,7 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "108-vertex isogonal (6×[36v20f] + 9×[12v8f] + 9×[12v8f])"
+"name": "Subsymmetrical Hexagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x10566f",
@@ -168,7 +168,7 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "108-vertex isogonal (6×[18v11f] + 6×[18v11f] + 9×[24v14f])"
+"name": "Subsymmetrical Enneagonal-Dodecagonal Duoprism"
 },
 {
 "id": "xeba657",
@@ -195,7 +195,7 @@
 "edges": "54×3 + 54×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "54-vertex isogonal (6×[18v11f] + 9×[12v8f])"
+"name": "Hexagonal-Enneagonal Duoprism (Hendip)"
 },
 {
 "id": "12gon",

@@ -116,7 +116,7 @@
 "edges": "56×4 + 56×4 + 56×4 + 56×4 + 112×3 + 112×3",
 "degrees": 3,
 "locus": "",
-"name": "112-vertex isogonal (7×[16v18f] + 7×[16v18f] + 8×[14v16f] + 8×[14v16f] + 112×[4v4f])"
+"name": "Subsymmetrical Heptagonal-Octagonal Duoantiprism"
 },
 {
 "id": "xaab9b1",
@@ -142,7 +142,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "112-vertex isogonal (7×[32v18f] + 8×[14v9f] + 8×[14v9f])"
+"name": "Subsymmetrical Heptagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x89de1e",
@@ -168,7 +168,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "112-vertex isogonal (7×[16v10f] + 7×[16v10f] + 8×[28v16f])"
+"name": "Subsymmetrical Octagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x11c9f3",
@@ -195,7 +195,7 @@
 "edges": "56×3 + 56×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "56-vertex isogonal (7×[16v10f] + 8×[14v9f])"
+"name": "Heptagonal-Octagonal Duoprism (Heodip)"
 },
 {
 "id": "14gon",

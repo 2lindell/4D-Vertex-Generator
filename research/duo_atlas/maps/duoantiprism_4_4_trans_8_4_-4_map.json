@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "8×[8v10f] + 8×[8v10f] + 32×[4v4f]",
 "faces": "8×4g + 8×4g + 32×3g + 32×3g + 32×3g + 32×3g",
 "edges": "32×3 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "32-vertex isogonal (8×[8v10f] + 8×[8v10f] + 32×[4v4f])"
+"name": "Square Duoantiprism"
 },
 {
 "id": "8gon",

@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×3 + 60×4 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "60-vertex isogonal (6×[20v22f] + 10×[6v8f] + 10×[6v8f] + 60×[4v4f])"
+"name": "Subsymmetrical Triangular-Decagonal Duoantiprism"
 },
 {
 "id": "xbe914d",
@@ -142,7 +142,7 @@
 "edges": "60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "60-vertex isogonal (6×[20v12f] + 10×[12v8f])"
+"name": "Hexagonal-Decagonal Duoprism (Hadedip)"
 },
 {
 "id": "6gon",

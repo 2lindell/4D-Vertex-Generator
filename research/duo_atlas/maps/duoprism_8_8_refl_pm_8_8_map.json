@@ -116,7 +116,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 3,
 "locus": "",
-"name": "128-vertex isogonal (8×[16v10f] + 8×[16v10f] + 8×[32v18f])"
+"name": "Subsymmetrical Octagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "xb2bf4a",
@@ -135,14 +135,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "8×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 64×4g",
 "edges": "64×3 + 64×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "64-vertex isogonal (8×[16v10f] + 8×[16v10f])"
+"name": "Octagonal Duoprism (Odip)"
 },
 {
 "id": "16gon",

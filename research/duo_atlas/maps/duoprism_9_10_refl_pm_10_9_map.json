@@ -116,7 +116,7 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 3,
 "locus": "",
-"name": "180-vertex isogonal (9×[20v12f] + 9×[20v12f] + 10×[36v20f])"
+"name": "Subsymmetrical Decagonal-Octadecagonal Duoprism"
 },
 {
 "id": "xf83432",
@@ -142,7 +142,7 @@
 "edges": "90×3 + 90×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "90-vertex isogonal (9×[20v12f] + 10×[18v11f])"
+"name": "Enneagonal-Decagonal Duoprism (Edidip)"
 },
 {
 "id": "18gon",

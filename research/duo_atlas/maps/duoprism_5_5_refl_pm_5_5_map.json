@@ -116,7 +116,7 @@
 "edges": "25×3 + 25×3 + 50×3",
 "degrees": 3,
 "locus": "",
-"name": "50-vertex isogonal (5×[10v7f] + 5×[10v7f] + 5×[20v12f])"
+"name": "Subsymmetrical Pentagonal-Decagonal Duoprism"
 },
 {
 "id": "x3abda4",
@@ -142,7 +142,7 @@
 "edges": "25×3 + 25×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "25-vertex isogonal (5×[10v7f] + 5×[10v7f])"
+"name": "Pentagonal Duoprism (Pedip)"
 },
 {
 "id": "10gon",

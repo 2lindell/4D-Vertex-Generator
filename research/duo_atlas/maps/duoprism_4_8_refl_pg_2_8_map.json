@@ -116,7 +116,7 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "32-vertex isogonal (4×[16v18f] + 8×[4v4f] + 8×[4v4f] + 32×[4v4f])"
+"name": "Subsymmetrical Digonal-Octagonal Duoantiprism"
 },
 {
 "id": "x4827c5",
@@ -142,7 +142,7 @@
 "edges": "32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "32-vertex isogonal (4×[16v10f] + 8×[8v6f])"
+"name": "Square-Octagonal Duoprism (Sodip)"
 },
 {
 "id": "4gon",

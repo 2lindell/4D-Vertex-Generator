@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×5 + 84×3 + 84×4",
 "degrees": 3,
 "locus": "",
-"name": "84-vertex isogonal (6×[14v9f] + 6×[14v16f] + 14×[12v8f] + 42×[6v5f])"
+"name": "Triangular-Heptagonal Duotruncatoalterprism (triangulars Truncated)"
 },
 {
 "id": "x5c4079",
@@ -142,7 +142,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "84-vertex isogonal (6×[28v16f] + 14×[12v8f])"
+"name": "Hexagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x6b5c62",
@@ -168,7 +168,7 @@
 "edges": "42×3 + 42×3 + 84×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "42-vertex isogonal (6×[14v16f] + 14×[6v8f] + 42×[4v4f])"
+"name": "Triangular-Heptagonal Duoantiprism"
 },
 {
 "id": "12gon",

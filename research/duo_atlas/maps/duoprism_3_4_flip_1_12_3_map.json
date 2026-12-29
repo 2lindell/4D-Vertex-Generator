@@ -116,7 +116,7 @@
 "edges": "12×4 + 12×4 + 12×4 + 12×4 + 24×3 + 24×3",
 "degrees": 3,
 "locus": "",
-"name": "24-vertex isogonal (3×[8v10f] + 3×[8v10f] + 4×[6v8f] + 4×[6v8f] + 24×[4v4f])"
+"name": "Subsymmetrical Triangular-Square Duoantiprism"
 },
 {
 "id": "x007472",
@@ -142,7 +142,7 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "24-vertex isogonal (3×[16v10f] + 4×[6v5f] + 4×[6v5f])"
+"name": "Subsymmetrical Triangular-Octagonal Duoprism"
 },
 {
 "id": "xe6461d",
@@ -168,7 +168,7 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "24-vertex isogonal (3×[8v6f] + 3×[8v6f] + 4×[12v8f])"
+"name": "Subsymmetrical Square-Hexagonal Duoprism"
 },
 {
 "id": "x90c302",
@@ -195,7 +195,7 @@
 "edges": "12×3 + 12×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "12-vertex isogonal (3×[8v6f] + 4×[6v5f])"
+"name": "Triangular-Square Duoprism (Tisdip)"
 },
 {
 "id": "6gon",

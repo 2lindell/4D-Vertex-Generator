@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "3×[6v5f] + 3×[6v5f]",
 "faces": "3×3g + 3×3g + 9×4g",
 "edges": "9×3 + 9×3",
 "degrees": 3,
 "locus": "",
-"name": "9-vertex isogonal (3×[6v5f] + 3×[6v5f])"
+"name": "Triangular Duoprism (Triddip)"
 },
 {
 "id": "3gon",

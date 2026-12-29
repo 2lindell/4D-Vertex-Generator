@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×3 + 40×4 + 40×4",
 "degrees": 3,
 "locus": "",
-"name": "40-vertex isogonal (4×[10v12f] + 4×[10v12f] + 10×[8v10f] + 40×[4v4f])"
+"name": "Subsymmetrical Square-Pentagonal Duoantiprism"
 },
 {
 "id": "x6912cb",
@@ -142,7 +142,7 @@
 "edges": "40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "40-vertex isogonal (4×[20v12f] + 10×[8v6f])"
+"name": "Square-Decagonal Duoprism (Squadedip)"
 },
 {
 "id": "8gon",

@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "48-vertex isogonal (3×[32v18f] + 8×[6v5f] + 8×[6v5f])"
+"name": "Subsymmetrical Triangular-Hexadecagonal Duoprism"
 },
 {
 "id": "xdfcc1e",
@@ -142,7 +142,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "24-vertex isogonal (3×[16v10f] + 8×[6v5f])"
+"name": "Triangular-Octagonal Duoprism (Todip)"
 },
 {
 "id": "3gon",

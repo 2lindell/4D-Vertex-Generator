@@ -116,7 +116,7 @@
 "edges": "35×4 + 35×4 + 35×4 + 35×4 + 70×3 + 70×3",
 "degrees": 3,
 "locus": "",
-"name": "70-vertex isogonal (5×[14v16f] + 5×[14v16f] + 7×[10v12f] + 7×[10v12f] + 70×[4v4f])"
+"name": "Subsymmetrical Pentagonal-Heptagonal Duoantiprism"
 },
 {
 "id": "x4195d0",
@@ -142,7 +142,7 @@
 "edges": "35×3 + 35×3 + 70×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "70-vertex isogonal (5×[28v16f] + 7×[10v7f] + 7×[10v7f])"
+"name": "Subsymmetrical Pentagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x235ab3",
@@ -168,7 +168,7 @@
 "edges": "35×3 + 35×3 + 70×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "70-vertex isogonal (5×[14v9f] + 5×[14v9f] + 7×[20v12f])"
+"name": "Subsymmetrical Heptagonal-Decagonal Duoprism"
 },
 {
 "id": "x9c702f",
@@ -195,7 +195,7 @@
 "edges": "35×3 + 35×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "35-vertex isogonal (5×[14v9f] + 7×[10v7f])"
+"name": "Pentagonal-Heptagonal Duoprism (Pheddip)"
 },
 {
 "id": "10gon",

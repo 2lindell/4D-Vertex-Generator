@@ -116,7 +116,7 @@
 "edges": "81×4 + 81×4 + 81×4 + 81×4 + 162×3 + 162×3",
 "degrees": 3,
 "locus": "",
-"name": "162-vertex isogonal (9×[18v20f] + 9×[18v20f] + 9×[18v20f] + 9×[18v20f] + 162×[4v4f])"
+"name": "Subsymmetrical Enneagonal Duoantiprism"
 },
 {
 "id": "xfbe7ab",
@@ -143,7 +143,7 @@
 "edges": "81×3 + 81×3 + 162×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "162-vertex isogonal (9×[18v11f] + 9×[18v11f] + 9×[36v20f])"
+"name": "Subsymmetrical Enneagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x1d8c96",
@@ -170,7 +170,7 @@
 "edges": "81×3 + 81×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "81-vertex isogonal (9×[18v11f] + 9×[18v11f])"
+"name": "Enneagonal Duoprism (Edip)"
 },
 {
 "id": "18gon",

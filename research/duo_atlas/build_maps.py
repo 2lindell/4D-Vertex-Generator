@@ -201,7 +201,7 @@ def build(kind, p, q, gr):
         t.setdefault("locus", loc(cs))
         points.append({"id": t["key"], "q": q_of([1.0 if j == k else 0.0 for j in range(4)])})
     for t in types:                             # (ids from the shape's arrangement key: one shape, one id on every map;
-        if t["dim"] == "flat":                  #  names to come: the community list names only the uniform ones)
+        if t["dim"] == "flat":                  #  names: names.py, below)
             t["id"] = t.pop("fid").replace("-", "")
         else:
             t["id"] = "x" + t["key"][:6]
@@ -226,6 +226,8 @@ def build(kind, p, q, gr):
            "duo": {"kind": kind, "p": p, "q": q, "key": gr["key"], "params": gr["params"], "bowers": gr["bowers"],
                    "index": gr["index"], "chamber": [[str(m1), str(w1)], [str(m2), str(w2)]], "free": free,
                    "certified": ok, "certificate": notes}}
+    import names as NM                          # (the shapes' names, from their vertices on the torus)
+    NM.name_types(out, G)
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, name + "_map.json"), "w"), ensure_ascii=False, indent=0)
     return out

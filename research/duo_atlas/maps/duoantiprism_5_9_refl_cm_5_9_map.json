@@ -116,7 +116,7 @@
 "edges": "90×3 + 90×5 + 180×3 + 180×4",
 "degrees": 3,
 "locus": "",
-"name": "180-vertex isogonal (10×[36v20f] + 18×[10v7f] + 18×[10v12f] + 90×[6v5f])"
+"name": "Pentagonal-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
 },
 {
 "id": "x8231c3",
@@ -142,7 +142,7 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "180-vertex isogonal (10×[36v20f] + 18×[20v12f])"
+"name": "Decagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x186018",
@@ -168,7 +168,7 @@
 "edges": "90×3 + 90×3 + 180×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "90-vertex isogonal (10×[18v20f] + 18×[10v12f] + 90×[4v4f])"
+"name": "Pentagonal-Enneagonal Duoantiprism"
 },
 {
 "id": "10gon",

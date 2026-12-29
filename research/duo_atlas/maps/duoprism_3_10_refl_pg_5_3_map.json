@@ -116,7 +116,7 @@
 "edges": "30×3 + 30×3 + 30×4 + 30×4",
 "degrees": 3,
 "locus": "",
-"name": "30-vertex isogonal (3×[10v12f] + 3×[10v12f] + 10×[6v8f] + 30×[4v4f])"
+"name": "Subsymmetrical Triangular-Pentagonal Duoantiprism"
 },
 {
 "id": "x6f0b1d",
@@ -142,7 +142,7 @@
 "edges": "30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "30-vertex isogonal (3×[20v12f] + 10×[6v5f])"
+"name": "Triangular-Decagonal Duoprism (Tradedip)"
 },
 {
 "id": "6gon",

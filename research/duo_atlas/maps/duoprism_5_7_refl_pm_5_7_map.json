@@ -116,7 +116,7 @@
 "edges": "35×3 + 35×3 + 70×3",
 "degrees": 3,
 "locus": "",
-"name": "70-vertex isogonal (5×[28v16f] + 7×[10v7f] + 7×[10v7f])"
+"name": "Subsymmetrical Pentagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "x9c702f",
@@ -142,7 +142,7 @@
 "edges": "35×3 + 35×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "35-vertex isogonal (5×[14v9f] + 7×[10v7f])"
+"name": "Pentagonal-Heptagonal Duoprism (Pheddip)"
 },
 {
 "id": "5gon",

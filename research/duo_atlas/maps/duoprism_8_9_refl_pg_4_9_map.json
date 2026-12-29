@@ -116,7 +116,7 @@
 "edges": "72×3 + 72×3 + 72×4 + 72×4",
 "degrees": 3,
 "locus": "",
-"name": "72-vertex isogonal (8×[18v20f] + 9×[8v10f] + 9×[8v10f] + 72×[4v4f])"
+"name": "Subsymmetrical Square-Enneagonal Duoantiprism"
 },
 {
 "id": "x42d966",
@@ -142,7 +142,7 @@
 "edges": "72×3 + 72×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "72-vertex isogonal (8×[18v11f] + 9×[16v10f])"
+"name": "Octagonal-Enneagonal Duoprism (Oedip)"
 },
 {
 "id": "8gon",

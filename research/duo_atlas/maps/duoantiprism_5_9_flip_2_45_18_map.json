@@ -116,7 +116,7 @@
 "edges": "90×4 + 90×4 + 90×4 + 90×4 + 90×8 + 90×8 + 180×3 + 180×3 + 180×4",
 "degrees": 3,
 "locus": "",
-"name": "180-vertex isogonal (10×[18v20f] + 10×[18v20f] + 18×[10v12f] + 18×[10v12f] + 90×[4v4f] + 90×[4v4f] + 180×[4v4f] + 180×[4v4f])"
+"name": "Pentagonal-Enneagonal Tetraswirlprism"
 },
 {
 "id": "x88effa",
@@ -143,7 +143,7 @@
 "edges": "90×3 + 90×4 + 90×4 + 90×5 + 180×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "180-vertex isogonal (10×[36v20f] + 18×[10v7f] + 18×[10v12f] + 90×[6v5f])"
+"name": "Pentagonal-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
 },
 {
 "id": "xa54468",
@@ -170,7 +170,7 @@
 "edges": "90×3 + 90×4 + 90×4 + 90×5 + 180×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "180-vertex isogonal (10×[18v11f] + 10×[18v20f] + 18×[20v12f] + 90×[6v5f])"
+"name": "Pentagonal-Enneagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "xfbdd7c",
@@ -199,7 +199,7 @@
 "edges": "90×3 + 90×3 + 90×4 + 90×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "90-vertex isogonal (10×[18v20f] + 18×[10v12f] + 90×[4v4f])"
+"name": "Pentagonal-Enneagonal Duoantiprism"
 },
 {
 "id": "x04dddb",
@@ -228,7 +228,7 @@
 "edges": "90×3 + 90×3 + 90×3 + 90×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "180-vertex isogonal (10×[36v20f] + 18×[20v12f])"
+"name": "Decagonal-Octadecagonal Duoprism"
 },
 {
 "id": "20gon",

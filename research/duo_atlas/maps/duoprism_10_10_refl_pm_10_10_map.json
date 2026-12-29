@@ -116,7 +116,7 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 3,
 "locus": "",
-"name": "200-vertex isogonal (10×[20v12f] + 10×[20v12f] + 10×[40v22f])"
+"name": "Subsymmetrical Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "xfd025b",
@@ -142,7 +142,7 @@
 "edges": "100×3 + 100×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "100-vertex isogonal (10×[20v12f] + 10×[20v12f])"
+"name": "Decagonal Duoprism (Dedip)"
 },
 {
 "id": "20gon",

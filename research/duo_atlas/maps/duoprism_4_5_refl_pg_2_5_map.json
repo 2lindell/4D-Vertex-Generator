@@ -116,7 +116,7 @@
 "edges": "10×4 + 20×3 + 20×4 + 20×4",
 "degrees": 3,
 "locus": "",
-"name": "20-vertex isogonal (4×[10v12f] + 5×[4v4f] + 5×[4v4f] + 20×[4v4f])"
+"name": "Subsymmetrical Digonal-Pentagonal Duoantiprism"
 },
 {
 "id": "x2063e0",
@@ -142,7 +142,7 @@
 "edges": "20×3 + 20×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "20-vertex isogonal (4×[10v7f] + 5×[8v6f])"
+"name": "Square-Pentagonal Duoprism (Squipdip)"
 },
 {
 "id": "4gon",

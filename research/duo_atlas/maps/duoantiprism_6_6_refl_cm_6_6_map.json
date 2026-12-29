@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "12×[12v8f] + 12×[12v14f] + 12×[24v14f] + 72×[6v5f]",
 "faces": "12×12g + 24×6g + 72×4g + 72×4g + 72×4g + 144×3g",
 "edges": "72×3 + 72×5 + 144×3 + 144×4",
 "degrees": 3,
 "locus": "",
-"name": "144-vertex isogonal (12×[12v8f] + 12×[12v14f] + 12×[24v14f] + 72×[6v5f])"
+"name": "Hexagonal Duotruncatoalterprism"
 },
 {
 "id": "x7a283c",
@@ -135,14 +135,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "12×[24v14f] + 12×[24v14f]",
 "faces": "12×12g + 12×12g + 72×4g + 72×4g",
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "144-vertex isogonal (12×[24v14f] + 12×[24v14f])"
+"name": "Dodecagonal Duoprism"
 },
 {
 "id": "x9a9093",
@@ -161,14 +161,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "12×[12v14f] + 12×[12v14f] + 72×[4v4f]",
 "faces": "12×6g + 12×6g + 72×3g + 72×3g + 144×3g",
 "edges": "72×3 + 72×3 + 144×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "72-vertex isogonal (12×[12v14f] + 12×[12v14f] + 72×[4v4f])"
+"name": "Hexagonal Duoantiprism"
 },
 {
 "id": "24gon",

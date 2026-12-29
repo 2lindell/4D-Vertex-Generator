@@ -116,7 +116,7 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "36-vertex isogonal (6×[6v8f] + 6×[6v8f] + 6×[12v14f] + 36×[4v4f])"
+"name": "Subsymmetrical Triangular-Hexagonal Duoantiprism"
 },
 {
 "id": "xadde09",
@@ -135,14 +135,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "6×[12v8f] + 6×[12v8f]",
 "faces": "6×6g + 6×6g + 36×4g",
 "edges": "36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "36-vertex isogonal (6×[12v8f] + 6×[12v8f])"
+"name": "Hexagonal Duoprism (Hiddip)"
 },
 {
 "id": "12gon",

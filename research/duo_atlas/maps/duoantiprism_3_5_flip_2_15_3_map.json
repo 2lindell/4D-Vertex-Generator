@@ -116,7 +116,7 @@
 "edges": "30×4 + 30×4 + 30×4 + 30×4 + 30×8 + 30×8 + 60×3 + 60×3 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "60-vertex isogonal (6×[10v12f] + 6×[10v12f] + 10×[6v8f] + 10×[6v8f] + 30×[4v4f] + 30×[4v4f] + 60×[4v4f] + 60×[4v4f])"
+"name": "Triangular-Pentagonal Tetraswirlprism"
 },
 {
 "id": "x2f7de5",
@@ -143,7 +143,7 @@
 "edges": "30×3 + 30×4 + 30×4 + 30×5 + 60×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "60-vertex isogonal (6×[20v12f] + 10×[6v5f] + 10×[6v8f] + 30×[6v5f])"
+"name": "Triangular-Pentagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "xea7986",
@@ -170,7 +170,7 @@
 "edges": "30×3 + 30×4 + 30×4 + 30×5 + 60×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "60-vertex isogonal (6×[10v7f] + 6×[10v12f] + 10×[12v8f] + 30×[6v5f])"
+"name": "Triangular-Pentagonal Duotruncatoalterprism (triangulars Truncated)"
 },
 {
 "id": "x826127",
@@ -199,7 +199,7 @@
 "edges": "30×3 + 30×3 + 30×4 + 30×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "30-vertex isogonal (6×[10v12f] + 10×[6v8f] + 30×[4v4f])"
+"name": "Triangular-Pentagonal Duoantiprism"
 },
 {
 "id": "x87c630",
@@ -228,7 +228,7 @@
 "edges": "30×3 + 30×3 + 30×3 + 30×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "60-vertex isogonal (6×[20v12f] + 10×[12v8f])"
+"name": "Hexagonal-Decagonal Duoprism (Hadedip)"
 },
 {
 "id": "12gon",

@@ -116,7 +116,7 @@
 "edges": "200×3 + 200×5 + 400×3 + 400×4",
 "degrees": 3,
 "locus": "",
-"name": "400-vertex isogonal (20×[20v12f] + 20×[20v22f] + 20×[40v22f] + 200×[6v5f])"
+"name": "Decagonal Duotruncatoalterprism"
 },
 {
 "id": "x79d806",
@@ -142,7 +142,7 @@
 "edges": "200×3 + 200×3 + 400×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "400-vertex isogonal (20×[40v22f] + 20×[40v22f])"
+"name": "Icosagonal Duoprism"
 },
 {
 "id": "x9b10d6",
@@ -168,7 +168,7 @@
 "edges": "200×3 + 200×3 + 400×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "200-vertex isogonal (20×[20v22f] + 20×[20v22f] + 200×[4v4f])"
+"name": "Decagonal Duoantiprism"
 },
 {
 "id": "40gon",

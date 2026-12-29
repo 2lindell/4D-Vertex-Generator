@@ -116,7 +116,7 @@
 "edges": "32×3 + 32×4 + 32×4 + 32×5 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "64-vertex isogonal (4×[16v10f] + 4×[16v18f] + 8×[8v6f] + 8×[8v6f] + 32×[6v5f])"
+"name": "Digonal-Octagonal Duotruncatoalterprism (digonals Truncated)"
 },
 {
 "id": "x24330c",
@@ -142,7 +142,7 @@
 "edges": "32×3 + 32×3 + 32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "64-vertex isogonal (4×[32v18f] + 8×[8v6f] + 8×[8v6f])"
+"name": "Subsymmetrical Square-Hexadecagonal Duoprism"
 },
 {
 "id": "x4990b6",
@@ -168,7 +168,7 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "32-vertex isogonal (4×[16v18f] + 8×[4v4f] + 8×[4v4f] + 32×[4v4f])"
+"name": "Subsymmetrical Digonal-Octagonal Duoantiprism"
 },
 {
 "id": "x2f2375",
@@ -187,14 +187,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "4×[16v10f] + 4×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 32×4g + 32×4g",
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "64-vertex isogonal (4×[16v10f] + 4×[16v10f] + 8×[16v10f])"
+"name": "Octagonal Duoprism (Odip)"
 },
 {
 "id": "x4827c5",
@@ -222,7 +222,7 @@
 "edges": "32×3 + 32×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "32-vertex isogonal (4×[16v10f] + 8×[8v6f])"
+"name": "Square-Octagonal Duoprism (Sodip)"
 },
 {
 "id": "8gon",

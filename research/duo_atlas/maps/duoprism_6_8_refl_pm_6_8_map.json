@@ -116,7 +116,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 3,
 "locus": "",
-"name": "96-vertex isogonal (6×[32v18f] + 8×[12v8f] + 8×[12v8f])"
+"name": "Subsymmetrical Hexagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x22c94a",
@@ -142,7 +142,7 @@
 "edges": "48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "48-vertex isogonal (6×[16v10f] + 8×[12v8f])"
+"name": "Hexagonal-Octagonal Duoprism (Hodip)"
 },
 {
 "id": "6gon",

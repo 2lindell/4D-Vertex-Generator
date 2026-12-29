@@ -116,7 +116,7 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 3,
 "locus": "",
-"name": "54-vertex isogonal (3×[36v20f] + 9×[6v5f] + 9×[6v5f])"
+"name": "Subsymmetrical Triangular-Octadecagonal Duoprism"
 },
 {
 "id": "xeccc0f",
@@ -142,7 +142,7 @@
 "edges": "27×3 + 27×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "27-vertex isogonal (3×[18v11f] + 9×[6v5f])"
+"name": "Triangular-Enneagonal Duoprism (Tedip)"
 },
 {
 "id": "3gon",

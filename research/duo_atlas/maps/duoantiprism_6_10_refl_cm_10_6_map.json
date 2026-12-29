@@ -116,7 +116,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 3,
 "locus": "",
-"name": "240-vertex isogonal (12×[20v12f] + 12×[20v22f] + 20×[24v14f] + 120×[6v5f])"
+"name": "Hexagonal-Decagonal Duotruncatoalterprism (hexagonals Truncated)"
 },
 {
 "id": "x705e72",
@@ -142,7 +142,7 @@
 "edges": "120×3 + 120×3 + 240×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "240-vertex isogonal (12×[40v22f] + 20×[24v14f])"
+"name": "Dodecagonal-Icosagonal Duoprism"
 },
 {
 "id": "xe08b98",
@@ -168,7 +168,7 @@
 "edges": "120×3 + 120×3 + 240×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "120-vertex isogonal (12×[20v22f] + 20×[12v14f] + 120×[4v4f])"
+"name": "Hexagonal-Decagonal Duoantiprism"
 },
 {
 "id": "24gon",

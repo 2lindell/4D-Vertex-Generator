@@ -116,7 +116,7 @@
 "edges": "48×3 + 48×3 + 48×4 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "48-vertex isogonal (6×[16v18f] + 8×[6v8f] + 8×[6v8f] + 48×[4v4f])"
+"name": "Subsymmetrical Triangular-Octagonal Duoantiprism"
 },
 {
 "id": "x22c94a",
@@ -142,7 +142,7 @@
 "edges": "48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "48-vertex isogonal (6×[16v10f] + 8×[12v8f])"
+"name": "Hexagonal-Octagonal Duoprism (Hodip)"
 },
 {
 "id": "6gon",

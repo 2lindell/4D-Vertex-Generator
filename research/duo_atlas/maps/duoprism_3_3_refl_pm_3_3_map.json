@@ -116,7 +116,7 @@
 "edges": "9×3 + 9×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "18-vertex isogonal (3×[6v5f] + 3×[6v5f] + 3×[12v8f])"
+"name": "Subsymmetrical Triangular-Hexagonal Duoprism"
 },
 {
 "id": "x8c502e",
@@ -135,14 +135,14 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": false,
+"listed": true,
 "symbol": "square",
 "cells": "3×[6v5f] + 3×[6v5f]",
 "faces": "3×3g + 3×3g + 9×4g",
 "edges": "9×3 + 9×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "9-vertex isogonal (3×[6v5f] + 3×[6v5f])"
+"name": "Triangular Duoprism (Triddip)"
 },
 {
 "id": "6gon",

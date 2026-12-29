@@ -116,7 +116,7 @@
 "edges": "98×3 + 98×5 + 196×3 + 196×4",
 "degrees": 3,
 "locus": "",
-"name": "196-vertex isogonal (14×[14v9f] + 14×[14v16f] + 14×[28v16f] + 98×[6v5f])"
+"name": "Heptagonal Duotruncatoalterprism"
 },
 {
 "id": "xa059c3",
@@ -142,7 +142,7 @@
 "edges": "98×3 + 98×3 + 196×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "196-vertex isogonal (14×[28v16f] + 14×[28v16f])"
+"name": "Tetradecagonal Duoprism"
 },
 {
 "id": "x872789",
@@ -168,7 +168,7 @@
 "edges": "98×3 + 98×3 + 196×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "98-vertex isogonal (14×[14v16f] + 14×[14v16f] + 98×[4v4f])"
+"name": "Heptagonal Duoantiprism"
 },
 {
 "id": "28gon",

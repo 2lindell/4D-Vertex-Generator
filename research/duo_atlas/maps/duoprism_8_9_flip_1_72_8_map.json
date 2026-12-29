@@ -116,7 +116,7 @@
 "edges": "72×4 + 72×4 + 72×4 + 72×4 + 144×3 + 144×3",
 "degrees": 3,
 "locus": "",
-"name": "144-vertex isogonal (8×[18v20f] + 8×[18v20f] + 9×[16v18f] + 9×[16v18f] + 144×[4v4f])"
+"name": "Subsymmetrical Octagonal-Enneagonal Duoantiprism"
 },
 {
 "id": "x997cb9",
@@ -142,7 +142,7 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "144-vertex isogonal (8×[36v20f] + 9×[16v10f] + 9×[16v10f])"
+"name": "Subsymmetrical Octagonal-Octadecagonal Duoprism"
 },
 {
 "id": "xfbf851",
@@ -168,7 +168,7 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "144-vertex isogonal (8×[18v11f] + 8×[18v11f] + 9×[32v18f])"
+"name": "Subsymmetrical Enneagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x42d966",
@@ -195,7 +195,7 @@
 "edges": "72×3 + 72×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "72-vertex isogonal (8×[18v11f] + 9×[16v10f])"
+"name": "Octagonal-Enneagonal Duoprism (Oedip)"
 },
 {
 "id": "16gon",

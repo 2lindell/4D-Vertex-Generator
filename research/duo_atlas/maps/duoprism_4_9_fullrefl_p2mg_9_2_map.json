@@ -116,7 +116,7 @@
 "edges": "36×3 + 36×4 + 36×4 + 36×5 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "72-vertex isogonal (4×[18v11f] + 4×[18v20f] + 9×[8v6f] + 9×[8v6f] + 36×[6v5f])"
+"name": "Digonal-Enneagonal Duotruncatoalterprism (digonals Truncated)"
 },
 {
 "id": "xa43cf7",
@@ -142,7 +142,7 @@
 "edges": "36×3 + 36×3 + 36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "72-vertex isogonal (4×[36v20f] + 9×[8v6f] + 9×[8v6f])"
+"name": "Subsymmetrical Square-Octadecagonal Duoprism"
 },
 {
 "id": "xd6c9be",
@@ -168,7 +168,7 @@
 "edges": "18×4 + 36×3 + 36×4 + 36×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "36-vertex isogonal (4×[18v20f] + 9×[4v4f] + 9×[4v4f] + 36×[4v4f])"
+"name": "Subsymmetrical Digonal-Enneagonal Duoantiprism"
 },
 {
 "id": "x847187",
@@ -194,7 +194,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "72-vertex isogonal (4×[18v11f] + 4×[18v11f] + 9×[16v10f])"
+"name": "Octagonal-Enneagonal Duoprism (Oedip)"
 },
 {
 "id": "x09933c",
@@ -222,7 +222,7 @@
 "edges": "36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "36-vertex isogonal (4×[18v11f] + 9×[8v6f])"
+"name": "Square-Enneagonal Duoprism (Sendip)"
 },
 {
 "id": "8gon",

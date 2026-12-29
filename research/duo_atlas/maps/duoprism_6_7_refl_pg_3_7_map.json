@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×3 + 42×4 + 42×4",
 "degrees": 3,
 "locus": "",
-"name": "42-vertex isogonal (6×[14v16f] + 7×[6v8f] + 7×[6v8f] + 42×[4v4f])"
+"name": "Subsymmetrical Triangular-Heptagonal Duoantiprism"
 },
 {
 "id": "x28b006",
@@ -142,7 +142,7 @@
 "edges": "42×3 + 42×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "42-vertex isogonal (6×[14v9f] + 7×[12v8f])"
+"name": "Hexagonal-Heptagonal Duoprism (Hahedip)"
 },
 {
 "id": "6gon",

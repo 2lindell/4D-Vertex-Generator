@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "48-vertex isogonal (4×[12v8f] + 4×[12v8f] + 6×[16v10f])"
+"name": "Subsymmetrical Hexagonal-Octagonal Duoprism"
 },
 {
 "id": "x06778c",
@@ -142,7 +142,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "24-vertex isogonal (4×[12v8f] + 6×[8v6f])"
+"name": "Square-Hexagonal Duoprism (Shiddip)"
 },
 {
 "id": "8gon",

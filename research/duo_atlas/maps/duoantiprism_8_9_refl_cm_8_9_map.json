@@ -116,7 +116,7 @@
 "edges": "144×3 + 144×5 + 288×3 + 288×4",
 "degrees": 3,
 "locus": "",
-"name": "288-vertex isogonal (16×[36v20f] + 18×[16v10f] + 18×[16v18f] + 144×[6v5f])"
+"name": "Octagonal-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
 },
 {
 "id": "x5dfb5a",
@@ -142,7 +142,7 @@
 "edges": "144×3 + 144×3 + 288×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "288-vertex isogonal (16×[36v20f] + 18×[32v18f])"
+"name": "Hexadecagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x6107f5",
@@ -168,7 +168,7 @@
 "edges": "144×3 + 144×3 + 288×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "144-vertex isogonal (16×[18v20f] + 18×[16v18f] + 144×[4v4f])"
+"name": "Octagonal-Enneagonal Duoantiprism"
 },
 {
 "id": "16gon",

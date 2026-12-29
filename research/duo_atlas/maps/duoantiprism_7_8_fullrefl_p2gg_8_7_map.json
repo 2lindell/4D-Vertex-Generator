@@ -116,7 +116,7 @@
 "edges": "112×4 + 112×4 + 112×6 + 224×3 + 224×3 + 224×5 + 224×5",
 "degrees": 3,
 "locus": "",
-"name": "224-vertex isogonal (14×[16v18f] + 14×[16v18f] + 16×[14v16f] + 16×[14v16f] + 112×[4v4f] + 224×[4v4f] + 224×[4v4f])"
+"name": "Snub Heptagonal-Octagonal Prismantiprismoid"
 },
 {
 "id": "x568ac9",
@@ -142,7 +142,7 @@
 "edges": "112×4 + 112×4 + 224×3 + 224×3 + 224×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "224-vertex isogonal (14×[32v34f] + 16×[14v16f] + 16×[14v16f] + 224×[4v4f])"
+"name": "Heptagonal-Hexadecagonal Duoantiprism"
 },
 {
 "id": "x3a826b",
@@ -168,7 +168,7 @@
 "edges": "112×3 + 112×5 + 224×3 + 224×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "224-vertex isogonal (14×[32v18f] + 16×[14v9f] + 16×[14v16f] + 112×[6v5f])"
+"name": "Heptagonal-Octagonal Duotruncatoalterprism (octagonals Truncated)"
 },
 {
 "id": "x503352",
@@ -194,7 +194,7 @@
 "edges": "112×4 + 112×4 + 224×3 + 224×3 + 224×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "224-vertex isogonal (14×[16v18f] + 14×[16v18f] + 16×[28v30f] + 224×[4v4f])"
+"name": "Octagonal-Tetradecagonal Duoantiprism"
 },
 {
 "id": "x1d64fc",
@@ -220,7 +220,7 @@
 "edges": "112×3 + 112×5 + 224×3 + 224×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "224-vertex isogonal (14×[16v10f] + 14×[16v18f] + 16×[28v16f] + 112×[6v5f])"
+"name": "Heptagonal-Octagonal Duotruncatoalterprism (heptagonals Truncated)"
 },
 {
 "id": "x85a156",
@@ -247,7 +247,7 @@
 "edges": "112×3 + 112×3 + 224×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "112-vertex isogonal (14×[16v18f] + 16×[14v16f] + 112×[4v4f])"
+"name": "Heptagonal-Octagonal Duoantiprism"
 },
 {
 "id": "x2e2ba9",
@@ -274,7 +274,7 @@
 "edges": "112×3 + 112×3 + 224×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "224-vertex isogonal (14×[32v18f] + 16×[28v16f])"
+"name": "Tetradecagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x31fc14",
@@ -301,7 +301,7 @@
 "edges": "112×3 + 112×3 + 224×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "224-vertex isogonal (14×[32v18f] + 16×[28v16f])"
+"name": "Tetradecagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "x377df7",
@@ -328,7 +328,7 @@
 "edges": "224×3 + 224×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "224-vertex isogonal (14×[32v18f] + 16×[28v16f])"
+"name": "Tetradecagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "28gon",

@@ -116,7 +116,7 @@
 "edges": "50×3 + 50×5 + 100×3 + 100×4",
 "degrees": 3,
 "locus": "",
-"name": "100-vertex isogonal (10×[10v7f] + 10×[10v12f] + 10×[20v12f] + 50×[6v5f])"
+"name": "Pentagonal Duotruncatoalterprism"
 },
 {
 "id": "x8be580",
@@ -142,7 +142,7 @@
 "edges": "50×3 + 50×3 + 100×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "100-vertex isogonal (10×[20v12f] + 10×[20v12f])"
+"name": "Decagonal Duoprism (Dedip)"
 },
 {
 "id": "x3c2677",
@@ -168,7 +168,7 @@
 "edges": "50×3 + 50×3 + 100×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "50-vertex isogonal (10×[10v12f] + 10×[10v12f] + 50×[4v4f])"
+"name": "Pentagonal Duoantiprism"
 },
 {
 "id": "20gon",

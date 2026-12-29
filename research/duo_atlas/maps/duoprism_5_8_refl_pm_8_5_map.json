@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "80-vertex isogonal (5×[16v10f] + 5×[16v10f] + 8×[20v12f])"
+"name": "Subsymmetrical Octagonal-Decagonal Duoprism"
 },
 {
 "id": "x803082",
@@ -142,7 +142,7 @@
 "edges": "40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "40-vertex isogonal (5×[16v10f] + 8×[10v7f])"
+"name": "Pentagonal-Octagonal Duoprism (Podip)"
 },
 {
 "id": "10gon",

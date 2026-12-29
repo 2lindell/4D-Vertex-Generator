@@ -116,7 +116,7 @@
 "edges": "90×3 + 90×3 + 90×4 + 90×4",
 "degrees": 3,
 "locus": "",
-"name": "90-vertex isogonal (9×[10v12f] + 9×[10v12f] + 10×[18v20f] + 90×[4v4f])"
+"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism"
 },
 {
 "id": "xf83432",
@@ -142,7 +142,7 @@
 "edges": "90×3 + 90×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "90-vertex isogonal (9×[20v12f] + 10×[18v11f])"
+"name": "Enneagonal-Decagonal Duoprism (Edidip)"
 },
 {
 "id": "18gon",

@@ -116,7 +116,7 @@
 "edges": "160×3 + 160×5 + 320×3 + 320×4",
 "degrees": 3,
 "locus": "",
-"name": "320-vertex isogonal (16×[20v12f] + 16×[20v22f] + 20×[32v18f] + 160×[6v5f])"
+"name": "Octagonal-Decagonal Duotruncatoalterprism (octagonals Truncated)"
 },
 {
 "id": "xe13376",
@@ -142,7 +142,7 @@
 "edges": "160×3 + 160×3 + 320×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "320-vertex isogonal (16×[40v22f] + 20×[32v18f])"
+"name": "Hexadecagonal-Icosagonal Duoprism"
 },
 {
 "id": "x56ea42",
@@ -168,7 +168,7 @@
 "edges": "160×3 + 160×3 + 320×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "160-vertex isogonal (16×[20v22f] + 20×[16v18f] + 160×[4v4f])"
+"name": "Octagonal-Decagonal Duoantiprism"
 },
 {
 "id": "32gon",

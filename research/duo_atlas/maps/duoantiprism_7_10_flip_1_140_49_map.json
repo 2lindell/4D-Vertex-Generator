@@ -116,7 +116,7 @@
 "edges": "140×4 + 140×4 + 140×4 + 140×4 + 140×8 + 140×8 + 280×3 + 280×3 + 280×4",
 "degrees": 3,
 "locus": "",
-"name": "280-vertex isogonal (14×[20v22f] + 14×[20v22f] + 20×[14v16f] + 20×[14v16f] + 140×[4v4f] + 140×[4v4f] + 280×[4v4f] + 280×[4v4f])"
+"name": "Heptagonal-Decagonal Tetraswirlprism"
 },
 {
 "id": "x541371",
@@ -143,7 +143,7 @@
 "edges": "140×3 + 140×4 + 140×4 + 140×5 + 280×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[14v9f] + 20×[14v16f] + 140×[6v5f])"
+"name": "Heptagonal-Decagonal Duotruncatoalterprism (decagonals Truncated)"
 },
 {
 "id": "xcd47de",
@@ -170,7 +170,7 @@
 "edges": "140×3 + 140×4 + 140×4 + 140×5 + 280×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "280-vertex isogonal (14×[20v12f] + 14×[20v22f] + 20×[28v16f] + 140×[6v5f])"
+"name": "Heptagonal-Decagonal Duotruncatoalterprism (heptagonals Truncated)"
 },
 {
 "id": "x123cd4",
@@ -199,7 +199,7 @@
 "edges": "140×3 + 140×3 + 140×4 + 140×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "140-vertex isogonal (14×[20v22f] + 20×[14v16f] + 140×[4v4f])"
+"name": "Heptagonal-Decagonal Duoantiprism"
 },
 {
 "id": "xf8fce6",
@@ -228,7 +228,7 @@
 "edges": "140×3 + 140×3 + 140×3 + 140×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "280-vertex isogonal (14×[40v22f] + 20×[28v16f])"
+"name": "Tetradecagonal-Icosagonal Duoprism"
 },
 {
 "id": "28gon",

@@ -116,7 +116,7 @@
 "edges": "100×3 + 100×4 + 100×4 + 100×5 + 200×3",
 "degrees": 3,
 "locus": "",
-"name": "200-vertex isogonal (10×[20v12f] + 10×[20v12f] + 10×[20v12f] + 10×[20v22f] + 100×[6v5f])"
+"name": "Pentagonal-Decagonal Duotruncatoalterprism (pentagonals Truncated)"
 },
 {
 "id": "x28d65e",
@@ -142,7 +142,7 @@
 "edges": "100×3 + 100×3 + 100×3 + 100×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "200-vertex isogonal (10×[20v12f] + 10×[20v12f] + 10×[40v22f])"
+"name": "Subsymmetrical Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "x3a4bb6",
@@ -168,7 +168,7 @@
 "edges": "100×3 + 100×3 + 100×4 + 100×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "100-vertex isogonal (10×[10v12f] + 10×[10v12f] + 10×[20v22f] + 100×[4v4f])"
+"name": "Subsymmetrical Pentagonal-Decagonal Duoantiprism"
 },
 {
 "id": "xd63bf2",
@@ -194,7 +194,7 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "200-vertex isogonal (10×[20v12f] + 10×[20v12f] + 10×[40v22f])"
+"name": "Decagonal-Icosagonal Duoprism"
 },
 {
 "id": "xfd025b",
@@ -222,7 +222,7 @@
 "edges": "100×3 + 100×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "100-vertex isogonal (10×[20v12f] + 10×[20v12f])"
+"name": "Decagonal Duoprism (Dedip)"
 },
 {
 "id": "20gon",

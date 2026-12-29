@@ -116,7 +116,7 @@
 "edges": "45×3 + 45×3 + 90×3",
 "degrees": 3,
 "locus": "",
-"name": "90-vertex isogonal (5×[36v20f] + 9×[10v7f] + 9×[10v7f])"
+"name": "Subsymmetrical Pentagonal-Octadecagonal Duoprism"
 },
 {
 "id": "xe4b132",
@@ -142,7 +142,7 @@
 "edges": "45×3 + 45×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "45-vertex isogonal (5×[18v11f] + 9×[10v7f])"
+"name": "Pentagonal-Enneagonal Duoprism (Peendip)"
 },
 {
 "id": "5gon",

@@ -116,7 +116,7 @@
 "edges": "108×3 + 108×3 + 108×4 + 108×4 + 108×4",
 "degrees": 3,
 "locus": "",
-"name": "216-vertex isogonal (6×[36v20f] + 6×[36v20f] + 18×[12v8f] + 18×[12v8f] + 54×[8v6f])"
+"name": "Triangular-Enneagonal Truncatoprismantiprismoid"
 },
 {
 "id": "xda2d62",
@@ -142,7 +142,7 @@
 "edges": "108×3 + 108×3 + 108×3 + 108×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "216-vertex isogonal (6×[72v38f] + 18×[12v8f] + 18×[12v8f])"
+"name": "Hexagonal-Triacontahexagonal Duoprism"
 },
 {
 "id": "xc1e5a0",
@@ -168,7 +168,7 @@
 "edges": "54×3 + 54×5 + 108×3 + 108×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "108-vertex isogonal (6×[36v20f] + 18×[6v5f] + 18×[6v8f] + 54×[6v5f])"
+"name": "Triangular-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
 },
 {
 "id": "xa10dc3",
@@ -194,7 +194,7 @@
 "edges": "108×3 + 108×3 + 108×3 + 108×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "216-vertex isogonal (6×[36v20f] + 6×[36v20f] + 18×[24v14f])"
+"name": "Dodecagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x3d4c24",
@@ -220,7 +220,7 @@
 "edges": "54×3 + 54×5 + 108×3 + 108×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "108-vertex isogonal (6×[18v11f] + 6×[18v20f] + 18×[12v8f] + 54×[6v5f])"
+"name": "Triangular-Enneagonal Duotruncatoalterprism (triangulars Truncated)"
 },
 {
 "id": "xff3d03",
@@ -247,7 +247,7 @@
 "edges": "54×3 + 54×3 + 108×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "54-vertex isogonal (6×[18v20f] + 18×[6v8f] + 54×[4v4f])"
+"name": "Triangular-Enneagonal Duoantiprism"
 },
 {
 "id": "xbed481",
@@ -274,7 +274,7 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "108-vertex isogonal (6×[36v20f] + 18×[12v8f])"
+"name": "Hexagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x4a6e28",
@@ -301,7 +301,7 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "108-vertex isogonal (6×[36v20f] + 18×[12v8f])"
+"name": "Hexagonal-Octadecagonal Duoprism"
 },
 {
 "id": "x0f7b55",
@@ -328,7 +328,7 @@
 "edges": "108×3 + 108×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "108-vertex isogonal (6×[36v20f] + 18×[12v8f])"
+"name": "Hexagonal-Octadecagonal Duoprism"
 },
 {
 "id": "12gon",

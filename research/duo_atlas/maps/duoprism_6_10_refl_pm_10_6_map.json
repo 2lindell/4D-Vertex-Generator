@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 3,
 "locus": "",
-"name": "120-vertex isogonal (6×[20v12f] + 6×[20v12f] + 10×[24v14f])"
+"name": "Subsymmetrical Decagonal-Dodecagonal Duoprism"
 },
 {
 "id": "xbe914d",
@@ -142,7 +142,7 @@
 "edges": "60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "60-vertex isogonal (6×[20v12f] + 10×[12v8f])"
+"name": "Hexagonal-Decagonal Duoprism (Hadedip)"
 },
 {
 "id": "12gon",

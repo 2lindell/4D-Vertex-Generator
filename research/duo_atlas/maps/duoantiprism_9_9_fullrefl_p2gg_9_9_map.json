@@ -116,7 +116,7 @@
 "edges": "162×4 + 162×4 + 162×6 + 324×3 + 324×3 + 324×5 + 324×5",
 "degrees": 3,
 "locus": "",
-"name": "324-vertex isogonal (18×[18v20f] + 18×[18v20f] + 18×[18v20f] + 18×[18v20f] + 162×[4v4f] + 324×[4v4f] + 324×[4v4f])"
+"name": "Snub Enneagonal Prismantiprismoid"
 },
 {
 "id": "x1f6f2b",
@@ -143,7 +143,7 @@
 "edges": "162×4 + 162×4 + 324×3 + 324×3 + 324×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "324-vertex isogonal (18×[18v20f] + 18×[18v20f] + 18×[36v38f] + 324×[4v4f])"
+"name": "Enneagonal-Octadecagonal Duoantiprism"
 },
 {
 "id": "xdf0db7",
@@ -170,7 +170,7 @@
 "edges": "162×3 + 162×5 + 324×3 + 324×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "324-vertex isogonal (18×[18v11f] + 18×[18v20f] + 18×[36v20f] + 162×[6v5f])"
+"name": "Enneagonal Duotruncatoalterprism"
 },
 {
 "id": "x44afc9",
@@ -197,7 +197,7 @@
 "edges": "162×3 + 162×3 + 324×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "162-vertex isogonal (18×[18v20f] + 18×[18v20f] + 162×[4v4f])"
+"name": "Enneagonal Duoantiprism"
 },
 {
 "id": "x30aef4",
@@ -226,7 +226,7 @@
 "edges": "162×3 + 162×3 + 324×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "324-vertex isogonal (18×[36v20f] + 18×[36v20f])"
+"name": "Octadecagonal Duoprism"
 },
 {
 "id": "x02232f",
@@ -253,7 +253,7 @@
 "edges": "324×3 + 324×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "324-vertex isogonal (18×[36v20f] + 18×[36v20f])"
+"name": "Octadecagonal Duoprism"
 },
 {
 "id": "36gon",

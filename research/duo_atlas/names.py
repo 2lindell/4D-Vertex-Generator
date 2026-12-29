@@ -1,0 +1,218 @@
+"""Names for the duo maps' shapes, from where their vertices sit on the torus (the two angles of each vertex).
+
+The orbit's angles take na values on circle 1 and nb on circle 2; the vertices are a pattern in that na x nb grid.
+Six patterns cover every shape of the 444 maps, each named after the formal list (pages/4D isogonals.txt), which
+names them for one polygon pair, and extended to every pair with the community's two-polygon form ("triangular-
+hexagonal duoprism", smaller polygon first, as polytope.net's Category A does):
+
+  every point (product)          m-n duoprism, m = na, n = nb            (list: triangular duoprism, tesseract, ...)
+  checkerboard                   m-n duoantiprism, m = na/2, n = nb/2    (list: triangular, digonal-square duoantiprism)
+  one way alternate, other way   m-n duotruncatoalterprism              (list: hexagonal duotruncatoalterprism)
+    in pairs of equal rows         m = alternated count/2, n = paired count/4
+  both ways in pairs             m-n truncatoprismantiprismoid, /4, /4   (list: triangular truncatoprismantiprismoid)
+  period 4, rows shifted 0,2,1,3 snub m-n prismantiprismoid, /4, /4      (list: snub triangular prismantiprismoid)
+  period 4, rows shifted 0,1,2,3 m-n tetraswirlprism, /4, /4             (list: triangular tetraswirlprism)
+
+A product or checkerboard whose polygons are not regular (angles not evenly spaced at the chamber's centre, so in no
+seed of that place) is "subsymmetrical", as the list writes it. A duotruncatoalterprism of two different polygons
+says which is the truncated one (both kinds occur). Each name is checked to come with one set of counts
+(vertices / cells / faces / edges) for its pair on every map. Shapes the list names directly are marked "listed".
+Short names (polytope.net, Category A) are used as the ids of the regular duoprisms.
+
+    python names.py      # names the maps in place and writes names.json: {map file: {type id: {"name", "short"?,
+                         #   "listed"?}}}; build_maps.py names a map as it builds it
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import duomap as D      # noqa: E402
+import families as F    # noqa: E402
+
+ADJ = {2: "digonal", 3: "triangular", 4: "square", 5: "pentagonal", 6: "hexagonal", 7: "heptagonal",
+       8: "octagonal", 9: "enneagonal", 10: "decagonal", 12: "dodecagonal", 14: "tetradecagonal",
+       16: "hexadecagonal", 18: "octadecagonal", 20: "icosagonal", 24: "icositetragonal", 28: "icosioctagonal", 30: "triacontagonal",
+       32: "triacontadigonal", 36: "triacontahexagonal", 40: "tetracontagonal"}
+# polytope.net Category A: the convex duoprisms up to decagons
+SHORT = {(3, 3): "triddip", (4, 4): "tes", (5, 5): "pedip", (6, 6): "hiddip", (7, 7): "hedip", (8, 8): "odip",
+         (9, 9): "edip", (10, 10): "dedip", (3, 6): "thiddip", (3, 4): "tisdip", (3, 8): "todip",
+         (4, 6): "shiddip", (6, 8): "hodip", (4, 8): "sodip", (3, 5): "trapedip", (3, 7): "theddip",
+         (3, 9): "tedip", (3, 10): "tradedip", (4, 5): "squipdip", (4, 7): "squahedip", (4, 9): "sendip",
+         (4, 10): "squadedip", (5, 6): "phiddip", (5, 7): "pheddip", (5, 8): "podip", (5, 9): "peendip",
+         (5, 10): "padedip", (6, 7): "hahedip", (6, 9): "hendip", (6, 10): "hadedip", (7, 8): "heodip",
+         (7, 9): "heendip", (7, 10): "hedadip", (8, 9): "oedip", (8, 10): "odedip", (9, 10): "edidip"}
+# names the list gives directly (for these polygon pairs)
+LISTED = {("duoprism", 3, 3), ("duoprism", 4, 4), ("duoprism", 6, 6), ("duoprism", 8, 8), ("duoprism", 12, 12),
+          ("duoantiprism", 2, 4), ("duoantiprism", 3, 3), ("duoantiprism", 4, 4), ("duoantiprism", 6, 6),
+          ("duotruncatoalterprism", 6, 6), ("truncatoprismantiprismoid", 3, 3),
+          ("snub prismantiprismoid", 3, 3), ("tetraswirlprism", 3, 3)}
+
+
+def pair(m, n):
+    a, b = sorted((m, n))
+    return ADJ[a] if a == b else f"{ADJ[a]}-{ADJ[b]}"
+
+
+def even(vals):
+    d = np.diff(sorted(vals) + [sorted(vals)[0] + 1])
+    return bool(np.allclose(d, d[0], atol=1e-6))
+
+
+def orbit(G, seed):
+    x = [float(v) for v in seed.split(",")]
+    a0, b0 = np.arctan2(x[1], x[0]) / (2 * np.pi), np.arctan2(x[3], x[2]) / (2 * np.pi)
+    pts = set()
+    for A, t in G:
+        a = (A[0][0] * a0 + A[0][1] * b0 + float(t[0])) % 1
+        b = (A[1][0] * a0 + A[1][1] * b0 + float(t[1])) % 1
+        pts.add((round(a, 7) % 1, round(b, 7) % 1))
+    return pts
+
+
+def rows_of(idx, na, nb):
+    """For each b index, the set of a indices."""
+    rows = defaultdict(set)
+    for i, j in idx:
+        rows[j].add(i)
+    return [frozenset(rows[j]) for j in range(nb)]
+
+
+def periodic(row, n, k):
+    """row is one residue class mod k (n divisible by k) -> its residue, else None."""
+    if n % k or len(row) != n // k:
+        return None
+    r = {i % k for i in row}
+    return r.pop() if len(r) == 1 else None
+
+
+def classify(pts):
+    As, Bs = sorted({p[0] for p in pts}), sorted({p[1] for p in pts})
+    ia, ib = {v: i for i, v in enumerate(As)}, {v: i for i, v in enumerate(Bs)}
+    idx = {(ia[a], ib[b]) for a, b in pts}
+    na, nb, n = len(As), len(Bs), len(idx)
+    reg = even(As) and even(Bs)
+    if n == na * nb:
+        return "duoprism", (na, nb), reg, None
+    def grid(T):
+        I = {(j, i) for i, j in idx} if T else idx
+        a, b = (nb, na) if T else (na, nb)
+        return rows_of(I, a, b), a, b
+
+    for T in (False, True):                       # rows along b (T: transposed)
+        rows, a, b = grid(T)
+        r2 = [periodic(r, a, 2) for r in rows]
+        if None in r2:
+            continue
+        if all(r2[j] != r2[(j + 1) % b] for j in range(b)):
+            return "duoantiprism", ((na // 2, nb // 2)), reg, None
+        for o in (0, 1):
+            if b % 4 == 0 and all(r2[(j + o) % b] == r2[(j + o + 1) % b] for j in range(0, b, 2)) and \
+                    all(r2[(j + o) % b] != r2[(j + o + 2) % b] for j in range(0, b, 2)):
+                return "duotruncatoalterprism", ((a // 2, b // 4)), reg, (b // 4, T)
+    for T in (False, True):
+        rows, a, b = grid(T)
+        r4 = [periodic(r, a, 4) for r in rows]
+        if None not in r4 and b % 4 == 0:
+            s = [(r4[(j + 1) % b] - r4[j]) % 4 for j in range(b)]
+            if len(set(s)) == 1 and s[0] in (1, 3):
+                return "tetraswirlprism", (na // 4, nb // 4), reg, None
+            if s[:4] in ([2, 3, 2, 1], [3, 2, 1, 2], [2, 1, 2, 3], [1, 2, 3, 2]) and s == s[:4] * (b // 4):
+                return "snub prismantiprismoid", (na // 4, nb // 4), reg, None
+
+    def paired(T):
+        """each row is two adjacent residues mod 4 (a/4 of each), two kinds of row, the rows in pairs."""
+        rows, a, b = grid(T)
+        if a % 4 or b % 4:
+            return False
+        pr = []
+        for r in rows:
+            res = sorted({i % 4 for i in r})
+            ok = len(r) == a // 2 and len(res) == 2 and (res[1] - res[0]) in (1, 3) and \
+                all(sum(1 for i in r if i % 4 == x) == a // 4 for x in res)
+            if not ok:
+                return False
+            pr.append(tuple(res))
+        return len(set(pr)) == 2 and any(all(pr[(j + o) % b] == pr[(j + o + 1) % b] for j in range(0, b, 2))
+                                         for o in (0, 1))
+    if paired(False) and paired(True):
+        return "truncatoprismantiprismoid", (na // 4, nb // 4), reg, None
+    return None, (na, nb), reg, None
+
+
+def name_of(kind, mn, reg, extra):
+    m, n = mn
+    if kind == "duoprism":
+        base = "tesseract" if (m, n) == (4, 4) else f"{pair(m, n)} duoprism"
+    elif kind == "snub prismantiprismoid":
+        base = f"snub {pair(m, n)} prismantiprismoid"
+    else:
+        base = f"{pair(m, n)} {kind}"
+    if kind in ("duoprism", "duoantiprism") and not reg:
+        base = "subsymmetrical " + base
+    return base
+
+
+def title(nm):
+    return " ".join("-".join(w[:1].upper() + w[1:] for w in word.split("-")) if not word.startswith("(") else word
+                    for word in nm.split(" "))
+
+
+def name_types(m, G, counts=None, unnamed=None):
+    """Name the map's shapes in place (type "name", "listed", "short"); -> {type id: entry}."""
+    names = {}
+    for t in m["types"]:
+        if t.get("dim") == "flat" or "seed" not in t:
+            continue
+        kind, mn, reg, extra = classify(orbit(G, t["seed"]))
+        if kind is None:
+            if unnamed is not None:
+                unnamed.append((m["group"], t["id"], mn))
+            continue
+        nm = name_of(kind, mn, reg, extra)
+        if kind == "duotruncatoalterprism" and mn[0] != mn[1]:
+            nm += f" ({ADJ[extra[0]]}s truncated)"
+        e = {"name": nm}
+        if kind == "duoprism" and reg and tuple(sorted(mn)) in SHORT:
+            e["short"] = SHORT[tuple(sorted(mn))]
+        if (kind,) + tuple(sorted(mn)) in LISTED:
+            e["listed"] = True
+        names[t["id"]] = e
+        t["name"] = title(nm) + (f" ({e['short'].capitalize()})" if "short" in e else "")
+        t["listed"] = bool(e.get("listed"))
+        if counts is not None:
+            counts[(kind, tuple(sorted(mn)), extra and extra[0])].add(
+                "|".join([str(t["vertices"])] + [str(sum(int(x) for x in re.findall(r"(\d+)x", s)))
+                                                 for s in t["sig"].split(": ", 1)[1].split(" | ")]))
+    return names
+
+
+def main():
+    fam = json.load(open(os.path.join(HERE, "families.json")))
+    G_of = {(f["kind"], f["p"], f["q"], g["key"], tuple(g["params"])): g for f in fam for g in f["groups"]}
+    out, counts, unnamed = {}, defaultdict(set), []
+    for path in sorted(glob.glob(os.path.join(HERE, "maps", "*_map.json"))):
+        m = json.load(open(path))
+        du = m["duo"]
+        G = F.closure(D.parse(G_of[(du["kind"], du["p"], du["q"], du["key"], tuple(du["params"]))]["gens"]))
+        out[os.path.basename(path)] = name_types(m, G, counts, unnamed)
+        json.dump(m, open(path, "w"), ensure_ascii=False, indent=0)
+    bad = {k: v for k, v in counts.items() if len(v) > 1}
+    for k, v in bad.items():
+        print("counts differ:", k, sorted(v))
+    json.dump(out, open(os.path.join(HERE, "names.json"), "w"), indent=1, sort_keys=True)
+    n = sum(len(v) for v in out.values())
+    print(f"{n} shapes named, {len(unnamed)} not", unnamed[:10])
+    print(len(counts), "names")
+
+
+if __name__ == "__main__":
+    main()

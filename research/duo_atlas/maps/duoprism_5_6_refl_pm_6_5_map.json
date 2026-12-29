@@ -116,7 +116,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "60-vertex isogonal (5×[12v8f] + 5×[12v8f] + 6×[20v12f])"
+"name": "Subsymmetrical Hexagonal-Decagonal Duoprism"
 },
 {
 "id": "x312f63",
@@ -142,7 +142,7 @@
 "edges": "30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "30-vertex isogonal (5×[12v8f] + 6×[10v7f])"
+"name": "Pentagonal-Hexagonal Duoprism (Phiddip)"
 },
 {
 "id": "10gon",

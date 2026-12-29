@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "6×[12v14f] + 6×[12v14f] + 6×[12v14f] + 6×[12v14f] + 72×[4v4f]",
 "faces": "12×6g + 12×6g + 72×3g + 72×3g + 72×3g + 72×3g",
 "edges": "36×4 + 36×4 + 36×4 + 36×4 + 72×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "72-vertex isogonal (6×[12v14f] + 6×[12v14f] + 6×[12v14f] + 6×[12v14f] + 72×[4v4f])"
+"name": "Subsymmetrical Hexagonal Duoantiprism"
 },
 {
 "id": "xe7712a",
@@ -143,7 +143,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "72-vertex isogonal (6×[12v8f] + 6×[12v8f] + 6×[24v14f])"
+"name": "Subsymmetrical Hexagonal-Dodecagonal Duoprism"
 },
 {
 "id": "xadde09",
@@ -163,14 +163,14 @@
 "bounds": [],
 "separates": [],
 "where": "line",
-"listed": false,
+"listed": true,
 "symbol": "diamond",
 "cells": "6×[12v8f] + 6×[12v8f]",
 "faces": "6×6g + 6×6g + 36×4g",
 "edges": "36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "36-vertex isogonal (6×[12v8f] + 6×[12v8f])"
+"name": "Hexagonal Duoprism (Hiddip)"
 },
 {
 "id": "12gon",

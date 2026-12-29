@@ -116,7 +116,7 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 3,
 "locus": "",
-"name": "140-vertex isogonal (7×[40v22f] + 10×[14v9f] + 10×[14v9f])"
+"name": "Subsymmetrical Heptagonal-Icosagonal Duoprism"
 },
 {
 "id": "x0d44ef",
@@ -142,7 +142,7 @@
 "edges": "70×3 + 70×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "70-vertex isogonal (7×[20v12f] + 10×[14v9f])"
+"name": "Heptagonal-Decagonal Duoprism (Hedadip)"
 },
 {
 "id": "7gon",

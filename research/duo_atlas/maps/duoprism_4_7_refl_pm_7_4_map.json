@@ -116,7 +116,7 @@
 "edges": "28×3 + 28×3 + 56×3",
 "degrees": 3,
 "locus": "",
-"name": "56-vertex isogonal (4×[14v9f] + 4×[14v9f] + 7×[16v10f])"
+"name": "Subsymmetrical Heptagonal-Octagonal Duoprism"
 },
 {
 "id": "x62b0c8",
@@ -142,7 +142,7 @@
 "edges": "28×3 + 28×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "28-vertex isogonal (4×[14v9f] + 7×[8v6f])"
+"name": "Square-Heptagonal Duoprism (Squahedip)"
 },
 {
 "id": "8gon",

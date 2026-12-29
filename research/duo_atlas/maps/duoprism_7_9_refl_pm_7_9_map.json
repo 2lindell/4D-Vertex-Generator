@@ -116,7 +116,7 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 3,
 "locus": "",
-"name": "126-vertex isogonal (7×[36v20f] + 9×[14v9f] + 9×[14v9f])"
+"name": "Subsymmetrical Heptagonal-Octadecagonal Duoprism"
 },
 {
 "id": "xeab423",
@@ -142,7 +142,7 @@
 "edges": "63×3 + 63×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "63-vertex isogonal (7×[18v11f] + 9×[14v9f])"
+"name": "Heptagonal-Enneagonal Duoprism (Heendip)"
 },
 {
 "id": "7gon",

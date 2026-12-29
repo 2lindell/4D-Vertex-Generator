@@ -116,7 +116,7 @@
 "edges": "160×3 + 160×3 + 160×3 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "320-vertex isogonal (8×[40v22f] + 8×[40v22f] + 10×[32v18f] + 10×[32v18f])"
+"name": "Subsymmetrical Hexadecagonal-Icosagonal Duoprism"
 },
 {
 "id": "x787864",
@@ -142,7 +142,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "160-vertex isogonal (8×[40v22f] + 10×[16v10f] + 10×[16v10f])"
+"name": "Subsymmetrical Octagonal-Icosagonal Duoprism"
 },
 {
 "id": "x0ecd94",
@@ -168,7 +168,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "160-vertex isogonal (8×[20v12f] + 8×[20v12f] + 10×[32v18f])"
+"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism"
 },
 {
 "id": "xbcbccd",
@@ -195,7 +195,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "80-vertex isogonal (8×[20v12f] + 10×[16v10f])"
+"name": "Octagonal-Decagonal Duoprism (Odedip)"
 },
 {
 "id": "16gon",

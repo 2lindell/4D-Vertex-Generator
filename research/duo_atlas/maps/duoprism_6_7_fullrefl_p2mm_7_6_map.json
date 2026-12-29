@@ -116,7 +116,7 @@
 "edges": "84×3 + 84×3 + 84×3 + 84×3",
 "degrees": 3,
 "locus": "",
-"name": "168-vertex isogonal (6×[28v16f] + 6×[28v16f] + 7×[24v14f] + 7×[24v14f])"
+"name": "Subsymmetrical Dodecagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "xf47ce3",
@@ -142,7 +142,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "84-vertex isogonal (6×[28v16f] + 7×[12v8f] + 7×[12v8f])"
+"name": "Subsymmetrical Hexagonal-Tetradecagonal Duoprism"
 },
 {
 "id": "xa370a9",
@@ -168,7 +168,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "84-vertex isogonal (6×[14v9f] + 6×[14v9f] + 7×[24v14f])"
+"name": "Subsymmetrical Heptagonal-Dodecagonal Duoprism"
 },
 {
 "id": "x28b006",
@@ -195,7 +195,7 @@
 "edges": "42×3 + 42×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "42-vertex isogonal (6×[14v9f] + 7×[12v8f])"
+"name": "Hexagonal-Heptagonal Duoprism (Hahedip)"
 },
 {
 "id": "12gon",

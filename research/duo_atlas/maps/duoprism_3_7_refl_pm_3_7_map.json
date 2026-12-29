@@ -116,7 +116,7 @@
 "edges": "21×3 + 21×3 + 42×3",
 "degrees": 3,
 "locus": "",
-"name": "42-vertex isogonal (3×[28v16f] + 7×[6v5f] + 7×[6v5f])"
+"name": "Subsymmetrical Triangular-Tetradecagonal Duoprism"
 },
 {
 "id": "xedfa00",
@@ -142,7 +142,7 @@
 "edges": "21×3 + 21×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "21-vertex isogonal (3×[14v9f] + 7×[6v5f])"
+"name": "Triangular-Heptagonal Duoprism (Theddip)"
 },
 {
 "id": "3gon",

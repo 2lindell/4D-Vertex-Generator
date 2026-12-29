@@ -116,7 +116,7 @@
 "edges": "128×3 + 128×3 + 128×4 + 128×4",
 "degrees": 3,
 "locus": "",
-"name": "128-vertex isogonal (16×[16v18f] + 16×[16v18f] + 128×[4v4f])"
+"name": "Octagonal Duoantiprism"
 },
 {
 "id": "16gon",

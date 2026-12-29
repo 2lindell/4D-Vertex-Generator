@@ -109,14 +109,14 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": false,
+"listed": true,
 "symbol": "circle",
 "cells": "12×[12v14f] + 12×[12v14f] + 72×[4v4f]",
 "faces": "12×6g + 12×6g + 72×3g + 72×3g + 72×3g + 72×3g",
 "edges": "72×3 + 72×3 + 72×4 + 72×4",
 "degrees": 3,
 "locus": "",
-"name": "72-vertex isogonal (12×[12v14f] + 12×[12v14f] + 72×[4v4f])"
+"name": "Hexagonal Duoantiprism"
 },
 {
 "id": "12gon",

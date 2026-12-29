@@ -116,7 +116,7 @@
 "edges": "120×3 + 120×3 + 120×4 + 120×4 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "240-vertex isogonal (6×[40v22f] + 6×[40v22f] + 20×[12v8f] + 20×[12v8f] + 60×[8v6f])"
+"name": "Triangular-Decagonal Truncatoprismantiprismoid"
 },
 {
 "id": "x9d0b7d",
@@ -142,7 +142,7 @@
 "edges": "120×3 + 120×3 + 120×3 + 120×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "240-vertex isogonal (6×[80v42f] + 20×[12v8f] + 20×[12v8f])"
+"name": "Hexagonal-Tetracontagonal Duoprism"
 },
 {
 "id": "x93230a",
@@ -168,7 +168,7 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "120-vertex isogonal (6×[40v22f] + 20×[6v5f] + 20×[6v8f] + 60×[6v5f])"
+"name": "Triangular-Decagonal Duotruncatoalterprism (decagonals Truncated)"
 },
 {
 "id": "x089b18",
@@ -194,7 +194,7 @@
 "edges": "120×3 + 120×3 + 120×3 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "240-vertex isogonal (6×[40v22f] + 6×[40v22f] + 20×[24v14f])"
+"name": "Dodecagonal-Icosagonal Duoprism"
 },
 {
 "id": "x11045b",
@@ -220,7 +220,7 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "120-vertex isogonal (6×[20v12f] + 6×[20v22f] + 20×[12v8f] + 60×[6v5f])"
+"name": "Triangular-Decagonal Duotruncatoalterprism (triangulars Truncated)"
 },
 {
 "id": "x1a922a",
@@ -247,7 +247,7 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "60-vertex isogonal (6×[20v22f] + 20×[6v8f] + 60×[4v4f])"
+"name": "Triangular-Decagonal Duoantiprism"
 },
 {
 "id": "xcc8fd6",
@@ -274,7 +274,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "120-vertex isogonal (6×[40v22f] + 20×[12v8f])"
+"name": "Hexagonal-Icosagonal Duoprism"
 },
 {
 "id": "x6dcffb",
@@ -301,7 +301,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "120-vertex isogonal (6×[40v22f] + 20×[12v8f])"
+"name": "Hexagonal-Icosagonal Duoprism"
 },
 {
 "id": "x7bbbfd",
@@ -328,7 +328,7 @@
 "edges": "120×3 + 120×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "120-vertex isogonal (6×[40v22f] + 20×[12v8f])"
+"name": "Hexagonal-Icosagonal Duoprism"
 },
 {
 "id": "12gon",
