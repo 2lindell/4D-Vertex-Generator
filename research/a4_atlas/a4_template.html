@@ -116,6 +116,8 @@ td.pending { color: var(--faint); font-style: italic; }
 /* (the Symmetry Domain page's styles, above, shared as they are; the additions for the A4, B4 and D4 viewers) */
 .symbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .symbar .lbl { font-size: 0.82rem; color: var(--muted); margin-right: 4px; }
+.symbar[hidden], .symbar [hidden] { display: none; }
+.symbar .lbl[data-pair] { flex-basis: 100%; margin-top: 4px; font-weight: 600; }
 #facePick { max-width: 100%; }
 .symbtn { font: inherit; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel);
   color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
@@ -134,6 +136,7 @@ __TYPE_CSS__
     <span class="eyebrow" id="eyebrow"></span>
     <h1 id="title"></h1>
     <p class="lede" id="lede"></p>
+    <div class="symbar" id="pairbar" role="group" aria-label="Polygon pair" hidden><span class="lbl">Polygons</span></div>
     <div class="symbar" id="symbar" role="group" aria-label="__FAMILY__ symmetry"><span class="lbl">Symmetry</span></div>
     <div class="stats" id="stats"></div>
   </header>
@@ -202,13 +205,41 @@ const SHAPE_MAPS = { ixitic: "ixitic_shape_map.html" };   // (research/symmap/sh
     const visibleFor = (id) => !state.sel.size || state.sel.has(id);
 
     // the symmetry buttons (a symmetry still to be mapped is listed, greyed)
+    // (a page of many families, the duo pages: each symmetry has a pair (its polygons) and a section (its family);
+    //  the pair bar chooses the pair, and the symmetry bar shows that pair's symmetries under their sections)
+    const PAIRS = [...new Set(ALL.symmetries.filter((g) => g.pair).map((g) => g.pair))];
+    let lastSection = null;
     for (const g of ALL.symmetries) {
+      if (g.section && PAIRS.length && g.section + "|" + g.pair !== lastSection) {
+        const s = document.createElement("span");
+        s.className = "lbl"; s.dataset.pair = g.pair; s.textContent = g.section;
+        el("symbar").appendChild(s);
+        lastSection = g.section + "|" + g.pair;
+      }
       const b = document.createElement("button");
       b.type = "button"; b.className = "symbtn"; b.dataset.key = g.key;
+      if (g.pair) b.dataset.pair = g.pair;
       b.innerHTML = `${g.name} <code>${g.bracket}</code>`;
+      if (g.title) b.title = g.title;
       if (!ALL.maps[g.key]) { b.disabled = true; b.title = "not mapped yet"; }
       b.addEventListener("click", () => { location.hash = g.key; });
       el("symbar").appendChild(b);
+    }
+    const showPair = (pair) => {
+      document.querySelectorAll("#symbar [data-pair]").forEach((n) => { n.hidden = n.dataset.pair !== pair; });
+      document.querySelectorAll(".pairbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pair === pair)));
+    };
+    if (PAIRS.length) {
+      el("pairbar").hidden = false;
+      for (const pr of PAIRS) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "symbtn pairbtn"; b.dataset.pair = pr; b.textContent = pr;
+        b.addEventListener("click", () => {
+          const first = ALL.symmetries.find((g) => g.pair === pr && ALL.maps[g.key]);
+          if (first) location.hash = first.key; else showPair(pr);
+        });
+        el("pairbar").appendChild(b);
+      }
     }
 
     function traces() {
@@ -561,7 +592,9 @@ const SHAPE_MAPS = { ixitic: "ixitic_shape_map.html" };   // (research/symmap/sh
       showShapeMap(key);
       byId = Object.fromEntries(D.types.map((t) => [t.id, t]));
       state.sel = new Set(); pinned = false;
-      document.querySelectorAll(".symbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
+      document.querySelectorAll(".symbtn:not(.pairbtn)").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
+      const sym = ALL.symmetries.find((g) => g.key === key);
+      if (sym && sym.pair) showPair(sym.pair);
       el("eyebrow").textContent = D.eyebrow;
       el("title").textContent = D.title;
       el("lede").textContent = D.lede;

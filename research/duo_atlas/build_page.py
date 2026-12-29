@@ -1,0 +1,130 @@
+"""The Duoprism and Duoantiprism Symmetry Domain page (assets/duo_domain.html): every map of maps/ (build_maps.py),
+in the viewer of ../a4_atlas/build_page.py, with a bar to choose the polygons p, q and, under it, that pair's
+duoprism and duoantiprism groups.
+
+    python3 build_page.py
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "a4_atlas"))
+import build_page as BP                               # noqa: E402
+
+GON = {2: "digon", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon",
+       9: "enneagon", 10: "decagon", 11: "hendecagon", 12: "dodecagon", 16: "hexadecagon", 20: "icosagon"}
+SYMBOL = {"fullrefl_p2mm": "[+] p2mm", "fullrefl_p2mg": "[+] p2mg", "fullrefl_p2gg": "[+] p2gg",
+          "fullrefl_c2mm": "[+] c2mm", "refl_pm": "[|] pm", "refl_pg": "[|] pg", "refl_cm": "[|] cm",
+          "flip": "[.] p2", "trans": "[ ] p1"}
+
+
+def mirror_circle(m):
+    """For the groups with mirrors on one circle only (pro-): which circle, from the map's chamber (the other
+    angle is free)."""
+    free = m["duo"]["free"]
+    return 1 if free[1] and not free[0] else 2 if free[0] and not free[1] else None
+
+
+def symmetries():
+    out = []
+    maps = sorted(glob.glob(os.path.join(HERE, "maps", "*_map.json")))
+    rows = []
+    for path in maps:
+        m = json.load(open(path))
+        du = m["duo"]
+        rows.append((du["p"], du["q"], 0 if du["kind"] == "duoprism" else 1, du["index"], du["key"], du["params"], m,
+                     path))
+    rows.sort(key=lambda r: r[:6])
+    for p, q, k, idx, key, prm, m, path in rows:
+        du = m["duo"]
+        name = du["bowers"].capitalize()
+        mc = mirror_circle(m)
+        n_same = sum(1 for r in rows if r[:3] == (p, q, k) and r[6]["duo"]["bowers"] == du["bowers"])
+        if n_same > 1:
+            name += f" ({['', p, q][mc] if mc else ''}-gon mirrored)" if mc else f" {prm}"
+        out.append({"key": m["group"], "name": name, "bracket": f"{SYMBOL.get(key, key)} · {m['order']}",
+                    "order": m["order"], "pair": f"{p},{q}",
+                    "section": ("Duoprism" if k == 0 else "Duoantiprism") + f" {p},{q} family",
+                    "title": f"{key} {tuple(prm)}: index {idx} in the family's full group",
+                    "chamber": f"{p},{q}", "path": path,
+                    "chip": "chamber = " + ("1 domain" if True else "")})
+    return out
+
+
+def notes_duo(g, maps, syms):
+    m = maps[g]
+    du = m["duo"]
+    s = next(x for x in syms if x["key"] == g)
+    p, q = du["p"], du["q"]
+    by = lambda dim: [t for t in m["types"] if t["dim"] == dim]       # noqa: E731
+    (m1, w1), (m2, w2) = du["chamber"]
+    kind = "duoprism" if du["kind"] == "duoprism" else "duoantiprism"
+    free = du["free"]
+    dom = [f"{s['name']}, order {m['order']}, is a toroidal group (Rastanawi and Rote's class {du['key']} with "
+           f"parameters {tuple(du['params'])}; {s['bracket'].split(' · ')[0]}): it keeps the two circles x₁x₂ and "
+           f"x₃x₄ and acts on a point's two angles θ, ψ. It is a subgroup of the {p},{q}-{kind}'s full group of "
+           f"index {du['index']}, on the same polygon pair: its rotations of the first circle make a {p}-fold and "
+           f"of the second a {q}-fold" + (" (with the half-turns of the antiprism family: 2p- and 2q-fold)"
+                                           if kind == "duoantiprism" else "") + ".",
+           "The map is drawn on the chamber of the reflections that map the group to itself: the tetrahedron with "
+           f"corners c₁, c₁′ on the first circle at θ = {m1} and {m1} + {w1} turn and c₂, c₂′ on the second at "
+           f"ψ = {m2} and {m2} + {w2} turn. Seeds that those reflections map to each other make congruent "
+           "polychora."
+           + (" No mirror bounds " + " or ".join(n for n, f in zip(("θ", "ψ"), free) if f) + ": the shape does not "
+              "depend on that angle, and it is drawn over a " + " and ".join(f"1/{4 * pq} turn" for pq, f in
+                                                                             zip((p, q), free) if f) + "."
+              if any(free) else ""),
+           "A seed's two radii do not change its polychoron: scaling the two planes apart is a linear map, so the "
+           "hull's cells stay the same. So the shape depends on the angles alone, and every wall is a face of the "
+           "chamber (one angle at a mirror)."]
+    region = by("region")
+    dom.append("Inside, every seed makes " + ", ".join(f"<b>{t['id']}</b> ({t['vertices']} vertices, cells "
+                                                       f"{t['cells']})" for t in region) + ". "
+               + ("On the faces: " + "; ".join(f"{t['id']} ({t['vertices']} vertices) {t['locus']}" for t in
+                                               by("wall")) + ". " if by("wall") else "No face carries another shape. ")
+               + ("On the edges between the circles: " + "; ".join(f"{t['id']} ({t['vertices']} vertices) "
+                                                                  f"{t['locus']}" for t in by("line")) + "."
+                  if by("line") else ""))
+    cert = du["certificate"][-1] if du["certificate"] else ""
+    how = ["The groups of the family are found in duo_atlas/families.py: every Rastanawi–Rote class instance whose "
+           "order divides the full group's, put inside it by a translation (and a symmetry of the square) where it "
+           "fits, kept when its rotations on the two circles are the full group's (smaller polygons are smaller "
+           "families) and when it is in Bowers's ortho-toroidal kingdom; one of each conjugacy class.",
+           "No curved wall (duo_atlas/certify.py): for every pair of neighbouring cells at a seed inside the chamber "
+           "and on each face, the determinant of five orbit points is a Laurent polynomial in e^{2iθ}, e^{2iψ} with "
+           "coefficients in Q(ζ); a 2 × 2 minor test in Z[ζ] shows it is a product of a function of θ and one of ψ "
+           "(so its zeros are lines θ = const, ψ = const), and each such line's place is checked off the chamber; "
+           "the few that are not products keep one sign across the chamber (the rule the symmap package keeps). "
+           + (f"Here: {cert}." if cert else ""),
+           "The shapes are read at the chamber's centre, its four faces, its four edges between the circles, and its "
+           "two circle edges and corners (flat: polygons), each at the point of equal β, and at a second radius.",
+           "β are a seed's distances to the four faces, scaled to sum to 1. The seed is in the standard basis: "
+           f"paste it into the generator's Coordinates mode with <code>{m['generator']}</code>."]
+    return [{"title": "The domain", "items": dom},
+            {"title": "How the map was made", "items": how},
+            {"title": "Names and markers", "items": [
+                "Names to come: the community's list names only the uniform duo shapes. Each shape here is marked by "
+                "its arrangement (x and the first digits of its key, one id for one polychoron on every map of the "
+                "page), with its vertex count and cells.",
+                "Degenerate (flat): on the circle edges and at the corners the images make a polygon."]},
+            {"title": "Status", "status": True, "items": [
+                "Mapped: the groups without the swap of the two circles. The swap groups (p = q) depend on the "
+                "radii too: their maps are to come."]}]
+
+
+def main():
+    syms = symmetries()
+    BP.FAMILIES["duo"] = {"title": "Duoprism and Duoantiprism Symmetry Domain", "out": "duo_domain.html",
+                          "dir": os.path.join(HERE, "maps"), "chamber": "duo",
+                          "path": lambda key: next(s["path"] for s in syms if s["key"] == key),
+                          "symmetries": [{k: v for k, v in s.items() if k != "path"} for s in syms],
+                          "notes": notes_duo}
+    BP.main("duo")
+
+
+if __name__ == "__main__":
+    main()
