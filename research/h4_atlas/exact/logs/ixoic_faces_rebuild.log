@@ -1,0 +1,46 @@
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 0 (ixoic0): 5552 faces, 73s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 1 (ixoic1): 1587 faces, 31s
+sheet 2 (ixoic2): 34820 faces, 321s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 3 (ixoic3): 8913 faces, 119s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 4 (ixoic4): 1159 faces, 27s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 5 (ixoic5): 45678 faces, 473s
+sheet 6 (ixoic6): 8402 faces, 115s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 7 (ixoic7): 5163 faces, 84s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 8 (ixoic8): 5804 faces, 91s
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py:50: RuntimeWarning: invalid value encountered in divide
+  n /= np.linalg.norm(n)
+sheet 9 (ixoic9): 71934 faces, 849s
