@@ -247,7 +247,12 @@ def faces_on(k, S, segs, Pts):
         for j in uniq:
             t = segs[j]
             if set(t["ends"]) == set(s["ends"]):
-                if poly_dist(Q[len(Q) // 2], t["pts"]) < 1e-5:
+                # (either way round: a trace can step past its end and come back to it, its middle point then off
+                #  the other copy -- ixoic sheet 9's chamber edge b1 = b2 = 0 had a 3-point copy whose middle point
+                #  lay 2.8e-5 beyond its end, kept beside the 5-point copy; the walk round the outside went up one
+                #  and back down the other, and the outside cycle became a face: 3076 glued points in two faces)
+                R = np.asarray(t["pts"], float)
+                if min(poly_dist(Q[len(Q) // 2], t["pts"]), poly_dist(R[len(R) // 2], s["pts"])) < 1e-5:
                     dup = True
                     break
         if not dup:
