@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x10db52",
+"id": "subtedap",
 "key": "10db52d79eb1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "27×4 + 27×4 + 27×4 + 27×4 + 54×3 + 54×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Enneagonal Duoantiprism"
+"name": "Subsymmetrical Triangular-Enneagonal Duoantiprism (Subtedap)",
+"short": "subtedap"
 },
 {
-"id": "x4fd283",
+"id": "subtokeddip",
 "key": "4fd283437d64",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Octadecagonal Duoprism"
+"name": "Subsymmetrical Triangular-Octadecagonal Duoprism (Subtokeddip)",
+"short": "subtokeddip"
 },
 {
-"id": "x344230",
+"id": "subhendip",
 "key": "344230389df5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal-Enneagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Enneagonal Duoprism (Subhendip)",
+"short": "subhendip"
 },
 {
-"id": "xeccc0f",
+"id": "tedip",
 "key": "eccc0f29788b",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "27×3 + 27×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Enneagonal Duoprism (Tedip)"
+"name": "Triangular-Enneagonal Duoprism (Tedip)",
+"short": "tedip"
 },
 {
 "id": "6gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x4fd283",
+"id": "subtokeddip",
 "verts": [
 [
 0.164274,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x344230",
+"id": "subhendip",
 "verts": [
 [
 0.164274,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "xeccc0f",
+"id": "tedip",
 "pts": [
 [
 0.164274,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x10db52",
+"id": "subtedap",
 "q": [
 0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "x4fd283",
+"id": "subtokeddip",
 "q": [
 0.004844,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.171722161647, 0.000000000000, 0.981396644583, 0.085861080823"
 },
 {
-"id": "x344230",
+"id": "subhendip",
 "q": [
 0.0,
 0.038147,
@@ -469,7 +473,7 @@
 "seed": "0.538161655444, 0.144199980974, 0.830414594101, 0.000000000000"
 },
 {
-"id": "xeccc0f",
+"id": "tedip",
 "q": [
 0.017681,
 0.049364,

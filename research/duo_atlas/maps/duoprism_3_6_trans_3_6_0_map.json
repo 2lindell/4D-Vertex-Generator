@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x4ceebf",
+"id": "thiddip",
 "key": "4ceebff3ffd4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "18×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Hexagonal Duoprism (Thiddip)"
+"name": "Triangular-Hexagonal Duoprism (Thiddip)",
+"short": "thiddip"
 },
 {
 "id": "3gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x4ceebf",
+"id": "thiddip",
 "q": [
 0.0,
 0.0,

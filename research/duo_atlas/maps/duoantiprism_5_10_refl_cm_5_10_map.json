@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x33815f",
+"id": "picpap-3",
 "key": "33815f5bba5a",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "100×3 + 100×5 + 200×3 + 200×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Icosagonal Prismantiprismoid"
+"name": "Pentagonal-Icosagonal Prismantiprismoid (Picpap)",
+"short": "picpap"
 },
 {
-"id": "x58e29a",
+"id": "daicdip-6",
 "key": "58e29a8ccbb7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Icosagonal Duoprism"
+"name": "Decagonal-Icosagonal Duoprism (Daicdip)",
+"short": "daicdip"
 },
 {
-"id": "xcffa4c",
+"id": "padedap-4",
 "key": "cffa4cb6ff19",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "100×3 + 100×3 + 200×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Decagonal Duoantiprism"
+"name": "Pentagonal-Decagonal Duoantiprism (Padedap)",
+"short": "padedap"
 },
 {
 "id": "10gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x58e29a",
+"id": "daicdip-6",
 "verts": [
 [
 0.102273,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xcffa4c",
+"id": "padedap-4",
 "verts": [
 [
 0.102273,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x33815f",
+"id": "picpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.442799318589, 0.070132522251, 0.891118186383, 0.070132522251"
 },
 {
-"id": "x58e29a",
+"id": "daicdip-6",
 "q": [
 -0.0,
 -0.025647,
@@ -393,7 +396,7 @@
 "seed": "0.698401123334, 0.110615871041, 0.698401123334, 0.110615871041"
 },
 {
-"id": "xcffa4c",
+"id": "padedap-4",
 "q": [
 -0.0,
 0.025647,

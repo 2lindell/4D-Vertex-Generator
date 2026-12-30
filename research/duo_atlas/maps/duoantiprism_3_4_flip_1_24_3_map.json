@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xff8b09",
+"id": "tistetswip",
 "key": "ff8b09bdf185",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "24×4 + 24×4 + 24×4 + 24×4 + 24×8 + 24×8 + 48×3 + 48×3 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Square Tetraswirlprism"
+"name": "Triangular-Square Tetraswirlprism (Tistetswip)",
+"short": "tistetswip"
 },
 {
-"id": "xe683f6",
+"id": "topap-2",
 "key": "e683f608317d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Octagonal Prismantiprismoid"
+"name": "Triangular-Octagonal Prismantiprismoid (Topap)",
+"short": "topap"
 },
 {
-"id": "xfa484e",
+"id": "shipap-2",
 "key": "fa484e6144fd",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Square-Hexagonal Prismantiprismoid (Shipap)"
+"name": "Square-Hexagonal Prismantiprismoid (Shipap)",
+"short": "shipap"
 },
 {
-"id": "xf5f71c",
+"id": "tisdap-2",
 "key": "f5f71c6faac2",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -199,10 +202,11 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Square Duoantiprism (Tisdap)"
+"name": "Triangular-Square Duoantiprism (Tisdap)",
+"short": "tisdap"
 },
 {
-"id": "x89ebc0",
+"id": "hodip-4",
 "key": "89ebc0f4b820",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -228,7 +232,8 @@
 "edges": "24×3 + 24×3 + 24×3 + 24×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)"
+"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"short": "hodip"
 },
 {
 "id": "12gon",
@@ -333,7 +338,7 @@
 ],
 "walls": [
 {
-"id": "xe683f6",
+"id": "topap-2",
 "verts": [
 [
 -0.165427,
@@ -360,7 +365,7 @@
 ]
 },
 {
-"id": "xe683f6",
+"id": "topap-2",
 "verts": [
 [
 0.165427,
@@ -387,7 +392,7 @@
 ]
 },
 {
-"id": "xfa484e",
+"id": "shipap-2",
 "verts": [
 [
 0.165427,
@@ -414,7 +419,7 @@
 ]
 },
 {
-"id": "xfa484e",
+"id": "shipap-2",
 "verts": [
 [
 0.165427,
@@ -443,7 +448,7 @@
 ],
 "lines": [
 {
-"id": "xf5f71c",
+"id": "tisdap-2",
 "pts": [
 [
 0.165427,
@@ -458,7 +463,7 @@
 ]
 },
 {
-"id": "x89ebc0",
+"id": "hodip-4",
 "pts": [
 [
 0.165427,
@@ -473,7 +478,7 @@
 ]
 },
 {
-"id": "x89ebc0",
+"id": "hodip-4",
 "pts": [
 [
 -0.165427,
@@ -488,7 +493,7 @@
 ]
 },
 {
-"id": "xf5f71c",
+"id": "tisdap-2",
 "pts": [
 [
 -0.165427,
@@ -571,7 +576,7 @@
 ],
 "examples": [
 {
-"id": "xff8b09",
+"id": "tistetswip",
 "q": [
 0.0,
 -0.0,
@@ -581,7 +586,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.783208231914, 0.155789803561"
 },
 {
-"id": "xe683f6",
+"id": "topap-2",
 "q": [
 -0.021857,
 -0.0,
@@ -591,7 +596,7 @@
 "seed": "0.314792736472, 0.181745671141, 0.913697190051, 0.181745671141"
 },
 {
-"id": "xfa484e",
+"id": "shipap-2",
 "q": [
 0.0,
 -0.039136,
@@ -601,7 +606,7 @@
 "seed": "0.800113744681, 0.214389831740, 0.517582839423, 0.214389831740"
 },
 {
-"id": "xf5f71c",
+"id": "tisdap-2",
 "q": [
 0.061108,
 0.078632,
@@ -611,7 +616,7 @@
 "seed": "0.607781262066, 0.000000000000, 0.794104487761, 0.000000000000"
 },
 {
-"id": "x89ebc0",
+"id": "hodip-4",
 "q": [
 0.061108,
 -0.078632,

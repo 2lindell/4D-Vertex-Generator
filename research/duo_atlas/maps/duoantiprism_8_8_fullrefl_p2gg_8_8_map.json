@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x99f742",
+"id": "osnap",
 "key": "99f742f3ec36",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "128×4 + 128×4 + 128×6 + 256×3 + 256×3 + 256×5 + 256×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Octagonal Prismantiprismoid"
+"name": "Snub Octagonal Prismantiprismoid (Osnap)",
+"short": "osnap"
 },
 {
-"id": "x8d9bec",
+"id": "oheddap",
 "key": "8d9bec418504",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "128×4 + 128×4 + 256×3 + 256×3 + 256×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Hexadecagonal Duoantiprism"
+"name": "Octagonal-Hexadecagonal Duoantiprism (Oheddap)",
+"short": "oheddap"
 },
 {
-"id": "x20cfe4",
+"id": "ohedpap",
 "key": "20cfe4411bfa",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "128×3 + 128×5 + 256×3 + 256×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Octagonal-Hexadecagonal Prismantiprismoid"
+"name": "Octagonal-Hexadecagonal Prismantiprismoid (Ohedpap)",
+"short": "ohedpap"
 },
 {
-"id": "x072e68",
+"id": "odap-2",
 "key": "072e6859fc14",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -197,10 +200,11 @@
 "edges": "128×3 + 128×3 + 256×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal Duoantiprism"
+"name": "Octagonal Duoantiprism (Odap)",
+"short": "odap"
 },
 {
-"id": "xf2e673",
+"id": "heddip-2",
 "key": "f2e673c31a1c",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -226,10 +230,11 @@
 "edges": "128×3 + 128×3 + 256×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexadecagonal Duoprism (Heddip)"
+"name": "Hexadecagonal Duoprism (Heddip)",
+"short": "heddip"
 },
 {
-"id": "xaf255e",
+"id": "heddip-3",
 "key": "af255e0b07bf",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -253,7 +258,8 @@
 "edges": "256×3 + 256×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexadecagonal Duoprism (Heddip)"
+"name": "Hexadecagonal Duoprism (Heddip)",
+"short": "heddip"
 },
 {
 "id": "32gon",
@@ -310,7 +316,7 @@
 ],
 "walls": [
 {
-"id": "x8d9bec",
+"id": "oheddap",
 "verts": [
 [
 -0.064839,
@@ -337,7 +343,7 @@
 ]
 },
 {
-"id": "x20cfe4",
+"id": "ohedpap",
 "verts": [
 [
 0.064839,
@@ -364,7 +370,7 @@
 ]
 },
 {
-"id": "x8d9bec",
+"id": "oheddap",
 "verts": [
 [
 0.064839,
@@ -391,7 +397,7 @@
 ]
 },
 {
-"id": "x20cfe4",
+"id": "ohedpap",
 "verts": [
 [
 0.064839,
@@ -420,7 +426,7 @@
 ],
 "lines": [
 {
-"id": "x072e68",
+"id": "odap-2",
 "pts": [
 [
 0.064839,
@@ -435,7 +441,7 @@
 ]
 },
 {
-"id": "xf2e673",
+"id": "heddip-2",
 "pts": [
 [
 0.064839,
@@ -450,7 +456,7 @@
 ]
 },
 {
-"id": "xf2e673",
+"id": "heddip-2",
 "pts": [
 [
 -0.064839,
@@ -465,7 +471,7 @@
 ]
 },
 {
-"id": "xaf255e",
+"id": "heddip-3",
 "pts": [
 [
 -0.064839,
@@ -548,7 +554,7 @@
 ],
 "examples": [
 {
-"id": "x99f742",
+"id": "osnap",
 "q": [
 -0.0,
 -0.0,
@@ -558,7 +564,7 @@
 "seed": "0.703701868763, 0.069308584600, 0.703701868763, 0.069308584600"
 },
 {
-"id": "x8d9bec",
+"id": "oheddap",
 "q": [
 -0.013068,
 0.0,
@@ -568,7 +574,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "x20cfe4",
+"id": "ohedpap",
 "q": [
 0.013068,
 0.0,
@@ -578,7 +584,7 @@
 "seed": "0.448942182971, 0.000000000000, 0.889258067781, 0.087584275042"
 },
 {
-"id": "x072e68",
+"id": "odap-2",
 "q": [
 0.03242,
 0.03242,
@@ -588,7 +594,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000"
 },
 {
-"id": "xf2e673",
+"id": "heddip-2",
 "q": [
 0.03242,
 -0.03242,
@@ -598,7 +604,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.693519922661, 0.137949689641"
 },
 {
-"id": "xaf255e",
+"id": "heddip-3",
 "q": [
 -0.03242,
 -0.03242,

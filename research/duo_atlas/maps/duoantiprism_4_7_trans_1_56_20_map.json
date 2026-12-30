@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xa7844d",
+"id": "squahedap-5",
 "key": "a7844d9623fd",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "56×3 + 56×3 + 56×4 + 56×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Heptagonal Duoantiprism"
+"name": "Square-Heptagonal Duoantiprism (Squahedap)",
+"short": "squahedap"
 },
 {
 "id": "8gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xa7844d",
+"id": "squahedap-5",
 "q": [
 -0.0,
 0.0,

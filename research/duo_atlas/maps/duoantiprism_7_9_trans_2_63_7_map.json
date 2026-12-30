@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x94e5eb",
+"id": "heendap-5",
 "key": "94e5ebe11d61",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "126×3 + 126×3 + 126×4 + 126×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Enneagonal Duoantiprism"
+"name": "Heptagonal-Enneagonal Duoantiprism (Heendap)",
+"short": "heendap"
 },
 {
 "id": "14gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x94e5eb",
+"id": "heendap-5",
 "q": [
 0.0,
 0.0,

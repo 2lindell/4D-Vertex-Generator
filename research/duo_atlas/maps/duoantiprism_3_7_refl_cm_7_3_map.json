@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xb54986",
+"id": "hehipap-3",
 "key": "b54986d41b26",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "42×3 + 42×5 + 84×3 + 84×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Hexagonal Prismantiprismoid"
+"name": "Heptagonal-Hexagonal Prismantiprismoid (Hehipap)",
+"short": "hehipap"
 },
 {
-"id": "x5c4079",
+"id": "hateddip-6",
 "key": "5c4079df2202",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Tetradecagonal Duoprism"
+"name": "Hexagonal-Tetradecagonal Duoprism (Hateddip)",
+"short": "hateddip"
 },
 {
-"id": "x6b5c62",
+"id": "thedap-4",
 "key": "6b5c626c4b2b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "42×3 + 42×3 + 84×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Heptagonal Duoantiprism"
+"name": "Triangular-Heptagonal Duoantiprism (Thedap)",
+"short": "thedap"
 },
 {
 "id": "12gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x5c4079",
+"id": "hateddip-6",
 "verts": [
 [
 -0.164459,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x6b5c62",
+"id": "thedap-4",
 "verts": [
 [
 0.164459,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xb54986",
+"id": "hehipap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.383510023095, 0.102761200978, 0.912030883980, 0.102761200978"
 },
 {
-"id": "x5c4079",
+"id": "hateddip-6",
 "q": [
 -0.007853,
 0.0,
@@ -393,7 +396,7 @@
 "seed": "0.189241514772, 0.109258639495, 0.969697245782, 0.109258639495"
 },
 {
-"id": "x6b5c62",
+"id": "thedap-4",
 "q": [
 0.007853,
 0.0,

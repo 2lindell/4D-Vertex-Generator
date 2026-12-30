@@ -17,8 +17,8 @@ hexagonal duoprism", smaller polygon first, as polytope.net's Category A does):
 A product or checkerboard whose polygons are not regular (angles not evenly spaced at the chamber's centre, so in no
 seed of that place) is "subsymmetrical", as the list writes it. Each name is checked to come with one set of counts
 (vertices / cells / faces / edges) for its pair on every map. Shapes the list names directly are marked "listed".
-Short names: polytope.net Category A for the duoprisms up to decagons, Klitzing for those with a 12- or 16-gon, and
-Klitzing / the Polytope Wiki for the duoantiprisms up to hexagons and three prismantiprismoids.
+Short names (also the ids): Klitzing's (polytope.net Category A agrees up to decagons) where given, else built the same
+way (short_of below); shortids.json keeps one id per shape across all maps.
 
     python names.py      # names the maps in place and writes names.json: {map file: {type id: {"name", "short"?,
                          #   "listed"?}}}; build_maps.py names a map as it builds it
@@ -46,9 +46,9 @@ ADJ = {2: "digonal", 3: "triangular", 4: "square", 5: "pentagonal", 6: "hexagona
 # polytope.net Category A: the convex duoprisms up to decagons
 SHORT = {(3, 3): "triddip", (4, 4): "tes", (5, 5): "pedip", (6, 6): "hiddip", (7, 7): "hedip", (8, 8): "odip",
          (9, 9): "edip", (10, 10): "dedip", (3, 6): "thiddip", (3, 4): "tisdip", (3, 8): "todip",
-         (4, 6): "shiddip", (6, 8): "hodip", (4, 8): "sodip", (3, 5): "trapedip", (3, 7): "theddip",
+         (4, 6): "shiddip", (6, 8): "hodip", (4, 8): "sodip", (3, 5): "trapedip", (3, 7): "thedip",
          (3, 9): "tedip", (3, 10): "tradedip", (4, 5): "squipdip", (4, 7): "squahedip", (4, 9): "sendip",
-         (4, 10): "squadedip", (5, 6): "phiddip", (5, 7): "pheddip", (5, 8): "podip", (5, 9): "peendip",
+         (4, 10): "squadedip", (5, 6): "phiddip", (5, 7): "phedip", (5, 8): "podip", (5, 9): "peendip",
          (5, 10): "padedip", (6, 7): "hahedip", (6, 9): "hendip", (6, 10): "hadedip", (7, 8): "heodip",
          (7, 9): "heendip", (7, 10): "hedadip", (8, 9): "oedip", (8, 10): "odedip", (9, 10): "edidip"}
 # Klitzing (bendwavy.org/klitzing/incmats/n-m-dip.htm): the duoprisms with a 12- or 16-gon
@@ -61,6 +61,54 @@ SHORT_DAP = {(3, 3): "triddap", (3, 4): "tisdap", (3, 5): "trapedap", (3, 6): "t
              (4, 5): "squipdap", (4, 6): "shiddap", (5, 5): "pedap", (5, 6): "phiddap", (6, 6): "hiddap"}
 # n-2m prismantiprismoids (Polytope Wiki), in the name's order
 SHORT_PAP = {(3, 4): "tispap", (3, 6): "thipap", (4, 6): "shipap"}
+# ---- short names (Bowers style) for every shape: Klitzing's where he gives one, else built the same way ----
+# stems: F = a polygon written first (the smaller, or a prismantiprismoid's alternated one), S = written second,
+# N = both polygons the same. Klitzing's own (3..10, 12, 16) are kept; the rest extend them (tetradecagon "ted",
+# octadecagon "oked", icosagon "ic", icositetragon "itet", icosioctagon "iok", triacontadigon "trid",
+# triacontahexagon "trih", tetracontagon "tek").
+STEM_F = {2: "di", 3: "t", 4: "s", 5: "p", 6: "ha", 7: "he", 8: "o", 9: "e", 10: "da", 12: "twa", 14: "teda",
+          16: "heda", 18: "okeda", 20: "ica", 24: "iteta", 28: "ioka", 32: "trida", 36: "triha", 40: "teka"}
+STEM_S = {2: "di", 3: "tri", 4: "is", 5: "pe", 6: "hi", 7: "he", 8: "o", 9: "en", 10: "de", 12: "twa", 14: "ted",
+          16: "hed", 18: "oked", 20: "ic", 24: "itet", 28: "iok", 32: "trid", 36: "trih", 40: "tek"}
+STEM_N = {2: "di", 3: "tri", 4: "squi", 5: "pe", 6: "hi", 7: "he", 8: "o", 9: "e", 10: "de", 12: "twa", 14: "ted",
+          16: "hed", 18: "oked", 20: "ic", 24: "itet", 28: "iok", 32: "trid", 36: "trih", 40: "tek"}
+# the endings: prismantiprismoids "pap" (Klitzing's tispap, thipap, shipap) and, new, "tapap" (truncato-),
+# "snap" (snub) and "tetswip" (tetraswirlprism); subsymmetrical shapes put "sub" in front
+END = {"duoprism": "dip", "duoantiprism": "dap", "prismantiprismoid": "pap", "truncatoprismantiprismoid": "tapap",
+       "snub prismantiprismoid": "snap", "tetraswirlprism": "tetswip"}
+
+
+def stem(m, n, ordered=False):
+    """the two polygons' stem: N for one polygon, else F (first) + S (second); smaller first unless ordered."""
+    if m == n:
+        return STEM_N[m]
+    if not ordered:
+        m, n = sorted((m, n))
+    f, s = STEM_F[m], STEM_S[n]
+    if m == 3 and s[0] == "t":
+        f = "ti"                                  # (as Klitzing's titwadip)
+    return f + s
+
+
+def short_of(kind, mn):
+    """the shape's short name (no "sub"); Klitzing's own where he gives one."""
+    m, n = mn
+    key = tuple(sorted(mn))
+    if kind == "duoprism" and key in SHORT:
+        return SHORT[key]
+    if kind == "duoantiprism" and key in SHORT_DAP:
+        return SHORT_DAP[key]
+    if kind == "duoantiprism" and key in SHORT and key[0] != key[1]:
+        return SHORT[key][:-3] + "dap"            # (Klitzing's duoprism name, dip -> dap: his triddap, trapedap, ...)
+    if kind == "prismantiprismoid" and tuple(mn) in SHORT_PAP:
+        return SHORT_PAP[tuple(mn)]
+    st = stem(m, n, ordered=(kind == "prismantiprismoid"))
+    end = END[kind]
+    if end in ("dip", "dap") and st[-1] in "ia" and (m == n or st[-1] == "i"):
+        end = "d" + end                           # (doubled after i, a: triddip, hiddip, twaddip, thiddip)
+    return st + end
+
+
 # names the list gives directly (for these polygon pairs)
 LISTED = {("duoprism", 3, 3), ("duoprism", 4, 4), ("duoprism", 6, 6), ("duoprism", 8, 8), ("duoprism", 12, 12),
           ("duoantiprism", 2, 4), ("duoantiprism", 3, 3), ("duoantiprism", 4, 4), ("duoantiprism", 6, 6),
@@ -191,17 +239,13 @@ def name_types(m, G, counts=None, unnamed=None):
                 unnamed.append((m["group"], t["id"], mn))
             continue
         nm = name_of(kind, mn, reg, extra)
-        e = {"name": nm}
-        if kind == "duoprism" and reg and tuple(sorted(mn)) in SHORT:
-            e["short"] = SHORT[tuple(sorted(mn))]
-        elif kind == "duoantiprism" and reg and tuple(sorted(mn)) in SHORT_DAP:
-            e["short"] = SHORT_DAP[tuple(sorted(mn))]
-        elif kind == "prismantiprismoid" and tuple(mn) in SHORT_PAP:
-            e["short"] = SHORT_PAP[tuple(mn)]
+        e = {"name": nm, "short": ("sub" if not reg and kind in ("duoprism", "duoantiprism") else "")
+                     + short_of(kind, mn)}
         if (kind,) + tuple(sorted(mn)) in LISTED:
             e["listed"] = True
         names[t["id"]] = e
-        t["name"] = title(nm) + (f" ({e['short'].capitalize()})" if "short" in e else "")
+        t["name"] = title(nm) + f" ({e['short'].capitalize()})"
+        t["short"] = e["short"]
         t["listed"] = bool(e.get("listed"))
         if counts is not None:
             counts[(kind, tuple(sorted(mn)), extra and extra[0])].add(
@@ -210,20 +254,76 @@ def name_types(m, G, counts=None, unnamed=None):
     return names
 
 
+IDS = os.path.join(HERE, "shortids.json")   # {arrangement key + "|" + name: id}: one id for one shape on every map
+
+
+def assign_ids(m, reg=None, extra=None):
+    """Replace the shapes' ids by their short names (a second shape of the same name, its edges in other classes,
+    gets -2, -3, ...); -> {old id: new id}. reg: the registry (read from shortids.json); new shapes are added."""
+    if reg is None:
+        reg = json.load(open(IDS)) if os.path.exists(IDS) else {}
+    used = {}
+    for v in reg.values():
+        b = v.rsplit("-", 1)[0] if re.search(r"-\d+$", v) else v
+        used[b] = used.get(b, 0) + 1
+    ren = {}
+    for t in m["types"]:
+        if t.get("dim") == "flat" or "short" not in t:
+            continue
+        rk = t["key"] + "|" + t["name"]
+        if rk not in reg:
+            b = t["short"]
+            used[b] = used.get(b, 0) + 1
+            reg[rk] = b if used[b] == 1 else f"{b}-{used[b]}"
+        ren[t["id"]] = reg[rk]
+    for t in m["types"]:
+        t["id"] = ren.get(t["id"], t["id"])
+    for w in m["walls"] + m["lines"] + m["points"] + m["examples"]:
+        w["id"] = ren.get(w["id"], w["id"])
+    ids = [t["id"] for t in m["types"]]
+    assert len(ids) == len(set(ids)), (m["group"], ids)
+    return ren
+
+
 def main():
     fam = json.load(open(os.path.join(HERE, "families.json")))
     G_of = {(f["kind"], f["p"], f["q"], g["key"], tuple(g["params"])): g for f in fam for g in f["groups"]}
     out, counts, unnamed = {}, defaultdict(set), []
-    for path in sorted(glob.glob(os.path.join(HERE, "maps", "*_map.json"))):
+    reg = json.load(open(IDS)) if os.path.exists(IDS) else {}
+    order = {(f["kind"], f["p"], f["q"], g["key"], tuple(g["params"])): i
+             for i, (f, g) in enumerate((f, g) for f in fam for g in f["groups"])}
+
+    def rank(path):
+        du = json.load(open(path))["duo"]
+        return order.get((du["kind"], du["p"], du["q"], du["key"], tuple(du["params"])), 10 ** 6), path
+    for path in sorted(glob.glob(os.path.join(HERE, "maps", "*_map.json")), key=rank):
         m = json.load(open(path))
         du = m["duo"]
         G = F.closure(D.parse(G_of[(du["kind"], du["p"], du["q"], du["key"], tuple(du["params"]))]["gens"]))
-        out[os.path.basename(path)] = name_types(m, G, counts, unnamed)
+        nm = name_types(m, G, counts, unnamed)
+        ren = assign_ids(m, reg)
+        out[os.path.basename(path)] = {ren.get(k, k): v for k, v in nm.items()}
         json.dump(m, open(path, "w"), ensure_ascii=False, indent=0)
+        up = path.replace("_map.json", "_uniform.json")
+        if os.path.exists(up) and ren:
+            u = json.load(open(up))
+            for s in u.get("seeds", []) + u.get("moves", []):
+                s["id"] = ren.get(s["id"], s["id"])
+            for k in ("none", "skipped"):
+                if isinstance(u.get(k), list):
+                    u[k] = [ren.get(x, x) if isinstance(x, str) else x for x in u[k]]
+            json.dump(u, open(up, "w"), ensure_ascii=False, indent=0)
     bad = {k: v for k, v in counts.items() if len(v) > 1}
     for k, v in bad.items():
         print("counts differ:", k, sorted(v))
     json.dump(out, open(os.path.join(HERE, "names.json"), "w"), indent=1, sort_keys=True)
+    json.dump(reg, open(IDS, "w"), indent=0, sort_keys=True)
+    shorts = defaultdict(set)
+    for f in out.values():
+        for v in f.values():
+            shorts[v["short"]].add(v["name"])
+    clash = {k: v for k, v in shorts.items() if len(v) > 1}
+    print(len(shorts), "short names,", len(set(reg.values())), "ids; short names shared by two names:", clash)
     n = sum(len(v) for v in out.values())
     print(f"{n} shapes named, {len(unnamed)} not", unnamed[:10])
     print(len(counts), "names")

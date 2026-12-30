@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x1e5653",
+"id": "tdepap-3",
 "key": "1e5653a6c61f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "30×3 + 30×5 + 60×3 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Decagonal Prismantiprismoid"
+"name": "Triangular-Decagonal Prismantiprismoid (Tdepap)",
+"short": "tdepap"
 },
 {
-"id": "x137cab",
+"id": "hadedip-5",
 "key": "137cabad2d16",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)"
+"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"short": "hadedip"
 },
 {
-"id": "x33af15",
+"id": "trapedap-3",
 "key": "33af15e1eb9b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "30×3 + 30×3 + 60×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Pentagonal Duoantiprism (Trapedap)"
+"name": "Triangular-Pentagonal Duoantiprism (Trapedap)",
+"short": "trapedap"
 },
 {
 "id": "6gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x137cab",
+"id": "hadedip-5",
 "verts": [
 [
 0.16491,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x33af15",
+"id": "trapedap-3",
 "verts": [
 [
 0.16491,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x1e5653",
+"id": "tdepap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.499646558399, 0.133879891824, 0.845284369789, 0.133879891824"
 },
 {
-"id": "x137cab",
+"id": "hadedip-5",
 "q": [
 0.0,
 -0.041094,
@@ -393,7 +396,7 @@
 "seed": "0.740504649137, 0.198417622728, 0.610666650955, 0.198417622728"
 },
 {
-"id": "x33af15",
+"id": "trapedap-3",
 "q": [
 0.0,
 0.041094,

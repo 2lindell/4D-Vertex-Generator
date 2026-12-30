@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xcd0a1d",
+"id": "oispap",
 "key": "cd0a1df72137",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "32×3 + 32×4 + 32×4 + 32×5 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Square Prismantiprismoid"
+"name": "Octagonal-Square Prismantiprismoid (Oispap)",
+"short": "oispap"
 },
 {
-"id": "x24330c",
+"id": "subsheddip-2",
 "key": "24330c9a333b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "32×3 + 32×3 + 32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Square-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Square-Hexadecagonal Duoprism (Subsheddip)",
+"short": "subsheddip"
 },
 {
-"id": "x4990b6",
+"id": "subdiodap",
 "key": "4990b6b5ae3b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Digonal-Octagonal Duoantiprism"
+"name": "Subsymmetrical Digonal-Octagonal Duoantiprism (Subdiodap)",
+"short": "subdiodap"
 },
 {
-"id": "x2f2375",
+"id": "odip-5",
 "key": "2f23754220dd",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -194,10 +197,11 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal Duoprism (Odip)"
+"name": "Octagonal Duoprism (Odip)",
+"short": "odip"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "key": "4827c59536f9",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -222,7 +226,8 @@
 "edges": "32×3 + 32×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)"
+"name": "Square-Octagonal Duoprism (Sodip)",
+"short": "sodip"
 },
 {
 "id": "8gon",
@@ -304,7 +309,7 @@
 ],
 "walls": [
 {
-"id": "x24330c",
+"id": "subsheddip-2",
 "verts": [
 [
 -0.230775,
@@ -331,7 +336,7 @@
 ]
 },
 {
-"id": "x4990b6",
+"id": "subdiodap",
 "verts": [
 [
 0.230775,
@@ -358,7 +363,7 @@
 ]
 },
 {
-"id": "x2f2375",
+"id": "odip-5",
 "verts": [
 [
 0.230775,
@@ -387,7 +392,7 @@
 ],
 "lines": [
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "pts": [
 [
 0.230775,
@@ -402,7 +407,7 @@
 ]
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "pts": [
 [
 -0.230775,
@@ -485,7 +490,7 @@
 ],
 "examples": [
 {
-"id": "xcd0a1d",
+"id": "oispap",
 "q": [
 0.0,
 -0.0,
@@ -495,7 +500,7 @@
 "seed": "0.229234491581, 0.094952035377, 0.964064193830, 0.094952035377"
 },
 {
-"id": "x24330c",
+"id": "subsheddip-2",
 "q": [
 -0.004351,
 0.0,
@@ -505,7 +510,7 @@
 "seed": "0.097088811363, 0.097088811363, 0.985759244503, 0.097088811363"
 },
 {
-"id": "x4990b6",
+"id": "subdiodap",
 "q": [
 0.004351,
 0.0,
@@ -515,7 +520,7 @@
 "seed": "0.137304313785, 0.000000000000, 0.985759244503, 0.097088811363"
 },
 {
-"id": "x2f2375",
+"id": "odip-5",
 "q": [
 0.0,
 0.046916,
@@ -525,7 +530,7 @@
 "seed": "0.419609036472, 0.173807753801, 0.890909154308, 0.000000000000"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "q": [
 0.016324,
 0.054927,

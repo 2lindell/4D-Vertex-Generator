@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xeab423",
+"id": "heendip",
 "key": "eab42300d2d1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "63×3 + 63×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Enneagonal Duoprism (Heendip)"
+"name": "Heptagonal-Enneagonal Duoprism (Heendip)",
+"short": "heendip"
 },
 {
 "id": "7gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xeab423",
+"id": "heendip",
 "q": [
 0.0,
 0.0,

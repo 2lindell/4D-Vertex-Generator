@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x11c9f3",
+"id": "heodip-2",
 "key": "11c9f3d17805",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "56×3 + 56×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octagonal Duoprism (Heodip)"
+"name": "Heptagonal-Octagonal Duoprism (Heodip)",
+"short": "heodip"
 },
 {
 "id": "7gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x11c9f3",
+"id": "heodip-2",
 "q": [
 0.0,
 -0.0,

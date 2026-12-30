@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x416003",
+"id": "odepap-3",
 "key": "416003b84ba7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "80×3 + 80×5 + 160×3 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Decagonal Prismantiprismoid"
+"name": "Octagonal-Decagonal Prismantiprismoid (Odepap)",
+"short": "odepap"
 },
 {
-"id": "xa1930c",
+"id": "daheddip-7",
 "key": "a1930c9816f9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)"
+"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)",
+"short": "daheddip"
 },
 {
-"id": "x3d039f",
+"id": "podap-5",
 "key": "3d039f0d154b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "80×3 + 80×3 + 160×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Octagonal Duoantiprism"
+"name": "Pentagonal-Octagonal Duoantiprism (Podap)",
+"short": "podap"
 },
 {
 "id": "20gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xa1930c",
+"id": "daheddip-7",
 "verts": [
 [
 -0.102359,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x3d039f",
+"id": "podap-5",
 "verts": [
 [
 0.102359,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x416003",
+"id": "odepap-3",
 "q": [
 0.0,
 -0.0,
@@ -383,7 +386,7 @@
 "seed": "0.524418357342, 0.083059708024, 0.843319367908, 0.083059708024"
 },
 {
-"id": "xa1930c",
+"id": "daheddip-7",
 "q": [
 -0.009357,
 0.0,
@@ -393,7 +396,7 @@
 "seed": "0.287547333901, 0.093429792384, 0.948608601351, 0.093429792384"
 },
 {
-"id": "x3d039f",
+"id": "podap-5",
 "q": [
 0.009357,
 0.0,

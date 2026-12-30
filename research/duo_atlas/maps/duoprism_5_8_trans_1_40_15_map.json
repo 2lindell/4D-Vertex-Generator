@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x803082",
+"id": "podip-2",
 "key": "803082550b3e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "40×3 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Octagonal Duoprism (Podip)"
+"name": "Pentagonal-Octagonal Duoprism (Podip)",
+"short": "podip"
 },
 {
 "id": "5gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x803082",
+"id": "podip-2",
 "q": [
 0.0,
 -0.0,

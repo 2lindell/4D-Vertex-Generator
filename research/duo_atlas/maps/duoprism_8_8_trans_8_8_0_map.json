@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xb2bf4a",
+"id": "odip-6",
 "key": "b2bf4a754870",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "64×3 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal Duoprism (Odip)"
+"name": "Octagonal Duoprism (Odip)",
+"short": "odip"
 },
 {
 "id": "8gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "xb2bf4a",
+"id": "odip-6",
 "q": [
 -0.0,
 -0.0,

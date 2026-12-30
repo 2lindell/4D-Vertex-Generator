@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xf83432",
+"id": "edidip",
 "key": "f8343284ff89",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "90×3 + 90×3",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Decagonal Duoprism (Edidip)"
+"name": "Enneagonal-Decagonal Duoprism (Edidip)",
+"short": "edidip"
 },
 {
 "id": "9gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xf83432",
+"id": "edidip",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x11dc17",
+"id": "pedap-4",
 "key": "11dc179629f7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "50×3 + 50×3 + 50×4 + 50×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal Duoantiprism (Pedap)"
+"name": "Pentagonal Duoantiprism (Pedap)",
+"short": "pedap"
 },
 {
 "id": "10gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x11dc17",
+"id": "pedap-4",
 "q": [
 -0.0,
 0.0,

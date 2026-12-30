@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x8a7145",
+"id": "triddap-4",
 "key": "8a7145e89910",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "18×3 + 18×3 + 18×4 + 18×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular Duoantiprism (Triddap)"
+"name": "Triangular Duoantiprism (Triddap)",
+"short": "triddap"
 },
 {
 "id": "6gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x8a7145",
+"id": "triddap-4",
 "q": [
 0.0,
 0.0,

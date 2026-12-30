@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x13b15d",
+"id": "thipap-3",
 "key": "13b15ddd2f88",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "18×3 + 18×5 + 36×3 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Hexagonal Prismantiprismoid (Thipap)"
+"name": "Triangular-Hexagonal Prismantiprismoid (Thipap)",
+"short": "thipap"
 },
 {
-"id": "x67574d",
+"id": "hiddip-4",
 "key": "67574dd9f8ac",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal Duoprism (Hiddip)"
+"name": "Hexagonal Duoprism (Hiddip)",
+"short": "hiddip"
 },
 {
-"id": "x8c59cb",
+"id": "triddap-3",
 "key": "8c59cb833195",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "18×3 + 18×3 + 36×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular Duoantiprism (Triddap)"
+"name": "Triangular Duoantiprism (Triddap)",
+"short": "triddap"
 },
 {
 "id": "12gon",
@@ -223,7 +226,7 @@
 ],
 "walls": [
 {
-"id": "x67574d",
+"id": "hiddip-4",
 "verts": [
 [
 -0.166544,
@@ -250,7 +253,7 @@
 ]
 },
 {
-"id": "x8c59cb",
+"id": "triddap-3",
 "verts": [
 [
 0.166544,
@@ -347,7 +350,7 @@
 ],
 "examples": [
 {
-"id": "x13b15d",
+"id": "thipap-3",
 "q": [
 0.0,
 0.0,
@@ -357,7 +360,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.683012701892, 0.183012701892"
 },
 {
-"id": "x67574d",
+"id": "hiddip-4",
 "q": [
 -0.035195,
 0.0,
@@ -367,7 +370,7 @@
 "seed": "0.398112608509, 0.229850421690, 0.857813451890, 0.229850421690"
 },
 {
-"id": "x8c59cb",
+"id": "triddap-3",
 "q": [
 0.035195,
 0.0,

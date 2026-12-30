@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x4f97f8",
+"id": "squipdap-5",
 "key": "4f97f8ce1baf",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "40×3 + 40×3 + 40×4 + 40×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Pentagonal Duoantiprism (Squipdap)"
+"name": "Square-Pentagonal Duoantiprism (Squipdap)",
+"short": "squipdap"
 },
 {
 "id": "8gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x4f97f8",
+"id": "squipdap-5",
 "q": [
 0.0,
 0.0,

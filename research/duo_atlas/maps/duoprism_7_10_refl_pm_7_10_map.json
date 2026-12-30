@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x71f30b",
+"id": "subheicdip",
 "key": "71f30b4f5953",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Heptagonal-Icosagonal Duoprism"
+"name": "Subsymmetrical Heptagonal-Icosagonal Duoprism (Subheicdip)",
+"short": "subheicdip"
 },
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "key": "0d44efaf6f99",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "70×3 + 70×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Decagonal Duoprism (Hedadip)"
+"name": "Heptagonal-Decagonal Duoprism (Hedadip)",
+"short": "hedadip"
 },
 {
 "id": "7gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "verts": [
 [
 0.073842,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x71f30b",
+"id": "subheicdip",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.570266036038, 0.064253550806, 0.816418771562, 0.064253550806"
 },
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "q": [
 0.0,
 0.017528,

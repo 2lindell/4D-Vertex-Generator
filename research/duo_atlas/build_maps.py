@@ -227,6 +227,7 @@ def build(kind, p, q, gr):
                    "certified": ok, "certificate": notes}}
     import names as NM                          # (the shapes' names, from their vertices on the torus)
     NM.name_types(out, G)
+    NM.assign_ids(out)                          # (ids: the short names, from shortids.json)
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, name + "_map.json"), "w"), ensure_ascii=False, indent=0)
     return out

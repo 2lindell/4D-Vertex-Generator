@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xbb8a09",
+"id": "suboteddip",
 "key": "bb8a09576759",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "56×3 + 56×3 + 56×3 + 56×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Octagonal-Tetradecagonal Duoprism (Suboteddip)",
+"short": "suboteddip"
 },
 {
-"id": "xc04da3",
+"id": "substeddip",
 "key": "c04da3414ba9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "28×3 + 28×3 + 56×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Square-Tetradecagonal Duoprism (Substeddip)",
+"short": "substeddip"
 },
 {
-"id": "x072842",
+"id": "subheodip",
 "key": "072842fea3d4",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "28×3 + 28×3 + 56×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Heptagonal-Octagonal Duoprism"
+"name": "Subsymmetrical Heptagonal-Octagonal Duoprism (Subheodip)",
+"short": "subheodip"
 },
 {
-"id": "x62b0c8",
+"id": "squahedip",
 "key": "62b0c8c10d59",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "28×3 + 28×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Heptagonal Duoprism (Squahedip)"
+"name": "Square-Heptagonal Duoprism (Squahedip)",
+"short": "squahedip"
 },
 {
 "id": "8gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "xc04da3",
+"id": "substeddip",
 "verts": [
 [
 0.126498,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x072842",
+"id": "subheodip",
 "verts": [
 [
 0.126498,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x62b0c8",
+"id": "squahedip",
 "pts": [
 [
 0.126498,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "xbb8a09",
+"id": "suboteddip",
 "q": [
 -0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.488196777156, 0.097108376691, 0.861860680811, 0.097108376691"
 },
 {
-"id": "xc04da3",
+"id": "substeddip",
 "q": [
 0.009975,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.280805352622, 0.000000000000, 0.953729939620, 0.107459556168"
 },
 {
-"id": "x072842",
+"id": "subheodip",
 "q": [
 -0.0,
 0.031551,
@@ -469,7 +473,7 @@
 "seed": "0.737484262761, 0.146694740611, 0.659240180251, 0.000000000000"
 },
 {
-"id": "x62b0c8",
+"id": "squahedip",
 "q": [
 0.031963,
 0.054254,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x07027e",
+"id": "subdateddip",
 "key": "07027e00d684",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "70×3 + 70×3 + 70×3 + 70×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Decagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Decagonal-Tetradecagonal Duoprism (Subdateddip)",
+"short": "subdateddip"
 },
 {
-"id": "x4195d0",
+"id": "subpteddip",
 "key": "4195d00f141a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "35×3 + 35×3 + 70×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Pentagonal-Tetradecagonal Duoprism (Subpteddip)",
+"short": "subpteddip"
 },
 {
-"id": "x235ab3",
+"id": "subhedadip",
 "key": "235ab3d6af02",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "35×3 + 35×3 + 70×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Heptagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Heptagonal-Decagonal Duoprism (Subhedadip)",
+"short": "subhedadip"
 },
 {
-"id": "x9c702f",
+"id": "phedip",
 "key": "9c702f848378",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "35×3 + 35×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Heptagonal Duoprism (Pheddip)"
+"name": "Pentagonal-Heptagonal Duoprism (Phedip)",
+"short": "phedip"
 },
 {
 "id": "10gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x4195d0",
+"id": "subpteddip",
 "verts": [
 [
 0.102432,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x235ab3",
+"id": "subhedadip",
 "verts": [
 [
 0.102432,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x9c702f",
+"id": "phedip",
 "pts": [
 [
 0.102432,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x07027e",
+"id": "subdateddip",
 "q": [
 0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.574848799507, 0.091047105381, 0.808065410043, 0.091047105381"
 },
 {
-"id": "x4195d0",
+"id": "subpteddip",
 "q": [
 0.011887,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.340653609951, 0.000000000000, 0.934277163295, 0.105267754670"
 },
 {
-"id": "x235ab3",
+"id": "subhedadip",
 "q": [
 -0.0,
 0.024249,
@@ -469,7 +473,7 @@
 "seed": "0.808001539876, 0.127974871675, 0.575113852883, 0.000000000000"
 },
 {
-"id": "x9c702f",
+"id": "phedip",
 "q": [
 0.034977,
 0.048279,

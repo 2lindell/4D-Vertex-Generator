@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xec1ddf",
+"id": "tritapap",
 "key": "ec1ddff5abfb",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular Truncatoprismantiprismoid"
+"name": "Triangular Truncatoprismantiprismoid (Tritapap)",
+"short": "tritapap"
 },
 {
-"id": "x955f7b",
+"id": "hitwadip",
 "key": "955f7b5b1767",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "36×3 + 36×3 + 36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)"
+"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)",
+"short": "hitwadip"
 },
 {
-"id": "x4923e9",
+"id": "thipap",
 "key": "4923e9c9b9d1",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "18×3 + 18×5 + 36×3 + 36×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Hexagonal Prismantiprismoid (Thipap)"
+"name": "Triangular-Hexagonal Prismantiprismoid (Thipap)",
+"short": "thipap"
 },
 {
-"id": "x027cd2",
+"id": "triddap",
 "key": "027cd26851ff",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -197,10 +200,11 @@
 "edges": "18×3 + 18×3 + 36×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular Duoantiprism (Triddap)"
+"name": "Triangular Duoantiprism (Triddap)",
+"short": "triddap"
 },
 {
-"id": "x3451c3",
+"id": "hiddip",
 "key": "3451c36a9a3d",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -226,10 +230,11 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal Duoprism (Hiddip)"
+"name": "Hexagonal Duoprism (Hiddip)",
+"short": "hiddip"
 },
 {
-"id": "xd07e01",
+"id": "hiddip-2",
 "key": "d07e0141ad62",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -253,7 +258,8 @@
 "edges": "36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal Duoprism (Hiddip)"
+"name": "Hexagonal Duoprism (Hiddip)",
+"short": "hiddip"
 },
 {
 "id": "12gon",
@@ -310,7 +316,7 @@
 ],
 "walls": [
 {
-"id": "x955f7b",
+"id": "hitwadip",
 "verts": [
 [
 -0.166544,
@@ -337,7 +343,7 @@
 ]
 },
 {
-"id": "x4923e9",
+"id": "thipap",
 "verts": [
 [
 0.166544,
@@ -364,7 +370,7 @@
 ]
 },
 {
-"id": "x955f7b",
+"id": "hitwadip",
 "verts": [
 [
 0.166544,
@@ -391,7 +397,7 @@
 ]
 },
 {
-"id": "x4923e9",
+"id": "thipap",
 "verts": [
 [
 0.166544,
@@ -420,7 +426,7 @@
 ],
 "lines": [
 {
-"id": "x027cd2",
+"id": "triddap",
 "pts": [
 [
 0.166544,
@@ -435,7 +441,7 @@
 ]
 },
 {
-"id": "x3451c3",
+"id": "hiddip",
 "pts": [
 [
 0.166544,
@@ -450,7 +456,7 @@
 ]
 },
 {
-"id": "x3451c3",
+"id": "hiddip",
 "pts": [
 [
 -0.166544,
@@ -465,7 +471,7 @@
 ]
 },
 {
-"id": "xd07e01",
+"id": "hiddip-2",
 "pts": [
 [
 -0.166544,
@@ -548,7 +554,7 @@
 ],
 "examples": [
 {
-"id": "xec1ddf",
+"id": "tritapap",
 "q": [
 0.0,
 0.0,
@@ -558,7 +564,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.683012701892, 0.183012701892"
 },
 {
-"id": "x955f7b",
+"id": "hitwadip",
 "q": [
 -0.035195,
 0.0,
@@ -568,7 +574,7 @@
 "seed": "0.398112608509, 0.229850421690, 0.857813451890, 0.229850421690"
 },
 {
-"id": "x4923e9",
+"id": "thipap",
 "q": [
 0.035195,
 0.0,
@@ -578,7 +584,7 @@
 "seed": "0.459700843381, 0.000000000000, 0.857813451890, 0.229850421690"
 },
 {
-"id": "x027cd2",
+"id": "triddap",
 "q": [
 0.083272,
 0.083272,
@@ -588,7 +594,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x3451c3",
+"id": "hiddip",
 "q": [
 0.083272,
 -0.083272,
@@ -598,7 +604,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.612372435696, 0.353553390593"
 },
 {
-"id": "xd07e01",
+"id": "hiddip-2",
 "q": [
 -0.083272,
 -0.083272,

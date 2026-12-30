@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x53e1ba",
+"id": "subtisdap",
 "key": "53e1ba07d2a6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "12×4 + 12×4 + 12×4 + 12×4 + 24×3 + 24×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Square Duoantiprism"
+"name": "Subsymmetrical Triangular-Square Duoantiprism (Subtisdap)",
+"short": "subtisdap"
 },
 {
-"id": "x007472",
+"id": "subtodip",
 "key": "007472de68f3",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Octagonal Duoprism"
+"name": "Subsymmetrical Triangular-Octagonal Duoprism (Subtodip)",
+"short": "subtodip"
 },
 {
-"id": "xe6461d",
+"id": "subshiddip",
 "key": "e6461db79299",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Square-Hexagonal Duoprism"
+"name": "Subsymmetrical Square-Hexagonal Duoprism (Subshiddip)",
+"short": "subshiddip"
 },
 {
-"id": "x90c302",
+"id": "tisdip",
 "key": "90c302aace66",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "12×3 + 12×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Square Duoprism (Tisdip)"
+"name": "Triangular-Square Duoprism (Tisdip)",
+"short": "tisdip"
 },
 {
 "id": "6gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x007472",
+"id": "subtodip",
 "verts": [
 [
 0.165427,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "xe6461d",
+"id": "subshiddip",
 "verts": [
 [
 0.165427,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x90c302",
+"id": "tisdip",
 "pts": [
 [
 0.165427,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x53e1ba",
+"id": "subtisdap",
 "q": [
 0.0,
 -0.0,
@@ -449,7 +453,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.783208231914, 0.155789803561"
 },
 {
-"id": "x007472",
+"id": "subtodip",
 "q": [
 0.021857,
 -0.0,
@@ -459,7 +463,7 @@
 "seed": "0.363491342282, 0.000000000000, 0.913697190051, 0.181745671141"
 },
 {
-"id": "xe6461d",
+"id": "subshiddip",
 "q": [
 0.0,
 0.039136,
@@ -469,7 +473,7 @@
 "seed": "0.800113744681, 0.214389831740, 0.560227628396, 0.000000000000"
 },
 {
-"id": "x90c302",
+"id": "tisdip",
 "q": [
 0.061108,
 0.078632,

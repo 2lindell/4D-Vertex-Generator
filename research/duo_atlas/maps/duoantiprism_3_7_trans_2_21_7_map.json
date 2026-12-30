@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x24d0da",
+"id": "thedap-5",
 "key": "24d0daace863",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "42×3 + 42×3 + 42×4 + 42×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Heptagonal Duoantiprism"
+"name": "Triangular-Heptagonal Duoantiprism (Thedap)",
+"short": "thedap"
 },
 {
 "id": "6gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x24d0da",
+"id": "thedap-5",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x84a4d4",
+"id": "pokedpap-3",
 "key": "84a4d402d9f3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "90×3 + 90×5 + 180×3 + 180×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Octadecagonal Prismantiprismoid"
+"name": "Pentagonal-Octadecagonal Prismantiprismoid (Pokedpap)",
+"short": "pokedpap"
 },
 {
-"id": "x8231c3",
+"id": "daokeddip-5",
 "key": "8231c388fb57",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Octadecagonal Duoprism"
+"name": "Decagonal-Octadecagonal Duoprism (Daokeddip)",
+"short": "daokeddip"
 },
 {
-"id": "x186018",
+"id": "peendap-3",
 "key": "18601891644f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "90×3 + 90×3 + 180×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Enneagonal Duoantiprism"
+"name": "Pentagonal-Enneagonal Duoantiprism (Peendap)",
+"short": "peendap"
 },
 {
 "id": "10gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x8231c3",
+"id": "daokeddip-5",
 "verts": [
 [
 0.102309,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x186018",
+"id": "peendap-3",
 "verts": [
 [
 0.102309,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x84a4d4",
+"id": "pokedpap-3",
 "q": [
 -0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.480707512941, 0.076136590397, 0.870245210391, 0.076136590397"
 },
 {
-"id": "x8231c3",
+"id": "daokeddip-5",
 "q": [
 0.0,
 -0.025536,
@@ -393,7 +396,7 @@
 "seed": "0.733825361080, 0.116226519111, 0.659153344789, 0.116226519111"
 },
 {
-"id": "x186018",
+"id": "peendap-3",
 "q": [
 0.0,
 0.025536,

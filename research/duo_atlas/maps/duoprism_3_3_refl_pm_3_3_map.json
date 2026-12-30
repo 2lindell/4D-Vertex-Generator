@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd50de7",
+"id": "subthiddip",
 "key": "d50de70b1a75",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "9×3 + 9×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Hexagonal Duoprism"
+"name": "Subsymmetrical Triangular-Hexagonal Duoprism (Subthiddip)",
+"short": "subthiddip"
 },
 {
-"id": "x8c502e",
+"id": "triddip",
 "key": "8c502e7ddac7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "9×3 + 9×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular Duoprism (Triddip)"
+"name": "Triangular Duoprism (Triddip)",
+"short": "triddip"
 },
 {
 "id": "6gon",
@@ -198,7 +200,7 @@
 ],
 "walls": [
 {
-"id": "x8c502e",
+"id": "triddip",
 "verts": [
 [
 0.166544,
@@ -295,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "xd50de7",
+"id": "subthiddip",
 "q": [
 0.0,
 0.0,
@@ -305,7 +307,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.683012701892, 0.183012701892"
 },
 {
-"id": "x8c502e",
+"id": "triddip",
 "q": [
 0.035195,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xca31f4",
+"id": "squadedap-6",
 "key": "ca31f48df357",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Decagonal Duoantiprism"
+"name": "Square-Decagonal Duoantiprism (Squadedap)",
+"short": "squadedap"
 },
 {
 "id": "8gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xca31f4",
+"id": "squadedap-6",
 "q": [
 -0.0,
 0.0,

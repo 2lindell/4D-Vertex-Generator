@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x34fb1e",
+"id": "shedpap-3",
 "key": "34fb1e5eddff",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Hexadecagonal Prismantiprismoid"
+"name": "Square-Hexadecagonal Prismantiprismoid (Shedpap)",
+"short": "shedpap"
 },
 {
-"id": "x1b3fc1",
+"id": "oheddip-6",
 "key": "1b3fc14e9722",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)"
+"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"short": "oheddip"
 },
 {
-"id": "xb02324",
+"id": "sodap-4",
 "key": "b023246b04cc",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "64×3 + 64×3 + 128×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Octagonal Duoantiprism"
+"name": "Square-Octagonal Duoantiprism (Sodap)",
+"short": "sodap"
 },
 {
 "id": "8gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x1b3fc1",
+"id": "oheddip-6",
 "verts": [
 [
 0.12641,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xb02324",
+"id": "sodap-4",
 "verts": [
 [
 0.12641,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x34fb1e",
+"id": "shedpap-3",
 "q": [
 -0.0,
 -0.0,
@@ -383,7 +386,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "x1b3fc1",
+"id": "oheddip-6",
 "q": [
 -0.0,
 -0.031755,
@@ -393,7 +396,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "xb02324",
+"id": "sodap-4",
 "q": [
 -0.0,
 0.031755,

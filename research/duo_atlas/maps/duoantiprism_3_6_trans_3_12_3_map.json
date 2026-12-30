@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xecb737",
+"id": "thiddap-6",
 "key": "ecb7374f0b8a",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Hexagonal Duoantiprism (Thiddap)"
+"name": "Triangular-Hexagonal Duoantiprism (Thiddap)",
+"short": "thiddap"
 },
 {
 "id": "6gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xecb737",
+"id": "thiddap-6",
 "q": [
 0.0,
 0.0,

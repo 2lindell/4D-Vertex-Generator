@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x29f80f",
+"id": "subhedaicdip",
 "key": "29f80fe44726",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "160×3 + 160×3 + 160×3 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexadecagonal-Icosagonal Duoprism"
+"name": "Subsymmetrical Hexadecagonal-Icosagonal Duoprism (Subhedaicdip)",
+"short": "subhedaicdip"
 },
 {
-"id": "x787864",
+"id": "suboicdip-2",
 "key": "7878640205c6",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Octagonal-Icosagonal Duoprism"
+"name": "Subsymmetrical Octagonal-Icosagonal Duoprism (Suboicdip)",
+"short": "suboicdip"
 },
 {
-"id": "x0ecd94",
+"id": "subdaheddip-2",
 "key": "0ecd949091c2",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism (Subdaheddip)",
+"short": "subdaheddip"
 },
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "key": "bcbccde9c9f4",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)"
+"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"short": "odedip"
 },
 {
 "id": "16gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x787864",
+"id": "suboicdip-2",
 "verts": [
 [
 0.064784,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x0ecd94",
+"id": "subdaheddip-2",
 "verts": [
 [
 0.064784,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "pts": [
 [
 0.064784,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x29f80f",
+"id": "subhedaicdip",
 "q": [
 -0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.621906294282, 0.061252423681, 0.778285835872, 0.061252423681"
 },
 {
-"id": "x787864",
+"id": "suboicdip-2",
 "q": [
 0.009019,
 -0.0,
@@ -459,7 +463,7 @@
 "seed": "0.373124065721, 0.000000000000, 0.924921416199, 0.072792894133"
 },
 {
-"id": "x0ecd94",
+"id": "subdaheddip-2",
 "q": [
 0.0,
 0.014619,
@@ -469,7 +473,7 @@
 "seed": "0.843319367908, 0.083059708024, 0.530955298132, 0.000000000000"
 },
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "q": [
 0.025353,
 0.031563,

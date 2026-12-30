@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd34db0",
+"id": "sodap-6",
 "key": "d34db0fcc78b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "64×3 + 64×3 + 64×4 + 64×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Octagonal Duoantiprism"
+"name": "Square-Octagonal Duoantiprism (Sodap)",
+"short": "sodap"
 },
 {
 "id": "8gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xd34db0",
+"id": "sodap-6",
 "q": [
 -0.0,
 -0.0,

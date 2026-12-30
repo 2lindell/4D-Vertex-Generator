@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xb5014a",
+"id": "edepap-4",
 "key": "b5014a626ebc",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "90×3 + 90×4 + 90×4 + 90×5 + 180×3",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Decagonal Prismantiprismoid"
+"name": "Enneagonal-Decagonal Prismantiprismoid (Edepap)",
+"short": "edepap"
 },
 {
-"id": "x7dfeda",
+"id": "eicdip",
 "key": "7dfeda5ebed7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Icosagonal Duoprism"
+"name": "Enneagonal-Icosagonal Duoprism (Eicdip)",
+"short": "eicdip"
 },
 {
-"id": "x1c3e40",
+"id": "subdaokeddip-3",
 "key": "1c3e40b2be47",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "90×3 + 90×3 + 90×3 + 90×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Subsymmetrical Decagonal-Octadecagonal Duoprism"
+"name": "Subsymmetrical Decagonal-Octadecagonal Duoprism (Subdaokeddip)",
+"short": "subdaokeddip"
 },
 {
-"id": "xf57df1",
+"id": "subpeendap-2",
 "key": "f57df189a14f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -194,10 +197,11 @@
 "edges": "90×3 + 90×3 + 90×4 + 90×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism"
+"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism (Subpeendap)",
+"short": "subpeendap"
 },
 {
-"id": "xf83432",
+"id": "edidip",
 "key": "f8343284ff89",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -222,7 +226,8 @@
 "edges": "90×3 + 90×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Enneagonal-Decagonal Duoprism (Edidip)"
+"name": "Enneagonal-Decagonal Duoprism (Edidip)",
+"short": "edidip"
 },
 {
 "id": "18gon",
@@ -327,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "x7dfeda",
+"id": "eicdip",
 "verts": [
 [
 0.057,
@@ -354,7 +359,7 @@
 ]
 },
 {
-"id": "x1c3e40",
+"id": "subdaokeddip-3",
 "verts": [
 [
 0.057,
@@ -381,7 +386,7 @@
 ]
 },
 {
-"id": "xf57df1",
+"id": "subpeendap-2",
 "verts": [
 [
 0.057,
@@ -410,7 +415,7 @@
 ],
 "lines": [
 {
-"id": "xf83432",
+"id": "edidip",
 "pts": [
 [
 0.057,
@@ -425,7 +430,7 @@
 ]
 },
 {
-"id": "xf83432",
+"id": "edidip",
 "pts": [
 [
 0.057,
@@ -508,7 +513,7 @@
 ],
 "examples": [
 {
-"id": "xb5014a",
+"id": "edepap-4",
 "q": [
 0.0,
 0.0,
@@ -518,7 +523,7 @@
 "seed": "0.870245210391, 0.076136590397, 0.480707512941, 0.076136590397"
 },
 {
-"id": "x7dfeda",
+"id": "eicdip",
 "q": [
 0.025536,
 -0.0,
@@ -528,7 +533,7 @@
 "seed": "0.669321847613, 0.000000000000, 0.733825361080, 0.116226519111"
 },
 {
-"id": "x1c3e40",
+"id": "subdaokeddip-3",
 "q": [
 0.0,
 -0.007539,
@@ -538,7 +543,7 @@
 "seed": "0.958789612520, 0.083883221802, 0.258166010785, 0.083883221802"
 },
 {
-"id": "xf57df1",
+"id": "subpeendap-2",
 "q": [
 0.0,
 0.007539,
@@ -548,7 +553,7 @@
 "seed": "0.958789612520, 0.083883221802, 0.271451807923, 0.000000000000"
 },
 {
-"id": "xf83432",
+"id": "edidip",
 "q": [
 0.043321,
 0.024553,

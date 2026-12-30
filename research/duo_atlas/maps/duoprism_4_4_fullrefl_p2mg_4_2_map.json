@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x219408",
+"id": "squipap",
 "key": "219408557a00",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "16×3 + 16×4 + 16×4 + 16×5 + 32×3",
 "degrees": 3,
 "locus": "",
-"name": "Square Prismantiprismoid"
+"name": "Square Prismantiprismoid (Squipap)",
+"short": "squipap"
 },
 {
-"id": "xdc6c3b",
+"id": "subsodip-2",
 "key": "dc6c3b63ff5b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "16×3 + 16×3 + 16×3 + 16×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Square-Octagonal Duoprism"
+"name": "Subsymmetrical Square-Octagonal Duoprism (Subsodip)",
+"short": "subsodip"
 },
 {
-"id": "x4f17eb",
+"id": "subdiisdap",
 "key": "4f17ebe5d622",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "8×4 + 16×3 + 16×4 + 16×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Digonal-Square Duoantiprism"
+"name": "Subsymmetrical Digonal-Square Duoantiprism (Subdiisdap)",
+"short": "subdiisdap"
 },
 {
-"id": "xad5fab",
+"id": "sodip",
 "key": "ad5fabd6be5d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -194,10 +197,11 @@
 "edges": "16×3 + 16×3 + 32×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)"
+"name": "Square-Octagonal Duoprism (Sodip)",
+"short": "sodip"
 },
 {
-"id": "x3a73dd",
+"id": "tes",
 "key": "3a73dd9039e5",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -222,7 +226,8 @@
 "edges": "16×3 + 16×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Tesseract (Tes)"
+"name": "Tesseract (Tes)",
+"short": "tes"
 },
 {
 "id": "8gon",
@@ -279,7 +284,7 @@
 ],
 "walls": [
 {
-"id": "xdc6c3b",
+"id": "subsodip-2",
 "verts": [
 [
 -0.232138,
@@ -306,7 +311,7 @@
 ]
 },
 {
-"id": "x4f17eb",
+"id": "subdiisdap",
 "verts": [
 [
 0.232138,
@@ -333,7 +338,7 @@
 ]
 },
 {
-"id": "xad5fab",
+"id": "sodip",
 "verts": [
 [
 0.232138,
@@ -362,7 +367,7 @@
 ],
 "lines": [
 {
-"id": "x3a73dd",
+"id": "tes",
 "pts": [
 [
 0.232138,
@@ -377,7 +382,7 @@
 ]
 },
 {
-"id": "x3a73dd",
+"id": "tes",
 "pts": [
 [
 -0.232138,
@@ -460,7 +465,7 @@
 ],
 "examples": [
 {
-"id": "x219408",
+"id": "squipap",
 "q": [
 0.0,
 -0.0,
@@ -470,7 +475,7 @@
 "seed": "0.419609036472, 0.173807753801, 0.873790584722, 0.173807753801"
 },
 {
-"id": "xdc6c3b",
+"id": "subsodip-2",
 "q": [
 -0.016421,
 -0.0,
@@ -480,7 +485,7 @@
 "seed": "0.188063831432, 0.188063831432, 0.945460726800, 0.188063831432"
 },
 {
-"id": "x4f17eb",
+"id": "subdiisdap",
 "q": [
 0.016421,
 -0.0,
@@ -490,7 +495,7 @@
 "seed": "0.265962421003, 0.000000000000, 0.945460726800, 0.188063831432"
 },
 {
-"id": "xad5fab",
+"id": "sodip",
 "q": [
 0.0,
 0.059171,
@@ -500,7 +505,7 @@
 "seed": "0.653281482438, 0.270598050073, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x3a73dd",
+"id": "tes",
 "q": [
 0.052589,
 0.091533,

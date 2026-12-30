@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "key": "0d44efaf6f99",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "70×3 + 70×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Decagonal Duoprism (Hedadip)"
+"name": "Heptagonal-Decagonal Duoprism (Hedadip)",
+"short": "hedadip"
 },
 {
 "id": "7gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "q": [
 0.0,
 0.0,

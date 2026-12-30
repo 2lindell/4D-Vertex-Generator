@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x4c4972",
+"id": "subtradedap",
 "key": "4c4972c7f304",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "30×4 + 30×4 + 30×4 + 30×4 + 60×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Decagonal Duoantiprism"
+"name": "Subsymmetrical Triangular-Decagonal Duoantiprism (Subtradedap)",
+"short": "subtradedap"
 },
 {
-"id": "x313ee3",
+"id": "subticdip",
 "key": "313ee3024a36",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Icosagonal Duoprism"
+"name": "Subsymmetrical Triangular-Icosagonal Duoprism (Subticdip)",
+"short": "subticdip"
 },
 {
-"id": "x3f853f",
+"id": "subhadedip-2",
 "key": "3f853fe4f65b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Decagonal Duoprism (Subhadedip)",
+"short": "subhadedip"
 },
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "key": "6f0b1d6b0714",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "30×3 + 30×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Decagonal Duoprism (Tradedip)"
+"name": "Triangular-Decagonal Duoprism (Tradedip)",
+"short": "tradedip"
 },
 {
 "id": "6gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x313ee3",
+"id": "subticdip",
 "verts": [
 [
 0.16422,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x3f853f",
+"id": "subhadedip-2",
 "verts": [
 [
 0.16422,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "pts": [
 [
 0.16422,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x4c4972",
+"id": "subtradedap",
 "q": [
 0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "x313ee3",
+"id": "subticdip",
 "q": [
 0.003946,
 -0.0,
@@ -459,7 +463,7 @@
 "seed": "0.155021229245, 0.000000000000, 0.984865738618, 0.077510614622"
 },
 {
-"id": "x3f853f",
+"id": "subhadedip-2",
 "q": [
 0.0,
 0.036462,
@@ -469,7 +473,7 @@
 "seed": "0.499646558399, 0.133879891824, 0.855820945785, 0.000000000000"
 },
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "q": [
 0.014642,
 0.045344,

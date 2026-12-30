@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xc99ac7",
+"id": "eopap-3",
 "key": "c99ac791d5e7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "72×3 + 72×5 + 144×3 + 144×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Octagonal Prismantiprismoid"
+"name": "Enneagonal-Octagonal Prismantiprismoid (Eopap)",
+"short": "eopap"
 },
 {
-"id": "x484c38",
+"id": "ookeddip-6",
 "key": "484c38cb6a39",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Octadecagonal Duoprism"
+"name": "Octagonal-Octadecagonal Duoprism (Ookeddip)",
+"short": "ookeddip"
 },
 {
-"id": "x18d982",
+"id": "sendap-4",
 "key": "18d982584439",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "72×3 + 72×3 + 144×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Enneagonal Duoantiprism"
+"name": "Square-Enneagonal Duoantiprism (Sendap)",
+"short": "sendap"
 },
 {
 "id": "16gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x484c38",
+"id": "ookeddip-6",
 "verts": [
 [
 -0.12635,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x18d982",
+"id": "sendap-4",
 "verts": [
 [
 0.12635,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xc99ac7",
+"id": "eopap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.400054646380, 0.079575816793, 0.909555747975, 0.079575816793"
 },
 {
-"id": "x484c38",
+"id": "ookeddip-6",
 "q": [
 -0.006231,
 0.0,
@@ -393,7 +396,7 @@
 "seed": "0.205159081848, 0.084979674145, 0.971322120154, 0.084979674145"
 },
 {
-"id": "x18d982",
+"id": "sendap-4",
 "q": [
 0.006231,
 0.0,

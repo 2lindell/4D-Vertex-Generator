@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x49a0bb",
+"id": "hedap-4",
 "key": "49a0bb2d9b29",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "98×3 + 98×3 + 98×4 + 98×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal Duoantiprism"
+"name": "Heptagonal Duoantiprism (Hedap)",
+"short": "hedap"
 },
 {
 "id": "14gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x49a0bb",
+"id": "hedap-4",
 "q": [
 0.0,
 0.0,

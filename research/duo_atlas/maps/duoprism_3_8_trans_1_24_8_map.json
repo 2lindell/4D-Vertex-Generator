@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xdfcc1e",
+"id": "todip-2",
 "key": "dfcc1ea0e6d6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "24×3 + 24×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Octagonal Duoprism (Todip)"
+"name": "Triangular-Octagonal Duoprism (Todip)",
+"short": "todip"
 },
 {
 "id": "3gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xdfcc1e",
+"id": "todip-2",
 "q": [
 0.0,
 -0.0,

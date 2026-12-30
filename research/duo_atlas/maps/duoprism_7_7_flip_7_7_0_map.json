@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x96fe78",
+"id": "subhedap",
 "key": "96fe78e3b974",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "49×4 + 49×4 + 49×4 + 49×4 + 98×3 + 98×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Heptagonal Duoantiprism"
+"name": "Subsymmetrical Heptagonal Duoantiprism (Subhedap)",
+"short": "subhedap"
 },
 {
-"id": "x199676",
+"id": "subheteddip",
 "key": "19967610ee8f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "49×3 + 49×3 + 98×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Heptagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Heptagonal-Tetradecagonal Duoprism (Subheteddip)",
+"short": "subheteddip"
 },
 {
-"id": "x9b3483",
+"id": "hedip",
 "key": "9b348398a175",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -170,7 +172,8 @@
 "edges": "49×3 + 49×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal Duoprism (Hedip)"
+"name": "Heptagonal Duoprism (Hedip)",
+"short": "hedip"
 },
 {
 "id": "14gon",
@@ -227,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "x199676",
+"id": "subheteddip",
 "verts": [
 [
 0.073958,
@@ -254,7 +257,7 @@
 ]
 },
 {
-"id": "x199676",
+"id": "subheteddip",
 "verts": [
 [
 0.073958,
@@ -283,7 +286,7 @@
 ],
 "lines": [
 {
-"id": "x9b3483",
+"id": "hedip",
 "pts": [
 [
 0.073958,
@@ -366,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "x96fe78",
+"id": "subhedap",
 "q": [
 0.0,
 0.0,
@@ -376,7 +379,7 @@
 "seed": "0.702660642163, 0.079170840305, 0.702660642163, 0.079170840305"
 },
 {
-"id": "x199676",
+"id": "subheteddip",
 "q": [
 0.014942,
 0.0,
@@ -386,7 +389,7 @@
 "seed": "0.449473120788, 0.000000000000, 0.887677012020, 0.100017178626"
 },
 {
-"id": "x9b3483",
+"id": "hedip",
 "q": [
 0.036979,
 0.036979,

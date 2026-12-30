@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xeba657",
+"id": "hendip",
 "key": "eba657c6fe67",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "54×3 + 54×3",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Enneagonal Duoprism (Hendip)"
+"name": "Hexagonal-Enneagonal Duoprism (Hendip)",
+"short": "hendip"
 },
 {
 "id": "6gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xeba657",
+"id": "hendip",
 "q": [
 0.0,
 0.0,

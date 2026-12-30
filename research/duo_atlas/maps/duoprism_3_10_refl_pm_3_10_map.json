@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x313ee3",
+"id": "subticdip",
 "key": "313ee3024a36",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Icosagonal Duoprism"
+"name": "Subsymmetrical Triangular-Icosagonal Duoprism (Subticdip)",
+"short": "subticdip"
 },
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "key": "6f0b1d6b0714",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Decagonal Duoprism (Tradedip)"
+"name": "Triangular-Decagonal Duoprism (Tradedip)",
+"short": "tradedip"
 },
 {
 "id": "3gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "verts": [
 [
 0.16422,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x313ee3",
+"id": "subticdip",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "q": [
 0.0,
 0.036462,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xeccc0f",
+"id": "tedip",
 "key": "eccc0f29788b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "27×3 + 27×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Enneagonal Duoprism (Tedip)"
+"name": "Triangular-Enneagonal Duoprism (Tedip)",
+"short": "tedip"
 },
 {
 "id": "3gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xeccc0f",
+"id": "tedip",
 "q": [
 0.0,
 0.0,

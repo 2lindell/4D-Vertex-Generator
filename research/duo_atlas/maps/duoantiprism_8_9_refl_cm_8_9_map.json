@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x71b4ad",
+"id": "ookedpap-3",
 "key": "71b4ade33ffe",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "144×3 + 144×5 + 288×3 + 288×4",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Octadecagonal Prismantiprismoid"
+"name": "Octagonal-Octadecagonal Prismantiprismoid (Ookedpap)",
+"short": "ookedpap"
 },
 {
-"id": "x5dfb5a",
+"id": "hedaokeddip-6",
 "key": "5dfb5a536247",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "144×3 + 144×3 + 288×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexadecagonal-Octadecagonal Duoprism"
+"name": "Hexadecagonal-Octadecagonal Duoprism (Hedaokeddip)",
+"short": "hedaokeddip"
 },
 {
-"id": "x6107f5",
+"id": "oedap-4",
 "key": "6107f51b1937",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "144×3 + 144×3 + 288×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Enneagonal Duoantiprism"
+"name": "Octagonal-Enneagonal Duoantiprism (Oedap)",
+"short": "oedap"
 },
 {
 "id": "16gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x5dfb5a",
+"id": "hedaokeddip-6",
 "verts": [
 [
 0.064807,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x6107f5",
+"id": "oedap-4",
 "verts": [
 [
 0.064807,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x71b4ad",
+"id": "ookedpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.661289330225, 0.065131314159, 0.744454327385, 0.065131314159"
 },
 {
-"id": "x5dfb5a",
+"id": "hedaokeddip-6",
 "q": [
 0.0,
 -0.013924,
@@ -393,7 +396,7 @@
 "seed": "0.866652537879, 0.085357824679, 0.484088279263, 0.085357824679"
 },
 {
-"id": "x6107f5",
+"id": "oedap-4",
 "q": [
 0.0,
 0.013924,

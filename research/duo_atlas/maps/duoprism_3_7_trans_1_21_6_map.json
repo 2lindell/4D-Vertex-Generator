@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xedfa00",
+"id": "thedip",
 "key": "edfa001a2b62",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "21×3 + 21×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Heptagonal Duoprism (Theddip)"
+"name": "Triangular-Heptagonal Duoprism (Thedip)",
+"short": "thedip"
 },
 {
 "id": "3gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xedfa00",
+"id": "thedip",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd52140",
+"id": "esnap",
 "key": "d521403c5b35",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "162×4 + 162×4 + 162×6 + 324×3 + 324×3 + 324×5 + 324×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Enneagonal Prismantiprismoid"
+"name": "Snub Enneagonal Prismantiprismoid (Esnap)",
+"short": "esnap"
 },
 {
-"id": "x1f6f2b",
+"id": "eokeddap",
 "key": "1f6f2b526b1e",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "162×4 + 162×4 + 324×3 + 324×3 + 324×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Enneagonal-Octadecagonal Duoantiprism"
+"name": "Enneagonal-Octadecagonal Duoantiprism (Eokeddap)",
+"short": "eokeddap"
 },
 {
-"id": "xdf0db7",
+"id": "eokedpap",
 "key": "df0db7a29523",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "162×3 + 162×5 + 324×3 + 324×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Octadecagonal Prismantiprismoid"
+"name": "Enneagonal-Octadecagonal Prismantiprismoid (Eokedpap)",
+"short": "eokedpap"
 },
 {
-"id": "x44afc9",
+"id": "edap",
 "key": "44afc9824e46",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -197,10 +200,11 @@
 "edges": "162×3 + 162×3 + 324×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Enneagonal Duoantiprism"
+"name": "Enneagonal Duoantiprism (Edap)",
+"short": "edap"
 },
 {
-"id": "x30aef4",
+"id": "okeddip",
 "key": "30aef4dafda3",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -226,10 +230,11 @@
 "edges": "162×3 + 162×3 + 324×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octadecagonal Duoprism"
+"name": "Octadecagonal Duoprism (Okeddip)",
+"short": "okeddip"
 },
 {
-"id": "x02232f",
+"id": "okeddip-2",
 "key": "02232f4a98df",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -253,7 +258,8 @@
 "edges": "324×3 + 324×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Octadecagonal Duoprism"
+"name": "Octadecagonal Duoprism (Okeddip)",
+"short": "okeddip"
 },
 {
 "id": "36gon",
@@ -310,7 +316,7 @@
 ],
 "walls": [
 {
-"id": "x1f6f2b",
+"id": "eokeddap",
 "verts": [
 [
 -0.057712,
@@ -337,7 +343,7 @@
 ]
 },
 {
-"id": "xdf0db7",
+"id": "eokedpap",
 "verts": [
 [
 0.057712,
@@ -364,7 +370,7 @@
 ]
 },
 {
-"id": "x1f6f2b",
+"id": "eokeddap",
 "verts": [
 [
 0.057712,
@@ -391,7 +397,7 @@
 ]
 },
 {
-"id": "xdf0db7",
+"id": "eokedpap",
 "verts": [
 [
 0.057712,
@@ -420,7 +426,7 @@
 ],
 "lines": [
 {
-"id": "x44afc9",
+"id": "edap",
 "pts": [
 [
 0.057712,
@@ -435,7 +441,7 @@
 ]
 },
 {
-"id": "x30aef4",
+"id": "okeddip",
 "pts": [
 [
 0.057712,
@@ -450,7 +456,7 @@
 ]
 },
 {
-"id": "x30aef4",
+"id": "okeddip",
 "pts": [
 [
 -0.057712,
@@ -465,7 +471,7 @@
 ]
 },
 {
-"id": "x02232f",
+"id": "okeddip-2",
 "pts": [
 [
 -0.057712,
@@ -548,7 +554,7 @@
 ],
 "examples": [
 {
-"id": "xd52140",
+"id": "esnap",
 "q": [
 0.0,
 0.0,
@@ -558,7 +564,7 @@
 "seed": "0.704416026403, 0.061628416716, 0.704416026403, 0.061628416716"
 },
 {
-"id": "x1f6f2b",
+"id": "eokeddap",
 "q": [
 -0.011613,
 0.0,
@@ -568,7 +574,7 @@
 "seed": "0.441763738305, 0.077894866162, 0.890342394346, 0.077894866162"
 },
 {
-"id": "xdf0db7",
+"id": "eokedpap",
 "q": [
 0.011613,
 0.0,
@@ -578,7 +584,7 @@
 "seed": "0.448578656041, 0.000000000000, 0.890342394346, 0.077894866162"
 },
 {
-"id": "x44afc9",
+"id": "edap",
 "q": [
 0.028856,
 0.028856,
@@ -588,7 +594,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x30aef4",
+"id": "okeddip",
 "q": [
 0.028856,
 -0.028856,
@@ -598,7 +604,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.696364240320, 0.122787803969"
 },
 {
-"id": "x02232f",
+"id": "okeddip-2",
 "q": [
 -0.028856,
 -0.028856,

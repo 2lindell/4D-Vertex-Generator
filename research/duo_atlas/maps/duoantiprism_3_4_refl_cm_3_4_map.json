@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x195d2f",
+"id": "topap-3",
 "key": "195d2f17fe32",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "24×3 + 24×5 + 48×3 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Octagonal Prismantiprismoid"
+"name": "Triangular-Octagonal Prismantiprismoid (Topap)",
+"short": "topap"
 },
 {
-"id": "xd074db",
+"id": "hodip-5",
 "key": "d074db687e84",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)"
+"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"short": "hodip"
 },
 {
-"id": "x70a7c6",
+"id": "tisdap-3",
 "key": "70a7c670abc7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "24×3 + 24×3 + 48×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Square Duoantiprism (Tisdap)"
+"name": "Triangular-Square Duoantiprism (Tisdap)",
+"short": "tisdap"
 },
 {
 "id": "6gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xd074db",
+"id": "hodip-5",
 "verts": [
 [
 0.165427,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x70a7c6",
+"id": "tisdap-3",
 "verts": [
 [
 0.165427,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x195d2f",
+"id": "topap-3",
 "q": [
 0.0,
 -0.0,
@@ -383,7 +386,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.783208231914, 0.155789803561"
 },
 {
-"id": "xd074db",
+"id": "hodip-5",
 "q": [
 0.0,
 -0.039136,
@@ -393,7 +396,7 @@
 "seed": "0.800113744681, 0.214389831740, 0.517582839423, 0.214389831740"
 },
 {
-"id": "x70a7c6",
+"id": "tisdap-3",
 "q": [
 0.0,
 0.039136,

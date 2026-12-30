@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x3abda4",
+"id": "pedip",
 "key": "3abda4328fbc",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "25×3 + 25×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal Duoprism (Pedip)"
+"name": "Pentagonal Duoprism (Pedip)",
+"short": "pedip"
 },
 {
 "id": "5gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x3abda4",
+"id": "pedip",
 "q": [
 -0.0,
 0.0,

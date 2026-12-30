@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xe4b132",
+"id": "peendip",
 "key": "e4b1323012c3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "45×3 + 45×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Enneagonal Duoprism (Peendip)"
+"name": "Pentagonal-Enneagonal Duoprism (Peendip)",
+"short": "peendip"
 },
 {
 "id": "5gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xe4b132",
+"id": "peendip",
 "q": [
 -0.0,
 0.0,

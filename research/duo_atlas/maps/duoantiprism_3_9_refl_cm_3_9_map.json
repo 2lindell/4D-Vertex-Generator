@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd383a1",
+"id": "tokedpap-3",
 "key": "d383a15dd04c",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "54×3 + 54×5 + 108×3 + 108×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Octadecagonal Prismantiprismoid"
+"name": "Triangular-Octadecagonal Prismantiprismoid (Tokedpap)",
+"short": "tokedpap"
 },
 {
-"id": "x524dff",
+"id": "haokeddip-5",
 "key": "524dffb48fa0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Octadecagonal Duoprism"
+"name": "Hexagonal-Octadecagonal Duoprism (Haokeddip)",
+"short": "haokeddip"
 },
 {
-"id": "x93da4b",
+"id": "tedap-3",
 "key": "93da4b083314",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "54×3 + 54×3 + 108×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Enneagonal Duoantiprism"
+"name": "Triangular-Enneagonal Duoantiprism (Tedap)",
+"short": "tedap"
 },
 {
 "id": "6gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x524dff",
+"id": "haokeddip-5",
 "verts": [
 [
 0.164274,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x93da4b",
+"id": "tedap-3",
 "verts": [
 [
 0.164274,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xd383a1",
+"id": "tokedpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "x524dff",
+"id": "haokeddip-5",
 "q": [
 0.0,
 -0.038147,
@@ -393,7 +396,7 @@
 "seed": "0.538161655444, 0.144199980974, 0.817798730485, 0.144199980974"
 },
 {
-"id": "x93da4b",
+"id": "tedap-3",
 "q": [
 0.0,
 0.038147,

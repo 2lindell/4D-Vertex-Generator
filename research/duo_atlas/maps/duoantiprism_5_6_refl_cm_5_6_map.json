@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xf844e0",
+"id": "ptwapap-3",
 "key": "f844e099ea06",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Dodecagonal Prismantiprismoid"
+"name": "Pentagonal-Dodecagonal Prismantiprismoid (Ptwapap)",
+"short": "ptwapap"
 },
 {
-"id": "x274a67",
+"id": "datwadip-6",
 "key": "274a67cd4abb",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Dodecagonal Duoprism (Datwadip)"
+"name": "Decagonal-Dodecagonal Duoprism (Datwadip)",
+"short": "datwadip"
 },
 {
-"id": "x56a626",
+"id": "phiddap-4",
 "key": "56a626cbaa90",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Hexagonal Duoantiprism (Phiddap)"
+"name": "Pentagonal-Hexagonal Duoantiprism (Phiddap)",
+"short": "phiddap"
 },
 {
 "id": "10gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x274a67",
+"id": "datwadip-6",
 "verts": [
 [
 0.102544,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x56a626",
+"id": "phiddap-4",
 "verts": [
 [
 0.102544,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xf844e0",
+"id": "ptwapap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.632772150015, 0.100221262833, 0.761256069347, 0.100221262833"
 },
 {
-"id": "x274a67",
+"id": "datwadip-6",
 "q": [
 -0.0,
 -0.022894,
@@ -393,7 +396,7 @@
 "seed": "0.845284369789, 0.133879891824, 0.499646558399, 0.133879891824"
 },
 {
-"id": "x56a626",
+"id": "phiddap-4",
 "q": [
 -0.0,
 0.022894,

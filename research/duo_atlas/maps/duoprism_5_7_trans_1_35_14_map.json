@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x9c702f",
+"id": "phedip",
 "key": "9c702f848378",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "35×3 + 35×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Heptagonal Duoprism (Pheddip)"
+"name": "Pentagonal-Heptagonal Duoprism (Phedip)",
+"short": "phedip"
 },
 {
 "id": "5gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x9c702f",
+"id": "phedip",
 "q": [
 0.0,
 0.0,

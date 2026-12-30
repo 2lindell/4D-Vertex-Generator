@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x2d33cd",
+"id": "daopap-4",
 "key": "2d33cdfb4a20",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Octagonal Prismantiprismoid"
+"name": "Decagonal-Octagonal Prismantiprismoid (Daopap)",
+"short": "daopap"
 },
 {
-"id": "xec470e",
+"id": "suboicdip-3",
 "key": "ec470e127e86",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Octagonal-Icosagonal Duoprism"
+"name": "Subsymmetrical Octagonal-Icosagonal Duoprism (Suboicdip)",
+"short": "suboicdip"
 },
 {
-"id": "x4ece08",
+"id": "subsquadedap-2",
 "key": "4ece08464f13",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Decagonal Duoantiprism"
+"name": "Subsymmetrical Square-Decagonal Duoantiprism (Subsquadedap)",
+"short": "subsquadedap"
 },
 {
-"id": "x0ecd94",
+"id": "daheddip-8",
 "key": "0ecd949091c2",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -194,10 +197,11 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)"
+"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)",
+"short": "daheddip"
 },
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "key": "bcbccde9c9f4",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -222,7 +226,8 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)"
+"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"short": "odedip"
 },
 {
 "id": "16gon",
@@ -327,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "xec470e",
+"id": "suboicdip-3",
 "verts": [
 [
 -0.126307,
@@ -354,7 +359,7 @@
 ]
 },
 {
-"id": "x4ece08",
+"id": "subsquadedap-2",
 "verts": [
 [
 0.126307,
@@ -381,7 +386,7 @@
 ]
 },
 {
-"id": "x0ecd94",
+"id": "daheddip-8",
 "verts": [
 [
 0.126307,
@@ -410,7 +415,7 @@
 ],
 "lines": [
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "pts": [
 [
 0.126307,
@@ -425,7 +430,7 @@
 ]
 },
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "pts": [
 [
 -0.126307,
@@ -508,7 +513,7 @@
 ],
 "examples": [
 {
-"id": "x2d33cd",
+"id": "daopap-4",
 "q": [
 -0.0,
 0.0,
@@ -518,7 +523,7 @@
 "seed": "0.365954591423, 0.072792894133, 0.924921416199, 0.072792894133"
 },
 {
-"id": "xec470e",
+"id": "suboicdip-3",
 "q": [
 -0.005095,
 -0.0,
@@ -528,7 +533,7 @@
 "seed": "0.185557241105, 0.076860325862, 0.976603036494, 0.076860325862"
 },
 {
-"id": "x4ece08",
+"id": "subsquadedap-2",
 "q": [
 0.005095,
 -0.0,
@@ -538,7 +543,7 @@
 "seed": "0.200845710480, 0.000000000000, 0.976603036494, 0.076860325862"
 },
 {
-"id": "x0ecd94",
+"id": "daheddip-8",
 "q": [
 -0.0,
 0.030917,
@@ -548,7 +553,7 @@
 "seed": "0.613557551755, 0.122044185143, 0.780161744484, 0.000000000000"
 },
 {
-"id": "xbcbccd",
+"id": "odedip-8",
 "q": [
 0.018084,
 0.043524,

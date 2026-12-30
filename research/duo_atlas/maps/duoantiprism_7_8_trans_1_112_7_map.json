@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd52003",
+"id": "heodap-6",
 "key": "d520035f848c",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "112×3 + 112×3 + 112×4 + 112×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octagonal Duoantiprism"
+"name": "Heptagonal-Octagonal Duoantiprism (Heodap)",
+"short": "heodap"
 },
 {
 "id": "14gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "xd52003",
+"id": "heodap-6",
 "q": [
 0.0,
 -0.0,

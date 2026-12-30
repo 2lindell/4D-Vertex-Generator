@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x9263b2",
+"id": "subpeendap",
 "key": "9263b23e9f7b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "45×4 + 45×4 + 45×4 + 45×4 + 90×3 + 90×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism"
+"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism (Subpeendap)",
+"short": "subpeendap"
 },
 {
-"id": "x41a17d",
+"id": "subpokeddip",
 "key": "41a17dea2c8f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "45×3 + 45×3 + 90×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Octadecagonal Duoprism"
+"name": "Subsymmetrical Pentagonal-Octadecagonal Duoprism (Subpokeddip)",
+"short": "subpokeddip"
 },
 {
-"id": "x4d9c09",
+"id": "subedidip",
 "key": "4d9c0960f3e8",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "45×3 + 45×3 + 90×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Enneagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Enneagonal-Decagonal Duoprism (Subedidip)",
+"short": "subedidip"
 },
 {
-"id": "xe4b132",
+"id": "peendip",
 "key": "e4b1323012c3",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "45×3 + 45×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Enneagonal Duoprism (Peendip)"
+"name": "Pentagonal-Enneagonal Duoprism (Peendip)",
+"short": "peendip"
 },
 {
 "id": "10gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x41a17d",
+"id": "subpokeddip",
 "verts": [
 [
 0.102309,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x4d9c09",
+"id": "subedidip",
 "verts": [
 [
 0.102309,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "xe4b132",
+"id": "peendip",
 "pts": [
 [
 0.102309,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x9263b2",
+"id": "subpeendap",
 "q": [
 -0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.480707512941, 0.076136590397, 0.870245210391, 0.076136590397"
 },
 {
-"id": "x41a17d",
+"id": "subpokeddip",
 "q": [
 0.007539,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.271451807923, 0.000000000000, 0.958789612520, 0.083883221802"
 },
 {
-"id": "x4d9c09",
+"id": "subedidip",
 "q": [
 0.0,
 0.025536,
@@ -469,7 +473,7 @@
 "seed": "0.733825361080, 0.116226519111, 0.669321847613, 0.000000000000"
 },
 {
-"id": "xe4b132",
+"id": "peendip",
 "q": [
 0.024553,
 0.043321,

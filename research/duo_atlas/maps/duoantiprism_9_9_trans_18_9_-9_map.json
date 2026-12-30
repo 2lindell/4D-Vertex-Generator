@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x433606",
+"id": "edap-4",
 "key": "43360684cf01",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "162×3 + 162×3 + 162×4 + 162×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal Duoantiprism"
+"name": "Enneagonal Duoantiprism (Edap)",
+"short": "edap"
 },
 {
 "id": "18gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x433606",
+"id": "edap-4",
 "q": [
 0.0,
 0.0,

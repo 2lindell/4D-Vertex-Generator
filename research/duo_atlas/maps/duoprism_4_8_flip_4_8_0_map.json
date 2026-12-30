@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x0af5de",
+"id": "subsodap",
 "key": "0af5de9cc788",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "32×4 + 32×4 + 32×4 + 32×4 + 64×3 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Octagonal Duoantiprism"
+"name": "Subsymmetrical Square-Octagonal Duoantiprism (Subsodap)",
+"short": "subsodap"
 },
 {
-"id": "xe1489f",
+"id": "subsheddip",
 "key": "e1489f6899bb",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Square-Hexadecagonal Duoprism (Subsheddip)",
+"short": "subsheddip"
 },
 {
-"id": "x2f2375",
+"id": "subodip-2",
 "key": "2f23754220dd",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Octagonal Duoprism"
+"name": "Subsymmetrical Octagonal Duoprism (Subodip)",
+"short": "subodip"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "key": "4827c59536f9",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "32×3 + 32×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)"
+"name": "Square-Octagonal Duoprism (Sodip)",
+"short": "sodip"
 },
 {
 "id": "8gon",
@@ -276,7 +280,7 @@
 ],
 "walls": [
 {
-"id": "xe1489f",
+"id": "subsheddip",
 "verts": [
 [
 0.12641,
@@ -303,7 +307,7 @@
 ]
 },
 {
-"id": "x2f2375",
+"id": "subodip-2",
 "verts": [
 [
 0.12641,
@@ -332,7 +336,7 @@
 ],
 "lines": [
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "pts": [
 [
 0.12641,
@@ -415,7 +419,7 @@
 ],
 "examples": [
 {
-"id": "x0af5de",
+"id": "subsodap",
 "q": [
 -0.0,
 -0.0,
@@ -425,7 +429,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "xe1489f",
+"id": "subsheddip",
 "q": [
 0.007782,
 0.0,
@@ -435,7 +439,7 @@
 "seed": "0.248121625726, 0.000000000000, 0.964064193830, 0.094952035377"
 },
 {
-"id": "x2f2375",
+"id": "subodip-2",
 "q": [
 -0.0,
 0.031755,
@@ -445,7 +449,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "q": [
 0.026076,
 0.05041,

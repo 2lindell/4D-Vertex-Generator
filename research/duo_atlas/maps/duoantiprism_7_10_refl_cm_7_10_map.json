@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xe103cd",
+"id": "heicpap-3",
 "key": "e103cdc64a3f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Icosagonal Prismantiprismoid"
+"name": "Heptagonal-Icosagonal Prismantiprismoid (Heicpap)",
+"short": "heicpap"
 },
 {
-"id": "xc68712",
+"id": "tedaicdip-6",
 "key": "c68712d6ed3d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Tetradecagonal-Icosagonal Duoprism"
+"name": "Tetradecagonal-Icosagonal Duoprism (Tedaicdip)",
+"short": "tedaicdip"
 },
 {
-"id": "x352213",
+"id": "hedadap-4",
 "key": "352213916b47",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "140×3 + 140×3 + 280×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Decagonal Duoantiprism"
+"name": "Heptagonal-Decagonal Duoantiprism (Hedadap)",
+"short": "hedadap"
 },
 {
 "id": "14gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xc68712",
+"id": "tedaicdip-6",
 "verts": [
 [
 0.073842,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x352213",
+"id": "hedadap-4",
 "verts": [
 [
 0.073842,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xe103cd",
+"id": "heicpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.570266036038, 0.064253550806, 0.816418771562, 0.064253550806"
 },
 {
-"id": "xc68712",
+"id": "tedaicdip-6",
 "q": [
 0.0,
 -0.017528,
@@ -393,7 +396,7 @@
 "seed": "0.808065410043, 0.091047105381, 0.574848799507, 0.091047105381"
 },
 {
-"id": "x352213",
+"id": "hedadap-4",
 "q": [
 0.0,
 0.017528,

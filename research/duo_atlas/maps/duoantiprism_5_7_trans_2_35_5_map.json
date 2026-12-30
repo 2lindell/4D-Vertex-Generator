@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x9639fc",
+"id": "phedap-5",
 "key": "9639fc42b860",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Heptagonal Duoantiprism"
+"name": "Pentagonal-Heptagonal Duoantiprism (Phedap)",
+"short": "phedap"
 },
 {
 "id": "10gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x9639fc",
+"id": "phedap-5",
 "q": [
 0.0,
 0.0,

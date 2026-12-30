@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x9cff6a",
+"id": "datwapap-3",
 "key": "9cff6a616c37",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Dodecagonal Prismantiprismoid"
+"name": "Decagonal-Dodecagonal Prismantiprismoid (Datwapap)",
+"short": "datwapap"
 },
 {
-"id": "x705e72",
+"id": "twaicdip-8",
 "key": "705e72f62223",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "120×3 + 120×3 + 240×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal-Icosagonal Duoprism"
+"name": "Dodecagonal-Icosagonal Duoprism (Twaicdip)",
+"short": "twaicdip"
 },
 {
-"id": "xe08b98",
+"id": "hadedap-6",
 "key": "e08b98459d68",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "120×3 + 120×3 + 240×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Decagonal Duoantiprism"
+"name": "Hexagonal-Decagonal Duoantiprism (Hadedap)",
+"short": "hadedap"
 },
 {
 "id": "24gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x705e72",
+"id": "twaicdip-8",
 "verts": [
 [
 -0.085799,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xe08b98",
+"id": "hadedap-6",
 "verts": [
 [
 0.085799,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x9cff6a",
+"id": "datwapap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.510780350544, 0.067245508868, 0.854435203261, 0.067245508868"
 },
 {
-"id": "x705e72",
+"id": "twaicdip-8",
 "q": [
 -0.007221,
 -0.0,
@@ -393,7 +396,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "xe08b98",
+"id": "hadedap-6",
 "q": [
 0.007221,
 -0.0,

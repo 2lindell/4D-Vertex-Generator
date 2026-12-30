@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd9620b",
+"id": "subthiddap-3",
 "key": "d9620b08b3fb",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Hexagonal Duoantiprism"
+"name": "Subsymmetrical Triangular-Hexagonal Duoantiprism (Subthiddap)",
+"short": "subthiddap"
 },
 {
-"id": "xadde09",
+"id": "hiddip-5",
 "key": "adde094c3e38",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal Duoprism (Hiddip)"
+"name": "Hexagonal Duoprism (Hiddip)",
+"short": "hiddip"
 },
 {
 "id": "12gon",
@@ -198,7 +200,7 @@
 ],
 "walls": [
 {
-"id": "xadde09",
+"id": "hiddip-5",
 "verts": [
 [
 0.086028,
@@ -295,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "xd9620b",
+"id": "subthiddap-3",
 "q": [
 0.0,
 0.0,
@@ -305,7 +307,7 @@
 "seed": "0.701057384650, 0.092295955641, 0.701057384650, 0.092295955641"
 },
 {
-"id": "xadde09",
+"id": "hiddip-5",
 "q": [
 0.017443,
 0.0,

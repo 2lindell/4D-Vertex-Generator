@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x22c94a",
+"id": "hodip-8",
 "key": "22c94a070fb1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "48×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)"
+"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"short": "hodip"
 },
 {
 "id": "6gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x22c94a",
+"id": "hodip-8",
 "q": [
 0.0,
 -0.0,

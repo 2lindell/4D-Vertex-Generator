@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x34fab1",
+"id": "subdidedap-2",
 "key": "34fab1286fcf",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "20×4 + 40×3 + 40×4 + 40×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Decagonal Duoantiprism"
+"name": "Subsymmetrical Digonal-Decagonal Duoantiprism (Subdidedap)",
+"short": "subdidedap"
 },
 {
-"id": "x6912cb",
+"id": "squadedip",
 "key": "6912cbd9e3b1",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Decagonal Duoprism (Squadedip)"
+"name": "Square-Decagonal Duoprism (Squadedip)",
+"short": "squadedip"
 },
 {
 "id": "4gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "x6912cb",
+"id": "squadedip",
 "verts": [
 [
 0.126307,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x34fab1",
+"id": "subdidedap-2",
 "q": [
 -0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.365954591423, 0.072792894133, 0.924921416199, 0.072792894133"
 },
 {
-"id": "x6912cb",
+"id": "squadedip",
 "q": [
 -0.0,
 0.030917,

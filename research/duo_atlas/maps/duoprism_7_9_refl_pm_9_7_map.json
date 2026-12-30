@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x54c9ab",
+"id": "subeteddip",
 "key": "54c9ab5013f4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Enneagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Enneagonal-Tetradecagonal Duoprism (Subeteddip)",
+"short": "subeteddip"
 },
 {
-"id": "xeab423",
+"id": "heendip",
 "key": "eab42300d2d1",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "63×3 + 63×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Enneagonal Duoprism (Heendip)"
+"name": "Heptagonal-Enneagonal Duoprism (Heendip)",
+"short": "heendip"
 },
 {
 "id": "14gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "xeab423",
+"id": "heendip",
 "verts": [
 [
 0.073868,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x54c9ab",
+"id": "subeteddip",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.610395562839, 0.068775062567, 0.786102562268, 0.068775062567"
 },
 {
-"id": "xeab423",
+"id": "heendip",
 "q": [
 0.009825,
 0.0,

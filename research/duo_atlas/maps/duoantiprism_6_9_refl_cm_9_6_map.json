@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x7107f4",
+"id": "etwapap-3",
 "key": "7107f4e9c7b7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "108×3 + 108×5 + 216×3 + 216×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Dodecagonal Prismantiprismoid"
+"name": "Enneagonal-Dodecagonal Prismantiprismoid (Etwapap)",
+"short": "etwapap"
 },
 {
-"id": "x5969f9",
+"id": "twaokeddip-7",
 "key": "5969f91fe49c",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "108×3 + 108×3 + 216×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal-Octadecagonal Duoprism"
+"name": "Dodecagonal-Octadecagonal Duoprism (Twaokeddip)",
+"short": "twaokeddip"
 },
 {
-"id": "xaad257",
+"id": "hendap-5",
 "key": "aad257a5c830",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "108×3 + 108×3 + 216×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Enneagonal Duoantiprism"
+"name": "Hexagonal-Enneagonal Duoantiprism (Hendap)",
+"short": "hendap"
 },
 {
 "id": "24gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x5969f9",
+"id": "twaokeddip-7",
 "verts": [
 [
 -0.08583,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xaad257",
+"id": "hendap-5",
 "verts": [
 [
 0.08583,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x7107f4",
+"id": "etwapap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.550559253982, 0.072482500857, 0.828478775826, 0.072482500857"
 },
 {
-"id": "x5969f9",
+"id": "twaokeddip-7",
 "q": [
 -0.008742,
 0.0,
@@ -393,7 +396,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "xaad257",
+"id": "hendap-5",
 "q": [
 0.008742,
 0.0,

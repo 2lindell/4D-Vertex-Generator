@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x3a73dd",
+"id": "tes",
 "key": "3a73dd9039e5",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "16×3 + 16×3",
 "degrees": 3,
 "locus": "",
-"name": "Tesseract (Tes)"
+"name": "Tesseract (Tes)",
+"short": "tes"
 },
 {
 "id": "4gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x3a73dd",
+"id": "tes",
 "q": [
 -0.0,
 -0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x8e7067",
+"id": "squiddap-4",
 "key": "8e7067d85f93",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "32×3 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "Square Duoantiprism (Squiddap)"
+"name": "Square Duoantiprism (Squiddap)",
+"short": "squiddap"
 },
 {
 "id": "8gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x8e7067",
+"id": "squiddap-4",
 "q": [
 -0.0,
 -0.0,

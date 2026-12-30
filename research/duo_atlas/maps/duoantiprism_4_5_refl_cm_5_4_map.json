@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x941f74",
+"id": "popap-3",
 "key": "941f74527d72",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Octagonal Prismantiprismoid"
+"name": "Pentagonal-Octagonal Prismantiprismoid (Popap)",
+"short": "popap"
 },
 {
-"id": "xb0aa61",
+"id": "odedip-6",
 "key": "b0aa61b389b6",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)"
+"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"short": "odedip"
 },
 {
-"id": "x909569",
+"id": "squipdap-4",
 "key": "9095698cfc53",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "40×3 + 40×3 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Pentagonal Duoantiprism (Squipdap)"
+"name": "Square-Pentagonal Duoantiprism (Squipdap)",
+"short": "squipdap"
 },
 {
 "id": "16gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xb0aa61",
+"id": "odedip-6",
 "verts": [
 [
 -0.126859,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x909569",
+"id": "squipdap-4",
 "verts": [
 [
 0.126859,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x941f74",
+"id": "popap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.613557551755, 0.122044185143, 0.770556658806, 0.122044185143"
 },
 {
-"id": "xb0aa61",
+"id": "odedip-6",
 "q": [
 -0.018163,
 -0.0,
@@ -393,7 +396,7 @@
 "seed": "0.349585523403, 0.144803065003, 0.914250570992, 0.144803065003"
 },
 {
-"id": "x909569",
+"id": "squipdap-4",
 "q": [
 0.018163,
 -0.0,

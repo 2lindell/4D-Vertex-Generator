@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x144fb0",
+"id": "subhitwadip",
 "key": "144fb0cbeeeb",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "36×3 + 36×3 + 36×3 + 36×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Dodecagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Dodecagonal Duoprism (Subhitwadip)",
+"short": "subhitwadip"
 },
 {
-"id": "xf3507a",
+"id": "subtitwadip",
 "key": "f3507a90af99",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Dodecagonal Duoprism"
+"name": "Subsymmetrical Triangular-Dodecagonal Duoprism (Subtitwadip)",
+"short": "subtitwadip"
 },
 {
-"id": "x9c693d",
+"id": "subhiddip-2",
 "key": "9c693d6c55ec",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal Duoprism"
+"name": "Subsymmetrical Hexagonal Duoprism (Subhiddip)",
+"short": "subhiddip"
 },
 {
-"id": "x4ceebf",
+"id": "thiddip",
 "key": "4ceebff3ffd4",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "18×3 + 18×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Hexagonal Duoprism (Thiddip)"
+"name": "Triangular-Hexagonal Duoprism (Thiddip)",
+"short": "thiddip"
 },
 {
 "id": "6gon",
@@ -276,7 +280,7 @@
 ],
 "walls": [
 {
-"id": "xf3507a",
+"id": "subtitwadip",
 "verts": [
 [
 0.164629,
@@ -303,7 +307,7 @@
 ]
 },
 {
-"id": "x9c693d",
+"id": "subhiddip-2",
 "verts": [
 [
 0.164629,
@@ -332,7 +336,7 @@
 ],
 "lines": [
 {
-"id": "x4ceebf",
+"id": "thiddip",
 "pts": [
 [
 0.164629,
@@ -415,7 +419,7 @@
 ],
 "examples": [
 {
-"id": "x144fb0",
+"id": "subhitwadip",
 "q": [
 0.0,
 0.0,
@@ -425,7 +429,7 @@
 "seed": "0.434949439690, 0.116544351113, 0.885242234284, 0.116544351113"
 },
 {
-"id": "xf3507a",
+"id": "subtitwadip",
 "q": [
 0.010503,
 0.0,
@@ -435,7 +439,7 @@
 "seed": "0.252587513646, 0.000000000000, 0.959296322800, 0.126293756823"
 },
 {
-"id": "x9c693d",
+"id": "subhiddip-2",
 "q": [
 0.0,
 0.041512,
@@ -445,7 +449,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x4ceebf",
+"id": "thiddip",
 "q": [
 0.03479,
 0.065479,

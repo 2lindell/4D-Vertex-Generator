@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x6d5fac",
+"id": "subsquiddap-3",
 "key": "6d5fac7361d8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "32×3 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square Duoantiprism"
+"name": "Subsymmetrical Square Duoantiprism (Subsquiddap)",
+"short": "subsquiddap"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "key": "4827c59536f9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)"
+"name": "Square-Octagonal Duoprism (Sodip)",
+"short": "sodip"
 },
 {
 "id": "8gon",
@@ -198,7 +200,7 @@
 ],
 "walls": [
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "verts": [
 [
 0.12641,
@@ -295,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "x6d5fac",
+"id": "subsquiddap-3",
 "q": [
 -0.0,
 -0.0,
@@ -305,7 +307,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "x4827c5",
+"id": "sodip-2",
 "q": [
 0.007782,
 0.0,

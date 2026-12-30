@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x4fd283",
+"id": "subtokeddip",
 "key": "4fd283437d64",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Octadecagonal Duoprism"
+"name": "Subsymmetrical Triangular-Octadecagonal Duoprism (Subtokeddip)",
+"short": "subtokeddip"
 },
 {
-"id": "xeccc0f",
+"id": "tedip",
 "key": "eccc0f29788b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "27×3 + 27×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Enneagonal Duoprism (Tedip)"
+"name": "Triangular-Enneagonal Duoprism (Tedip)",
+"short": "tedip"
 },
 {
 "id": "3gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "xeccc0f",
+"id": "tedip",
 "verts": [
 [
 0.164274,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x4fd283",
+"id": "subtokeddip",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "xeccc0f",
+"id": "tedip",
 "q": [
 0.0,
 0.038147,

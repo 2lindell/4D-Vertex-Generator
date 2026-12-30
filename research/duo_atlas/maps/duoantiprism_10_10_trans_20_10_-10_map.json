@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x3b352c",
+"id": "dedap-5",
 "key": "3b352cf0cfe0",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "200×3 + 200×3 + 200×4 + 200×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal Duoantiprism"
+"name": "Decagonal Duoantiprism (Dedap)",
+"short": "dedap"
 },
 {
 "id": "20gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "x3b352c",
+"id": "dedap-5",
 "q": [
 0.0,
 0.0,

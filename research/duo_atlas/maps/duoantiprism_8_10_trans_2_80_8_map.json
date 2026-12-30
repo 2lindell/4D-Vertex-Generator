@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x0d3173",
+"id": "odedap-7",
 "key": "0d3173b3ff81",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "160×3 + 160×3 + 160×4 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Decagonal Duoantiprism"
+"name": "Octagonal-Decagonal Duoantiprism (Odedap)",
+"short": "odedap"
 },
 {
 "id": "16gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x0d3173",
+"id": "odedap-7",
 "q": [
 -0.0,
 0.0,

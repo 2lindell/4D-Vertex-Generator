@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xc23438",
+"id": "subpadedap",
 "key": "c234386748f6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "50×4 + 50×4 + 50×4 + 50×4 + 100×3 + 100×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Decagonal Duoantiprism"
+"name": "Subsymmetrical Pentagonal-Decagonal Duoantiprism (Subpadedap)",
+"short": "subpadedap"
 },
 {
-"id": "xc0760c",
+"id": "subpicdip",
 "key": "c0760c634026",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "50×3 + 50×3 + 100×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Icosagonal Duoprism"
+"name": "Subsymmetrical Pentagonal-Icosagonal Duoprism (Subpicdip)",
+"short": "subpicdip"
 },
 {
-"id": "x447165",
+"id": "subdedip-2",
 "key": "44716547cd60",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "50×3 + 50×3 + 100×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Decagonal Duoprism"
+"name": "Subsymmetrical Decagonal Duoprism (Subdedip)",
+"short": "subdedip"
 },
 {
-"id": "x7e867a",
+"id": "padedip",
 "key": "7e867a24248f",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "50×3 + 50×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Decagonal Duoprism (Padedip)"
+"name": "Pentagonal-Decagonal Duoprism (Padedip)",
+"short": "padedip"
 },
 {
 "id": "10gon",
@@ -276,7 +280,7 @@
 ],
 "walls": [
 {
-"id": "xc0760c",
+"id": "subpicdip",
 "verts": [
 [
 0.102273,
@@ -303,7 +307,7 @@
 ]
 },
 {
-"id": "x447165",
+"id": "subdedip-2",
 "verts": [
 [
 0.102273,
@@ -332,7 +336,7 @@
 ],
 "lines": [
 {
-"id": "x7e867a",
+"id": "padedip",
 "pts": [
 [
 0.102273,
@@ -415,7 +419,7 @@
 ],
 "examples": [
 {
-"id": "xc23438",
+"id": "subpadedap",
 "q": [
 0.0,
 0.0,
@@ -425,7 +429,7 @@
 "seed": "0.442799318589, 0.070132522251, 0.891118186383, 0.070132522251"
 },
 {
-"id": "xc0760c",
+"id": "subpicdip",
 "q": [
 0.006194,
 -0.0,
@@ -435,7 +439,7 @@
 "seed": "0.246090758777, 0.000000000000, 0.966258924855, 0.076046226621"
 },
 {
-"id": "x447165",
+"id": "subdedip-2",
 "q": [
 -0.0,
 0.025647,
@@ -445,7 +449,7 @@
 "seed": "0.698401123334, 0.110615871041, 0.707106781187, 0.000000000000"
 },
 {
-"id": "x7e867a",
+"id": "padedip",
 "q": [
 0.020863,
 0.040831,

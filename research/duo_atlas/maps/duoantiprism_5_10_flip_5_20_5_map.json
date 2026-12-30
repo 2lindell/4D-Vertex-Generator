@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xc47546",
+"id": "pdetetswip",
 "key": "c475464a78d4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "100×4 + 100×4 + 100×4 + 100×4 + 100×8 + 100×8 + 200×3 + 200×3 + 200×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Decagonal Tetraswirlprism"
+"name": "Pentagonal-Decagonal Tetraswirlprism (Pdetetswip)",
+"short": "pdetetswip"
 },
 {
-"id": "x971fa1",
+"id": "picpap-2",
 "key": "971fa1dc034a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "100×3 + 100×4 + 100×4 + 100×5 + 200×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Pentagonal-Icosagonal Prismantiprismoid"
+"name": "Pentagonal-Icosagonal Prismantiprismoid (Picpap)",
+"short": "picpap"
 },
 {
-"id": "x206b65",
+"id": "depap-2",
 "key": "206b6521c6b3",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "100×3 + 100×4 + 100×4 + 100×5 + 200×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal Prismantiprismoid"
+"name": "Decagonal Prismantiprismoid (Depap)",
+"short": "depap"
 },
 {
-"id": "x1626d9",
+"id": "padedap-3",
 "key": "1626d989e930",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -199,10 +202,11 @@
 "edges": "100×3 + 100×3 + 100×4 + 100×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Decagonal Duoantiprism"
+"name": "Pentagonal-Decagonal Duoantiprism (Padedap)",
+"short": "padedap"
 },
 {
-"id": "x893dae",
+"id": "daicdip-5",
 "key": "893daeffcd63",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -228,7 +232,8 @@
 "edges": "100×3 + 100×3 + 100×3 + 100×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Decagonal-Icosagonal Duoprism"
+"name": "Decagonal-Icosagonal Duoprism (Daicdip)",
+"short": "daicdip"
 },
 {
 "id": "20gon",
@@ -309,7 +314,7 @@
 ],
 "walls": [
 {
-"id": "x971fa1",
+"id": "picpap-2",
 "verts": [
 [
 -0.102273,
@@ -336,7 +341,7 @@
 ]
 },
 {
-"id": "x971fa1",
+"id": "picpap-2",
 "verts": [
 [
 0.102273,
@@ -363,7 +368,7 @@
 ]
 },
 {
-"id": "x206b65",
+"id": "depap-2",
 "verts": [
 [
 0.102273,
@@ -390,7 +395,7 @@
 ]
 },
 {
-"id": "x206b65",
+"id": "depap-2",
 "verts": [
 [
 0.102273,
@@ -419,7 +424,7 @@
 ],
 "lines": [
 {
-"id": "x1626d9",
+"id": "padedap-3",
 "pts": [
 [
 0.102273,
@@ -434,7 +439,7 @@
 ]
 },
 {
-"id": "x893dae",
+"id": "daicdip-5",
 "pts": [
 [
 0.102273,
@@ -449,7 +454,7 @@
 ]
 },
 {
-"id": "x893dae",
+"id": "daicdip-5",
 "pts": [
 [
 -0.102273,
@@ -464,7 +469,7 @@
 ]
 },
 {
-"id": "x1626d9",
+"id": "padedap-3",
 "pts": [
 [
 -0.102273,
@@ -547,7 +552,7 @@
 ],
 "examples": [
 {
-"id": "xc47546",
+"id": "pdetetswip",
 "q": [
 0.0,
 0.0,
@@ -557,7 +562,7 @@
 "seed": "0.442799318589, 0.070132522251, 0.891118186383, 0.070132522251"
 },
 {
-"id": "x971fa1",
+"id": "picpap-2",
 "q": [
 -0.006194,
 -0.0,
@@ -567,7 +572,7 @@
 "seed": "0.234046219734, 0.076046226621, 0.966258924855, 0.076046226621"
 },
 {
-"id": "x206b65",
+"id": "depap-2",
 "q": [
 -0.0,
 -0.025647,
@@ -577,7 +582,7 @@
 "seed": "0.698401123334, 0.110615871041, 0.698401123334, 0.110615871041"
 },
 {
-"id": "x1626d9",
+"id": "padedap-3",
 "q": [
 0.020863,
 0.040831,
@@ -587,7 +592,7 @@
 "seed": "0.451656577758, 0.000000000000, 0.892191871610, 0.000000000000"
 },
 {
-"id": "x893dae",
+"id": "daicdip-5",
 "q": [
 0.020863,
 -0.040831,

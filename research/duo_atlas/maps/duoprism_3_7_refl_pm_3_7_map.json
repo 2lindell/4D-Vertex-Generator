@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x47b90b",
+"id": "subtiteddip",
 "key": "47b90bbea065",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "21×3 + 21×3 + 42×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Triangular-Tetradecagonal Duoprism (Subtiteddip)",
+"short": "subtiteddip"
 },
 {
-"id": "xedfa00",
+"id": "thedip",
 "key": "edfa001a2b62",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "21×3 + 21×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Heptagonal Duoprism (Theddip)"
+"name": "Triangular-Heptagonal Duoprism (Thedip)",
+"short": "thedip"
 },
 {
 "id": "3gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "xedfa00",
+"id": "thedip",
 "verts": [
 [
 0.164459,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x47b90b",
+"id": "subtiteddip",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.383510023095, 0.102761200978, 0.912030883980, 0.102761200978"
 },
 {
-"id": "xedfa00",
+"id": "thedip",
 "q": [
 0.0,
 0.040907,

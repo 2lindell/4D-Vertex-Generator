@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x346453",
+"id": "hedepap-4",
 "key": "346453dd3371",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "70×3 + 70×4 + 70×4 + 70×5 + 140×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Decagonal Prismantiprismoid"
+"name": "Heptagonal-Decagonal Prismantiprismoid (Hedepap)",
+"short": "hedepap"
 },
 {
-"id": "x71f30b",
+"id": "heicdip",
 "key": "71f30b4f5953",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Icosagonal Duoprism"
+"name": "Heptagonal-Icosagonal Duoprism (Heicdip)",
+"short": "heicdip"
 },
 {
-"id": "x8a3337",
+"id": "subdateddip-3",
 "key": "8a3337936b75",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "70×3 + 70×3 + 70×3 + 70×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Subsymmetrical Decagonal-Tetradecagonal Duoprism"
+"name": "Subsymmetrical Decagonal-Tetradecagonal Duoprism (Subdateddip)",
+"short": "subdateddip"
 },
 {
-"id": "x6dc6ef",
+"id": "subphedap-2",
 "key": "6dc6ef9c88ed",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -194,10 +197,11 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Pentagonal-Heptagonal Duoantiprism"
+"name": "Subsymmetrical Pentagonal-Heptagonal Duoantiprism (Subphedap)",
+"short": "subphedap"
 },
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "key": "0d44efaf6f99",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -222,7 +226,8 @@
 "edges": "70×3 + 70×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal-Decagonal Duoprism (Hedadip)"
+"name": "Heptagonal-Decagonal Duoprism (Hedadip)",
+"short": "hedadip"
 },
 {
 "id": "14gon",
@@ -327,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "x71f30b",
+"id": "heicdip",
 "verts": [
 [
 0.073313,
@@ -354,7 +359,7 @@
 ]
 },
 {
-"id": "x8a3337",
+"id": "subdateddip-3",
 "verts": [
 [
 0.073313,
@@ -381,7 +386,7 @@
 ]
 },
 {
-"id": "x6dc6ef",
+"id": "subphedap-2",
 "verts": [
 [
 0.073313,
@@ -410,7 +415,7 @@
 ],
 "lines": [
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "pts": [
 [
 0.073313,
@@ -425,7 +430,7 @@
 ]
 },
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "pts": [
 [
 0.073313,
@@ -508,7 +513,7 @@
 ],
 "examples": [
 {
-"id": "x346453",
+"id": "hedepap-4",
 "q": [
 0.0,
 0.0,
@@ -518,7 +523,7 @@
 "seed": "0.808065410043, 0.091047105381, 0.574848799507, 0.091047105381"
 },
 {
-"id": "x71f30b",
+"id": "heicdip",
 "q": [
 0.024249,
 -0.0,
@@ -528,7 +533,7 @@
 "seed": "0.575113852883, 0.000000000000, 0.808001539876, 0.127974871675"
 },
 {
-"id": "x8a3337",
+"id": "subdateddip-3",
 "q": [
 -0.0,
 -0.011887,
@@ -538,7 +543,7 @@
 "seed": "0.934277163295, 0.105267754670, 0.323980835543, 0.105267754670"
 },
 {
-"id": "x6dc6ef",
+"id": "subphedap-2",
 "q": [
 -0.0,
 0.011887,
@@ -548,7 +553,7 @@
 "seed": "0.934277163295, 0.105267754670, 0.340653609951, 0.000000000000"
 },
 {
-"id": "x0d44ef",
+"id": "hedadip",
 "q": [
 0.048279,
 0.034977,

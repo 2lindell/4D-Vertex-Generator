@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x7e867a",
+"id": "padedip",
 "key": "7e867a24248f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "50×3 + 50×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Decagonal Duoprism (Padedip)"
+"name": "Pentagonal-Decagonal Duoprism (Padedip)",
+"short": "padedip"
 },
 {
 "id": "5gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x7e867a",
+"id": "padedip",
 "q": [
 0.0,
 0.0,

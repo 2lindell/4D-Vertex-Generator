@@ -124,16 +124,19 @@ def notes_duo(g, maps, syms):
                 "0, 2, 1, 3 or 0, 1, 2, 3). The 4D isogonals list names each for one polygon pair (triangular, "
                 "square or hexagonal); the names for the other pairs extend it with the two-polygon form of "
                 "polytope.net's Category A (triangular-hexagonal duoprism, smaller polygon first). The short names "
-                "in brackets are Bowers-style acronyms: polytope.net Category A's for the regular duoprisms up to "
-                "decagons, Klitzing's (bendwavy.org) for those with a 12- or 16-gon, and Klitzing's and the Polytope "
-                "Wiki's for the duoantiprisms up to hexagons and three prismantiprismoids.",
+                "in brackets are Bowers-style acronyms, also the shapes' ids (below).",
                 "Subsymmetrical: a duoprism or duoantiprism whose polygons are not regular anywhere in that part of "
                 "the chamber, as the list writes it. A prismantiprismoid is named n-2m as Klitzing's (n,2m)-pap "
                 "(the edge-alternated 2n-4m duoprism): n the alternated polygon, first; n-2m and m-2n are different "
                 "shapes, and a pair of two different polygons has both. One shape can sit at two places of a map (the same regular duoprism, its "
                 "edges in different classes of the group): it has one name and two ids.",
-                "Ids: x and the first digits of the shape's arrangement key (one id for one polychoron on every map "
-                "of the page).",
+                "Ids: the short names (one id for one polychoron on every map of the page; a second shape of the "
+                "same name, the same polytope with its edges in other classes of the group, gets -2, -3, ...). "
+                "Klitzing's are kept where he gives one; the rest are built the same way: the polygons' stems, "
+                "smaller first (a prismantiprismoid's alternated one first), then dip (duoprism), dap "
+                "(duoantiprism), pap (prismantiprismoid), and, new, tapap (truncatoprismantiprismoid), snap "
+                "(snub prismantiprismoid), tetswip (tetraswirlprism); sub in front for subsymmetrical. New stems: "
+                "ted 14, oked 18, ic 20, itet 24, iok 28, trid 32, trih 36, tek 40 (first: teda, okeda, ica, ...).",
                 "Markers: each shape is marked at the point of equal β of its place (the uniform points of the "
                 "reflection group whose chamber is drawn), except where the pair's duoprism group (its Wythoffian "
                 "symmetry) has a uniform point there: then every map of the pair marks that place at it (uniform.py; "

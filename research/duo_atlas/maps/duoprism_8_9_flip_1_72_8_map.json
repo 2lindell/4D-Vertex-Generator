@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x5d9053",
+"id": "suboedap",
 "key": "5d905302cd3e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "72×4 + 72×4 + 72×4 + 72×4 + 144×3 + 144×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Enneagonal Duoantiprism"
+"name": "Subsymmetrical Octagonal-Enneagonal Duoantiprism (Suboedap)",
+"short": "suboedap"
 },
 {
-"id": "x997cb9",
+"id": "subookeddip-2",
 "key": "997cb9ef46d4",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Octagonal-Octadecagonal Duoprism"
+"name": "Subsymmetrical Octagonal-Octadecagonal Duoprism (Subookeddip)",
+"short": "subookeddip"
 },
 {
-"id": "xfbf851",
+"id": "subeheddip",
 "key": "fbf8510f139f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Enneagonal-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Enneagonal-Hexadecagonal Duoprism (Subeheddip)",
+"short": "subeheddip"
 },
 {
-"id": "x42d966",
+"id": "oedip-2",
 "key": "42d966fc4d10",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "72×3 + 72×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal-Enneagonal Duoprism (Oedip)"
+"name": "Octagonal-Enneagonal Duoprism (Oedip)",
+"short": "oedip"
 },
 {
 "id": "16gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x997cb9",
+"id": "subookeddip-2",
 "verts": [
 [
 0.064807,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "xfbf851",
+"id": "subeheddip",
 "verts": [
 [
 0.064807,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x42d966",
+"id": "oedip-2",
 "pts": [
 [
 0.064807,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x5d9053",
+"id": "suboedap",
 "q": [
 0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.661289330225, 0.065131314159, 0.744454327385, 0.065131314159"
 },
 {
-"id": "x997cb9",
+"id": "subookeddip-2",
 "q": [
 0.010782,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.407892180249, 0.000000000000, 0.909555747975, 0.079575816793"
 },
 {
-"id": "xfbf851",
+"id": "subeheddip",
 "q": [
 0.0,
 0.013924,
@@ -469,7 +473,7 @@
 "seed": "0.866652537879, 0.085357824679, 0.491556121265, 0.000000000000"
 },
 {
-"id": "x42d966",
+"id": "oedip-2",
 "q": [
 0.028648,
 0.032153,

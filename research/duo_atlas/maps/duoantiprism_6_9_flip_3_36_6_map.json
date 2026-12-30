@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x391fbf",
+"id": "haentetswip",
 "key": "391fbf99230f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "108×4 + 108×4 + 108×4 + 108×4 + 108×8 + 108×8 + 216×3 + 216×3 + 216×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Enneagonal Tetraswirlprism"
+"name": "Hexagonal-Enneagonal Tetraswirlprism (Haentetswip)",
+"short": "haentetswip"
 },
 {
-"id": "xb7d864",
+"id": "haokedpap-2",
 "key": "b7d86465f940",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "108×3 + 108×4 + 108×4 + 108×5 + 216×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Octadecagonal Prismantiprismoid"
+"name": "Hexagonal-Octadecagonal Prismantiprismoid (Haokedpap)",
+"short": "haokedpap"
 },
 {
-"id": "xff44a2",
+"id": "etwapap-2",
 "key": "ff44a2d0eae8",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "108×3 + 108×4 + 108×4 + 108×5 + 216×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Enneagonal-Dodecagonal Prismantiprismoid"
+"name": "Enneagonal-Dodecagonal Prismantiprismoid (Etwapap)",
+"short": "etwapap"
 },
 {
-"id": "xa576a6",
+"id": "hendap-3",
 "key": "a576a68ad222",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -199,10 +202,11 @@
 "edges": "108×3 + 108×3 + 108×4 + 108×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Hexagonal-Enneagonal Duoantiprism"
+"name": "Hexagonal-Enneagonal Duoantiprism (Hendap)",
+"short": "hendap"
 },
 {
-"id": "xd3be29",
+"id": "twaokeddip-5",
 "key": "d3be2984bcaa",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -228,7 +232,8 @@
 "edges": "108×3 + 108×3 + 108×3 + 108×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Dodecagonal-Octadecagonal Duoprism"
+"name": "Dodecagonal-Octadecagonal Duoprism (Twaokeddip)",
+"short": "twaokeddip"
 },
 {
 "id": "24gon",
@@ -333,7 +338,7 @@
 ],
 "walls": [
 {
-"id": "xb7d864",
+"id": "haokedpap-2",
 "verts": [
 [
 -0.08583,
@@ -360,7 +365,7 @@
 ]
 },
 {
-"id": "xb7d864",
+"id": "haokedpap-2",
 "verts": [
 [
 0.08583,
@@ -387,7 +392,7 @@
 ]
 },
 {
-"id": "xff44a2",
+"id": "etwapap-2",
 "verts": [
 [
 0.08583,
@@ -414,7 +419,7 @@
 ]
 },
 {
-"id": "xff44a2",
+"id": "etwapap-2",
 "verts": [
 [
 0.08583,
@@ -443,7 +448,7 @@
 ],
 "lines": [
 {
-"id": "xa576a6",
+"id": "hendap-3",
 "pts": [
 [
 0.08583,
@@ -458,7 +463,7 @@
 ]
 },
 {
-"id": "xd3be29",
+"id": "twaokeddip-5",
 "pts": [
 [
 0.08583,
@@ -473,7 +478,7 @@
 ]
 },
 {
-"id": "xd3be29",
+"id": "twaokeddip-5",
 "pts": [
 [
 -0.08583,
@@ -488,7 +493,7 @@
 ]
 },
 {
-"id": "xa576a6",
+"id": "hendap-3",
 "pts": [
 [
 -0.08583,
@@ -571,7 +576,7 @@
 ],
 "examples": [
 {
-"id": "x391fbf",
+"id": "haentetswip",
 "q": [
 0.0,
 0.0,
@@ -581,7 +586,7 @@
 "seed": "0.550559253982, 0.072482500857, 0.828478775826, 0.072482500857"
 },
 {
-"id": "xb7d864",
+"id": "haokedpap-2",
 "q": [
 -0.008742,
 0.0,
@@ -591,7 +596,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "xff44a2",
+"id": "etwapap-2",
 "q": [
 0.0,
 -0.020691,
@@ -601,7 +606,7 @@
 "seed": "0.792520006846, 0.104337238289, 0.591725882619, 0.104337238289"
 },
 {
-"id": "xa576a6",
+"id": "hendap-3",
 "q": [
 0.026642,
 0.039521,
@@ -611,7 +616,7 @@
 "seed": "0.557145943092, 0.000000000000, 0.830414594101, 0.000000000000"
 },
 {
-"id": "xd3be29",
+"id": "twaokeddip-5",
 "q": [
 0.026642,
 -0.039521,

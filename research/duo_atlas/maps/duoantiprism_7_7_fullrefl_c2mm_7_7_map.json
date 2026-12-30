@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xef3d88",
+"id": "hetapap",
 "key": "ef3d88c1821c",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "196×3 + 196×3 + 196×4 + 196×4 + 196×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal Truncatoprismantiprismoid"
+"name": "Heptagonal Truncatoprismantiprismoid (Hetapap)",
+"short": "hetapap"
 },
 {
-"id": "xe60d41",
+"id": "tedaiokdip",
 "key": "e60d41e1b4a3",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "196×3 + 196×3 + 196×3 + 196×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Tetradecagonal-Icosioctagonal Duoprism"
+"name": "Tetradecagonal-Icosioctagonal Duoprism (Tedaiokdip)",
+"short": "tedaiokdip"
 },
 {
-"id": "xd1ed8b",
+"id": "hetedpap",
 "key": "d1ed8b109bda",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "98×3 + 98×5 + 196×3 + 196×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Tetradecagonal Prismantiprismoid"
+"name": "Heptagonal-Tetradecagonal Prismantiprismoid (Hetedpap)",
+"short": "hetedpap"
 },
 {
-"id": "xc317fa",
+"id": "hedap",
 "key": "c317fa5ec0aa",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -197,10 +200,11 @@
 "edges": "98×3 + 98×3 + 196×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal Duoantiprism"
+"name": "Heptagonal Duoantiprism (Hedap)",
+"short": "hedap"
 },
 {
-"id": "xbb1d1c",
+"id": "teddip",
 "key": "bb1d1c680384",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -226,10 +230,11 @@
 "edges": "98×3 + 98×3 + 196×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Tetradecagonal Duoprism"
+"name": "Tetradecagonal Duoprism (Teddip)",
+"short": "teddip"
 },
 {
-"id": "x5dca20",
+"id": "teddip-2",
 "key": "5dca20d21dff",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -253,7 +258,8 @@
 "edges": "196×3 + 196×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Tetradecagonal Duoprism"
+"name": "Tetradecagonal Duoprism (Teddip)",
+"short": "teddip"
 },
 {
 "id": "28gon",
@@ -310,7 +316,7 @@
 ],
 "walls": [
 {
-"id": "xe60d41",
+"id": "tedaiokdip",
 "verts": [
 [
 -0.073958,
@@ -337,7 +343,7 @@
 ]
 },
 {
-"id": "xd1ed8b",
+"id": "hetedpap",
 "verts": [
 [
 0.073958,
@@ -364,7 +370,7 @@
 ]
 },
 {
-"id": "xe60d41",
+"id": "tedaiokdip",
 "verts": [
 [
 0.073958,
@@ -391,7 +397,7 @@
 ]
 },
 {
-"id": "xd1ed8b",
+"id": "hetedpap",
 "verts": [
 [
 0.073958,
@@ -420,7 +426,7 @@
 ],
 "lines": [
 {
-"id": "xc317fa",
+"id": "hedap",
 "pts": [
 [
 0.073958,
@@ -435,7 +441,7 @@
 ]
 },
 {
-"id": "xbb1d1c",
+"id": "teddip",
 "pts": [
 [
 0.073958,
@@ -450,7 +456,7 @@
 ]
 },
 {
-"id": "xbb1d1c",
+"id": "teddip",
 "pts": [
 [
 -0.073958,
@@ -465,7 +471,7 @@
 ]
 },
 {
-"id": "x5dca20",
+"id": "teddip-2",
 "pts": [
 [
 -0.073958,
@@ -548,7 +554,7 @@
 ],
 "examples": [
 {
-"id": "xef3d88",
+"id": "hetapap",
 "q": [
 0.0,
 0.0,
@@ -558,7 +564,7 @@
 "seed": "0.702660642163, 0.079170840305, 0.702660642163, 0.079170840305"
 },
 {
-"id": "xe60d41",
+"id": "tedaiokdip",
 "q": [
 -0.014942,
 0.0,
@@ -568,7 +574,7 @@
 "seed": "0.438203891232, 0.100017178626, 0.887677012020, 0.100017178626"
 },
 {
-"id": "xd1ed8b",
+"id": "hetedpap",
 "q": [
 0.014942,
 0.0,
@@ -578,7 +584,7 @@
 "seed": "0.449473120788, 0.000000000000, 0.887677012020, 0.100017178626"
 },
 {
-"id": "xc317fa",
+"id": "hedap",
 "q": [
 0.036979,
 0.036979,
@@ -588,7 +594,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000"
 },
 {
-"id": "xbb1d1c",
+"id": "teddip",
 "q": [
 0.036979,
 -0.036979,
@@ -598,7 +604,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.689378137872, 0.157346061356"
 },
 {
-"id": "x5dca20",
+"id": "teddip-2",
 "q": [
 -0.036979,
 -0.036979,

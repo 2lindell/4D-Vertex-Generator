@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "key": "6f0b1d6b0714",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "30×3 + 30×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Decagonal Duoprism (Tradedip)"
+"name": "Triangular-Decagonal Duoprism (Tradedip)",
+"short": "tradedip"
 },
 {
 "id": "3gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x6f0b1d",
+"id": "tradedip",
 "q": [
 0.0,
 0.0,

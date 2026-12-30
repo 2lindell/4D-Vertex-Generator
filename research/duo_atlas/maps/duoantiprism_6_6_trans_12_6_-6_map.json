@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xa3dd43",
+"id": "hiddap-5",
 "key": "a3dd43c055c2",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "72×3 + 72×3 + 72×4 + 72×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal Duoantiprism (Hiddap)"
+"name": "Hexagonal Duoantiprism (Hiddap)",
+"short": "hiddap"
 },
 {
 "id": "12gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "xa3dd43",
+"id": "hiddap-5",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xe79fef",
+"id": "subdaheddip",
 "key": "e79fef849ef8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Decagonal-Hexadecagonal Duoprism (Subdaheddip)",
+"short": "subdaheddip"
 },
 {
-"id": "x5faaa3",
+"id": "subpheddip",
 "key": "5faaa396c489",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Hexadecagonal Duoprism"
+"name": "Subsymmetrical Pentagonal-Hexadecagonal Duoprism (Subpheddip)",
+"short": "subpheddip"
 },
 {
-"id": "x8a9b56",
+"id": "subodedip-4",
 "key": "8a9b5651ace4",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Octagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Octagonal-Decagonal Duoprism (Subodedip)",
+"short": "subodedip"
 },
 {
-"id": "x803082",
+"id": "podip-2",
 "key": "803082550b3e",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "40×3 + 40×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Octagonal Duoprism (Podip)"
+"name": "Pentagonal-Octagonal Duoprism (Podip)",
+"short": "podip"
 },
 {
 "id": "10gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x5faaa3",
+"id": "subpheddip",
 "verts": [
 [
 0.102359,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x8a9b56",
+"id": "subodedip-4",
 "verts": [
 [
 0.102359,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "x803082",
+"id": "podip-2",
 "pts": [
 [
 0.102359,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "xe79fef",
+"id": "subdaheddip",
 "q": [
 0.0,
 -0.0,
@@ -449,7 +453,7 @@
 "seed": "0.524418357342, 0.083059708024, 0.843319367908, 0.083059708024"
 },
 {
-"id": "x5faaa3",
+"id": "subpheddip",
 "q": [
 0.009357,
 0.0,
@@ -459,7 +463,7 @@
 "seed": "0.302345159277, 0.000000000000, 0.948608601351, 0.093429792384"
 },
 {
-"id": "x8a9b56",
+"id": "subodedip-4",
 "q": [
 -0.0,
 0.025099,
@@ -469,7 +473,7 @@
 "seed": "0.770556658806, 0.122044185143, 0.625577854821, 0.000000000000"
 },
 {
-"id": "x803082",
+"id": "podip-2",
 "q": [
 0.029171,
 0.045858,

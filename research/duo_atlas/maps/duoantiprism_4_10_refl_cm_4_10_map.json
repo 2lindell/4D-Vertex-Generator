@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xd4a4ab",
+"id": "sicpap-3",
 "key": "d4a4ab242145",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "80×3 + 80×5 + 160×3 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Icosagonal Prismantiprismoid"
+"name": "Square-Icosagonal Prismantiprismoid (Sicpap)",
+"short": "sicpap"
 },
 {
-"id": "x4dedb7",
+"id": "oicdip-6",
 "key": "4dedb77cd546",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Icosagonal Duoprism"
+"name": "Octagonal-Icosagonal Duoprism (Oicdip)",
+"short": "oicdip"
 },
 {
-"id": "x7d79c1",
+"id": "squadedap-4",
 "key": "7d79c18283a9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "80×3 + 80×3 + 160×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Decagonal Duoantiprism"
+"name": "Square-Decagonal Duoantiprism (Squadedap)",
+"short": "squadedap"
 },
 {
 "id": "8gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x4dedb7",
+"id": "oicdip-6",
 "verts": [
 [
 0.126307,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x7d79c1",
+"id": "squadedap-4",
 "verts": [
 [
 0.126307,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xd4a4ab",
+"id": "sicpap-3",
 "q": [
 -0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.365954591423, 0.072792894133, 0.924921416199, 0.072792894133"
 },
 {
-"id": "x4dedb7",
+"id": "oicdip-6",
 "q": [
 -0.0,
 -0.030917,
@@ -393,7 +396,7 @@
 "seed": "0.613557551755, 0.122044185143, 0.770556658806, 0.122044185143"
 },
 {
-"id": "x7d79c1",
+"id": "squadedap-4",
 "q": [
 -0.0,
 0.030917,

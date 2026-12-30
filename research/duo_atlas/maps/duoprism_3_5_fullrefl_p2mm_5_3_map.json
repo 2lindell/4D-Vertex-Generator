@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x762603",
+"id": "subhadedip",
 "key": "7626038f475d",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "30×3 + 30×3 + 30×3 + 30×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Decagonal Duoprism (Subhadedip)",
+"short": "subhadedip"
 },
 {
-"id": "x57cac1",
+"id": "subtradedip",
 "key": "57cac1f5881f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "15×3 + 15×3 + 30×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Decagonal Duoprism"
+"name": "Subsymmetrical Triangular-Decagonal Duoprism (Subtradedip)",
+"short": "subtradedip"
 },
 {
-"id": "x0ce71a",
+"id": "subphiddip",
 "key": "0ce71a7334ad",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,10 +170,11 @@
 "edges": "15×3 + 15×3 + 30×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Pentagonal-Hexagonal Duoprism"
+"name": "Subsymmetrical Pentagonal-Hexagonal Duoprism (Subphiddip)",
+"short": "subphiddip"
 },
 {
-"id": "xa5080d",
+"id": "trapedip",
 "key": "a5080dbcf210",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -195,7 +198,8 @@
 "edges": "15×3 + 15×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Pentagonal Duoprism (Trapedip)"
+"name": "Triangular-Pentagonal Duoprism (Trapedip)",
+"short": "trapedip"
 },
 {
 "id": "6gon",
@@ -300,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "x57cac1",
+"id": "subtradedip",
 "verts": [
 [
 0.16491,
@@ -327,7 +331,7 @@
 ]
 },
 {
-"id": "x0ce71a",
+"id": "subphiddip",
 "verts": [
 [
 0.16491,
@@ -356,7 +360,7 @@
 ],
 "lines": [
 {
-"id": "xa5080d",
+"id": "trapedip",
 "pts": [
 [
 0.16491,
@@ -439,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "x762603",
+"id": "subhadedip",
 "q": [
 0.0,
 0.0,
@@ -449,7 +453,7 @@
 "seed": "0.499646558399, 0.133879891824, 0.845284369789, 0.133879891824"
 },
 {
-"id": "x57cac1",
+"id": "subtradedip",
 "q": [
 0.014703,
 -0.0,
@@ -459,7 +463,7 @@
 "seed": "0.298595750098, 0.000000000000, 0.942629684728, 0.149297875049"
 },
 {
-"id": "x0ce71a",
+"id": "subphiddip",
 "q": [
 0.0,
 0.041094,
@@ -469,7 +473,7 @@
 "seed": "0.740504649137, 0.198417622728, 0.642092915081, 0.000000000000"
 },
 {
-"id": "xa5080d",
+"id": "trapedip",
 "q": [
 0.04558,
 0.072125,

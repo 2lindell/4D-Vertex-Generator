@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x3f636e",
+"id": "subhadedip-4",
 "key": "3f636eee1c15",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Decagonal Duoprism (Subhadedip)",
+"short": "subhadedip"
 },
 {
-"id": "x312f63",
+"id": "phiddip",
 "key": "312f63af891d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Hexagonal Duoprism (Phiddip)"
+"name": "Pentagonal-Hexagonal Duoprism (Phiddip)",
+"short": "phiddip"
 },
 {
 "id": "10gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "x312f63",
+"id": "phiddip",
 "verts": [
 [
 0.102544,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x3f636e",
+"id": "subhadedip-4",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.632772150015, 0.100221262833, 0.761256069347, 0.100221262833"
 },
 {
-"id": "x312f63",
+"id": "phiddip",
 "q": [
 0.015525,
 0.0,

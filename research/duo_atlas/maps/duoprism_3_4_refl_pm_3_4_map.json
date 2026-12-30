@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x007472",
+"id": "subtodip",
 "key": "007472de68f3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Octagonal Duoprism"
+"name": "Subsymmetrical Triangular-Octagonal Duoprism (Subtodip)",
+"short": "subtodip"
 },
 {
-"id": "x90c302",
+"id": "tisdip",
 "key": "90c302aace66",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "12×3 + 12×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Square Duoprism (Tisdip)"
+"name": "Triangular-Square Duoprism (Tisdip)",
+"short": "tisdip"
 },
 {
 "id": "3gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "x90c302",
+"id": "tisdip",
 "verts": [
 [
 0.165427,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x007472",
+"id": "subtodip",
 "q": [
 0.0,
 -0.0,
@@ -330,7 +332,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.783208231914, 0.155789803561"
 },
 {
-"id": "x90c302",
+"id": "tisdip",
 "q": [
 0.0,
 0.039136,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x3b7585",
+"id": "daicpap-3",
 "key": "3b75857ef5a6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "200×3 + 200×5 + 400×3 + 400×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Icosagonal Prismantiprismoid"
+"name": "Decagonal-Icosagonal Prismantiprismoid (Daicpap)",
+"short": "daicpap"
 },
 {
-"id": "x79d806",
+"id": "icdip-5",
 "key": "79d8069d46dc",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "200×3 + 200×3 + 400×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Icosagonal Duoprism"
+"name": "Icosagonal Duoprism (Icdip)",
+"short": "icdip"
 },
 {
-"id": "x9b10d6",
+"id": "dedap-4",
 "key": "9b10d6a2cc29",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "200×3 + 200×3 + 400×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Decagonal Duoantiprism"
+"name": "Decagonal Duoantiprism (Dedap)",
+"short": "dedap"
 },
 {
 "id": "40gon",
@@ -223,7 +226,7 @@
 ],
 "walls": [
 {
-"id": "x79d806",
+"id": "icdip-5",
 "verts": [
 [
 -0.05199,
@@ -250,7 +253,7 @@
 ]
 },
 {
-"id": "x9b10d6",
+"id": "dedap-4",
 "verts": [
 [
 0.05199,
@@ -347,7 +350,7 @@
 ],
 "examples": [
 {
-"id": "x3b7585",
+"id": "daicpap-3",
 "q": [
 0.0,
 0.0,
@@ -357,7 +360,7 @@
 "seed": "0.704927006965, 0.055478958635, 0.704927006965, 0.055478958635"
 },
 {
-"id": "x79d806",
+"id": "icdip-5",
 "q": [
 -0.01045,
 -0.0,
@@ -367,7 +370,7 @@
 "seed": "0.442799318589, 0.070132522251, 0.891118186383, 0.070132522251"
 },
 {
-"id": "x9b10d6",
+"id": "dedap-4",
 "q": [
 0.01045,
 -0.0,

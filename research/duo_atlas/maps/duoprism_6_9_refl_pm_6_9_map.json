@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x2bf141",
+"id": "subhaokeddip-2",
 "key": "2bf141570ce0",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Octadecagonal Duoprism"
+"name": "Subsymmetrical Hexagonal-Octadecagonal Duoprism (Subhaokeddip)",
+"short": "subhaokeddip"
 },
 {
-"id": "xeba657",
+"id": "hendip",
 "key": "eba657c6fe67",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "54×3 + 54×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Enneagonal Duoprism (Hendip)"
+"name": "Hexagonal-Enneagonal Duoprism (Hendip)",
+"short": "hendip"
 },
 {
 "id": "6gon",
@@ -223,7 +225,7 @@
 ],
 "walls": [
 {
-"id": "xeba657",
+"id": "hendip",
 "verts": [
 [
 0.08583,
@@ -320,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "x2bf141",
+"id": "subhaokeddip-2",
 "q": [
 0.0,
 0.0,
@@ -330,7 +332,7 @@
 "seed": "0.550559253982, 0.072482500857, 0.828478775826, 0.072482500857"
 },
 {
-"id": "xeba657",
+"id": "hendip",
 "q": [
 0.0,
 0.020691,

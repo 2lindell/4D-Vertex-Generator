@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x8f2e2d",
+"id": "eicpap-3",
 "key": "8f2e2dbd82d3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "180×3 + 180×5 + 360×3 + 360×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Icosagonal Prismantiprismoid"
+"name": "Enneagonal-Icosagonal Prismantiprismoid (Eicpap)",
+"short": "eicpap"
 },
 {
-"id": "x3230eb",
+"id": "okedaicdip-6",
 "key": "3230eb004dfd",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "180×3 + 180×3 + 360×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octadecagonal-Icosagonal Duoprism"
+"name": "Octadecagonal-Icosagonal Duoprism (Okedaicdip)",
+"short": "okedaicdip"
 },
 {
-"id": "xaeee72",
+"id": "edidap-4",
 "key": "aeee7246bc5a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "180×3 + 180×3 + 360×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Enneagonal-Decagonal Duoantiprism"
+"name": "Enneagonal-Decagonal Duoantiprism (Edidap)",
+"short": "edidap"
 },
 {
 "id": "18gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x3230eb",
+"id": "okedaicdip-6",
 "verts": [
 [
 0.057691,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xaeee72",
+"id": "edidap-4",
 "verts": [
 [
 0.057691,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x8f2e2d",
+"id": "eicpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.666507946395, 0.058311889459, 0.740922806025, 0.058311889459"
 },
 {
-"id": "x3230eb",
+"id": "okedaicdip-6",
 "q": [
 0.0,
 -0.012302,
@@ -393,7 +396,7 @@
 "seed": "0.870245210391, 0.076136590397, 0.480707512941, 0.076136590397"
 },
 {
-"id": "xaeee72",
+"id": "edidap-4",
 "q": [
 0.0,
 0.012302,

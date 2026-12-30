@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x2063e0",
+"id": "squipdip",
 "key": "2063e0b64c95",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "20×3 + 20×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Pentagonal Duoprism (Squipdip)"
+"name": "Square-Pentagonal Duoprism (Squipdip)",
+"short": "squipdip"
 },
 {
 "id": "4gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x2063e0",
+"id": "squipdip",
 "q": [
 0.0,
 0.0,

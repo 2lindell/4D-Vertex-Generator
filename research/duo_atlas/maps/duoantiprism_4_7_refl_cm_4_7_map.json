@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x77b41c",
+"id": "stedpap-3",
 "key": "77b41c2ff34e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Tetradecagonal Prismantiprismoid"
+"name": "Square-Tetradecagonal Prismantiprismoid (Stedpap)",
+"short": "stedpap"
 },
 {
-"id": "xda2267",
+"id": "oteddip-5",
 "key": "da226775052c",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Tetradecagonal Duoprism"
+"name": "Octagonal-Tetradecagonal Duoprism (Oteddip)",
+"short": "oteddip"
 },
 {
-"id": "x49bb6d",
+"id": "squahedap-3",
 "key": "49bb6df546f0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "56×3 + 56×3 + 112×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Heptagonal Duoantiprism"
+"name": "Square-Heptagonal Duoantiprism (Squahedap)",
+"short": "squahedap"
 },
 {
 "id": "8gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xda2267",
+"id": "oteddip-5",
 "verts": [
 [
 0.126498,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x49bb6d",
+"id": "squahedap-3",
 "verts": [
 [
 0.126498,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x77b41c",
+"id": "stedpap-3",
 "q": [
 -0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.488196777156, 0.097108376691, 0.861860680811, 0.097108376691"
 },
 {
-"id": "xda2267",
+"id": "oteddip-5",
 "q": [
 -0.0,
 -0.031551,
@@ -393,7 +396,7 @@
 "seed": "0.737484262761, 0.146694740611, 0.642711652558, 0.146694740611"
 },
 {
-"id": "x49bb6d",
+"id": "squahedap-3",
 "q": [
 -0.0,
 0.031551,

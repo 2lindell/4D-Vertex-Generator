@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xee1e8f",
+"id": "ptedpap-3",
 "key": "ee1e8f317225",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "70×3 + 70×5 + 140×3 + 140×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Tetradecagonal Prismantiprismoid"
+"name": "Pentagonal-Tetradecagonal Prismantiprismoid (Ptedpap)",
+"short": "ptedpap"
 },
 {
-"id": "x9d79f9",
+"id": "dateddip-5",
 "key": "9d79f95bf631",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Tetradecagonal Duoprism"
+"name": "Decagonal-Tetradecagonal Duoprism (Dateddip)",
+"short": "dateddip"
 },
 {
-"id": "x663c3b",
+"id": "phedap-3",
 "key": "663c3b2038e9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "70×3 + 70×3 + 140×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Heptagonal Duoantiprism"
+"name": "Pentagonal-Heptagonal Duoantiprism (Phedap)",
+"short": "phedap"
 },
 {
 "id": "10gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x9d79f9",
+"id": "dateddip-5",
 "verts": [
 [
 0.102432,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x663c3b",
+"id": "phedap-3",
 "verts": [
 [
 0.102432,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xee1e8f",
+"id": "ptedpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.574848799507, 0.091047105381, 0.808065410043, 0.091047105381"
 },
 {
-"id": "x9d79f9",
+"id": "dateddip-5",
 "q": [
 -0.0,
 -0.024249,
@@ -393,7 +396,7 @@
 "seed": "0.808001539876, 0.127974871675, 0.560694547858, 0.127974871675"
 },
 {
-"id": "x663c3b",
+"id": "phedap-3",
 "q": [
 -0.0,
 0.024249,

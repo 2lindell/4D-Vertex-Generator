@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xfd025b",
+"id": "dedip-5",
 "key": "fd025bdce8c8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "100×3 + 100×3",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal Duoprism (Dedip)"
+"name": "Decagonal Duoprism (Dedip)",
+"short": "dedip"
 },
 {
 "id": "10gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "xfd025b",
+"id": "dedip-5",
 "q": [
 0.0,
 0.0,

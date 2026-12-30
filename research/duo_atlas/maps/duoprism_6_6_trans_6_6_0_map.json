@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xadde09",
+"id": "hiddip-5",
 "key": "adde094c3e38",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "36×3 + 36×3",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal Duoprism (Hiddip)"
+"name": "Hexagonal Duoprism (Hiddip)",
+"short": "hiddip"
 },
 {
 "id": "6gon",
@@ -216,7 +217,7 @@
 ],
 "examples": [
 {
-"id": "xadde09",
+"id": "hiddip-5",
 "q": [
 0.0,
 0.0,

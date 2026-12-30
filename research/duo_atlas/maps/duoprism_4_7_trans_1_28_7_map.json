@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x62b0c8",
+"id": "squahedip",
 "key": "62b0c8c10d59",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "28×3 + 28×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Heptagonal Duoprism (Squahedip)"
+"name": "Square-Heptagonal Duoprism (Squahedip)",
+"short": "squahedip"
 },
 {
 "id": "4gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x62b0c8",
+"id": "squahedip",
 "q": [
 -0.0,
 0.0,

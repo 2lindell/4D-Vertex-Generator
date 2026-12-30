@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x00f06e",
+"id": "heopap-3",
 "key": "00f06e64a4e7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octagonal Prismantiprismoid"
+"name": "Heptagonal-Octagonal Prismantiprismoid (Heopap)",
+"short": "heopap"
 },
 {
-"id": "xd86d43",
+"id": "oteddip-6",
 "key": "d86d431818d5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Tetradecagonal Duoprism"
+"name": "Octagonal-Tetradecagonal Duoprism (Oteddip)",
+"short": "oteddip"
 },
 {
-"id": "xbd6964",
+"id": "squahedap-4",
 "key": "bd6964d0c5ed",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "56×3 + 56×3 + 112×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Heptagonal Duoantiprism"
+"name": "Square-Heptagonal Duoantiprism (Squahedap)",
+"short": "squahedap"
 },
 {
 "id": "16gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "xd86d43",
+"id": "oteddip-6",
 "verts": [
 [
 -0.126498,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "xbd6964",
+"id": "squahedap-4",
 "verts": [
 [
 0.126498,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "x00f06e",
+"id": "heopap-3",
 "q": [
 -0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.488196777156, 0.097108376691, 0.861860680811, 0.097108376691"
 },
 {
-"id": "xd86d43",
+"id": "oteddip-6",
 "q": [
 -0.009975,
 0.0,
@@ -393,7 +396,7 @@
 "seed": "0.259430317907, 0.107459556168, 0.953729939620, 0.107459556168"
 },
 {
-"id": "xbd6964",
+"id": "squahedap-4",
 "q": [
 0.009975,
 0.0,

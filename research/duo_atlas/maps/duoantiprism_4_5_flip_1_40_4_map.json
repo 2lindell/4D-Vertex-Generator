@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x9f7302",
+"id": "spetetswip",
 "key": "9f730261fbf5",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "40×4 + 40×4 + 40×4 + 40×4 + 40×8 + 40×8 + 80×3 + 80×3 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Pentagonal Tetraswirlprism"
+"name": "Square-Pentagonal Tetraswirlprism (Spetetswip)",
+"short": "spetetswip"
 },
 {
-"id": "x8f64a5",
+"id": "sdepap-2",
 "key": "8f64a5e572f9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,10 +144,11 @@
 "edges": "40×3 + 40×4 + 40×4 + 40×5 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Square-Decagonal Prismantiprismoid"
+"name": "Square-Decagonal Prismantiprismoid (Sdepap)",
+"short": "sdepap"
 },
 {
-"id": "x307ee8",
+"id": "popap-2",
 "key": "307ee87e0851",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,10 +172,11 @@
 "edges": "40×3 + 40×4 + 40×4 + 40×5 + 80×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Pentagonal-Octagonal Prismantiprismoid"
+"name": "Pentagonal-Octagonal Prismantiprismoid (Popap)",
+"short": "popap"
 },
 {
-"id": "x673ae1",
+"id": "squipdap-2",
 "key": "673ae16bd44b",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -199,10 +202,11 @@
 "edges": "40×3 + 40×3 + 40×4 + 40×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Pentagonal Duoantiprism (Squipdap)"
+"name": "Square-Pentagonal Duoantiprism (Squipdap)",
+"short": "squipdap"
 },
 {
-"id": "x312aee",
+"id": "odedip-4",
 "key": "312aeed77eeb",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -228,7 +232,8 @@
 "edges": "40×3 + 40×3 + 40×3 + 40×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)"
+"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"short": "odedip"
 },
 {
 "id": "16gon",
@@ -333,7 +338,7 @@
 ],
 "walls": [
 {
-"id": "x8f64a5",
+"id": "sdepap-2",
 "verts": [
 [
 -0.126859,
@@ -360,7 +365,7 @@
 ]
 },
 {
-"id": "x8f64a5",
+"id": "sdepap-2",
 "verts": [
 [
 0.126859,
@@ -387,7 +392,7 @@
 ]
 },
 {
-"id": "x307ee8",
+"id": "popap-2",
 "verts": [
 [
 0.126859,
@@ -414,7 +419,7 @@
 ]
 },
 {
-"id": "x307ee8",
+"id": "popap-2",
 "verts": [
 [
 0.126859,
@@ -443,7 +448,7 @@
 ],
 "lines": [
 {
-"id": "x673ae1",
+"id": "squipdap-2",
 "pts": [
 [
 0.126859,
@@ -458,7 +463,7 @@
 ]
 },
 {
-"id": "x312aee",
+"id": "odedip-4",
 "pts": [
 [
 0.126859,
@@ -473,7 +478,7 @@
 ]
 },
 {
-"id": "x312aee",
+"id": "odedip-4",
 "pts": [
 [
 -0.126859,
@@ -488,7 +493,7 @@
 ]
 },
 {
-"id": "x673ae1",
+"id": "squipdap-2",
 "pts": [
 [
 -0.126859,
@@ -571,7 +576,7 @@
 ],
 "examples": [
 {
-"id": "x9f7302",
+"id": "spetetswip",
 "q": [
 0.0,
 0.0,
@@ -581,7 +586,7 @@
 "seed": "0.613557551755, 0.122044185143, 0.770556658806, 0.122044185143"
 },
 {
-"id": "x8f64a5",
+"id": "sdepap-2",
 "q": [
 -0.018163,
 -0.0,
@@ -591,7 +596,7 @@
 "seed": "0.349585523403, 0.144803065003, 0.914250570992, 0.144803065003"
 },
 {
-"id": "x307ee8",
+"id": "popap-2",
 "q": [
 -0.0,
 -0.028989,
@@ -601,7 +606,7 @@
 "seed": "0.829337940082, 0.164965573019, 0.507711828282, 0.164965573019"
 },
 {
-"id": "x673ae1",
+"id": "squipdap-2",
 "q": [
 0.05007,
 0.061573,
@@ -611,7 +616,7 @@
 "seed": "0.628246706106, 0.000000000000, 0.778014187702, 0.000000000000"
 },
 {
-"id": "x312aee",
+"id": "odedip-4",
 "q": [
 0.05007,
 -0.061573,

@@ -1,23 +1,23 @@
 {
- "group": "duoprism_9_9_fullrefl_p2mm_9_9",
- "seeds": [
-  {
-   "id": "x1d8c96",
-   "kind": "uniform",
-   "family": false,
-   "beta": "(0.5000, 0.0000, 0.5000, 0.0000)",
-   "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000",
-   "q": [
-    0.028856,
-    0.028856,
-    0.0
-   ]
-  }
- ],
- "moves": [],
- "none": [
-  "xf7e230",
-  "xfbe7ab"
- ],
- "skipped": {}
+"group": "duoprism_9_9_fullrefl_p2mm_9_9",
+"seeds": [
+{
+"id": "edip",
+"kind": "uniform",
+"family": false,
+"beta": "(0.5000, 0.0000, 0.5000, 0.0000)",
+"seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000",
+"q": [
+0.028856,
+0.028856,
+0.0
+]
+}
+],
+"moves": [],
+"none": [
+"subokeddip",
+"subeokeddip"
+],
+"skipped": {}
 }

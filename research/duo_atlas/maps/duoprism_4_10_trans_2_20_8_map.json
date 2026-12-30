@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x6912cb",
+"id": "squadedip",
 "key": "6912cbd9e3b1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,7 +116,8 @@
 "edges": "40×3 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Decagonal Duoprism (Squadedip)"
+"name": "Square-Decagonal Duoprism (Squadedip)",
+"short": "squadedip"
 },
 {
 "id": "4gon",
@@ -242,7 +243,7 @@
 ],
 "examples": [
 {
-"id": "x6912cb",
+"id": "squadedip",
 "q": [
 -0.0,
 0.0,

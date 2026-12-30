@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x038bf0",
+"id": "subdiisdap-2",
 "key": "038bf04eaa5b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "8×4 + 16×3 + 16×4 + 16×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Square Duoantiprism"
+"name": "Subsymmetrical Digonal-Square Duoantiprism (Subdiisdap)",
+"short": "subdiisdap"
 },
 {
-"id": "x3a73dd",
+"id": "tes",
 "key": "3a73dd9039e5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,7 +143,8 @@
 "edges": "16×3 + 16×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Tesseract (Tes)"
+"name": "Tesseract (Tes)",
+"short": "tes"
 },
 {
 "id": "8gon",
@@ -198,7 +200,7 @@
 ],
 "walls": [
 {
-"id": "x3a73dd",
+"id": "tes",
 "verts": [
 [
 0.127273,
@@ -295,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "x038bf0",
+"id": "subdiisdap-2",
 "q": [
 -0.0,
 -0.0,
@@ -305,7 +307,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "x3a73dd",
+"id": "tes",
 "q": [
 0.026254,
 -0.0,

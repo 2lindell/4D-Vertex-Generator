@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "xf5f6d7",
+"id": "ticpap-3",
 "key": "f5f6d7867258",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Icosagonal Prismantiprismoid"
+"name": "Triangular-Icosagonal Prismantiprismoid (Ticpap)",
+"short": "ticpap"
 },
 {
-"id": "x3e5099",
+"id": "haicdip-6",
 "key": "3e5099af011a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Icosagonal Duoprism"
+"name": "Hexagonal-Icosagonal Duoprism (Haicdip)",
+"short": "haicdip"
 },
 {
-"id": "x6c1ce8",
+"id": "tradedap-4",
 "key": "6c1ce8f4a2e0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Decagonal Duoantiprism"
+"name": "Triangular-Decagonal Duoantiprism (Tradedap)",
+"short": "tradedap"
 },
 {
 "id": "6gon",
@@ -249,7 +252,7 @@
 ],
 "walls": [
 {
-"id": "x3e5099",
+"id": "haicdip-6",
 "verts": [
 [
 0.16422,
@@ -276,7 +279,7 @@
 ]
 },
 {
-"id": "x6c1ce8",
+"id": "tradedap-4",
 "verts": [
 [
 0.16422,
@@ -373,7 +376,7 @@
 ],
 "examples": [
 {
-"id": "xf5f6d7",
+"id": "ticpap-3",
 "q": [
 0.0,
 0.0,
@@ -383,7 +386,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "x3e5099",
+"id": "haicdip-6",
 "q": [
 0.0,
 -0.036462,
@@ -393,7 +396,7 @@
 "seed": "0.499646558399, 0.133879891824, 0.845284369789, 0.133879891824"
 },
 {
-"id": "x6c1ce8",
+"id": "tradedap-4",
 "q": [
 0.0,
 0.036462,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "x12c244",
+"id": "sopap-3",
 "key": "12c24461adc6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,10 +116,11 @@
 "edges": "32×3 + 32×5 + 64×3 + 64×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Octagonal Prismantiprismoid"
+"name": "Square-Octagonal Prismantiprismoid (Sopap)",
+"short": "sopap"
 },
 {
-"id": "x218e03",
+"id": "odip-4",
 "key": "218e0343b4ac",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -142,10 +143,11 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal Duoprism (Odip)"
+"name": "Octagonal Duoprism (Odip)",
+"short": "odip"
 },
 {
-"id": "x7b9015",
+"id": "squiddap-3",
 "key": "7b901540e0b2",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -168,7 +170,8 @@
 "edges": "32×3 + 32×3 + 64×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square Duoantiprism (Squiddap)"
+"name": "Square Duoantiprism (Squiddap)",
+"short": "squiddap"
 },
 {
 "id": "16gon",
@@ -223,7 +226,7 @@
 ],
 "walls": [
 {
-"id": "x218e03",
+"id": "odip-4",
 "verts": [
 [
 -0.127273,
@@ -250,7 +253,7 @@
 ]
 },
 {
-"id": "x7b9015",
+"id": "squiddap-3",
 "verts": [
 [
 0.127273,
@@ -347,7 +350,7 @@
 ],
 "examples": [
 {
-"id": "x12c244",
+"id": "sopap-3",
 "q": [
 -0.0,
 -0.0,
@@ -357,7 +360,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "x218e03",
+"id": "odip-4",
 "q": [
 -0.026254,
 -0.0,
@@ -367,7 +370,7 @@
 "seed": "0.419609036472, 0.173807753801, 0.873790584722, 0.173807753801"
 },
 {
-"id": "x7b9015",
+"id": "squiddap-3",
 "q": [
 0.026254,
 -0.0,
