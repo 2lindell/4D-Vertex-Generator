@@ -142,7 +142,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Dodecagonal Duoprism"
+"name": "Decagonal-Dodecagonal Duoprism (Datwadip)"
 },
 {
 "id": "x56a626",
@@ -168,7 +168,7 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Hexagonal Duoantiprism"
+"name": "Pentagonal-Hexagonal Duoantiprism (Phiddap)"
 },
 {
 "id": "10gon",

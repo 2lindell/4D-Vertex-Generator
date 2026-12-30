@@ -199,7 +199,7 @@
 "edges": "48×3 + 48×3 + 48×4 + 48×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Hexagonal Duoantiprism"
+"name": "Square-Hexagonal Duoantiprism (Shiddap)"
 },
 {
 "id": "x3ac126",
@@ -228,7 +228,7 @@
 "edges": "48×3 + 48×3 + 48×3 + 48×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Dodecagonal Duoprism"
+"name": "Octagonal-Dodecagonal Duoprism (Otwadip)"
 },
 {
 "id": "16gon",

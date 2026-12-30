@@ -194,7 +194,7 @@
 "edges": "60×3 + 60×3 + 60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Dodecagonal Duoprism"
+"name": "Decagonal-Dodecagonal Duoprism (Datwadip)"
 },
 {
 "id": "x3b3eec",
@@ -247,7 +247,7 @@
 "edges": "30×3 + 30×3 + 60×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Pentagonal Duoantiprism"
+"name": "Triangular-Pentagonal Duoantiprism (Trapedap)"
 },
 {
 "id": "xc528c1",

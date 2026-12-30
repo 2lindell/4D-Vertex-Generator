@@ -199,7 +199,7 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Hexagonal Duoantiprism"
+"name": "Triangular-Hexagonal Duoantiprism (Thiddap)"
 },
 {
 "id": "x45fd24",
@@ -228,7 +228,7 @@
 "edges": "36×3 + 36×3 + 36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Dodecagonal Duoprism"
+"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)"
 },
 {
 "id": "12gon",

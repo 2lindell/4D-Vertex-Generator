@@ -194,7 +194,7 @@
 "edges": "96×3 + 96×3 + 96×3 + 96×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Dodecagonal-Hexadecagonal Duoprism"
+"name": "Dodecagonal-Hexadecagonal Duoprism (Twaheddip)"
 },
 {
 "id": "xf08a7d",
@@ -247,7 +247,7 @@
 "edges": "48×3 + 48×3 + 96×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Hexagonal Duoantiprism"
+"name": "Square-Hexagonal Duoantiprism (Shiddap)"
 },
 {
 "id": "xcab76f",
@@ -274,7 +274,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Dodecagonal Duoprism"
+"name": "Octagonal-Dodecagonal Duoprism (Otwadip)"
 },
 {
 "id": "x65fc1e",
@@ -301,7 +301,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Octagonal-Dodecagonal Duoprism"
+"name": "Octagonal-Dodecagonal Duoprism (Otwadip)"
 },
 {
 "id": "x23ce71",
@@ -328,7 +328,7 @@
 "edges": "96×3 + 96×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Octagonal-Dodecagonal Duoprism"
+"name": "Octagonal-Dodecagonal Duoprism (Otwadip)"
 },
 {
 "id": "16gon",

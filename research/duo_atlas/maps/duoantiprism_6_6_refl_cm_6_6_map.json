@@ -142,7 +142,7 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal Duoprism"
+"name": "Dodecagonal Duoprism (Twaddip)"
 },
 {
 "id": "x9a9093",
@@ -168,7 +168,7 @@
 "edges": "72×3 + 72×3 + 144×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal Duoantiprism"
+"name": "Hexagonal Duoantiprism (Hiddap)"
 },
 {
 "id": "24gon",

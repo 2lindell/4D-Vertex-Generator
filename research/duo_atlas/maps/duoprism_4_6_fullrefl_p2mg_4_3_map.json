@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Hexagonal Prismantiprismoid"
+"name": "Square-Hexagonal Prismantiprismoid (Shipap)"
 },
 {
 "id": "x49ee61",
@@ -142,7 +142,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Dodecagonal Duoprism"
+"name": "Square-Dodecagonal Duoprism (Sitwadip)"
 },
 {
 "id": "xf4d107",

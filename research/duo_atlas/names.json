@@ -174,7 +174,8 @@
  "duoantiprism_3_3_flip_6_3_-3_map.json": {
   "x237c2c": {
    "listed": true,
-   "name": "triangular duoantiprism"
+   "name": "triangular duoantiprism",
+   "short": "triddap"
   },
   "x6614d2": {
    "listed": true,
@@ -186,13 +187,15 @@
    "short": "hiddip"
   },
   "xe7cfee": {
-   "name": "triangular-hexagonal prismantiprismoid"
+   "name": "triangular-hexagonal prismantiprismoid",
+   "short": "thipap"
   }
  },
  "duoantiprism_3_3_fullrefl_c2mm_3_3_map.json": {
   "x027cd2": {
    "listed": true,
-   "name": "triangular duoantiprism"
+   "name": "triangular duoantiprism",
+   "short": "triddap"
   },
   "x3451c3": {
    "listed": true,
@@ -200,10 +203,12 @@
    "short": "hiddip"
   },
   "x4923e9": {
-   "name": "triangular-hexagonal prismantiprismoid"
+   "name": "triangular-hexagonal prismantiprismoid",
+   "short": "thipap"
   },
   "x955f7b": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "xd07e01": {
    "listed": true,
@@ -218,7 +223,8 @@
  "duoantiprism_3_3_fullrefl_p2gg_3_3_map.json": {
   "x027cd2": {
    "listed": true,
-   "name": "triangular duoantiprism"
+   "name": "triangular duoantiprism",
+   "short": "triddap"
   },
   "x3451c3": {
    "listed": true,
@@ -226,7 +232,8 @@
    "short": "hiddip"
   },
   "x4923e9": {
-   "name": "triangular-hexagonal prismantiprismoid"
+   "name": "triangular-hexagonal prismantiprismoid",
+   "short": "thipap"
   },
   "x53db2d": {
    "listed": true,
@@ -238,12 +245,14 @@
    "short": "hiddip"
   },
   "xd37b56": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   }
  },
  "duoantiprism_3_3_refl_cm_3_3_map.json": {
   "x13b15d": {
-   "name": "triangular-hexagonal prismantiprismoid"
+   "name": "triangular-hexagonal prismantiprismoid",
+   "short": "thipap"
   },
   "x67574d": {
    "listed": true,
@@ -252,13 +261,15 @@
   },
   "x8c59cb": {
    "listed": true,
-   "name": "triangular duoantiprism"
+   "name": "triangular duoantiprism",
+   "short": "triddap"
   }
  },
  "duoantiprism_3_3_trans_6_3_-3_map.json": {
   "x8a7145": {
    "listed": true,
-   "name": "triangular duoantiprism"
+   "name": "triangular duoantiprism",
+   "short": "triddap"
   }
  },
  "duoantiprism_3_4_flip_1_24_3_map.json": {
@@ -270,10 +281,12 @@
    "name": "triangular-octagonal prismantiprismoid"
   },
   "xf5f71c": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   },
   "xfa484e": {
-   "name": "square-hexagonal prismantiprismoid"
+   "name": "square-hexagonal prismantiprismoid",
+   "short": "shipap"
   },
   "xff8b09": {
    "name": "triangular-square tetraswirlprism"
@@ -281,7 +294,8 @@
  },
  "duoantiprism_3_4_fullrefl_c2mm_4_3_map.json": {
   "x08330a": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x0f790e": {
    "name": "triangular-octagonal prismantiprismoid"
@@ -295,10 +309,12 @@
    "short": "hodip"
   },
   "x60e65a": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   },
   "x94663d": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x9e535d": {
    "name": "triangular-square truncatoprismantiprismoid"
@@ -308,7 +324,8 @@
    "short": "hodip"
   },
   "xafd5b5": {
-   "name": "square-hexagonal prismantiprismoid"
+   "name": "square-hexagonal prismantiprismoid",
+   "short": "shipap"
   }
  },
  "duoantiprism_3_4_fullrefl_p2gg_4_3_map.json": {
@@ -324,20 +341,23 @@
    "short": "hodip"
   },
   "x60e65a": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   },
   "xa7626d": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
   "xafd5b5": {
-   "name": "square-hexagonal prismantiprismoid"
+   "name": "square-hexagonal prismantiprismoid",
+   "short": "shipap"
   },
   "xc7edcf": {
    "name": "triangular-octagonal duoantiprism"
   },
   "xe56921": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "xe8200b": {
    "name": "snub triangular-square prismantiprismoid"
@@ -348,7 +368,8 @@
    "name": "triangular-octagonal prismantiprismoid"
   },
   "x70a7c6": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   },
   "xd074db": {
    "name": "hexagonal-octagonal duoprism",
@@ -357,19 +378,22 @@
  },
  "duoantiprism_3_4_refl_cm_4_3_map.json": {
   "x7a9ca2": {
-   "name": "square-hexagonal prismantiprismoid"
+   "name": "square-hexagonal prismantiprismoid",
+   "short": "shipap"
   },
   "xa30cff": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
   "xf5fbc4": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   }
  },
  "duoantiprism_3_4_trans_1_24_3_map.json": {
   "x8d029e": {
-   "name": "triangular-square duoantiprism"
+   "name": "triangular-square duoantiprism",
+   "short": "tisdap"
   }
  },
  "duoantiprism_3_5_flip_2_15_3_map.json": {
@@ -377,7 +401,8 @@
    "name": "triangular-decagonal prismantiprismoid"
   },
   "x826127": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   },
   "x87c630": {
    "name": "hexagonal-decagonal duoprism",
@@ -416,15 +441,18 @@
    "short": "hadedip"
   },
   "xc8c025": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   },
   "xf42795": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   }
  },
  "duoantiprism_3_5_fullrefl_p2gg_5_3_map.json": {
   "x1a9c44": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   },
   "x2dbe56": {
    "name": "hexagonal-decagonal duoprism",
@@ -451,7 +479,8 @@
    "short": "hadedip"
   },
   "xc8c025": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   }
  },
  "duoantiprism_3_5_refl_cm_3_5_map.json": {
@@ -463,7 +492,8 @@
    "name": "triangular-decagonal prismantiprismoid"
   },
   "x33af15": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   }
  },
  "duoantiprism_3_5_refl_cm_5_3_map.json": {
@@ -475,12 +505,14 @@
    "short": "hadedip"
   },
   "xce1124": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   }
  },
  "duoantiprism_3_5_trans_2_15_3_map.json": {
   "x0c874a": {
-   "name": "triangular-pentagonal duoantiprism"
+   "name": "triangular-pentagonal duoantiprism",
+   "short": "trapedap"
   }
  },
  "duoantiprism_3_6_flip_3_12_3_map.json": {
@@ -488,7 +520,8 @@
    "name": "triangular-dodecagonal prismantiprismoid"
   },
   "x45fd24": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "xa7515e": {
    "name": "hexagonal prismantiprismoid"
@@ -497,15 +530,18 @@
    "name": "triangular-hexagonal tetraswirlprism"
   },
   "xfe2e20": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   }
  },
  "duoantiprism_3_6_fullrefl_c2mm_6_3_map.json": {
   "x1eae82": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "x229394": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   },
   "x561570": {
    "name": "triangular-hexagonal truncatoprismantiprismoid"
@@ -514,10 +550,12 @@
    "name": "hexagonal prismantiprismoid"
   },
   "x583b16": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "x73f55d": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "xa34cc7": {
    "name": "triangular-dodecagonal prismantiprismoid"
@@ -527,15 +565,18 @@
   },
   "xe44030": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   }
  },
  "duoantiprism_3_6_fullrefl_p2gg_6_3_map.json": {
   "x1eae82": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "x229394": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   },
   "x3d07ba": {
    "name": "snub triangular-hexagonal prismantiprismoid"
@@ -547,14 +588,17 @@
    "name": "hexagonal prismantiprismoid"
   },
   "x583b16": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "x73f55d": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "x8a9772": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   },
   "xa34cc7": {
    "name": "triangular-dodecagonal prismantiprismoid"
@@ -562,29 +606,34 @@
  },
  "duoantiprism_3_6_refl_cm_3_6_map.json": {
   "xb6b676": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   },
   "xc181d8": {
    "name": "triangular-dodecagonal prismantiprismoid"
   },
   "xe6c192": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   }
  },
  "duoantiprism_3_6_refl_cm_6_3_map.json": {
   "x741338": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   },
   "xa4bd3c": {
    "name": "hexagonal prismantiprismoid"
   },
   "xa55cb1": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   }
  },
  "duoantiprism_3_6_trans_3_12_3_map.json": {
   "xecb737": {
-   "name": "triangular-hexagonal duoantiprism"
+   "name": "triangular-hexagonal duoantiprism",
+   "short": "thiddap"
   }
  },
  "duoantiprism_3_7_flip_2_21_7_map.json": {
@@ -691,7 +740,8 @@
  },
  "duoantiprism_3_8_flip_1_48_8_map.json": {
   "x351fbf": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x4e1d0e": {
    "name": "triangular-hexadecagonal prismantiprismoid"
@@ -708,7 +758,8 @@
  },
  "duoantiprism_3_8_fullrefl_c2mm_8_3_map.json": {
   "x01caa3": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x277378": {
    "name": "octagonal-hexagonal prismantiprismoid"
@@ -720,16 +771,19 @@
    "name": "triangular-octagonal truncatoprismantiprismoid"
   },
   "x6222ef": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x75a8ed": {
    "name": "hexagonal-triacontadigonal duoprism"
   },
   "xbc6780": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "xec66c5": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xf5236c": {
    "name": "triangular-octagonal duoantiprism"
@@ -737,7 +791,8 @@
  },
  "duoantiprism_3_8_fullrefl_p2gg_8_3_map.json": {
   "x01caa3": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x277378": {
    "name": "octagonal-hexagonal prismantiprismoid"
@@ -746,7 +801,8 @@
    "name": "triangular-hexadecagonal prismantiprismoid"
   },
   "x6222ef": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "x7ed989": {
    "name": "hexagonal-octagonal duoantiprism"
@@ -755,7 +811,8 @@
    "name": "triangular-hexadecagonal duoantiprism"
   },
   "xbc6780": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "xc76f8d": {
    "name": "snub triangular-octagonal prismantiprismoid"
@@ -769,7 +826,8 @@
    "name": "triangular-octagonal duoantiprism"
   },
   "x35d315": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "xab925d": {
    "name": "triangular-hexadecagonal prismantiprismoid"
@@ -783,7 +841,8 @@
    "name": "octagonal-hexagonal prismantiprismoid"
   },
   "xee35ac": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   }
  },
  "duoantiprism_3_8_trans_1_48_8_map.json": {
@@ -1006,7 +1065,8 @@
   },
   "x9ed945": {
    "listed": true,
-   "name": "square duoantiprism"
+   "name": "square duoantiprism",
+   "short": "squiddap"
   },
   "xeab0ac": {
    "name": "square tetraswirlprism"
@@ -1017,7 +1077,8 @@
    "name": "square-octagonal prismantiprismoid"
   },
   "x46c916": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "x4db35a": {
    "listed": true,
@@ -1026,7 +1087,8 @@
   },
   "x55794f": {
    "listed": true,
-   "name": "square duoantiprism"
+   "name": "square duoantiprism",
+   "short": "squiddap"
   },
   "x925c1d": {
    "listed": true,
@@ -1048,7 +1110,8 @@
   },
   "x55794f": {
    "listed": true,
-   "name": "square duoantiprism"
+   "name": "square duoantiprism",
+   "short": "squiddap"
   },
   "x925c1d": {
    "listed": true,
@@ -1073,13 +1136,15 @@
   },
   "x7b9015": {
    "listed": true,
-   "name": "square duoantiprism"
+   "name": "square duoantiprism",
+   "short": "squiddap"
   }
  },
  "duoantiprism_4_4_trans_8_4_-4_map.json": {
   "x8e7067": {
    "listed": true,
-   "name": "square duoantiprism"
+   "name": "square duoantiprism",
+   "short": "squiddap"
   }
  },
  "duoantiprism_4_5_flip_1_40_4_map.json": {
@@ -1091,7 +1156,8 @@
    "short": "odedip"
   },
   "x673ae1": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   },
   "x8f64a5": {
    "name": "square-decagonal prismantiprismoid"
@@ -1105,7 +1171,8 @@
    "name": "square-pentagonal truncatoprismantiprismoid"
   },
   "x10bc9a": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x320f02": {
    "name": "pentagonal-octagonal prismantiprismoid"
@@ -1114,7 +1181,8 @@
    "name": "square-decagonal prismantiprismoid"
   },
   "x9fedb8": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   },
   "xb2db11": {
    "name": "octagonal-decagonal duoprism",
@@ -1143,7 +1211,8 @@
    "name": "pentagonal-octagonal duoantiprism"
   },
   "x9fedb8": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   },
   "xb2db11": {
    "name": "octagonal-decagonal duoprism",
@@ -1170,7 +1239,8 @@
    "short": "odedip"
   },
   "xad60ae": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   },
   "xe0e04f": {
    "name": "square-decagonal prismantiprismoid"
@@ -1178,7 +1248,8 @@
  },
  "duoantiprism_4_5_refl_cm_5_4_map.json": {
   "x909569": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   },
   "x941f74": {
    "name": "pentagonal-octagonal prismantiprismoid"
@@ -1190,15 +1261,18 @@
  },
  "duoantiprism_4_5_trans_1_40_4_map.json": {
   "x4f97f8": {
-   "name": "square-pentagonal duoantiprism"
+   "name": "square-pentagonal duoantiprism",
+   "short": "squipdap"
   }
  },
  "duoantiprism_4_6_flip_2_24_4_map.json": {
   "x3ac126": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x573f2d": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "x9ec8d6": {
    "name": "hexagonal-octagonal prismantiprismoid"
@@ -1212,19 +1286,24 @@
  },
  "duoantiprism_4_6_fullrefl_c2mm_6_4_map.json": {
   "x23ce71": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x422749": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "x65fc1e": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "xa12eb6": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "xcab76f": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "xe10df5": {
    "name": "square-dodecagonal prismantiprismoid"
@@ -1241,13 +1320,15 @@
  },
  "duoantiprism_4_6_fullrefl_p2gg_6_4_map.json": {
   "x23ce71": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x5076a5": {
    "name": "hexagonal-octagonal duoantiprism"
   },
   "x65fc1e": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x990bc8": {
    "name": "square-dodecagonal duoantiprism"
@@ -1256,10 +1337,12 @@
    "name": "snub square-hexagonal prismantiprismoid"
   },
   "xa12eb6": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "xcab76f": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "xe10df5": {
    "name": "square-dodecagonal prismantiprismoid"
@@ -1270,10 +1353,12 @@
  },
  "duoantiprism_4_6_refl_cm_4_6_map.json": {
   "x22a657": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "x3d9674": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "xbdeb99": {
    "name": "square-dodecagonal prismantiprismoid"
@@ -1281,10 +1366,12 @@
  },
  "duoantiprism_4_6_refl_cm_6_4_map.json": {
   "x009495": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x244ce5": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   },
   "xd5c4ac": {
    "name": "hexagonal-octagonal prismantiprismoid"
@@ -1292,7 +1379,8 @@
  },
  "duoantiprism_4_6_trans_2_24_4_map.json": {
   "xf4e844": {
-   "name": "square-hexagonal duoantiprism"
+   "name": "square-hexagonal duoantiprism",
+   "short": "shiddap"
   }
  },
  "duoantiprism_4_7_flip_1_56_20_map.json": {
@@ -1405,7 +1493,8 @@
    "name": "square-hexadecagonal prismantiprismoid"
   },
   "x7abb34": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "x9627d1": {
    "name": "octagonal prismantiprismoid"
@@ -1416,7 +1505,8 @@
  },
  "duoantiprism_4_8_fullrefl_c2mm_8_4_map.json": {
   "x0f9e2f": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   },
   "x15e3e8": {
    "name": "octagonal prismantiprismoid"
@@ -1431,16 +1521,19 @@
    "name": "square-octagonal duoantiprism"
   },
   "xa717a8": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xabe9ec": {
    "name": "octagonal-triacontadigonal duoprism"
   },
   "xbff5cc": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xe6122b": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   }
  },
  "duoantiprism_4_8_fullrefl_p2gg_8_4_map.json": {
@@ -1457,16 +1550,19 @@
    "name": "square-octagonal duoantiprism"
   },
   "xa717a8": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xbff5cc": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xda95db": {
    "name": "square-hexadecagonal duoantiprism"
   },
   "xe6122b": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xfefeb0": {
    "name": "snub square-octagonal prismantiprismoid"
@@ -1474,7 +1570,8 @@
  },
  "duoantiprism_4_8_refl_cm_4_8_map.json": {
   "x1b3fc1": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "x34fb1e": {
    "name": "square-hexadecagonal prismantiprismoid"
@@ -1491,7 +1588,8 @@
    "name": "square-octagonal duoantiprism"
   },
   "xd03af5": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   }
  },
  "duoantiprism_4_8_trans_4_16_4_map.json": {
@@ -1708,7 +1806,8 @@
    "name": "pentagonal-decagonal prismantiprismoid"
   },
   "xa4da28": {
-   "name": "pentagonal duoantiprism"
+   "name": "pentagonal duoantiprism",
+   "short": "pedap"
   },
   "xc0b26e": {
    "name": "pentagonal tetraswirlprism"
@@ -1727,7 +1826,8 @@
    "short": "dedip"
   },
   "x63841a": {
-   "name": "pentagonal duoantiprism"
+   "name": "pentagonal duoantiprism",
+   "short": "pedap"
   },
   "xa3e879": {
    "name": "decagonal-icosagonal duoprism"
@@ -1749,7 +1849,8 @@
    "short": "dedip"
   },
   "x63841a": {
-   "name": "pentagonal duoantiprism"
+   "name": "pentagonal duoantiprism",
+   "short": "pedap"
   },
   "xb1ec4e": {
    "name": "snub pentagonal prismantiprismoid"
@@ -1767,7 +1868,8 @@
    "name": "pentagonal-decagonal prismantiprismoid"
   },
   "x3c2677": {
-   "name": "pentagonal duoantiprism"
+   "name": "pentagonal duoantiprism",
+   "short": "pedap"
   },
   "x8be580": {
    "name": "decagonal duoprism",
@@ -1776,7 +1878,8 @@
  },
  "duoantiprism_5_5_trans_10_5_-5_map.json": {
   "x11dc17": {
-   "name": "pentagonal duoantiprism"
+   "name": "pentagonal duoantiprism",
+   "short": "pedap"
   }
  },
  "duoantiprism_5_6_flip_1_60_5_map.json": {
@@ -1790,10 +1893,12 @@
    "name": "pentagonal-dodecagonal prismantiprismoid"
   },
   "xa8c214": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "xdd6509": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   }
  },
  "duoantiprism_5_6_fullrefl_c2mm_6_5_map.json": {
@@ -1804,22 +1909,26 @@
    "name": "pentagonal-dodecagonal prismantiprismoid"
   },
   "x2a64ce": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   },
   "x2cc6d5": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "x6a7ee6": {
    "name": "dodecagonal-icosagonal duoprism"
   },
   "xa69c59": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "xda36a1": {
    "name": "pentagonal-hexagonal truncatoprismantiprismoid"
   },
   "xe3d2ea": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "xe90e4f": {
    "name": "decagonal-icositetragonal duoprism"
@@ -1836,13 +1945,16 @@
    "name": "pentagonal-dodecagonal prismantiprismoid"
   },
   "x2a64ce": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   },
   "x2cc6d5": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "xa69c59": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "xb077fd": {
    "name": "snub pentagonal-hexagonal prismantiprismoid"
@@ -1851,15 +1963,18 @@
    "name": "hexagonal-decagonal duoantiprism"
   },
   "xe3d2ea": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   }
  },
  "duoantiprism_5_6_refl_cm_5_6_map.json": {
   "x274a67": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "x56a626": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   },
   "xf844e0": {
    "name": "pentagonal-dodecagonal prismantiprismoid"
@@ -1867,10 +1982,12 @@
  },
  "duoantiprism_5_6_refl_cm_6_5_map.json": {
   "x0fbc56": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "x1ad480": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   },
   "x63acc1": {
    "name": "hexagonal-decagonal prismantiprismoid"
@@ -1878,7 +1995,8 @@
  },
  "duoantiprism_5_6_trans_1_60_5_map.json": {
   "x797f7d": {
-   "name": "pentagonal-hexagonal duoantiprism"
+   "name": "pentagonal-hexagonal duoantiprism",
+   "short": "phiddap"
   }
  },
  "duoantiprism_5_7_flip_2_35_5_map.json": {
@@ -1985,7 +2103,8 @@
  },
  "duoantiprism_5_8_flip_1_80_24_map.json": {
   "x807b4e": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x912d4e": {
    "name": "pentagonal-hexadecagonal prismantiprismoid"
@@ -2002,16 +2121,19 @@
  },
  "duoantiprism_5_8_fullrefl_c2mm_8_5_map.json": {
   "x008de3": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x2058e3": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x27be5b": {
    "name": "hexadecagonal-icosagonal duoprism"
   },
   "x3eea46": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x6f852e": {
    "name": "pentagonal-octagonal duoantiprism"
@@ -2031,16 +2153,19 @@
  },
  "duoantiprism_5_8_fullrefl_p2gg_8_5_map.json": {
   "x008de3": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x2058e3": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x2933e0": {
    "name": "snub pentagonal-octagonal prismantiprismoid"
   },
   "x3eea46": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x676de0": {
    "name": "octagonal-decagonal duoantiprism"
@@ -2063,7 +2188,8 @@
    "name": "pentagonal-hexadecagonal prismantiprismoid"
   },
   "xafc7b4": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "xb9de9c": {
    "name": "pentagonal-octagonal duoantiprism"
@@ -2077,7 +2203,8 @@
    "name": "octagonal-decagonal prismantiprismoid"
   },
   "xa1930c": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   }
  },
  "duoantiprism_5_8_trans_1_80_24_map.json": {
@@ -2296,14 +2423,16 @@
   },
   "x4e9b47": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   },
   "xa9b566": {
    "name": "hexagonal tetraswirlprism"
   },
   "xfe4af0": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   }
  },
  "duoantiprism_6_6_fullrefl_c2mm_6_6_map.json": {
@@ -2312,15 +2441,18 @@
   },
   "x0cdba3": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   },
   "x97368d": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   },
   "xaff155": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   },
   "xbc3117": {
    "name": "hexagonal truncatoprismantiprismoid"
@@ -2333,18 +2465,21 @@
  "duoantiprism_6_6_fullrefl_p2gg_6_6_map.json": {
   "x0cdba3": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   },
   "x105453": {
    "name": "snub hexagonal prismantiprismoid"
   },
   "x97368d": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   },
   "xaff155": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   },
   "xe59617": {
    "listed": true,
@@ -2361,17 +2496,20 @@
   },
   "x7a283c": {
    "listed": true,
-   "name": "dodecagonal duoprism"
+   "name": "dodecagonal duoprism",
+   "short": "twaddip"
   },
   "x9a9093": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   }
  },
  "duoantiprism_6_6_trans_12_6_-6_map.json": {
   "xa3dd43": {
    "listed": true,
-   "name": "hexagonal duoantiprism"
+   "name": "hexagonal duoantiprism",
+   "short": "hiddap"
   }
  },
  "duoantiprism_6_7_flip_1_84_6_map.json": {
@@ -2484,7 +2622,8 @@
    "name": "hexagonal-octagonal tetraswirlprism"
   },
   "xc8b43e": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xcfb638": {
    "name": "octagonal-dodecagonal prismantiprismoid"
@@ -2501,13 +2640,15 @@
    "name": "hexagonal-hexadecagonal prismantiprismoid"
   },
   "x40ee07": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "x5e654c": {
    "name": "hexagonal-octagonal truncatoprismantiprismoid"
   },
   "x94bd35": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xa38e33": {
    "name": "dodecagonal-triacontadigonal duoprism"
@@ -2516,7 +2657,8 @@
    "name": "hexagonal-octagonal duoantiprism"
   },
   "xdaeddf": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xf28492": {
    "name": "octagonal-dodecagonal prismantiprismoid"
@@ -2527,7 +2669,8 @@
    "name": "hexagonal-hexadecagonal prismantiprismoid"
   },
   "x40ee07": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "x457e0b": {
    "name": "hexagonal-hexadecagonal duoantiprism"
@@ -2539,13 +2682,15 @@
    "name": "octagonal-dodecagonal duoantiprism"
   },
   "x94bd35": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xd0f486": {
    "name": "hexagonal-octagonal duoantiprism"
   },
   "xdaeddf": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   },
   "xf28492": {
    "name": "octagonal-dodecagonal prismantiprismoid"
@@ -2559,7 +2704,8 @@
    "name": "hexagonal-octagonal duoantiprism"
   },
   "xf581a3": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   }
  },
  "duoantiprism_6_8_refl_cm_8_6_map.json": {
@@ -2570,7 +2716,8 @@
    "name": "hexagonal-octagonal duoantiprism"
   },
   "xdfd10b": {
-   "name": "dodecagonal-hexadecagonal duoprism"
+   "name": "dodecagonal-hexadecagonal duoprism",
+   "short": "twaheddip"
   }
  },
  "duoantiprism_6_8_trans_2_48_6_map.json": {
@@ -3163,7 +3310,8 @@
    "name": "octagonal tetraswirlprism"
   },
   "x8c219f": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   },
   "x973924": {
    "name": "octagonal duoantiprism"
@@ -3186,10 +3334,12 @@
    "name": "octagonal truncatoprismantiprismoid"
   },
   "xaf255e": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   },
   "xf2e673": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   }
  },
  "duoantiprism_8_8_fullrefl_p2gg_8_8_map.json": {
@@ -3206,10 +3356,12 @@
    "name": "snub octagonal prismantiprismoid"
   },
   "xaf255e": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   },
   "xf2e673": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   }
  },
  "duoantiprism_8_8_refl_cm_8_8_map.json": {
@@ -3220,7 +3372,8 @@
    "name": "octagonal duoantiprism"
   },
   "xd4eaa5": {
-   "name": "hexadecagonal duoprism"
+   "name": "hexadecagonal duoprism",
+   "short": "heddip"
   }
  },
  "duoantiprism_8_8_trans_16_8_-8_map.json": {
@@ -3722,7 +3875,8 @@
    "short": "tisdip"
   },
   "xa51e2f": {
-   "name": "triangular-square prismantiprismoid"
+   "name": "triangular-square prismantiprismoid",
+   "short": "tispap"
   },
   "xe9b869": {
    "name": "subsymmetrical digonal-triangular duoantiprism"
@@ -3860,10 +4014,12 @@
    "name": "subsymmetrical hexagonal duoprism"
   },
   "xd00fcb": {
-   "name": "triangular-hexagonal prismantiprismoid"
+   "name": "triangular-hexagonal prismantiprismoid",
+   "short": "thipap"
   },
   "xf3507a": {
-   "name": "triangular-dodecagonal duoprism"
+   "name": "triangular-dodecagonal duoprism",
+   "short": "titwadip"
   }
  },
  "duoprism_3_6_fullrefl_p2mm_6_3_map.json": {
@@ -3988,7 +4144,8 @@
  },
  "duoprism_3_8_fullrefl_p2mg_3_4_map.json": {
   "x065627": {
-   "name": "triangular-hexadecagonal duoprism"
+   "name": "triangular-hexadecagonal duoprism",
+   "short": "theddip"
   },
   "x2f4e69": {
    "name": "triangular-octagonal prismantiprismoid"
@@ -4395,7 +4552,8 @@
    "short": "shiddip"
   },
   "x49ee61": {
-   "name": "square-dodecagonal duoprism"
+   "name": "square-dodecagonal duoprism",
+   "short": "sitwadip"
   },
   "x4c8a53": {
    "name": "subsymmetrical triangular-square duoantiprism"
@@ -4404,7 +4562,8 @@
    "name": "subsymmetrical hexagonal-octagonal duoprism"
   },
   "xf63d89": {
-   "name": "square-hexagonal prismantiprismoid"
+   "name": "square-hexagonal prismantiprismoid",
+   "short": "shipap"
   }
  },
  "duoprism_4_6_fullrefl_p2mg_6_2_map.json": {
@@ -4598,7 +4757,8 @@
    "name": "subsymmetrical octagonal duoprism"
   },
   "xe1489f": {
-   "name": "square-hexadecagonal duoprism"
+   "name": "square-hexadecagonal duoprism",
+   "short": "sheddip"
   }
  },
  "duoprism_4_8_fullrefl_p2mg_8_2_map.json": {
@@ -4913,7 +5073,8 @@
    "name": "subsymmetrical triangular-pentagonal duoantiprism"
   },
   "xf354d2": {
-   "name": "pentagonal-dodecagonal duoprism"
+   "name": "pentagonal-dodecagonal duoprism",
+   "short": "pitwadip"
   }
  },
  "duoprism_5_6_fullrefl_p2mm_6_5_map.json": {
@@ -5035,7 +5196,8 @@
  },
  "duoprism_5_8_fullrefl_p2mg_5_4_map.json": {
   "x5faaa3": {
-   "name": "pentagonal-hexadecagonal duoprism"
+   "name": "pentagonal-hexadecagonal duoprism",
+   "short": "pheddip"
   },
   "x7ccb06": {
    "name": "pentagonal-octagonal prismantiprismoid"
@@ -5170,7 +5332,8 @@
  },
  "duoprism_6_10_fullrefl_p2mg_10_3_map.json": {
   "x3bc6ad": {
-   "name": "decagonal-dodecagonal duoprism"
+   "name": "decagonal-dodecagonal duoprism",
+   "short": "datwadip"
   },
   "x4378cc": {
    "name": "decagonal-hexagonal prismantiprismoid"
@@ -5288,7 +5451,8 @@
    "short": "hiddip"
   },
   "xe7712a": {
-   "name": "hexagonal-dodecagonal duoprism"
+   "name": "hexagonal-dodecagonal duoprism",
+   "short": "hitwadip"
   },
   "xfaed53": {
    "name": "subsymmetrical triangular-hexagonal duoantiprism"
@@ -5362,7 +5526,8 @@
    "name": "heptagonal-hexagonal prismantiprismoid"
   },
   "xa370a9": {
-   "name": "heptagonal-dodecagonal duoprism"
+   "name": "heptagonal-dodecagonal duoprism",
+   "short": "hetwadip"
   },
   "xb4c119": {
    "name": "subsymmetrical triangular-heptagonal duoantiprism"
@@ -5443,7 +5608,8 @@
    "name": "subsymmetrical square-hexagonal duoantiprism"
   },
   "x871066": {
-   "name": "hexagonal-hexadecagonal duoprism"
+   "name": "hexagonal-hexadecagonal duoprism",
+   "short": "haheddip"
   },
   "xb60dc1": {
    "name": "subsymmetrical octagonal-dodecagonal duoprism"
@@ -5461,7 +5627,8 @@
    "name": "subsymmetrical hexagonal-hexadecagonal duoprism"
   },
   "x4ee87d": {
-   "name": "octagonal-dodecagonal duoprism"
+   "name": "octagonal-dodecagonal duoprism",
+   "short": "otwadip"
   },
   "x820e4d": {
    "name": "octagonal-hexagonal prismantiprismoid"
@@ -5544,7 +5711,8 @@
    "name": "subsymmetrical hexagonal-octadecagonal duoprism"
   },
   "x10566f": {
-   "name": "enneagonal-dodecagonal duoprism"
+   "name": "enneagonal-dodecagonal duoprism",
+   "short": "etwadip"
   },
   "x581487": {
    "name": "enneagonal-hexagonal prismantiprismoid"
@@ -5752,7 +5920,8 @@
    "name": "subsymmetrical square-heptagonal duoantiprism"
   },
   "xaab9b1": {
-   "name": "heptagonal-hexadecagonal duoprism"
+   "name": "heptagonal-hexadecagonal duoprism",
+   "short": "heheddip"
   },
   "xdafe12": {
    "name": "heptagonal-octagonal prismantiprismoid"
@@ -5877,7 +6046,8 @@
  },
  "duoprism_8_10_fullrefl_p2mg_10_4_map.json": {
   "x0ecd94": {
-   "name": "decagonal-hexadecagonal duoprism"
+   "name": "decagonal-hexadecagonal duoprism",
+   "short": "daheddip"
   },
   "x2d33cd": {
    "name": "decagonal-octagonal prismantiprismoid"
@@ -5992,7 +6162,8 @@
    "name": "octagonal prismantiprismoid"
   },
   "x7718bc": {
-   "name": "octagonal-hexadecagonal duoprism"
+   "name": "octagonal-hexadecagonal duoprism",
+   "short": "oheddip"
   },
   "xb2bf4a": {
    "listed": true,
@@ -6070,7 +6241,8 @@
    "name": "subsymmetrical octagonal-octadecagonal duoprism"
   },
   "xfbf851": {
-   "name": "enneagonal-hexadecagonal duoprism"
+   "name": "enneagonal-hexadecagonal duoprism",
+   "short": "eheddip"
   }
  },
  "duoprism_8_9_fullrefl_p2mm_9_8_map.json": {

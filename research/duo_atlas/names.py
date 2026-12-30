@@ -17,7 +17,8 @@ hexagonal duoprism", smaller polygon first, as polytope.net's Category A does):
 A product or checkerboard whose polygons are not regular (angles not evenly spaced at the chamber's centre, so in no
 seed of that place) is "subsymmetrical", as the list writes it. Each name is checked to come with one set of counts
 (vertices / cells / faces / edges) for its pair on every map. Shapes the list names directly are marked "listed".
-Short names (polytope.net, Category A) are used as the ids of the regular duoprisms.
+Short names: polytope.net Category A for the duoprisms up to decagons, Klitzing for those with a 12- or 16-gon, and
+Klitzing / the Polytope Wiki for the duoantiprisms up to hexagons and three prismantiprismoids.
 
     python names.py      # names the maps in place and writes names.json: {map file: {type id: {"name", "short"?,
                          #   "listed"?}}}; build_maps.py names a map as it builds it
@@ -50,6 +51,16 @@ SHORT = {(3, 3): "triddip", (4, 4): "tes", (5, 5): "pedip", (6, 6): "hiddip", (7
          (4, 10): "squadedip", (5, 6): "phiddip", (5, 7): "pheddip", (5, 8): "podip", (5, 9): "peendip",
          (5, 10): "padedip", (6, 7): "hahedip", (6, 9): "hendip", (6, 10): "hadedip", (7, 8): "heodip",
          (7, 9): "heendip", (7, 10): "hedadip", (8, 9): "oedip", (8, 10): "odedip", (9, 10): "edidip"}
+# Klitzing (bendwavy.org/klitzing/incmats/n-m-dip.htm): the duoprisms with a 12- or 16-gon
+SHORT.update({(3, 12): "titwadip", (4, 12): "sitwadip", (5, 12): "pitwadip", (6, 12): "hitwadip", (7, 12): "hetwadip",
+              (8, 12): "otwadip", (9, 12): "etwadip", (10, 12): "datwadip", (12, 12): "twaddip", (3, 16): "theddip",
+              (4, 16): "sheddip", (5, 16): "pheddip", (6, 16): "haheddip", (7, 16): "heheddip", (8, 16): "oheddip",
+              (9, 16): "eheddip", (10, 16): "daheddip", (12, 16): "twaheddip", (16, 16): "heddip"})
+# duoantiprisms (Klitzing, sns2sms.htm, and the Polytope Wiki's Bowers-style acronyms), smaller polygon first
+SHORT_DAP = {(3, 3): "triddap", (3, 4): "tisdap", (3, 5): "trapedap", (3, 6): "thiddap", (4, 4): "squiddap",
+             (4, 5): "squipdap", (4, 6): "shiddap", (5, 5): "pedap", (5, 6): "phiddap", (6, 6): "hiddap"}
+# n-2m prismantiprismoids (Polytope Wiki), in the name's order
+SHORT_PAP = {(3, 4): "tispap", (3, 6): "thipap", (4, 6): "shipap"}
 # names the list gives directly (for these polygon pairs)
 LISTED = {("duoprism", 3, 3), ("duoprism", 4, 4), ("duoprism", 6, 6), ("duoprism", 8, 8), ("duoprism", 12, 12),
           ("duoantiprism", 2, 4), ("duoantiprism", 3, 3), ("duoantiprism", 4, 4), ("duoantiprism", 6, 6),
@@ -183,6 +194,10 @@ def name_types(m, G, counts=None, unnamed=None):
         e = {"name": nm}
         if kind == "duoprism" and reg and tuple(sorted(mn)) in SHORT:
             e["short"] = SHORT[tuple(sorted(mn))]
+        elif kind == "duoantiprism" and reg and tuple(sorted(mn)) in SHORT_DAP:
+            e["short"] = SHORT_DAP[tuple(sorted(mn))]
+        elif kind == "prismantiprismoid" and tuple(mn) in SHORT_PAP:
+            e["short"] = SHORT_PAP[tuple(mn)]
         if (kind,) + tuple(sorted(mn)) in LISTED:
             e["listed"] = True
         names[t["id"]] = e

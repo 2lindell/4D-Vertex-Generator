@@ -194,7 +194,7 @@
 "edges": "24×4 + 24×4 + 48×3 + 48×3 + 48×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Square-Hexagonal Duoantiprism"
+"name": "Square-Hexagonal Duoantiprism (Shiddap)"
 },
 {
 "id": "xafd5b5",
@@ -220,7 +220,7 @@
 "edges": "24×3 + 24×5 + 48×3 + 48×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Hexagonal Prismantiprismoid"
+"name": "Square-Hexagonal Prismantiprismoid (Shipap)"
 },
 {
 "id": "x60e65a",
@@ -247,7 +247,7 @@
 "edges": "24×3 + 24×3 + 48×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Square Duoantiprism"
+"name": "Triangular-Square Duoantiprism (Tisdap)"
 },
 {
 "id": "x5de019",

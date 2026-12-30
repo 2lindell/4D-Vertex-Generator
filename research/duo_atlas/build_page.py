@@ -124,7 +124,9 @@ def notes_duo(g, maps, syms):
                 "0, 2, 1, 3 or 0, 1, 2, 3). The 4D isogonals list names each for one polygon pair (triangular, "
                 "square or hexagonal); the names for the other pairs extend it with the two-polygon form of "
                 "polytope.net's Category A (triangular-hexagonal duoprism, smaller polygon first). The short names "
-                "in brackets are Category A's, for the regular duoprisms.",
+                "in brackets are Bowers-style acronyms: polytope.net Category A's for the regular duoprisms up to "
+                "decagons, Klitzing's (bendwavy.org) for those with a 12- or 16-gon, and Klitzing's and the Polytope "
+                "Wiki's for the duoantiprisms up to hexagons and three prismantiprismoids.",
                 "Subsymmetrical: a duoprism or duoantiprism whose polygons are not regular anywhere in that part of "
                 "the chamber, as the list writes it. A prismantiprismoid is named n-2m as Klitzing's (n,2m)-pap "
                 "(the edge-alternated 2n-4m duoprism): n the alternated polygon, first; n-2m and m-2n are different "

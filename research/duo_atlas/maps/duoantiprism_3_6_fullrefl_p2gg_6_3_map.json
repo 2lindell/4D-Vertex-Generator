@@ -194,7 +194,7 @@
 "edges": "36×4 + 36×4 + 72×3 + 72×3 + 72×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal Duoantiprism"
+"name": "Hexagonal Duoantiprism (Hiddap)"
 },
 {
 "id": "x572a30",
@@ -247,7 +247,7 @@
 "edges": "36×3 + 36×3 + 72×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Hexagonal Duoantiprism"
+"name": "Triangular-Hexagonal Duoantiprism (Thiddap)"
 },
 {
 "id": "x1eae82",
@@ -274,7 +274,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Dodecagonal Duoprism"
+"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)"
 },
 {
 "id": "x73f55d",
@@ -301,7 +301,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Hexagonal-Dodecagonal Duoprism"
+"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)"
 },
 {
 "id": "x583b16",
@@ -328,7 +328,7 @@
 "edges": "72×3 + 72×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal-Dodecagonal Duoprism"
+"name": "Hexagonal-Dodecagonal Duoprism (Hitwadip)"
 },
 {
 "id": "12gon",
