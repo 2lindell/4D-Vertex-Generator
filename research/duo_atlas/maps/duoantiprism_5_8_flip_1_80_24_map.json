@@ -143,7 +143,7 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Pentagonal-Octagonal Duotruncatoalterprism (octagonals Truncated)"
+"name": "Pentagonal-Hexadecagonal Prismantiprismoid"
 },
 {
 "id": "xa7b0b4",
@@ -170,7 +170,7 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Pentagonal-Octagonal Duotruncatoalterprism (pentagonals Truncated)"
+"name": "Octagonal-Decagonal Prismantiprismoid"
 },
 {
 "id": "xecdea2",

@@ -168,7 +168,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Decagonal Duotruncatoalterprism (decagonals Truncated)"
+"name": "Hexagonal-Icosagonal Prismantiprismoid"
 },
 {
 "id": "x0231d3",
@@ -220,7 +220,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Decagonal Duotruncatoalterprism (hexagonals Truncated)"
+"name": "Decagonal-Dodecagonal Prismantiprismoid"
 },
 {
 "id": "xbb3a77",

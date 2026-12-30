@@ -168,7 +168,7 @@
 "edges": "90×3 + 90×5 + 180×3 + 180×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
+"name": "Pentagonal-Octadecagonal Prismantiprismoid"
 },
 {
 "id": "xfcfbff",
@@ -220,7 +220,7 @@
 "edges": "90×3 + 90×5 + 180×3 + 180×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Enneagonal Duotruncatoalterprism (pentagonals Truncated)"
+"name": "Enneagonal-Decagonal Prismantiprismoid"
 },
 {
 "id": "x671771",

@@ -7,15 +7,15 @@ hexagonal duoprism", smaller polygon first, as polytope.net's Category A does):
 
   every point (product)          m-n duoprism, m = na, n = nb            (list: triangular duoprism, tesseract, ...)
   checkerboard                   m-n duoantiprism, m = na/2, n = nb/2    (list: triangular, digonal-square duoantiprism)
-  one way alternate, other way   m-n duotruncatoalterprism              (list: hexagonal duotruncatoalterprism)
-    in pairs of equal rows         m = alternated count/2, n = paired count/4
+  one way alternate, other way   n-2m prismantiprismoid                 (list: digonal-square prismantiprismoid;
+    in pairs of equal rows         n = alternated count/2, 2m = paired count/2, in that order (Klitzing's (n,2m)-pap,
+                                   the edge-alternated 2n-4m duoprism; n-2m and m-2n are different shapes))
   both ways in pairs             m-n truncatoprismantiprismoid, /4, /4   (list: triangular truncatoprismantiprismoid)
   period 4, rows shifted 0,2,1,3 snub m-n prismantiprismoid, /4, /4      (list: snub triangular prismantiprismoid)
   period 4, rows shifted 0,1,2,3 m-n tetraswirlprism, /4, /4             (list: triangular tetraswirlprism)
 
 A product or checkerboard whose polygons are not regular (angles not evenly spaced at the chamber's centre, so in no
-seed of that place) is "subsymmetrical", as the list writes it. A duotruncatoalterprism of two different polygons
-says which is the truncated one (both kinds occur). Each name is checked to come with one set of counts
+seed of that place) is "subsymmetrical", as the list writes it. Each name is checked to come with one set of counts
 (vertices / cells / faces / edges) for its pair on every map. Shapes the list names directly are marked "listed".
 Short names (polytope.net, Category A) are used as the ids of the regular duoprisms.
 
@@ -53,7 +53,7 @@ SHORT = {(3, 3): "triddip", (4, 4): "tes", (5, 5): "pedip", (6, 6): "hiddip", (7
 # names the list gives directly (for these polygon pairs)
 LISTED = {("duoprism", 3, 3), ("duoprism", 4, 4), ("duoprism", 6, 6), ("duoprism", 8, 8), ("duoprism", 12, 12),
           ("duoantiprism", 2, 4), ("duoantiprism", 3, 3), ("duoantiprism", 4, 4), ("duoantiprism", 6, 6),
-          ("duotruncatoalterprism", 6, 6), ("truncatoprismantiprismoid", 3, 3),
+          ("prismantiprismoid", 6, 12), ("truncatoprismantiprismoid", 3, 3),
           ("snub prismantiprismoid", 3, 3), ("tetraswirlprism", 3, 3)}
 
 
@@ -117,7 +117,7 @@ def classify(pts):
         for o in (0, 1):
             if b % 4 == 0 and all(r2[(j + o) % b] == r2[(j + o + 1) % b] for j in range(0, b, 2)) and \
                     all(r2[(j + o) % b] != r2[(j + o + 2) % b] for j in range(0, b, 2)):
-                return "duotruncatoalterprism", ((a // 2, b // 4)), reg, (b // 4, T)
+                return "prismantiprismoid", (a // 2, 2 * (b // 4)), reg, (b // 4, T)
     for T in (False, True):
         rows, a, b = grid(T)
         r4 = [periodic(r, a, 4) for r in rows]
@@ -152,6 +152,8 @@ def name_of(kind, mn, reg, extra):
     m, n = mn
     if kind == "duoprism":
         base = "tesseract" if (m, n) == (4, 4) else f"{pair(m, n)} duoprism"
+    elif kind == "prismantiprismoid":         # (ordered: the alternated polygon first)
+        base = f"{ADJ[m]} prismantiprismoid" if m == n else f"{ADJ[m]}-{ADJ[n]} prismantiprismoid"
     elif kind == "snub prismantiprismoid":
         base = f"snub {pair(m, n)} prismantiprismoid"
     else:
@@ -178,8 +180,6 @@ def name_types(m, G, counts=None, unnamed=None):
                 unnamed.append((m["group"], t["id"], mn))
             continue
         nm = name_of(kind, mn, reg, extra)
-        if kind == "duotruncatoalterprism" and mn[0] != mn[1]:
-            nm += f" ({ADJ[extra[0]]}s truncated)"
         e = {"name": nm}
         if kind == "duoprism" and reg and tuple(sorted(mn)) in SHORT:
             e["short"] = SHORT[tuple(sorted(mn))]

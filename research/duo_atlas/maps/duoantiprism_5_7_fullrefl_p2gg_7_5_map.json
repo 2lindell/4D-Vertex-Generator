@@ -168,7 +168,7 @@
 "edges": "70×3 + 70×5 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Heptagonal Duotruncatoalterprism (heptagonals Truncated)"
+"name": "Pentagonal-Tetradecagonal Prismantiprismoid"
 },
 {
 "id": "x0ac13e",
@@ -220,7 +220,7 @@
 "edges": "70×3 + 70×5 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Heptagonal Duotruncatoalterprism (pentagonals Truncated)"
+"name": "Heptagonal-Decagonal Prismantiprismoid"
 },
 {
 "id": "x202b80",

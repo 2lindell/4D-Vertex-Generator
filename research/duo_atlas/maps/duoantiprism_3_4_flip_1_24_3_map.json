@@ -143,7 +143,7 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Square Duotruncatoalterprism (squares Truncated)"
+"name": "Triangular-Octagonal Prismantiprismoid"
 },
 {
 "id": "xfa484e",
@@ -170,7 +170,7 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Triangular-Square Duotruncatoalterprism (triangulars Truncated)"
+"name": "Square-Hexagonal Prismantiprismoid"
 },
 {
 "id": "xf5f71c",

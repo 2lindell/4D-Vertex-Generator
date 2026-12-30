@@ -168,7 +168,7 @@
 "edges": "126×3 + 126×5 + 252×3 + 252×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Enneagonal Duotruncatoalterprism (enneagonals Truncated)"
+"name": "Heptagonal-Octadecagonal Prismantiprismoid"
 },
 {
 "id": "xe4eb5a",
@@ -220,7 +220,7 @@
 "edges": "126×3 + 126×5 + 252×3 + 252×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Enneagonal Duotruncatoalterprism (heptagonals Truncated)"
+"name": "Enneagonal-Tetradecagonal Prismantiprismoid"
 },
 {
 "id": "xc653c4",

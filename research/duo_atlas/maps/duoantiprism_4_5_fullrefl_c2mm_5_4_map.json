@@ -168,7 +168,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Pentagonal Duotruncatoalterprism (pentagonals Truncated)"
+"name": "Square-Decagonal Prismantiprismoid"
 },
 {
 "id": "x10bc9a",
@@ -220,7 +220,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Pentagonal Duotruncatoalterprism (squares Truncated)"
+"name": "Pentagonal-Octagonal Prismantiprismoid"
 },
 {
 "id": "x9fedb8",

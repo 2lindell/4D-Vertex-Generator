@@ -168,7 +168,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Heptagonal Duotruncatoalterprism (heptagonals Truncated)"
+"name": "Square-Tetradecagonal Prismantiprismoid"
 },
 {
 "id": "x02cce1",
@@ -220,7 +220,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Heptagonal Duotruncatoalterprism (squares Truncated)"
+"name": "Heptagonal-Octagonal Prismantiprismoid"
 },
 {
 "id": "x8663c3",

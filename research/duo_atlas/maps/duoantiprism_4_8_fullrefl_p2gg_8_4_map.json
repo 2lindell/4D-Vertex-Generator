@@ -168,7 +168,7 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Octagonal Duotruncatoalterprism (octagonals Truncated)"
+"name": "Square-Hexadecagonal Prismantiprismoid"
 },
 {
 "id": "x46c26a",
@@ -220,7 +220,7 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Octagonal Duotruncatoalterprism (squares Truncated)"
+"name": "Octagonal Prismantiprismoid"
 },
 {
 "id": "x8f5c65",

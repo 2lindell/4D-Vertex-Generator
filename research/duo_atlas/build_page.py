@@ -119,15 +119,16 @@ def notes_duo(g, maps, syms):
             {"title": "Names and markers", "items": [
                 "Names: each shape is named from where its vertices sit on the torus (names.py). Six patterns "
                 "cover every shape: duoprism (every point of a grid), duoantiprism (a checkerboard), "
-                "duotruncatoalterprism (alternate one way, rows in pairs the other), truncatoprismantiprismoid (in "
+                "prismantiprismoid (alternate one way, rows in pairs the other), truncatoprismantiprismoid (in "
                 "pairs both ways), snub prismantiprismoid and tetraswirlprism (every fourth point, rows shifted "
                 "0, 2, 1, 3 or 0, 1, 2, 3). The 4D isogonals list names each for one polygon pair (triangular, "
                 "square or hexagonal); the names for the other pairs extend it with the two-polygon form of "
                 "polytope.net's Category A (triangular-hexagonal duoprism, smaller polygon first). The short names "
                 "in brackets are Category A's, for the regular duoprisms.",
                 "Subsymmetrical: a duoprism or duoantiprism whose polygons are not regular anywhere in that part of "
-                "the chamber, as the list writes it. A duotruncatoalterprism of two different polygons says which "
-                "is the truncated one. One shape can sit at two places of a map (the same regular duoprism, its "
+                "the chamber, as the list writes it. A prismantiprismoid is named n-2m as Klitzing's (n,2m)-pap "
+                "(the edge-alternated 2n-4m duoprism): n the alternated polygon, first; n-2m and m-2n are different "
+                "shapes, and a pair of two different polygons has both. One shape can sit at two places of a map (the same regular duoprism, its "
                 "edges in different classes of the group): it has one name and two ids.",
                 "Ids: x and the first digits of the shape's arrangement key (one id for one polychoron on every map "
                 "of the page).",
