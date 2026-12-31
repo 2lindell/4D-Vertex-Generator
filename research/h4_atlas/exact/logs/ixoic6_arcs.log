@@ -98,3 +98,7 @@
     420 no arc found between its points
     439 no arc found between its points
     493 no arc found between its points
+=== re-cut (round 7: no cut past an arc's end) Thu Dec 31 21:09:41 2026
+  re-cut: 8810 written arcs, 2947 exact points
+  6 arcs cut at an exact point they ran through
+8808 arcs (8 found twice) from 0 level points; 0 traces failed

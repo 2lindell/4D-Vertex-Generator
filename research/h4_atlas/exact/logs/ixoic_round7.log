@@ -1,3 +1,22 @@
 === round 7 Thu Dec 31 21:05:31 2026: arcs re-cut (no cut past an arc's end; cuts in order along it), faces (mirror test to 1e-5), sphere
 ixoic0: re-cut exit 0 Thu Dec 31 21:06:00 2026; 5431 arcs (1 found twice) from 0 level points; 0 traces failed
 ixoic1: re-cut exit 0 Thu Dec 31 21:06:20 2026; 1742 arcs (0 found twice) from 0 level points; 0 traces failed
+ixoic2: re-cut exit 0 Thu Dec 31 21:07:18 2026; 33632 arcs (0 found twice) from 0 level points; 0 traces failed
+ixoic3: re-cut exit 0 Thu Dec 31 21:08:03 2026; 10513 arcs (12 found twice) from 0 level points; 0 traces failed
+ixoic4: re-cut exit 0 Thu Dec 31 21:08:21 2026; 1225 arcs (0 found twice) from 0 level points; 0 traces failed
+ixoic5: re-cut exit 0 Thu Dec 31 21:09:41 2026; 44724 arcs (14 found twice) from 0 level points; 0 traces failed
+ixoic6: re-cut exit 0 Thu Dec 31 21:10:10 2026; 8808 arcs (8 found twice) from 0 level points; 0 traces failed
+ixoic7: re-cut exit 0 Thu Dec 31 21:10:33 2026; 5180 arcs (2 found twice) from 0 level points; 0 traces failed
+ixoic8: re-cut exit 0 Thu Dec 31 21:10:53 2026; 5781 arcs (0 found twice) from 0 level points; 0 traces failed
+ixoic9: re-cut exit 0 Thu Dec 31 21:12:24 2026; 73614 arcs (68 found twice) from 0 level points; 0 traces failed
+ixoic0: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic0_faces.log) Thu Dec 31 21:12:25 2026
+ixoic1: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic1_faces.log) Thu Dec 31 21:13:58 2026
+ixoic2: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic2_faces.log) Thu Dec 31 21:14:31 2026
+ixoic3: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic3_faces.log) Thu Dec 31 21:20:40 2026
+ixoic4: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic4_faces.log) Thu Dec 31 21:22:37 2026
+ixoic5: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic5_faces.log) Thu Dec 31 21:23:06 2026
+ixoic6: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic6_faces.log) Thu Dec 31 21:31:24 2026
+ixoic7: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic7_faces.log) Thu Dec 31 21:33:19 2026
+ixoic8: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic8_faces.log) Thu Dec 31 21:34:29 2026
+ixoic9: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic9_faces.log) Thu Dec 31 21:35:49 2026
+=== faces done Thu Dec 31 21:50:26 2026
