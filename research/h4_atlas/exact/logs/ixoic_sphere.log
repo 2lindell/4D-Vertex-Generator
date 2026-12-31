@@ -233,3 +233,12 @@ sheet 8: 5804 faces, 2020 pieces, 31 regions read; 5 pieces read as two shapes
 sheet 9: 75187 faces, 25947 pieces, 77 regions read; 156 pieces read as two shapes
 561 region volumes (173 shapes), 25284 wall faces (402 shapes); checks: {'faces reading nothing (sheet, face)': 38, 'faces reading nothing between two regions (sheet, face)': 29, 'glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)': 1629, 'glued faces reading another shape (sheet, face, sheet, face)': 8, 'pieces read as two shapes (sheet: count)': 8}
 === run 14 (faces of sheets 6, 9 rerun: chamber-edge copies merged) Thu Dec 31 18:30:35 UTC 2026
+sheet 0: 5552 faces, 2005 pieces, 39 regions read; 3 pieces read as two shapes
+sheet 1: 1587 faces, 480 pieces, 15 regions read
+sheet 2: 34820 faces, 12322 pieces, 75 regions read; 136 pieces read as two shapes
+sheet 3: 9635 faces, 2927 pieces, 49 regions read; 3 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
+sheet 5: 45678 faces, 15678 pieces, 55 regions read; 2 pieces read as two shapes
+sheet 6: 8599 faces, 2938 pieces, 54 regions read; 3 pieces read as two shapes
+sheet 7: 5163 faces, 1753 pieces, 29 regions read; 4 pieces read as two shapes
+sheet 8: 5804 faces, 2020 pieces, 31 regions read; 5 pieces read as two shapes
