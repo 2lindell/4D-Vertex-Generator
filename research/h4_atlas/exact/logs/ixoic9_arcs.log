@@ -321,3 +321,170 @@
   curve 2700/4268 done (17819s)
   curve 2725/4268 done (17910s)
   curve 2750/4268 done (18200s)
+  curve 2819: Singular too slow; 159 level points found numerically
+  curve 2775/4268 done (19022s)
+  curve 2832: traced from its 26 points (1 level traces had failed): 25 arcs, 0 traces failed
+  curve 2800/4268 done (19728s)
+  curve 2825/4268 done (20272s)
+  curve 2896: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 2850/4268 done (20479s)
+  curve 2916: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 2875/4268 done (20493s)
+  curve 2946: traced from its 15 points (1 level traces had failed): 14 arcs, 0 traces failed
+  curve 2900/4268 done (20522s)
+  curve 2941: traced from its 39 points (12 level traces had failed): 37 arcs, 0 traces failed
+  curve 2925/4268 done (20549s)
+  curve 2950/4268 done (20558s)
+  curve 2962: traced from its 45 points (2 level traces had failed): 41 arcs, 0 traces failed
+  curve 3041: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3038: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 2975/4268 done (20569s)
+  curve 3000/4268 done (20581s)
+  curve 3053: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2825: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+  curve 3092: traced from its 32 points (15 level traces had failed): 31 arcs, 0 traces failed
+  curve 3025/4268 done (20639s)
+  curve 3119: traced from its 31 points (14 level traces had failed): 28 arcs, 0 traces failed
+  curve 3111: traced from its 44 points (6 level traces had failed): 43 arcs, 0 traces failed
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2825: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2826: RuntimeWarning: overflow encountered in reduce
+  return sqrt(add.reduce(s, axis=axis, keepdims=keepdims))
+  curve 3050/4268 done (20700s)
+  curve 3075/4268 done (20718s)
+  curve 3190: traced from its 41 points (1 level traces had failed): 38 arcs, 1 traces failed
+  curve 3100/4268 done (20762s)
+  curve 3197: traced from its 49 points (7 level traces had failed): 48 arcs, 0 traces failed
+  curve 3125/4268 done (20797s)
+  curve 3245: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2825: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+  curve 3256: traced from its 30 points (1 level traces had failed): 27 arcs, 1 traces failed
+  curve 3241: traced from its 41 points (9 level traces had failed): 38 arcs, 0 traces failed
+  curve 3150/4268 done (20857s)
+  curve 3246: traced from its 43 points (21 level traces had failed): 41 arcs, 0 traces failed
+  curve 3286: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3282: traced from its 30 points (1 level traces had failed): 28 arcs, 0 traces failed
+  curve 3175/4268 done (20909s)
+  curve 3283: traced from its 44 points (9 level traces had failed): 42 arcs, 0 traces failed
+  curve 3200/4268 done (20950s)
+  curve 3296: traced from its 59 points (1 level traces had failed): 56 arcs, 0 traces failed
+  curve 3291: traced from its 34 points (1 level traces had failed): 32 arcs, 0 traces failed
+  curve 3225/4268 done (20992s)
+  curve 3350: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3250/4268 done (21019s)
+  curve 3373: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3368: traced from its 21 points (1 level traces had failed): 19 arcs, 1 traces failed
+  curve 3361: traced from its 33 points (3 level traces had failed): 31 arcs, 2 traces failed
+  curve 3388: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3275/4268 done (21043s)
+  curve 3400: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3423: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3300/4268 done (21054s)
+  curve 3325/4268 done (21077s)
+  curve 3431: traced from its 26 points (2 level traces had failed): 24 arcs, 2 traces failed
+  curve 3350/4268 done (21089s)
+  curve 3375/4268 done (21107s)
+  curve 3454: traced from its 46 points (6 level traces had failed): 44 arcs, 0 traces failed
+  curve 3400/4268 done (21122s)
+  curve 3555: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3425/4268 done (21141s)
+  curve 3450/4268 done (21161s)
+  curve 3544: traced from its 55 points (8 level traces had failed): 53 arcs, 0 traces failed
+  curve 3630: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3475/4268 done (21179s)
+  curve 3659: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3500/4268 done (21207s)
+  curve 3667: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3668: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3682: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3632: traced from its 28 points (12 level traces had failed): 26 arcs, 0 traces failed
+  curve 3525/4268 done (21222s)
+  curve 3696: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3627: traced from its 45 points (9 level traces had failed): 43 arcs, 0 traces failed
+  curve 3550/4268 done (21233s)
+  curve 3722: traced from its 27 points (1 level traces had failed): 25 arcs, 0 traces failed
+  curve 3728: traced from its 2 points (0 level traces had failed): 0 arcs, 2 traces failed
+  curve 3727: traced from its 2 points (0 level traces had failed): 0 arcs, 2 traces failed
+  curve 3747: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3575/4268 done (21243s)
+  curve 3757: traced from its 14 points (2 level traces had failed): 13 arcs, 0 traces failed
+  curve 3600/4268 done (21249s)
+  curve 3625/4268 done (21258s)
+  curve 3650/4268 done (21269s)
+  curve 3837: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3840: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3675/4268 done (21277s)
+  curve 3700/4268 done (21288s)
+  curve 3901: traced from its 21 points (1 level traces had failed): 20 arcs, 0 traces failed
+  curve 3913: traced from its 9 points (1 level traces had failed): 8 arcs, 0 traces failed
+  curve 3725/4268 done (21301s)
+  curve 3889: traced from its 26 points (1 level traces had failed): 25 arcs, 0 traces failed
+  curve 3750/4268 done (21309s)
+  curve 3775/4268 done (21318s)
+  curve 3995: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3800/4268 done (21326s)
+  curve 4031: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4047: traced from its 8 points (1 level traces had failed): 7 arcs, 0 traces failed
+  curve 3825/4268 done (21335s)
+  curve 4060: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4058: traced from its 20 points (1 level traces had failed): 19 arcs, 0 traces failed
+  curve 4065: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4073: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4079: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3850/4268 done (21343s)
+  curve 4096: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4098: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4017: traced from its 28 points (1 level traces had failed): 27 arcs, 1 traces failed
+  curve 4111: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4120: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3875/4268 done (21349s)
+  curve 3900/4268 done (21352s)
+  curve 4186: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 3925/4268 done (21354s)
+  curve 3950/4268 done (21358s)
+  curve 3975/4268 done (21361s)
+  curve 4261: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4263: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4000/4268 done (21364s)
+  curve 4025/4268 done (21366s)
+  curve 4050/4268 done (21368s)
+  curve 4364: traced from its 3 points (0 level traces had failed): 0 arcs, 1 traces failed
+  curve 4075/4268 done (21372s)
+  curve 4100/4268 done (21374s)
+  curve 4365: traced from its 28 points (1 level traces had failed): 26 arcs, 0 traces failed
+  curve 4125/4268 done (21375s)
+  curve 4488: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4150/4268 done (21377s)
+  curve 4175/4268 done (21379s)
+  curve 4554: traced from its 2 points (0 level traces had failed): 0 arcs, 1 traces failed
+  curve 4569: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4570: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 4200/4268 done (21383s)
+  curve 4496: traced from its 33 points (1 level traces had failed): 32 arcs, 0 traces failed
+  curve 4225/4268 done (21384s)
+  curve 4250/4268 done (21384s)
+  714271 arcs cut at an exact point they ran through
+  30541429 arcs of curves kept whole found on a further surface
+73629 arcs (792603 found twice) from 107228 level points; 144 traces failed
+    106 no arc found between its points
+    122 no arc found between its points
+    128 no arc found between its points
+    137 no arc found between its points
+    161 no arc found between its points
+    248 no arc found between its points
+    250 no arc found between its points
+    259 no arc found between its points
+    265 no arc found between its points
+    283 no arc found between its points
+    288 no arc found between its points
+    290 no arc found between its points
+    315 no arc found between its points
+    348 no arc found between its points
+    351 no arc found between its points
+    416 no arc found between its points
+    431 no arc found between its points
+    445 no arc found between its points
+    552 no arc found between its points
+    626 no arc found between its points
