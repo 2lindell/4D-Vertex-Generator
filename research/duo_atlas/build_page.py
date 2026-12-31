@@ -17,19 +17,14 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "a4_atlas"))
 import build_page as BP                               # noqa: E402
+sys.path.insert(0, HERE)
+import families as F                                  # noqa: E402
 
 GON = {2: "digon", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon",
        9: "enneagon", 10: "decagon", 11: "hendecagon", 12: "dodecagon", 16: "hexadecagon", 20: "icosagon"}
 SYMBOL = {"fullrefl_p2mm": "[+] p2mm", "fullrefl_p2mg": "[+] p2mg", "fullrefl_p2gg": "[+] p2gg",
           "fullrefl_c2mm": "[+] c2mm", "refl_pm": "[|] pm", "refl_pg": "[|] pg", "refl_cm": "[|] cm",
           "flip": "[.] p2", "trans": "[ ] p1"}
-
-
-def mirror_circle(m):
-    """For the groups with mirrors on one circle only (pro-): which circle, from the map's chamber (the other
-    angle is free)."""
-    free = m["duo"]["free"]
-    return 1 if free[1] and not free[0] else 2 if free[0] and not free[1] else None
 
 
 def symmetries():
@@ -44,11 +39,12 @@ def symmetries():
     rows.sort(key=lambda r: r[:6])
     for p, q, k, idx, key, prm, m, path in rows:
         du = m["duo"]
-        name = du["bowers"].capitalize()
-        mc = mirror_circle(m)
-        n_same = sum(1 for r in rows if r[:3] == (p, q, k) and r[6]["duo"]["bowers"] == du["bowers"])
+        own, num, also = F.pair_name(p, q, du["bowers"], du["free"])
+        name = own.capitalize() + f" ({num}" + (f"; Bowers's {also}" if also and also != own else "") + ")"
+        n_same = sum(1 for r in rows if r[:3] == (p, q, k) and r[6]["duo"]["bowers"] == du["bowers"]
+                     and r[6]["duo"]["free"] == du["free"])
         if n_same > 1:
-            name += f" ({['', p, q][mc] if mc else ''}-gon mirrored)" if mc else f" {prm}"
+            name += f" {prm}"
         out.append({"key": m["group"], "name": name, "bracket": f"{SYMBOL.get(key, key)} · {m['order']}",
                     "order": m["order"], "pair": f"{p},{q}",
                     "section": ("Duoprism" if k == 0 else "Duoantiprism") + f" {p},{q} family",
@@ -117,6 +113,13 @@ def notes_duo(g, maps, syms):
     return [{"title": "The domain", "items": dom},
             {"title": "How the map was made", "items": how},
             {"title": "Names and markers", "items": [
+                "Symmetry names: the pair's stem, then Bowers's class ending (as Bowers and Username5243 "
+                "agreed on tisdukipic): tisdippic, tiskidippic, tisdukipic, tiskidappic (kidappic: Bowers's rename of dugypic, "
+                "to match kidippic). The stem is the pair's duoprism acronym without dip (tis, thid, squip; tes for "
+                "4,4). A pro- class (mirrors on one circle only) writes the chiral polygon first, as Bowers's "
+                "protisdip (ki3 × 4) and prositdip (ki4 × 3): tisprodippic and sitprodippic, the larger polygon's "
+                "first stem, an i, then the smaller's (sit, pis, hat). In brackets: the numeric form "
+                "(3,4-prodippic, the chiral polygon first) and Bowers's own name where it differs.",
                 "Names: each shape is named from where its vertices sit on the torus (names.py). Six patterns "
                 "cover every shape: duoprism (every point of a grid), duoantiprism (a checkerboard), "
                 "prismantiprismoid (alternate one way, rows in pairs the other), truncatoprismantiprismoid (in "
@@ -125,8 +128,13 @@ def notes_duo(g, maps, syms):
                 "square or hexagonal); the names for the other pairs extend it with the two-polygon form of "
                 "polytope.net's Category A (triangular-hexagonal duoprism, smaller polygon first). The short names "
                 "in brackets are Bowers-style acronyms, also the shapes' ids (below).",
-                "Subsymmetrical: a duoprism or duoantiprism whose polygons are not regular anywhere in that part of "
-                "the chamber, as the list writes it. A prismantiprismoid is named n-2m as Klitzing's (n,2m)-pap "
+                "Di-n-gons: a duoprism or duoantiprism whose polygon is not regular in that part of the chamber has "
+                "a di-n-gon there (2n vertices, two edge lengths in turn; every such polygon of these maps is one), "
+                "and the name says so, as Username5243 proposed in place of \"subsymmetrical\": in tisdippic, the "
+                "square-ditrigonal, triangular-ditetragonal and ditrigonal-ditetragonal duoprisms. A duoprism's "
+                "polygons are in order of vertex count, a duoantiprism's by n (ditrigonal-square duoantiprism: its "
+                "triangular antiprisms come from a ditrigon, the alternated ditrigonal-octagonal duoprism); the "
+                "regular one first of two alike. A prismantiprismoid is named n-2m as Klitzing's (n,2m)-pap "
                 "(the edge-alternated 2n-4m duoprism): n the alternated polygon, first; n-2m and m-2n are different "
                 "shapes, and a pair of two different polygons has both. One shape can sit at two places of a map (the same regular duoprism, its "
                 "edges in different classes of the group): it has one name and two ids.",
@@ -135,7 +143,9 @@ def notes_duo(g, maps, syms):
                 "Klitzing's are kept where he gives one; the rest are built the same way: the polygons' stems, "
                 "smaller first (a prismantiprismoid's alternated one first), then dip (duoprism), dap "
                 "(duoantiprism), pap (prismantiprismoid), and, new, tapap (truncatoprismantiprismoid), snap "
-                "(snub prismantiprismoid), tetswip (tetraswirlprism); sub in front for subsymmetrical. New stems: "
+                "(snub prismantiprismoid), tetswip (tetraswirlprism). A di-n-gon's stem is di and its first stem "
+                "(dit, dis, dipe, diha, ...), with an i after a first stem that ends in a consonant: siditdip "
+                "(square-ditrigonal duoprism), tidisdip, ditidisdip, ditisdap. New stems: "
                 "ted 14, oked 18, ic 20, itet 24, iok 28, trid 32, trih 36, tek 40 (first: teda, okeda, ica, ...).",
                 "Markers: each shape is marked at the point of equal β of its place (the uniform points of the "
                 "reflection group whose chamber is drawn), except where the pair's duoprism group (its Wythoffian "

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtriddap",
+"id": "ditdap",
 "key": "82d933507f27",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -109,18 +109,18 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": true,
+"listed": false,
 "symbol": "circle",
 "cells": "3×[6v8f] + 3×[6v8f] + 3×[6v8f] + 3×[6v8f] + 18×[4v4f]",
 "faces": "6×3g + 6×3g + 18×3g + 18×3g + 18×3g + 18×3g",
 "edges": "9×4 + 9×4 + 9×4 + 9×4 + 18×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular Duoantiprism (Subtriddap)",
-"short": "subtriddap"
+"name": "Ditrigonal Duoantiprism (Ditdap)",
+"short": "ditdap"
 },
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "key": "d50de70b1a75",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,8 +144,8 @@
 "edges": "9×3 + 9×3 + 18×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Hexagonal Duoprism (Subthiddip)",
-"short": "subthiddip"
+"name": "Triangular-Ditrigonal Duoprism (Tiditdip)",
+"short": "tiditdip"
 },
 {
 "id": "triddip",
@@ -230,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "verts": [
 [
 0.166544,
@@ -257,7 +257,7 @@
 ]
 },
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "verts": [
 [
 0.166544,
@@ -369,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "subtriddap",
+"id": "ditdap",
 "q": [
 0.0,
 0.0,
@@ -379,7 +379,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.683012701892, 0.183012701892"
 },
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "q": [
 0.035195,
 0.0,

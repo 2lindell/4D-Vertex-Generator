@@ -14,8 +14,10 @@ hexagonal duoprism", smaller polygon first, as polytope.net's Category A does):
   period 4, rows shifted 0,2,1,3 snub m-n prismantiprismoid, /4, /4      (list: snub triangular prismantiprismoid)
   period 4, rows shifted 0,1,2,3 m-n tetraswirlprism, /4, /4             (list: triangular tetraswirlprism)
 
-A product or checkerboard whose polygons are not regular (angles not evenly spaced at the chamber's centre, so in no
-seed of that place) is "subsymmetrical", as the list writes it. Each name is checked to come with one set of counts
+A product or checkerboard whose polygon is not regular (angles not evenly spaced at the chamber's centre, so in no
+seed of that place) has a di-n-gon there (two gaps in turn: checked on every such shape), named as Username5243
+proposed in place of the list's "subsymmetrical": square-ditrigonal duoprism, ditrigonal-square duoantiprism.
+Each name is checked to come with one set of counts
 (vertices / cells / faces / edges) for its pair on every map. Shapes the list names directly are marked "listed".
 Short names (also the ids): Klitzing's (polytope.net Category A agrees up to decagons) where given, else built the same
 way (short_of below); shortids.json keeps one id per shape across all maps.
@@ -73,7 +75,7 @@ STEM_S = {2: "di", 3: "tri", 4: "is", 5: "pe", 6: "hi", 7: "he", 8: "o", 9: "en"
 STEM_N = {2: "di", 3: "tri", 4: "squi", 5: "pe", 6: "hi", 7: "he", 8: "o", 9: "e", 10: "de", 12: "twa", 14: "ted",
           16: "hed", 18: "oked", 20: "ic", 24: "itet", 28: "iok", 32: "trid", 36: "trih", 40: "tek"}
 # the endings: prismantiprismoids "pap" (Klitzing's tispap, thipap, shipap) and, new, "tapap" (truncato-),
-# "snap" (snub) and "tetswip" (tetraswirlprism); subsymmetrical shapes put "sub" in front
+# "snap" (snub) and "tetswip" (tetraswirlprism); a di-n-gon's stem is STEM_DI (short_di)
 END = {"duoprism": "dip", "duoantiprism": "dap", "prismantiprismoid": "pap", "truncatoprismantiprismoid": "tapap",
        "snub prismantiprismoid": "snap", "tetraswirlprism": "tetswip"}
 
@@ -91,7 +93,7 @@ def stem(m, n, ordered=False):
 
 
 def short_of(kind, mn):
-    """the shape's short name (no "sub"); Klitzing's own where he gives one."""
+    """the shape's short name (regular polygons); Klitzing's own where he gives one."""
     m, n = mn
     key = tuple(sorted(mn))
     if kind == "duoprism" and key in SHORT:
@@ -124,6 +126,12 @@ def pair(m, n):
 def even(vals):
     d = np.diff(sorted(vals) + [sorted(vals)[0] + 1])
     return bool(np.allclose(d, d[0], atol=1e-6))
+
+
+def alternate(vals):
+    """two gaps in turn (a di-n-gon)."""
+    d = np.diff(sorted(vals) + [sorted(vals)[0] + 1])
+    return len(d) % 2 == 0 and bool(np.allclose(d[0::2], d[0], atol=1e-6)) and bool(np.allclose(d[1::2], d[1], atol=1e-6))
 
 
 def orbit(G, seed):
@@ -207,8 +215,33 @@ def classify(pts):
     return None, (na, nb), reg, None
 
 
-def name_of(kind, mn, reg, extra):
+# a di-n-gon (2n vertices, two edge lengths in turn: the polygon of a shape that is not regular in its place, as
+# Username5243 names them) takes the -gonal adjective: ditrigonal, ditetragonal, dipentagonal, ...
+GONAL = {**ADJ, 3: "trigonal", 4: "tetragonal"}
+# its stem in the short names: di + the polygon's first stem (dipe for 5, as dip ends the duoprisms)
+STEM_DI = {k: "di" + v for k, v in STEM_F.items()}
+STEM_DI[5] = "dipe"
+
+
+def sides_of(kind, mn, di):
+    """The two polygons as (n, di) in the name's order: a duoprism's by vertex count (a di-n-gon has 2n), a
+    duoantiprism's by n; the regular one first of two alike."""
+    if kind == "duoprism":
+        sd = [(m // 2, True) if d else (m, False) for m, d in zip(mn, di)]
+        return sorted(sd, key=lambda s: (2 * s[0] if s[1] else s[0], s[1]))
+    return sorted(zip(mn, di), key=lambda s: (s[0], s[1]))
+
+
+def adj_of(side):
+    n, d = side
+    return "di" + GONAL[n] if d else ADJ[n]
+
+
+def name_of(kind, mn, reg, extra, di=(False, False)):
     m, n = mn
+    if kind in ("duoprism", "duoantiprism") and any(di):
+        a, b = sides_of(kind, mn, di)
+        return f"{adj_of(a)} {kind}" if a == b else f"{adj_of(a)}-{adj_of(b)} {kind}"
     if kind == "duoprism":
         base = "tesseract" if (m, n) == (4, 4) else f"{pair(m, n)} duoprism"
     elif kind == "prismantiprismoid":         # (ordered: the alternated polygon first)
@@ -217,9 +250,19 @@ def name_of(kind, mn, reg, extra):
         base = f"snub {pair(m, n)} prismantiprismoid"
     else:
         base = f"{pair(m, n)} {kind}"
-    if kind in ("duoprism", "duoantiprism") and not reg:
-        base = "subsymmetrical " + base
     return base
+
+
+def short_di(kind, mn, di):
+    """The short name of a duoprism or duoantiprism with a di-n-gon: the two stems (STEM_F, STEM_DI) in the name's
+    order, an i between them after a consonant, then dip or dap (one stem, doubled d after a vowel, for two alike)."""
+    a, b = sides_of(kind, mn, di)
+    st = lambda s: STEM_DI[s[0]] if s[1] else STEM_F[s[0]]     # noqa: E731
+    end = END[kind]
+    if a == b:
+        return st(a) + ("d" if st(a)[-1] in "aeiou" else "") + end
+    f = st(a)
+    return f + ("" if f[-1] in "aeiou" else "i") + st(b) + end
 
 
 def title(nm):
@@ -233,15 +276,20 @@ def name_types(m, G, counts=None, unnamed=None):
     for t in m["types"]:
         if t.get("dim") == "flat" or "seed" not in t:
             continue
-        kind, mn, reg, extra = classify(orbit(G, t["seed"]))
+        pts = orbit(G, t["seed"])
+        kind, mn, reg, extra = classify(pts)
         if kind is None:
             if unnamed is not None:
                 unnamed.append((m["group"], t["id"], mn))
             continue
-        nm = name_of(kind, mn, reg, extra)
-        e = {"name": nm, "short": ("sub" if not reg and kind in ("duoprism", "duoantiprism") else "")
-                     + short_of(kind, mn)}
-        if (kind,) + tuple(sorted(mn)) in LISTED:
+        di = (False, False)
+        if kind in ("duoprism", "duoantiprism") and not reg:
+            di = tuple(not even(v) for v in ({p[0] for p in pts}, {p[1] for p in pts}))
+            for v, d in zip(({p[0] for p in pts}, {p[1] for p in pts}), di):
+                assert not d or alternate(v), (m["group"], t["id"])     # (every such polygon is a di-n-gon)
+        nm = name_of(kind, mn, reg, extra, di)
+        e = {"name": nm, "short": short_di(kind, mn, di) if any(di) else short_of(kind, mn)}
+        if not any(di) and (kind,) + tuple(sorted(mn)) in LISTED:
             e["listed"] = True
         names[t["id"]] = e
         t["name"] = title(nm) + f" ({e['short'].capitalize()})"

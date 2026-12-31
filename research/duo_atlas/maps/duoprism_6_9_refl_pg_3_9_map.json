@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtedap-3",
+"id": "tidiedap-2",
 "key": "66aad23ae7ea",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "54×3 + 54×3 + 54×4 + 54×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Enneagonal Duoantiprism (Subtedap)",
-"short": "subtedap"
+"name": "Triangular-Dienneagonal Duoantiprism (Tidiedap)",
+"short": "tidiedap"
 },
 {
 "id": "hendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtedap-3",
+"id": "tidiedap-2",
 "q": [
 0.0,
 0.0,

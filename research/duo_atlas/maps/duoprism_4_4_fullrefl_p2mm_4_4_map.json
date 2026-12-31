@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subodip",
+"id": "disdip",
 "key": "1cb62cac1d41",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -109,18 +109,18 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": true,
+"listed": false,
 "symbol": "circle",
 "cells": "4×[16v10f] + 4×[16v10f] + 4×[16v10f] + 4×[16v10f]",
 "faces": "8×8g + 8×8g + 16×4g + 16×4g + 16×4g + 16×4g",
 "edges": "32×3 + 32×3 + 32×3 + 32×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal Duoprism (Subodip)",
-"short": "subodip"
+"name": "Ditetragonal Duoprism (Disdip)",
+"short": "disdip"
 },
 {
-"id": "subsodip",
+"id": "sidisdip",
 "key": "ad5fabd6be5d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,8 +144,8 @@
 "edges": "16×3 + 16×3 + 32×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Octagonal Duoprism (Subsodip)",
-"short": "subsodip"
+"name": "Square-Ditetragonal Duoprism (Sidisdip)",
+"short": "sidisdip"
 },
 {
 "id": "tes",
@@ -230,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "subsodip",
+"id": "sidisdip",
 "verts": [
 [
 0.127273,
@@ -257,7 +257,7 @@
 ]
 },
 {
-"id": "subsodip",
+"id": "sidisdip",
 "verts": [
 [
 0.127273,
@@ -369,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "subodip",
+"id": "disdip",
 "q": [
 -0.0,
 -0.0,
@@ -379,7 +379,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "subsodip",
+"id": "sidisdip",
 "q": [
 0.026254,
 -0.0,

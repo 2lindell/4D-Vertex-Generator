@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subookeddip-2",
+"id": "odiedip",
 "key": "997cb9ef46d4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Octadecagonal Duoprism (Subookeddip)",
-"short": "subookeddip"
+"name": "Octagonal-Dienneagonal Duoprism (Odiedip)",
+"short": "odiedip"
 },
 {
 "id": "oedip-2",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subookeddip-2",
+"id": "odiedip",
 "q": [
 0.0,
 0.0,

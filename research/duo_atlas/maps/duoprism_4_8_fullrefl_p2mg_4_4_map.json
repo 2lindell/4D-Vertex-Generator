@@ -147,7 +147,7 @@
 "short": "sheddip"
 },
 {
-"id": "subodip-3",
+"id": "odisdip-2",
 "key": "96beae382cdb",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -163,18 +163,18 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": true,
+"listed": false,
 "symbol": "square",
 "cells": "4×[16v10f] + 4×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 32×4g + 32×4g",
 "edges": "32×3 + 32×3 + 32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Subsymmetrical Octagonal Duoprism (Subodip)",
-"short": "subodip"
+"name": "Octagonal-Ditetragonal Duoprism (Odisdip)",
+"short": "odisdip"
 },
 {
-"id": "subsquiddap-2",
+"id": "sidisdap",
 "key": "29445c4a5a0c",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -190,15 +190,15 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": true,
+"listed": false,
 "symbol": "square",
 "cells": "4×[8v10f] + 4×[8v10f] + 8×[8v10f] + 32×[4v4f]",
 "faces": "8×4g + 8×4g + 32×3g + 32×3g + 64×3g",
 "edges": "32×3 + 32×3 + 32×4 + 32×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Square Duoantiprism (Subsquiddap)",
-"short": "subsquiddap"
+"name": "Square-Ditetragonal Duoantiprism (Sidisdap)",
+"short": "sidisdap"
 },
 {
 "id": "sodip-2",
@@ -334,7 +334,7 @@
 ]
 },
 {
-"id": "subodip-3",
+"id": "odisdip-2",
 "verts": [
 [
 0.127273,
@@ -361,7 +361,7 @@
 ]
 },
 {
-"id": "subsquiddap-2",
+"id": "sidisdap",
 "verts": [
 [
 0.127273,
@@ -508,7 +508,7 @@
 "seed": "0.454181548250, 0.000000000000, 0.873790584722, 0.173807753801"
 },
 {
-"id": "subodip-3",
+"id": "odisdip-2",
 "q": [
 -0.0,
 -0.026254,
@@ -518,7 +518,7 @@
 "seed": "0.873790584722, 0.173807753801, 0.419609036472, 0.173807753801"
 },
 {
-"id": "subsquiddap-2",
+"id": "sidisdap",
 "q": [
 -0.0,
 0.026254,

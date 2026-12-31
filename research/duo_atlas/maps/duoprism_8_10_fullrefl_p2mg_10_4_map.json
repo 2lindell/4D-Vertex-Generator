@@ -120,7 +120,7 @@
 "short": "daopap"
 },
 {
-"id": "suboicdip-3",
+"id": "odidadip-2",
 "key": "ec470e127e86",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Octagonal-Icosagonal Duoprism (Suboicdip)",
-"short": "suboicdip"
+"name": "Octagonal-Didecagonal Duoprism (Odidadip)",
+"short": "odidadip"
 },
 {
-"id": "subsquadedap-2",
+"id": "sididadap",
 "key": "4ece08464f13",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Decagonal Duoantiprism (Subsquadedap)",
-"short": "subsquadedap"
+"name": "Square-Didecagonal Duoantiprism (Sididadap)",
+"short": "sididadap"
 },
 {
 "id": "daheddip-8",
@@ -332,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "suboicdip-3",
+"id": "odidadip-2",
 "verts": [
 [
 -0.126307,
@@ -359,7 +359,7 @@
 ]
 },
 {
-"id": "subsquadedap-2",
+"id": "sididadap",
 "verts": [
 [
 0.126307,
@@ -523,7 +523,7 @@
 "seed": "0.365954591423, 0.072792894133, 0.924921416199, 0.072792894133"
 },
 {
-"id": "suboicdip-3",
+"id": "odidadip-2",
 "q": [
 -0.005095,
 -0.0,
@@ -533,7 +533,7 @@
 "seed": "0.185557241105, 0.076860325862, 0.976603036494, 0.076860325862"
 },
 {
-"id": "subsquadedap-2",
+"id": "sididadap",
 "q": [
 0.005095,
 -0.0,

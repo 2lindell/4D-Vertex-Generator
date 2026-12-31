@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsodap-3",
+"id": "sidiodap-2",
 "key": "1739af73dbda",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "64×3 + 64×3 + 64×4 + 64×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Octagonal Duoantiprism (Subsodap)",
-"short": "subsodap"
+"name": "Square-Dioctagonal Duoantiprism (Sidiodap)",
+"short": "sidiodap"
 },
 {
 "id": "odip-6",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subsodap-3",
+"id": "sidiodap-2",
 "q": [
 -0.0,
 -0.0,

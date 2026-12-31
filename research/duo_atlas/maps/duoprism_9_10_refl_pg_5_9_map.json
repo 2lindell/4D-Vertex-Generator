@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subpeendap-3",
+"id": "pidiedap-2",
 "key": "75ff34c7f6c8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "90×3 + 90×3 + 90×4 + 90×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Enneagonal Duoantiprism (Subpeendap)",
-"short": "subpeendap"
+"name": "Pentagonal-Dienneagonal Duoantiprism (Pidiedap)",
+"short": "pidiedap"
 },
 {
 "id": "edidip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subpeendap-3",
+"id": "pidiedap-2",
 "q": [
 0.0,
 0.0,

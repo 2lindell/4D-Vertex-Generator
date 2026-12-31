@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdihiddap-2",
+"id": "didihadap-2",
 "key": "16aa64ae3c37",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "12×4 + 24×3 + 24×4 + 24×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Hexagonal Duoantiprism (Subdihiddap)",
-"short": "subdihiddap"
+"name": "Digonal-Dihexagonal Duoantiprism (Didihadap)",
+"short": "didihadap"
 },
 {
 "id": "shiddip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subdihiddap-2",
+"id": "didihadap-2",
 "q": [
 -0.0,
 0.0,

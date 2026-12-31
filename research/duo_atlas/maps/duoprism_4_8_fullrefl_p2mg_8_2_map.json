@@ -120,7 +120,7 @@
 "short": "oispap"
 },
 {
-"id": "subsheddip-2",
+"id": "sidiodip-2",
 "key": "24330c9a333b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "32×3 + 32×3 + 32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Square-Hexadecagonal Duoprism (Subsheddip)",
-"short": "subsheddip"
+"name": "Square-Dioctagonal Duoprism (Sidiodip)",
+"short": "sidiodip"
 },
 {
-"id": "subdiodap",
+"id": "didiodap",
 "key": "4990b6b5ae3b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Digonal-Octagonal Duoantiprism (Subdiodap)",
-"short": "subdiodap"
+"name": "Digonal-Dioctagonal Duoantiprism (Didiodap)",
+"short": "didiodap"
 },
 {
 "id": "odip-5",
@@ -309,7 +309,7 @@
 ],
 "walls": [
 {
-"id": "subsheddip-2",
+"id": "sidiodip-2",
 "verts": [
 [
 -0.230775,
@@ -336,7 +336,7 @@
 ]
 },
 {
-"id": "subdiodap",
+"id": "didiodap",
 "verts": [
 [
 0.230775,
@@ -500,7 +500,7 @@
 "seed": "0.229234491581, 0.094952035377, 0.964064193830, 0.094952035377"
 },
 {
-"id": "subsheddip-2",
+"id": "sidiodip-2",
 "q": [
 -0.004351,
 0.0,
@@ -510,7 +510,7 @@
 "seed": "0.097088811363, 0.097088811363, 0.985759244503, 0.097088811363"
 },
 {
-"id": "subdiodap",
+"id": "didiodap",
 "q": [
 0.004351,
 0.0,

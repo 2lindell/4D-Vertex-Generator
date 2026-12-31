@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subphedap-3",
+"id": "pidihedap-2",
 "key": "ca122d8799af",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Heptagonal Duoantiprism (Subphedap)",
-"short": "subphedap"
+"name": "Pentagonal-Diheptagonal Duoantiprism (Pidihedap)",
+"short": "pidihedap"
 },
 {
 "id": "hedadip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subphedap-3",
+"id": "pidihedap-2",
 "q": [
 0.0,
 0.0,

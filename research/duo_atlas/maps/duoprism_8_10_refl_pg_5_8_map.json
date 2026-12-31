@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subpodap-3",
+"id": "pidiodap-2",
 "key": "a417fdf8ce77",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Octagonal Duoantiprism (Subpodap)",
-"short": "subpodap"
+"name": "Pentagonal-Dioctagonal Duoantiprism (Pidiodap)",
+"short": "pidiodap"
 },
 {
 "id": "odedip-8",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subpodap-3",
+"id": "pidiodap-2",
 "q": [
 -0.0,
 0.0,

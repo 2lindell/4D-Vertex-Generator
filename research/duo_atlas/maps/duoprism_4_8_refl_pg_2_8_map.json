@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdiodap-2",
+"id": "didiodap-2",
 "key": "ce0686f9233e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Octagonal Duoantiprism (Subdiodap)",
-"short": "subdiodap"
+"name": "Digonal-Dioctagonal Duoantiprism (Didiodap)",
+"short": "didiodap"
 },
 {
 "id": "sodip-2",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subdiodap-2",
+"id": "didiodap-2",
 "q": [
 -0.0,
 -0.0,

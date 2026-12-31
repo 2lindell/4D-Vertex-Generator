@@ -87,15 +87,39 @@ def kingdom(G):
 
 def bowers_name(key, prm, G):
     """Bowers's name of the group's class: the classes he splits by lattice (p1, p2: rectangular -> kidippic,
-    dukipic; centred -> dugypic, dukappic) and the swapturn groups (iodippic at (n, 0), iodugypic at (n, n))."""
+    dukipic; centred -> kidappic (Bowers's rename of dugypic), dukappic) and the swapturn groups (iodippic at (n, 0), iodugypic at (n, n))."""
     if key in ("trans", "flip"):
         lat = {t for A, t in G if A == I}
         rect = len(lat) == len({t[0] for t in lat}) * len({t[1] for t in lat})
-        return {"trans": ("dukipic", "dukappic"), "flip": ("kidippic", "dugypic")}[key][0 if rect else 1]
+        return {"trans": ("dukipic", "dukappic"), "flip": ("kidippic", "kidappic")}[key][0 if rect else 1]
     if key == "swapturn":
         a, b = prm
         return "iodippic" if b == 0 else "iodugypic" if a == b else f"{a},{b}-bigyroic"
     return T.CLASSES[key].bowers.split(";")[0].split("(")[0].split(",")[0].strip()
+
+
+# Each symmetry's name for its polygon pair (as Bowers and Username5243 agreed on tisdukipic): the pair's stem, then
+# the class ending (dippic, prodippic, kidappic, ...). The stem is the pair's duoprism acronym without "dip" (tis,
+# thid, squip; tes for 4,4). A class with mirrors on one circle only (pro-) writes the chiral polygon (the free circle's)
+# first, as Bowers's protisdip (ki3 x 4) and prositdip (ki4 x 3): the larger one first is its first stem, an i, then the
+# smaller's (sit, pis, hat); the numeric form ("3,4-prodippic", Username5243's) takes that order too.
+BOWERS_OWN = {(3, 4, "prodippic", 1): "protisdip", (3, 4, "prodippic", 2): "prositdip", (3, 4, "dukipic", 0): "tisdukipic"}
+
+
+def pair_name(p, q, bowers, free):
+    """-> (name, numeric name, Bowers's own name or None) of the class `bowers` on the p,q pair; free: the map's
+    (circle 1 free, circle 2 free), the circles without a mirror."""
+    import names as N                                   # (the acronym stems live with the shape names)
+    chiral = 1 if free[0] and not free[1] else 2 if free[1] and not free[0] else 0
+    if p == q:
+        st = "tes" if p == 4 else N.SHORT[(p, p)][:-3]
+    elif chiral == 2:                                   # (the second polygon chiral: written first)
+        f, s = N.STEM_F[q], N.STEM_F[p]
+        st = f + ("" if f[-1] in "aeiou" else "i") + s
+    else:
+        st = N.SHORT[(p, q)][:-3]
+    num = f"{q},{p}" if chiral == 2 and p != q else f"{p},{q}"
+    return st + bowers, f"{num}-{bowers}", BOWERS_OWN.get((p, q, bowers, chiral if p != q else 0))
 
 
 def full_group(kind, p, q):

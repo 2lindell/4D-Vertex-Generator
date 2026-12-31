@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subeokeddip",
+"id": "ediedip",
 "key": "fbe7ab401276",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "81×3 + 81×3 + 162×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Enneagonal-Octadecagonal Duoprism (Subeokeddip)",
-"short": "subeokeddip"
+"name": "Enneagonal-Dienneagonal Duoprism (Ediedip)",
+"short": "ediedip"
 },
 {
 "id": "edip",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subeokeddip",
+"id": "ediedip",
 "q": [
 0.0,
 0.0,

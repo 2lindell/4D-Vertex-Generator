@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subeteddip",
+"id": "edihedip",
 "key": "54c9ab5013f4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Enneagonal-Tetradecagonal Duoprism (Subeteddip)",
-"short": "subeteddip"
+"name": "Enneagonal-Diheptagonal Duoprism (Edihedip)",
+"short": "edihedip"
 },
 {
 "id": "heendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subeteddip",
+"id": "edihedip",
 "q": [
 0.0,
 0.0,

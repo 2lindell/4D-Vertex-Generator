@@ -147,7 +147,7 @@
 "short": "titwadip"
 },
 {
-"id": "subhiddip-3",
+"id": "haditdip-2",
 "key": "6688198e15c0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -163,18 +163,18 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": true,
+"listed": false,
 "symbol": "square",
 "cells": "3×[12v8f] + 3×[12v8f] + 6×[12v8f]",
 "faces": "6×6g + 6×6g + 18×4g + 18×4g",
 "edges": "18×3 + 18×3 + 18×3 + 18×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Subsymmetrical Hexagonal Duoprism (Subhiddip)",
-"short": "subhiddip"
+"name": "Hexagonal-Ditrigonal Duoprism (Haditdip)",
+"short": "haditdip"
 },
 {
-"id": "subtriddap-2",
+"id": "tiditdap",
 "key": "1dafbace69c5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -190,15 +190,15 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": true,
+"listed": false,
 "symbol": "square",
 "cells": "3×[6v8f] + 3×[6v8f] + 6×[6v8f] + 18×[4v4f]",
 "faces": "6×3g + 6×3g + 18×3g + 18×3g + 36×3g",
 "edges": "18×3 + 18×3 + 18×4 + 18×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Triangular Duoantiprism (Subtriddap)",
-"short": "subtriddap"
+"name": "Triangular-Ditrigonal Duoantiprism (Tiditdap)",
+"short": "tiditdap"
 },
 {
 "id": "thiddip",
@@ -334,7 +334,7 @@
 ]
 },
 {
-"id": "subhiddip-3",
+"id": "haditdip-2",
 "verts": [
 [
 0.166544,
@@ -361,7 +361,7 @@
 ]
 },
 {
-"id": "subtriddap-2",
+"id": "tiditdap",
 "verts": [
 [
 0.166544,
@@ -508,7 +508,7 @@
 "seed": "0.459700843381, 0.000000000000, 0.857813451890, 0.229850421690"
 },
 {
-"id": "subhiddip-3",
+"id": "haditdip-2",
 "q": [
 0.0,
 -0.035195,
@@ -518,7 +518,7 @@
 "seed": "0.857813451890, 0.229850421690, 0.398112608509, 0.229850421690"
 },
 {
-"id": "subtriddap-2",
+"id": "tiditdap",
 "q": [
 0.0,
 0.035195,

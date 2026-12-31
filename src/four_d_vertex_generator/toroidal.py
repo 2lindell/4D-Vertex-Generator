@@ -104,7 +104,7 @@ _add("trans", "[ ] p1", "torus translation group (chiral)",
      lambda m, n, s: m >= 1 and n >= 1 and s in _s_range(m, n),
      _trans)
 _add("flip", "[.] p2", "torus flip group (chiral)",
-     "kidippic, dugypic (axis-aligned lattices); spyric (swirl pyramid); gyroic (oblique lattices)", ("m", "n", "s"),
+     "kidippic, kidappic (once dugypic; axis-aligned lattices); spyric (swirl pyramid); gyroic (oblique lattices)", ("m", "n", "s"),
      lambda m, n, s: 2 * m * n,
      lambda m, n, s: m >= 1 and n >= 1 and (m, n) not in ((1, 1), (2, 1)) and s in _s_range(m, n),
      lambda m, n, s: [*_trans(m, n, s), (_NEG, _Z)])

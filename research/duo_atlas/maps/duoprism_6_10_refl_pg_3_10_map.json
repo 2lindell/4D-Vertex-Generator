@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtradedap-3",
+"id": "tididadap-2",
 "key": "d27ce15ae2e4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "60×3 + 60×3 + 60×4 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Decagonal Duoantiprism (Subtradedap)",
-"short": "subtradedap"
+"name": "Triangular-Didecagonal Duoantiprism (Tididadap)",
+"short": "tididadap"
 },
 {
 "id": "hadedip-7",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtradedap-3",
+"id": "tididadap-2",
 "q": [
 0.0,
 0.0,

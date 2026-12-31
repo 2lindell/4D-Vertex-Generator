@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subodedip-2",
+"id": "disidadip",
 "key": "6a644279a6f7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Decagonal Duoprism (Subodedip)",
-"short": "subodedip"
+"name": "Ditetragonal-Decagonal Duoprism (Disidadip)",
+"short": "disidadip"
 },
 {
 "id": "squadedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subodedip-2",
+"id": "disidadip",
 "q": [
 -0.0,
 0.0,

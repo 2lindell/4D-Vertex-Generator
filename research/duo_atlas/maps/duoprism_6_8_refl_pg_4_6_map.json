@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subshiddap-3",
+"id": "sidihadap-2",
 "key": "e721879c79b1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "48×3 + 48×3 + 48×4 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Hexagonal Duoantiprism (Subshiddap)",
-"short": "subshiddap"
+"name": "Square-Dihexagonal Duoantiprism (Sidihadap)",
+"short": "sidihadap"
 },
 {
 "id": "hodip-8",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subshiddap-3",
+"id": "sidihadap-2",
 "q": [
 0.0,
 -0.0,

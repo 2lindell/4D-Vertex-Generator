@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtedap",
+"id": "ditidiedap",
 "key": "10db52d79eb1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "27×4 + 27×4 + 27×4 + 27×4 + 54×3 + 54×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Enneagonal Duoantiprism (Subtedap)",
-"short": "subtedap"
+"name": "Ditrigonal-Dienneagonal Duoantiprism (Ditidiedap)",
+"short": "ditidiedap"
 },
 {
-"id": "subtokeddip",
+"id": "tidiedip",
 "key": "4fd283437d64",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Octadecagonal Duoprism (Subtokeddip)",
-"short": "subtokeddip"
+"name": "Triangular-Dienneagonal Duoprism (Tidiedip)",
+"short": "tidiedip"
 },
 {
-"id": "subhendip",
+"id": "ditiedip",
 "key": "344230389df5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "27×3 + 27×3 + 54×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal-Enneagonal Duoprism (Subhendip)",
-"short": "subhendip"
+"name": "Ditrigonal-Enneagonal Duoprism (Ditiedip)",
+"short": "ditiedip"
 },
 {
 "id": "tedip",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subtokeddip",
+"id": "tidiedip",
 "verts": [
 [
 0.164274,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "subhendip",
+"id": "ditiedip",
 "verts": [
 [
 0.164274,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subtedap",
+"id": "ditidiedap",
 "q": [
 0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "subtokeddip",
+"id": "tidiedip",
 "q": [
 0.004844,
 0.0,
@@ -463,7 +463,7 @@
 "seed": "0.171722161647, 0.000000000000, 0.981396644583, 0.085861080823"
 },
 {
-"id": "subhendip",
+"id": "ditiedip",
 "q": [
 0.0,
 0.038147,

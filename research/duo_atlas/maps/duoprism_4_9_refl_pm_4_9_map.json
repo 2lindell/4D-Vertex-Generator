@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsokeddip",
+"id": "sidiedip",
 "key": "b989de6a0a78",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Octadecagonal Duoprism (Subsokeddip)",
-"short": "subsokeddip"
+"name": "Square-Dienneagonal Duoprism (Sidiedip)",
+"short": "sidiedip"
 },
 {
 "id": "sendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subsokeddip",
+"id": "sidiedip",
 "q": [
 0.0,
 0.0,

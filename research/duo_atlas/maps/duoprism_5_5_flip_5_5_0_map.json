@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subpedap",
+"id": "dipeddap",
 "key": "ae9e88e32a9e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "25×4 + 25×4 + 25×4 + 25×4 + 50×3 + 50×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal Duoantiprism (Subpedap)",
-"short": "subpedap"
+"name": "Dipentagonal Duoantiprism (Dipeddap)",
+"short": "dipeddap"
 },
 {
-"id": "subpadedip",
+"id": "pidipedip",
 "key": "09bf636ba2fb",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,8 +144,8 @@
 "edges": "25×3 + 25×3 + 50×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Decagonal Duoprism (Subpadedip)",
-"short": "subpadedip"
+"name": "Pentagonal-Dipentagonal Duoprism (Pidipedip)",
+"short": "pidipedip"
 },
 {
 "id": "pedip",
@@ -230,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "subpadedip",
+"id": "pidipedip",
 "verts": [
 [
 0.10273,
@@ -257,7 +257,7 @@
 ]
 },
 {
-"id": "subpadedip",
+"id": "pidipedip",
 "verts": [
 [
 0.10273,
@@ -369,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "subpedap",
+"id": "dipeddap",
 "q": [
 -0.0,
 0.0,
@@ -379,7 +379,7 @@
 "seed": "0.698401123334, 0.110615871041, 0.698401123334, 0.110615871041"
 },
 {
-"id": "subpadedip",
+"id": "pidipedip",
 "q": [
 0.020956,
 -0.0,

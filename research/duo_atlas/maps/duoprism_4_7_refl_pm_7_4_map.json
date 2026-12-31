@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subheodip",
+"id": "hedisdip",
 "key": "072842fea3d4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "28×3 + 28×3 + 56×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Heptagonal-Octagonal Duoprism (Subheodip)",
-"short": "subheodip"
+"name": "Heptagonal-Ditetragonal Duoprism (Hedisdip)",
+"short": "hedisdip"
 },
 {
 "id": "squahedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subheodip",
+"id": "hedisdip",
 "q": [
 -0.0,
 0.0,

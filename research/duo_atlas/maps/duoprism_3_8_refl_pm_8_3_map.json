@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhodip-2",
+"id": "ditiodip",
 "key": "2c2feb7ac04f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Octagonal Duoprism (Subhodip)",
-"short": "subhodip"
+"name": "Ditrigonal-Octagonal Duoprism (Ditiodip)",
+"short": "ditiodip"
 },
 {
 "id": "todip-2",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subhodip-2",
+"id": "ditiodip",
 "q": [
 0.0,
 -0.0,

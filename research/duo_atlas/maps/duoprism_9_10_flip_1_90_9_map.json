@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subedidap",
+"id": "diedidadap",
 "key": "41e27705def6",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "90×4 + 90×4 + 90×4 + 90×4 + 180×3 + 180×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Enneagonal-Decagonal Duoantiprism (Subedidap)",
-"short": "subedidap"
+"name": "Dienneagonal-Didecagonal Duoantiprism (Diedidadap)",
+"short": "diedidadap"
 },
 {
-"id": "subeicdip",
+"id": "edidadip",
 "key": "7dfeda5ebed7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Enneagonal-Icosagonal Duoprism (Subeicdip)",
-"short": "subeicdip"
+"name": "Enneagonal-Didecagonal Duoprism (Edidadip)",
+"short": "edidadip"
 },
 {
-"id": "subdaokeddip-2",
+"id": "dadiedip",
 "key": "01b6c6cde755",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Decagonal-Octadecagonal Duoprism (Subdaokeddip)",
-"short": "subdaokeddip"
+"name": "Decagonal-Dienneagonal Duoprism (Dadiedip)",
+"short": "dadiedip"
 },
 {
 "id": "edidip",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subeicdip",
+"id": "edidadip",
 "verts": [
 [
 0.057691,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "subdaokeddip-2",
+"id": "dadiedip",
 "verts": [
 [
 0.057691,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subedidap",
+"id": "diedidadap",
 "q": [
 0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.666507946395, 0.058311889459, 0.740922806025, 0.058311889459"
 },
 {
-"id": "subeicdip",
+"id": "edidadip",
 "q": [
 0.009781,
 -0.0,
@@ -463,7 +463,7 @@
 "seed": "0.411749469861, 0.000000000000, 0.908487858543, 0.071499545097"
 },
 {
-"id": "subdaokeddip-2",
+"id": "dadiedip",
 "q": [
 0.0,
 0.012302,

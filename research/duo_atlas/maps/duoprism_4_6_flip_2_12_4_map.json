@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subshiddap",
+"id": "disidihadap",
 "key": "d9f946e7162b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "24×4 + 24×4 + 24×4 + 24×4 + 48×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Hexagonal Duoantiprism (Subshiddap)",
-"short": "subshiddap"
+"name": "Ditetragonal-Dihexagonal Duoantiprism (Disidihadap)",
+"short": "disidihadap"
 },
 {
-"id": "subsitwadip",
+"id": "sidihadip",
 "key": "49ee610ffd77",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Dodecagonal Duoprism (Subsitwadip)",
-"short": "subsitwadip"
+"name": "Square-Dihexagonal Duoprism (Sidihadip)",
+"short": "sidihadip"
 },
 {
-"id": "subhodip-4",
+"id": "hadisdip",
 "key": "51ab202e49a8",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal-Octagonal Duoprism (Subhodip)",
-"short": "subhodip"
+"name": "Hexagonal-Ditetragonal Duoprism (Hadisdip)",
+"short": "hadisdip"
 },
 {
 "id": "shiddip",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subsitwadip",
+"id": "sidihadip",
 "verts": [
 [
 0.126634,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "subhodip-4",
+"id": "hadisdip",
 "verts": [
 [
 0.126634,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subshiddap",
+"id": "disidihadap",
 "q": [
 -0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.545388992412, 0.108484615623, 0.824022465290, 0.108484615623"
 },
 {
-"id": "subsitwadip",
+"id": "sidihadip",
 "q": [
 0.013197,
 0.0,
@@ -463,7 +463,7 @@
 "seed": "0.322820008484, 0.000000000000, 0.938363275643, 0.123537868883"
 },
 {
-"id": "subhodip-4",
+"id": "hadisdip",
 "q": [
 -0.0,
 0.030697,

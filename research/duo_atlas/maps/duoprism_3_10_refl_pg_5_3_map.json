@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtrapedap-3",
+"id": "ditipdap-2",
 "key": "738c2f3236b5",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "30×3 + 30×3 + 30×4 + 30×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Pentagonal Duoantiprism (Subtrapedap)",
-"short": "subtrapedap"
+"name": "Ditrigonal-Pentagonal Duoantiprism (Ditipdap)",
+"short": "ditipdap"
 },
 {
 "id": "tradedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtrapedap-3",
+"id": "ditipdap-2",
 "q": [
 0.0,
 0.0,

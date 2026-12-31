@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsquadedip",
+"id": "sidipedip",
 "key": "2de070e8cf3d",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "20×3 + 20×3 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Decagonal Duoprism (Subsquadedip)",
-"short": "subsquadedip"
+"name": "Square-Dipentagonal Duoprism (Sidipedip)",
+"short": "sidipedip"
 },
 {
 "id": "squipdip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subsquadedip",
+"id": "sidipedip",
 "q": [
 0.0,
 0.0,

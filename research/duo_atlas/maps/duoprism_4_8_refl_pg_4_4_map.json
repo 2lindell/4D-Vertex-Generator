@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsquiddap-3",
+"id": "sidisdap-2",
 "key": "6d5fac7361d8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -109,15 +109,15 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": true,
+"listed": false,
 "symbol": "circle",
 "cells": "4×[8v10f] + 4×[8v10f] + 8×[8v10f] + 32×[4v4f]",
 "faces": "8×4g + 8×4g + 32×3g + 32×3g + 32×3g + 32×3g",
 "edges": "32×3 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square Duoantiprism (Subsquiddap)",
-"short": "subsquiddap"
+"name": "Square-Ditetragonal Duoantiprism (Sidisdap)",
+"short": "sidisdap"
 },
 {
 "id": "sodip-2",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subsquiddap-3",
+"id": "sidisdap-2",
 "q": [
 -0.0,
 -0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdiisdap-2",
+"id": "didisdap-2",
 "key": "038bf04eaa5b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -109,15 +109,15 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": true,
+"listed": false,
 "symbol": "circle",
 "cells": "4×[4v4f] + 4×[4v4f] + 4×[8v10f] + 16×[4v4f]",
 "faces": "4×4g + 16×3g + 16×3g + 16×3g + 16×3g",
 "edges": "8×4 + 16×3 + 16×4 + 16×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Square Duoantiprism (Subdiisdap)",
-"short": "subdiisdap"
+"name": "Digonal-Ditetragonal Duoantiprism (Didisdap)",
+"short": "didisdap"
 },
 {
 "id": "tes",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subdiisdap-2",
+"id": "didisdap-2",
 "q": [
 -0.0,
 -0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhateddip-2",
+"id": "hadihedip",
 "key": "f47ce3648ed0",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Tetradecagonal Duoprism (Subhateddip)",
-"short": "subhateddip"
+"name": "Hexagonal-Diheptagonal Duoprism (Hadihedip)",
+"short": "hadihedip"
 },
 {
 "id": "hahedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subhateddip-2",
+"id": "hadihedip",
 "q": [
 0.0,
 0.0,

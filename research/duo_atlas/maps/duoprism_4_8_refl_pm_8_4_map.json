@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subodip-2",
+"id": "odisdip",
 "key": "2f23754220dd",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -109,15 +109,15 @@
 "bounds": [],
 "separates": [],
 "where": "region",
-"listed": true,
+"listed": false,
 "symbol": "circle",
 "cells": "4×[16v10f] + 4×[16v10f] + 8×[16v10f]",
 "faces": "8×8g + 8×8g + 32×4g + 32×4g",
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal Duoprism (Subodip)",
-"short": "subodip"
+"name": "Octagonal-Ditetragonal Duoprism (Odisdip)",
+"short": "odisdip"
 },
 {
 "id": "sodip-2",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subodip-2",
+"id": "odisdip",
 "q": [
 -0.0,
 -0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhadedip-2",
+"id": "ditidadip",
 "key": "3f853fe4f65b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoprism (Subhadedip)",
-"short": "subhadedip"
+"name": "Ditrigonal-Decagonal Duoprism (Ditidadip)",
+"short": "ditidadip"
 },
 {
 "id": "tradedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subhadedip-2",
+"id": "ditidadip",
 "q": [
 0.0,
 0.0,

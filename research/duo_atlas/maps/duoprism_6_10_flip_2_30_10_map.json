@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhadedap",
+"id": "dihadidadap",
 "key": "bc1c99449bce",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "60×4 + 60×4 + 60×4 + 60×4 + 120×3 + 120×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoantiprism (Subhadedap)",
-"short": "subhadedap"
+"name": "Dihexagonal-Didecagonal Duoantiprism (Dihadidadap)",
+"short": "dihadidadap"
 },
 {
-"id": "subhaicdip-2",
+"id": "hadidadip",
 "key": "f59869b4835e",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Hexagonal-Icosagonal Duoprism (Subhaicdip)",
-"short": "subhaicdip"
+"name": "Hexagonal-Didecagonal Duoprism (Hadidadip)",
+"short": "hadidadip"
 },
 {
-"id": "subdatwadip-2",
+"id": "dadihadip",
 "key": "3bc6addb0e8a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Decagonal-Dodecagonal Duoprism (Subdatwadip)",
-"short": "subdatwadip"
+"name": "Decagonal-Dihexagonal Duoprism (Dadihadip)",
+"short": "dadihadip"
 },
 {
 "id": "hadedip-7",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subhaicdip-2",
+"id": "hadidadip",
 "verts": [
 [
 0.085799,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "subdatwadip-2",
+"id": "dadihadip",
 "verts": [
 [
 0.085799,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subhadedap",
+"id": "dihadidadap",
 "q": [
 0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.510780350544, 0.067245508868, 0.854435203261, 0.067245508868"
 },
 {
-"id": "subhaicdip-2",
+"id": "hadidadip",
 "q": [
 0.007221,
 -0.0,
@@ -463,7 +463,7 @@
 "seed": "0.290105882000, 0.000000000000, 0.954044459610, 0.075084927358"
 },
 {
-"id": "subdatwadip-2",
+"id": "dadihadip",
 "q": [
 0.0,
 0.021168,

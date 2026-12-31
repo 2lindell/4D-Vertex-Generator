@@ -120,7 +120,7 @@
 "short": "ehipap"
 },
 {
-"id": "subhaokeddip-3",
+"id": "hadiedip-2",
 "key": "0e6f6cd8352b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "54×3 + 54×3 + 54×3 + 54×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Hexagonal-Octadecagonal Duoprism (Subhaokeddip)",
-"short": "subhaokeddip"
+"name": "Hexagonal-Dienneagonal Duoprism (Hadiedip)",
+"short": "hadiedip"
 },
 {
-"id": "subtedap-2",
+"id": "tidiedap",
 "key": "a9d130a07926",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "54×3 + 54×3 + 54×4 + 54×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Enneagonal Duoantiprism (Subtedap)",
-"short": "subtedap"
+"name": "Triangular-Dienneagonal Duoantiprism (Tidiedap)",
+"short": "tidiedap"
 },
 {
 "id": "etwadip",
@@ -332,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "subhaokeddip-3",
+"id": "hadiedip-2",
 "verts": [
 [
 -0.164274,
@@ -359,7 +359,7 @@
 ]
 },
 {
-"id": "subtedap-2",
+"id": "tidiedap",
 "verts": [
 [
 0.164274,
@@ -523,7 +523,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "subhaokeddip-3",
+"id": "hadiedip-2",
 "q": [
 -0.004844,
 0.0,
@@ -533,7 +533,7 @@
 "seed": "0.148715754379, 0.085861080823, 0.981396644583, 0.085861080823"
 },
 {
-"id": "subtedap-2",
+"id": "tidiedap",
 "q": [
 0.004844,
 0.0,

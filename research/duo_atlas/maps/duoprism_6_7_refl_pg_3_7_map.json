@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subthedap-3",
+"id": "tidihedap-2",
 "key": "b538daf9f136",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "42×3 + 42×3 + 42×4 + 42×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Heptagonal Duoantiprism (Subthedap)",
-"short": "subthedap"
+"name": "Triangular-Diheptagonal Duoantiprism (Tidihedap)",
+"short": "tidihedap"
 },
 {
 "id": "hahedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subthedap-3",
+"id": "tidihedap-2",
 "q": [
 0.0,
 0.0,

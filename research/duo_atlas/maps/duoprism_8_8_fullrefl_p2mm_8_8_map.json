@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subheddip",
+"id": "dioddip",
 "key": "fc078d95ba66",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "128×3 + 128×3 + 128×3 + 128×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexadecagonal Duoprism (Subheddip)",
-"short": "subheddip"
+"name": "Dioctagonal Duoprism (Dioddip)",
+"short": "dioddip"
 },
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "key": "7718bc603733",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,8 +144,8 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Octagonal-Hexadecagonal Duoprism (Suboheddip)",
-"short": "suboheddip"
+"name": "Octagonal-Dioctagonal Duoprism (Odiodip)",
+"short": "odiodip"
 },
 {
 "id": "odip-6",
@@ -230,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "verts": [
 [
 0.064839,
@@ -257,7 +257,7 @@
 ]
 },
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "verts": [
 [
 0.064839,
@@ -369,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "subheddip",
+"id": "dioddip",
 "q": [
 -0.0,
 -0.0,
@@ -379,7 +379,7 @@
 "seed": "0.703701868763, 0.069308584600, 0.703701868763, 0.069308584600"
 },
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "q": [
 0.013068,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "suboedip",
+"id": "disiedip",
 "key": "8471873af67a",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Enneagonal Duoprism (Suboedip)",
-"short": "suboedip"
+"name": "Ditetragonal-Enneagonal Duoprism (Disiedip)",
+"short": "disiedip"
 },
 {
 "id": "sendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "suboedip",
+"id": "disiedip",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhedap",
+"id": "diheddap",
 "key": "96fe78e3b974",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "49×4 + 49×4 + 49×4 + 49×4 + 98×3 + 98×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Heptagonal Duoantiprism (Subhedap)",
-"short": "subhedap"
+"name": "Diheptagonal Duoantiprism (Diheddap)",
+"short": "diheddap"
 },
 {
-"id": "subheteddip",
+"id": "hedihedip",
 "key": "19967610ee8f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,8 +144,8 @@
 "edges": "49×3 + 49×3 + 98×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Heptagonal-Tetradecagonal Duoprism (Subheteddip)",
-"short": "subheteddip"
+"name": "Heptagonal-Diheptagonal Duoprism (Hedihedip)",
+"short": "hedihedip"
 },
 {
 "id": "hedip",
@@ -230,7 +230,7 @@
 ],
 "walls": [
 {
-"id": "subheteddip",
+"id": "hedihedip",
 "verts": [
 [
 0.073958,
@@ -257,7 +257,7 @@
 ]
 },
 {
-"id": "subheteddip",
+"id": "hedihedip",
 "verts": [
 [
 0.073958,
@@ -369,7 +369,7 @@
 ],
 "examples": [
 {
-"id": "subhedap",
+"id": "diheddap",
 "q": [
 0.0,
 0.0,
@@ -379,7 +379,7 @@
 "seed": "0.702660642163, 0.079170840305, 0.702660642163, 0.079170840305"
 },
 {
-"id": "subheteddip",
+"id": "hedihedip",
 "q": [
 0.014942,
 0.0,

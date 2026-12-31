@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtrapedap-5",
+"id": "tidipedap-2",
 "key": "8bc07aaff1f8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "30×3 + 30×3 + 30×4 + 30×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Pentagonal Duoantiprism (Subtrapedap)",
-"short": "subtrapedap"
+"name": "Triangular-Dipentagonal Duoantiprism (Tidipedap)",
+"short": "tidipedap"
 },
 {
 "id": "phiddip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtrapedap-5",
+"id": "tidipedap-2",
 "q": [
 0.0,
 0.0,

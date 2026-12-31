@@ -120,7 +120,7 @@
 "short": "squipap"
 },
 {
-"id": "subsodip-2",
+"id": "sidisdip-2",
 "key": "dc6c3b63ff5b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "16×3 + 16×3 + 16×3 + 16×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Square-Octagonal Duoprism (Subsodip)",
-"short": "subsodip"
+"name": "Square-Ditetragonal Duoprism (Sidisdip)",
+"short": "sidisdip"
 },
 {
-"id": "subdiisdap",
+"id": "didisdap",
 "key": "4f17ebe5d622",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -163,15 +163,15 @@
 "bounds": [],
 "separates": [],
 "where": "wall",
-"listed": true,
+"listed": false,
 "symbol": "square",
 "cells": "4×[4v4f] + 4×[4v4f] + 4×[8v10f] + 16×[4v4f]",
 "faces": "4×4g + 16×3g + 16×3g + 32×3g",
 "edges": "8×4 + 16×3 + 16×4 + 16×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Digonal-Square Duoantiprism (Subdiisdap)",
-"short": "subdiisdap"
+"name": "Digonal-Ditetragonal Duoantiprism (Didisdap)",
+"short": "didisdap"
 },
 {
 "id": "sodip",
@@ -284,7 +284,7 @@
 ],
 "walls": [
 {
-"id": "subsodip-2",
+"id": "sidisdip-2",
 "verts": [
 [
 -0.232138,
@@ -311,7 +311,7 @@
 ]
 },
 {
-"id": "subdiisdap",
+"id": "didisdap",
 "verts": [
 [
 0.232138,
@@ -475,7 +475,7 @@
 "seed": "0.419609036472, 0.173807753801, 0.873790584722, 0.173807753801"
 },
 {
-"id": "subsodip-2",
+"id": "sidisdip-2",
 "q": [
 -0.016421,
 -0.0,
@@ -485,7 +485,7 @@
 "seed": "0.188063831432, 0.188063831432, 0.945460726800, 0.188063831432"
 },
 {
-"id": "subdiisdap",
+"id": "didisdap",
 "q": [
 0.016421,
 -0.0,

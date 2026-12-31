@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsicdip",
+"id": "sididadip",
 "key": "e4da7ecfd51b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Icosagonal Duoprism (Subsicdip)",
-"short": "subsicdip"
+"name": "Square-Didecagonal Duoprism (Sididadip)",
+"short": "sididadip"
 },
 {
 "id": "squadedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subsicdip",
+"id": "sididadip",
 "q": [
 -0.0,
 0.0,

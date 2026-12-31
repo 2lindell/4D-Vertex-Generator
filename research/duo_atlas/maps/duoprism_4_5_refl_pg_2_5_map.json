@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdipedap-2",
+"id": "didipedap-2",
 "key": "3167811710ee",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "10×4 + 20×3 + 20×4 + 20×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Pentagonal Duoantiprism (Subdipedap)",
-"short": "subdipedap"
+"name": "Digonal-Dipentagonal Duoantiprism (Didipedap)",
+"short": "didipedap"
 },
 {
 "id": "squipdip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subdipedap-2",
+"id": "didipedap-2",
 "q": [
 0.0,
 0.0,

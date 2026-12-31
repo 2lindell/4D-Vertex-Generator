@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "key": "d50de70b1a75",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "9×3 + 9×3 + 18×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Hexagonal Duoprism (Subthiddip)",
-"short": "subthiddip"
+"name": "Triangular-Ditrigonal Duoprism (Tiditdip)",
+"short": "tiditdip"
 },
 {
 "id": "triddip",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subthiddip",
+"id": "tiditdip",
 "q": [
 0.0,
 0.0,

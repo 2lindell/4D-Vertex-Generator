@@ -120,7 +120,7 @@
 "short": "haispap"
 },
 {
-"id": "subsitwadip-2",
+"id": "sidihadip-2",
 "key": "2b50766917c0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "24×3 + 24×3 + 24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Square-Dodecagonal Duoprism (Subsitwadip)",
-"short": "subsitwadip"
+"name": "Square-Dihexagonal Duoprism (Sidihadip)",
+"short": "sidihadip"
 },
 {
-"id": "subdihiddap",
+"id": "didihadap",
 "key": "e05a1f5a23f2",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "12×4 + 24×3 + 24×4 + 24×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Digonal-Hexagonal Duoantiprism (Subdihiddap)",
-"short": "subdihiddap"
+"name": "Digonal-Dihexagonal Duoantiprism (Didihadap)",
+"short": "didihadap"
 },
 {
 "id": "hodip-7",
@@ -332,7 +332,7 @@
 ],
 "walls": [
 {
-"id": "subsitwadip-2",
+"id": "sidihadip-2",
 "verts": [
 [
 -0.231128,
@@ -359,7 +359,7 @@
 ]
 },
 {
-"id": "subdihiddap",
+"id": "didihadap",
 "verts": [
 [
 0.231128,
@@ -523,7 +523,7 @@
 "seed": "0.298246798523, 0.123537868883, 0.938363275643, 0.123537868883"
 },
 {
-"id": "subsitwadip-2",
+"id": "sidihadip-2",
 "q": [
 -0.007616,
 0.0,
@@ -533,7 +533,7 @@
 "seed": "0.128357669379, 0.128357669379, 0.974973295088, 0.128357669379"
 },
 {
-"id": "subdihiddap",
+"id": "didihadap",
 "q": [
 0.007616,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtisdap-5",
+"id": "tidisdap-2",
 "key": "1945f1c4fef2",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Square Duoantiprism (Subtisdap)",
-"short": "subtisdap"
+"name": "Triangular-Ditetragonal Duoantiprism (Tidisdap)",
+"short": "tidisdap"
 },
 {
 "id": "shiddip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtisdap-5",
+"id": "tidisdap-2",
 "q": [
 -0.0,
 0.0,

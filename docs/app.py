@@ -1842,7 +1842,7 @@ def render_duo_tab() -> None:
     render_page_tab(
         DUO_PAGE,
         "The duoprism and duoantiprism symmetries for p, q = 3 to 10 and their subgroups on the same polygon pair "
-        "(dippic, kidippic, adippic, prodippic, proadippic, dukipic; dappic, dugypic, iodappic, prodappic, "
+        "(dippic, kidippic, adippic, prodippic, proadippic, dukipic; dappic, kidappic, iodappic, prodappic, "
         "dukappic), mapped over the chamber of the reflections that normalise each: choose the polygons, then a "
         "symmetry, and paste a seed into Generate's Coordinates mode with its toroidal group. The swap groups (p = q) "
         "are to come.",

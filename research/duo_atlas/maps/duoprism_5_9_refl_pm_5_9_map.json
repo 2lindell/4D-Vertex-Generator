@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subpokeddip",
+"id": "pidiedip",
 "key": "41a17dea2c8f",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "45×3 + 45×3 + 90×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Octadecagonal Duoprism (Subpokeddip)",
-"short": "subpokeddip"
+"name": "Pentagonal-Dienneagonal Duoprism (Pidiedip)",
+"short": "pidiedip"
 },
 {
 "id": "peendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subpokeddip",
+"id": "pidiedip",
 "q": [
 -0.0,
 0.0,

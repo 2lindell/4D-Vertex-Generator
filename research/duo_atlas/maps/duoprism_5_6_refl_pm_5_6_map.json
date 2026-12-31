@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subpitwadip",
+"id": "pidihadip",
 "key": "f354d21da3ea",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Pentagonal-Dodecagonal Duoprism (Subpitwadip)",
-"short": "subpitwadip"
+"name": "Pentagonal-Dihexagonal Duoprism (Pidihadip)",
+"short": "pidihadip"
 },
 {
 "id": "phiddip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subpitwadip",
+"id": "pidihadip",
 "q": [
 0.0,
 0.0,

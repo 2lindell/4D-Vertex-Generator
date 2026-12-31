@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsendap",
+"id": "disidiedap",
 "key": "cdcb3b4b6fb7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "36×4 + 36×4 + 36×4 + 36×4 + 72×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Enneagonal Duoantiprism (Subsendap)",
-"short": "subsendap"
+"name": "Ditetragonal-Dienneagonal Duoantiprism (Disidiedap)",
+"short": "disidiedap"
 },
 {
-"id": "subsokeddip",
+"id": "sidiedip",
 "key": "b989de6a0a78",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Square-Octadecagonal Duoprism (Subsokeddip)",
-"short": "subsokeddip"
+"name": "Square-Dienneagonal Duoprism (Sidiedip)",
+"short": "sidiedip"
 },
 {
-"id": "suboedip",
+"id": "disiedip",
 "key": "8471873af67a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Octagonal-Enneagonal Duoprism (Suboedip)",
-"short": "suboedip"
+"name": "Ditetragonal-Enneagonal Duoprism (Disiedip)",
+"short": "disiedip"
 },
 {
 "id": "sendip",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subsokeddip",
+"id": "sidiedip",
 "verts": [
 [
 0.12635,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "suboedip",
+"id": "disiedip",
 "verts": [
 [
 0.12635,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subsendap",
+"id": "disidiedap",
 "q": [
 0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.400054646380, 0.079575816793, 0.909555747975, 0.079575816793"
 },
 {
-"id": "subsokeddip",
+"id": "sidiedip",
 "q": [
 0.006231,
 0.0,
@@ -463,7 +463,7 @@
 "seed": "0.222062590011, 0.000000000000, 0.971322120154, 0.084979674145"
 },
 {
-"id": "suboedip",
+"id": "disiedip",
 "q": [
 -0.0,
 0.031494,

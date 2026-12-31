@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdiendap-2",
+"id": "didiedap-2",
 "key": "18f93ae0e9e8",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "18×4 + 36×3 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Digonal-Enneagonal Duoantiprism (Subdiendap)",
-"short": "subdiendap"
+"name": "Digonal-Dienneagonal Duoantiprism (Didiedap)",
+"short": "didiedap"
 },
 {
 "id": "sendip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subdiendap-2",
+"id": "didiedap-2",
 "q": [
 0.0,
 0.0,

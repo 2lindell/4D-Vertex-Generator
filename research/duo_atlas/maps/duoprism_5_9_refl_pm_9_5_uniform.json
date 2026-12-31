@@ -2,7 +2,7 @@
 "group": "duoprism_5_9_refl_pm_9_5",
 "seeds": [
 {
-"id": "subedidip",
+"id": "edipedip",
 "kind": "uniform",
 "family": true,
 "beta": "(0.0000, 0.6633, 0.0000, 0.3367)",

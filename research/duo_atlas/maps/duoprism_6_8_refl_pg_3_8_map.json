@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtodap-3",
+"id": "tidiodap-2",
 "key": "d35660851aa5",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "48×3 + 48×3 + 48×4 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Octagonal Duoantiprism (Subtodap)",
-"short": "subtodap"
+"name": "Triangular-Dioctagonal Duoantiprism (Tidiodap)",
+"short": "tidiodap"
 },
 {
 "id": "hodip-8",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtodap-3",
+"id": "tidiodap-2",
 "q": [
 0.0,
 -0.0,

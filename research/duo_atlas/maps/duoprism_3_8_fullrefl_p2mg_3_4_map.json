@@ -147,7 +147,7 @@
 "short": "theddip"
 },
 {
-"id": "subhodip-3",
+"id": "ditiodip-2",
 "key": "2f80a26c4c94",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,11 +170,11 @@
 "edges": "24×3 + 24×3 + 24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Subsymmetrical Hexagonal-Octagonal Duoprism (Subhodip)",
-"short": "subhodip"
+"name": "Ditrigonal-Octagonal Duoprism (Ditiodip)",
+"short": "ditiodip"
 },
 {
-"id": "subtisdap-2",
+"id": "ditisdap",
 "key": "6a5286a46c75",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -197,8 +197,8 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Triangular-Square Duoantiprism (Subtisdap)",
-"short": "subtisdap"
+"name": "Ditrigonal-Square Duoantiprism (Ditisdap)",
+"short": "ditisdap"
 },
 {
 "id": "todip-2",
@@ -359,7 +359,7 @@
 ]
 },
 {
-"id": "subhodip-3",
+"id": "ditiodip-2",
 "verts": [
 [
 0.165427,
@@ -386,7 +386,7 @@
 ]
 },
 {
-"id": "subtisdap-2",
+"id": "ditisdap",
 "verts": [
 [
 0.165427,
@@ -533,7 +533,7 @@
 "seed": "0.363491342282, 0.000000000000, 0.913697190051, 0.181745671141"
 },
 {
-"id": "subhodip-3",
+"id": "ditiodip-2",
 "q": [
 0.0,
 -0.039136,
@@ -543,7 +543,7 @@
 "seed": "0.800113744681, 0.214389831740, 0.517582839423, 0.214389831740"
 },
 {
-"id": "subtisdap-2",
+"id": "ditisdap",
 "q": [
 0.0,
 0.039136,

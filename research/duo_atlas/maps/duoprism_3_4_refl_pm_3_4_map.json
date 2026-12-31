@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subtodip",
+"id": "tidisdip",
 "key": "007472de68f3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "12×3 + 12×3 + 24×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Triangular-Octagonal Duoprism (Subtodip)",
-"short": "subtodip"
+"name": "Triangular-Ditetragonal Duoprism (Tidisdip)",
+"short": "tidisdip"
 },
 {
 "id": "tisdip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subtodip",
+"id": "tidisdip",
 "q": [
 0.0,
 -0.0,

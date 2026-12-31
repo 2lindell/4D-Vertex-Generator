@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subhaicdip",
+"id": "ditididadip",
 "key": "db9f76ded226",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,11 +116,11 @@
 "edges": "60×3 + 60×3 + 60×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Hexagonal-Icosagonal Duoprism (Subhaicdip)",
-"short": "subhaicdip"
+"name": "Ditrigonal-Didecagonal Duoprism (Ditididadip)",
+"short": "ditididadip"
 },
 {
-"id": "subticdip",
+"id": "tididadip",
 "key": "313ee3024a36",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Triangular-Icosagonal Duoprism (Subticdip)",
-"short": "subticdip"
+"name": "Triangular-Didecagonal Duoprism (Tididadip)",
+"short": "tididadip"
 },
 {
-"id": "subhadedip-2",
+"id": "ditidadip",
 "key": "3f853fe4f65b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Subsymmetrical Hexagonal-Decagonal Duoprism (Subhadedip)",
-"short": "subhadedip"
+"name": "Ditrigonal-Decagonal Duoprism (Ditidadip)",
+"short": "ditidadip"
 },
 {
 "id": "tradedip",
@@ -304,7 +304,7 @@
 ],
 "walls": [
 {
-"id": "subticdip",
+"id": "tididadip",
 "verts": [
 [
 0.16422,
@@ -331,7 +331,7 @@
 ]
 },
 {
-"id": "subhadedip-2",
+"id": "ditidadip",
 "verts": [
 [
 0.16422,
@@ -443,7 +443,7 @@
 ],
 "examples": [
 {
-"id": "subhaicdip",
+"id": "ditididadip",
 "q": [
 0.0,
 0.0,
@@ -453,7 +453,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "subticdip",
+"id": "tididadip",
 "q": [
 0.003946,
 -0.0,
@@ -463,7 +463,7 @@
 "seed": "0.155021229245, 0.000000000000, 0.984865738618, 0.077510614622"
 },
 {
-"id": "subhadedip-2",
+"id": "ditidadip",
 "q": [
 0.0,
 0.036462,

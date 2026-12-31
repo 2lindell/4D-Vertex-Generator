@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "key": "7718bc603733",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Octagonal-Hexadecagonal Duoprism (Suboheddip)",
-"short": "suboheddip"
+"name": "Octagonal-Dioctagonal Duoprism (Odiodip)",
+"short": "odiodip"
 },
 {
 "id": "odip-6",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "suboheddip-2",
+"id": "odiodip",
 "q": [
 -0.0,
 -0.0,

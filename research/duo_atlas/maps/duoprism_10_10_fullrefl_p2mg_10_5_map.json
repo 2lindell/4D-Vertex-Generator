@@ -120,7 +120,7 @@
 "short": "depap"
 },
 {
-"id": "subdaicdip-3",
+"id": "dadidadip-2",
 "key": "28d65e6b4237",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -143,11 +143,11 @@
 "edges": "100×3 + 100×3 + 100×3 + 100×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Subsymmetrical Decagonal-Icosagonal Duoprism (Subdaicdip)",
-"short": "subdaicdip"
+"name": "Decagonal-Didecagonal Duoprism (Dadidadip)",
+"short": "dadidadip"
 },
 {
-"id": "subpadedap-2",
+"id": "pididadap",
 "key": "3a4bb6d2970a",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -170,8 +170,8 @@
 "edges": "100×3 + 100×3 + 100×4 + 100×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Subsymmetrical Pentagonal-Decagonal Duoantiprism (Subpadedap)",
-"short": "subpadedap"
+"name": "Pentagonal-Didecagonal Duoantiprism (Pididadap)",
+"short": "pididadap"
 },
 {
 "id": "daicdip-8",
@@ -284,7 +284,7 @@
 ],
 "walls": [
 {
-"id": "subdaicdip-3",
+"id": "dadidadip-2",
 "verts": [
 [
 -0.102273,
@@ -311,7 +311,7 @@
 ]
 },
 {
-"id": "subpadedap-2",
+"id": "pididadap",
 "verts": [
 [
 0.102273,
@@ -475,7 +475,7 @@
 "seed": "0.442799318589, 0.070132522251, 0.891118186383, 0.070132522251"
 },
 {
-"id": "subdaicdip-3",
+"id": "dadidadip-2",
 "q": [
 -0.006194,
 -0.0,
@@ -485,7 +485,7 @@
 "seed": "0.234046219734, 0.076046226621, 0.966258924855, 0.076046226621"
 },
 {
-"id": "subpadedap-2",
+"id": "pididadap",
 "q": [
 0.006194,
 -0.0,

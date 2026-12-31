@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subdatwadip-2",
+"id": "dadihadip",
 "key": "3bc6addb0e8a",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Decagonal-Dodecagonal Duoprism (Subdatwadip)",
-"short": "subdatwadip"
+"name": "Decagonal-Dihexagonal Duoprism (Dadihadip)",
+"short": "dadihadip"
 },
 {
 "id": "hadedip-7",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "subdatwadip-2",
+"id": "dadihadip",
 "q": [
 0.0,
 0.0,

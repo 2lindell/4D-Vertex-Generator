@@ -2,7 +2,7 @@
 "group": "duoprism_3_10_flip_1_30_9",
 "seeds": [
 {
-"id": "subticdip",
+"id": "tididadip",
 "kind": "uniform",
 "family": false,
 "beta": "(0.3660, 0.0000, 0.0000, 0.6340)",
@@ -28,7 +28,7 @@
 ],
 "moves": [
 {
-"id": "subticdip",
+"id": "tididadip",
 "from": [
 0.003946,
 -0.0,
@@ -59,8 +59,8 @@
 }
 ],
 "none": [
-"subtradedap",
-"subhadedip-2"
+"ditididadap",
+"ditidadip"
 ],
 "skipped": {}
 }

@@ -4458,20 +4458,24 @@
   }
  },
  "duoprism_10_10_flip_10_10_0_map.json": {
+  "dadidadip": {
+   "name": "decagonal-didecagonal duoprism",
+   "short": "dadidadip"
+  },
   "dedip-5": {
    "name": "decagonal duoprism",
    "short": "dedip"
   },
-  "subdaicdip-2": {
-   "name": "subsymmetrical decagonal-icosagonal duoprism",
-   "short": "subdaicdip"
-  },
-  "subdedap": {
-   "name": "subsymmetrical decagonal duoantiprism",
-   "short": "subdedap"
+  "didaddap": {
+   "name": "didecagonal duoantiprism",
+   "short": "didaddap"
   }
  },
  "duoprism_10_10_fullrefl_p2mg_10_5_map.json": {
+  "dadidadip-2": {
+   "name": "decagonal-didecagonal duoprism",
+   "short": "dadidadip"
+  },
   "daicdip-8": {
    "name": "decagonal-icosagonal duoprism",
    "short": "daicdip"
@@ -4484,27 +4488,23 @@
    "name": "decagonal prismantiprismoid",
    "short": "depap"
   },
-  "subdaicdip-3": {
-   "name": "subsymmetrical decagonal-icosagonal duoprism",
-   "short": "subdaicdip"
-  },
-  "subpadedap-2": {
-   "name": "subsymmetrical pentagonal-decagonal duoantiprism",
-   "short": "subpadedap"
+  "pididadap": {
+   "name": "pentagonal-didecagonal duoantiprism",
+   "short": "pididadap"
   }
  },
  "duoprism_10_10_fullrefl_p2mm_10_10_map.json": {
+  "dadidadip": {
+   "name": "decagonal-didecagonal duoprism",
+   "short": "dadidadip"
+  },
   "dedip-5": {
    "name": "decagonal duoprism",
    "short": "dedip"
   },
-  "subdaicdip-2": {
-   "name": "subsymmetrical decagonal-icosagonal duoprism",
-   "short": "subdaicdip"
-  },
-  "subicdip": {
-   "name": "subsymmetrical icosagonal duoprism",
-   "short": "subicdip"
+  "didaddip": {
+   "name": "didecagonal duoprism",
+   "short": "didaddip"
   }
  },
  "duoprism_10_10_refl_pg_5_10_map.json": {
@@ -4512,19 +4512,19 @@
    "name": "decagonal duoprism",
    "short": "dedip"
   },
-  "subpadedap-3": {
-   "name": "subsymmetrical pentagonal-decagonal duoantiprism",
-   "short": "subpadedap"
+  "pididadap-2": {
+   "name": "pentagonal-didecagonal duoantiprism",
+   "short": "pididadap"
   }
  },
  "duoprism_10_10_refl_pm_10_10_map.json": {
+  "dadidadip": {
+   "name": "decagonal-didecagonal duoprism",
+   "short": "dadidadip"
+  },
   "dedip-5": {
    "name": "decagonal duoprism",
    "short": "dedip"
-  },
-  "subdaicdip-2": {
-   "name": "subsymmetrical decagonal-icosagonal duoprism",
-   "short": "subdaicdip"
   }
  },
  "duoprism_10_10_trans_10_10_0_map.json": {
@@ -4534,17 +4534,17 @@
   }
  },
  "duoprism_3_10_flip_1_30_9_map.json": {
-  "subhadedip-2": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
+  "ditidadip": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditidadip"
   },
-  "subticdip": {
-   "name": "subsymmetrical triangular-icosagonal duoprism",
-   "short": "subticdip"
+  "ditididadap": {
+   "name": "ditrigonal-didecagonal duoantiprism",
+   "short": "ditididadap"
   },
-  "subtradedap": {
-   "name": "subsymmetrical triangular-decagonal duoantiprism",
-   "short": "subtradedap"
+  "tididadip": {
+   "name": "triangular-didecagonal duoprism",
+   "short": "tididadip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -4552,13 +4552,13 @@
   }
  },
  "duoprism_3_10_fullrefl_p2mg_3_5_map.json": {
-  "subhadedip-3": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
+  "ditidadip-2": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditidadip"
   },
-  "subtrapedap-2": {
-   "name": "subsymmetrical triangular-pentagonal duoantiprism",
-   "short": "subtrapedap"
+  "ditipdap": {
+   "name": "ditrigonal-pentagonal duoantiprism",
+   "short": "ditipdap"
   },
   "tdepap-4": {
    "name": "triangular-decagonal prismantiprismoid",
@@ -4574,17 +4574,17 @@
   }
  },
  "duoprism_3_10_fullrefl_p2mm_10_3_map.json": {
-  "subhadedip-2": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
+  "ditidadip": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditidadip"
   },
-  "subhaicdip": {
-   "name": "subsymmetrical hexagonal-icosagonal duoprism",
-   "short": "subhaicdip"
+  "ditididadip": {
+   "name": "ditrigonal-didecagonal duoprism",
+   "short": "ditididadip"
   },
-  "subticdip": {
-   "name": "subsymmetrical triangular-icosagonal duoprism",
-   "short": "subticdip"
+  "tididadip": {
+   "name": "triangular-didecagonal duoprism",
+   "short": "tididadip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -4592,9 +4592,9 @@
   }
  },
  "duoprism_3_10_refl_pg_5_3_map.json": {
-  "subtrapedap-3": {
-   "name": "subsymmetrical triangular-pentagonal duoantiprism",
-   "short": "subtrapedap"
+  "ditipdap-2": {
+   "name": "ditrigonal-pentagonal duoantiprism",
+   "short": "ditipdap"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -4602,9 +4602,9 @@
   }
  },
  "duoprism_3_10_refl_pm_10_3_map.json": {
-  "subhadedip-2": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
+  "ditidadip": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditidadip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -4612,9 +4612,9 @@
   }
  },
  "duoprism_3_10_refl_pm_3_10_map.json": {
-  "subticdip": {
-   "name": "subsymmetrical triangular-icosagonal duoprism",
-   "short": "subticdip"
+  "tididadip": {
+   "name": "triangular-didecagonal duoprism",
+   "short": "tididadip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -4628,14 +4628,13 @@
   }
  },
  "duoprism_3_3_flip_3_3_0_map.json": {
-  "subthiddip": {
-   "name": "subsymmetrical triangular-hexagonal duoprism",
-   "short": "subthiddip"
+  "ditdap": {
+   "name": "ditrigonal duoantiprism",
+   "short": "ditdap"
   },
-  "subtriddap": {
-   "listed": true,
-   "name": "subsymmetrical triangular duoantiprism",
-   "short": "subtriddap"
+  "tiditdip": {
+   "name": "triangular-ditrigonal duoprism",
+   "short": "tiditdip"
   },
   "triddip": {
    "listed": true,
@@ -4644,14 +4643,13 @@
   }
  },
  "duoprism_3_3_fullrefl_p2mm_3_3_map.json": {
-  "subhiddip": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoprism",
-   "short": "subhiddip"
+  "ditdip": {
+   "name": "ditrigonal duoprism",
+   "short": "ditdip"
   },
-  "subthiddip": {
-   "name": "subsymmetrical triangular-hexagonal duoprism",
-   "short": "subthiddip"
+  "tiditdip": {
+   "name": "triangular-ditrigonal duoprism",
+   "short": "tiditdip"
   },
   "triddip": {
    "listed": true,
@@ -4660,9 +4658,9 @@
   }
  },
  "duoprism_3_3_refl_pm_3_3_map.json": {
-  "subthiddip": {
-   "name": "subsymmetrical triangular-hexagonal duoprism",
-   "short": "subthiddip"
+  "tiditdip": {
+   "name": "triangular-ditrigonal duoprism",
+   "short": "tiditdip"
   },
   "triddip": {
    "listed": true,
@@ -4678,17 +4676,17 @@
   }
  },
  "duoprism_3_4_flip_1_12_3_map.json": {
-  "subshiddip": {
-   "name": "subsymmetrical square-hexagonal duoprism",
-   "short": "subshiddip"
+  "ditidisdap": {
+   "name": "ditrigonal-ditetragonal duoantiprism",
+   "short": "ditidisdap"
   },
-  "subtisdap": {
-   "name": "subsymmetrical triangular-square duoantiprism",
-   "short": "subtisdap"
+  "siditdip": {
+   "name": "square-ditrigonal duoprism",
+   "short": "siditdip"
   },
-  "subtodip": {
-   "name": "subsymmetrical triangular-octagonal duoprism",
-   "short": "subtodip"
+  "tidisdip": {
+   "name": "triangular-ditetragonal duoprism",
+   "short": "tidisdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4696,13 +4694,13 @@
   }
  },
  "duoprism_3_4_fullrefl_p2mg_3_2_map.json": {
-  "subditriddap": {
-   "name": "subsymmetrical digonal-triangular duoantiprism",
-   "short": "subditriddap"
+  "diditdap": {
+   "name": "digonal-ditrigonal duoantiprism",
+   "short": "diditdap"
   },
-  "subshiddip-2": {
-   "name": "subsymmetrical square-hexagonal duoprism",
-   "short": "subshiddip"
+  "siditdip-2": {
+   "name": "square-ditrigonal duoprism",
+   "short": "siditdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4718,17 +4716,17 @@
   }
  },
  "duoprism_3_4_fullrefl_p2mm_4_3_map.json": {
-  "subhodip": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
+  "ditidisdip": {
+   "name": "ditrigonal-ditetragonal duoprism",
+   "short": "ditidisdip"
   },
-  "subshiddip": {
-   "name": "subsymmetrical square-hexagonal duoprism",
-   "short": "subshiddip"
+  "siditdip": {
+   "name": "square-ditrigonal duoprism",
+   "short": "siditdip"
   },
-  "subtodip": {
-   "name": "subsymmetrical triangular-octagonal duoprism",
-   "short": "subtodip"
+  "tidisdip": {
+   "name": "triangular-ditetragonal duoprism",
+   "short": "tidisdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4736,9 +4734,9 @@
   }
  },
  "duoprism_3_4_refl_pg_2_3_map.json": {
-  "subditriddap-2": {
-   "name": "subsymmetrical digonal-triangular duoantiprism",
-   "short": "subditriddap"
+  "diditdap-2": {
+   "name": "digonal-ditrigonal duoantiprism",
+   "short": "diditdap"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4746,9 +4744,9 @@
   }
  },
  "duoprism_3_4_refl_pm_3_4_map.json": {
-  "subtodip": {
-   "name": "subsymmetrical triangular-octagonal duoprism",
-   "short": "subtodip"
+  "tidisdip": {
+   "name": "triangular-ditetragonal duoprism",
+   "short": "tidisdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4756,9 +4754,9 @@
   }
  },
  "duoprism_3_4_refl_pm_4_3_map.json": {
-  "subshiddip": {
-   "name": "subsymmetrical square-hexagonal duoprism",
-   "short": "subshiddip"
+  "siditdip": {
+   "name": "square-ditrigonal duoprism",
+   "short": "siditdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -4772,17 +4770,17 @@
   }
  },
  "duoprism_3_5_flip_1_15_5_map.json": {
-  "subphiddip": {
-   "name": "subsymmetrical pentagonal-hexagonal duoprism",
-   "short": "subphiddip"
+  "ditidipedap": {
+   "name": "ditrigonal-dipentagonal duoantiprism",
+   "short": "ditidipedap"
   },
-  "subtradedip": {
-   "name": "subsymmetrical triangular-decagonal duoprism",
-   "short": "subtradedip"
+  "piditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "piditdip"
   },
-  "subtrapedap": {
-   "name": "subsymmetrical triangular-pentagonal duoantiprism",
-   "short": "subtrapedap"
+  "tidipedip": {
+   "name": "triangular-dipentagonal duoprism",
+   "short": "tidipedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -4790,17 +4788,17 @@
   }
  },
  "duoprism_3_5_fullrefl_p2mm_5_3_map.json": {
-  "subhadedip": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
+  "ditidipedip": {
+   "name": "ditrigonal-dipentagonal duoprism",
+   "short": "ditidipedip"
   },
-  "subphiddip": {
-   "name": "subsymmetrical pentagonal-hexagonal duoprism",
-   "short": "subphiddip"
+  "piditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "piditdip"
   },
-  "subtradedip": {
-   "name": "subsymmetrical triangular-decagonal duoprism",
-   "short": "subtradedip"
+  "tidipedip": {
+   "name": "triangular-dipentagonal duoprism",
+   "short": "tidipedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -4808,9 +4806,9 @@
   }
  },
  "duoprism_3_5_refl_pm_3_5_map.json": {
-  "subtradedip": {
-   "name": "subsymmetrical triangular-decagonal duoprism",
-   "short": "subtradedip"
+  "tidipedip": {
+   "name": "triangular-dipentagonal duoprism",
+   "short": "tidipedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -4818,9 +4816,9 @@
   }
  },
  "duoprism_3_5_refl_pm_5_3_map.json": {
-  "subphiddip": {
-   "name": "subsymmetrical pentagonal-hexagonal duoprism",
-   "short": "subphiddip"
+  "piditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "piditdip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -4834,34 +4832,27 @@
   }
  },
  "duoprism_3_6_flip_3_6_0_map.json": {
-  "subhiddip-2": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoprism",
-   "short": "subhiddip"
+  "ditidihadap": {
+   "name": "ditrigonal-dihexagonal duoantiprism",
+   "short": "ditidihadap"
   },
-  "subthiddap": {
-   "name": "subsymmetrical triangular-hexagonal duoantiprism",
-   "short": "subthiddap"
-  },
-  "subtitwadip": {
-   "name": "subsymmetrical triangular-dodecagonal duoprism",
-   "short": "subtitwadip"
+  "haditdip": {
+   "name": "hexagonal-ditrigonal duoprism",
+   "short": "haditdip"
   },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
+  },
+  "tidihadip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tidihadip"
   }
  },
  "duoprism_3_6_fullrefl_p2mg_3_3_map.json": {
-  "subhiddip-3": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoprism",
-   "short": "subhiddip"
-  },
-  "subtriddap-2": {
-   "listed": true,
-   "name": "subsymmetrical triangular duoantiprism",
-   "short": "subtriddap"
+  "haditdip-2": {
+   "name": "hexagonal-ditrigonal duoprism",
+   "short": "haditdip"
   },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
@@ -4871,56 +4862,57 @@
    "name": "triangular-hexagonal prismantiprismoid",
    "short": "thipap"
   },
+  "tiditdap": {
+   "name": "triangular-ditrigonal duoantiprism",
+   "short": "tiditdap"
+  },
   "titwadip": {
    "name": "triangular-dodecagonal duoprism",
    "short": "titwadip"
   }
  },
  "duoprism_3_6_fullrefl_p2mm_6_3_map.json": {
-  "subhiddip-2": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoprism",
-   "short": "subhiddip"
+  "ditidihadip": {
+   "name": "ditrigonal-dihexagonal duoprism",
+   "short": "ditidihadip"
   },
-  "subhitwadip": {
-   "name": "subsymmetrical hexagonal-dodecagonal duoprism",
-   "short": "subhitwadip"
-  },
-  "subtitwadip": {
-   "name": "subsymmetrical triangular-dodecagonal duoprism",
-   "short": "subtitwadip"
+  "haditdip": {
+   "name": "hexagonal-ditrigonal duoprism",
+   "short": "haditdip"
   },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
+  },
+  "tidihadip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tidihadip"
   }
  },
  "duoprism_3_6_refl_pg_3_3_map.json": {
-  "subtriddap-3": {
-   "listed": true,
-   "name": "subsymmetrical triangular duoantiprism",
-   "short": "subtriddap"
-  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
+  },
+  "tiditdap-2": {
+   "name": "triangular-ditrigonal duoantiprism",
+   "short": "tiditdap"
   }
  },
  "duoprism_3_6_refl_pm_3_6_map.json": {
-  "subtitwadip": {
-   "name": "subsymmetrical triangular-dodecagonal duoprism",
-   "short": "subtitwadip"
-  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
+  },
+  "tidihadip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tidihadip"
   }
  },
  "duoprism_3_6_refl_pm_6_3_map.json": {
-  "subhiddip-2": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoprism",
-   "short": "subhiddip"
+  "haditdip": {
+   "name": "hexagonal-ditrigonal duoprism",
+   "short": "haditdip"
   },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
@@ -4934,55 +4926,55 @@
   }
  },
  "duoprism_3_7_flip_1_21_6_map.json": {
-  "subhahedip": {
-   "name": "subsymmetrical hexagonal-heptagonal duoprism",
-   "short": "subhahedip"
+  "ditidihedap": {
+   "name": "ditrigonal-diheptagonal duoantiprism",
+   "short": "ditidihedap"
   },
-  "subthedap": {
-   "name": "subsymmetrical triangular-heptagonal duoantiprism",
-   "short": "subthedap"
-  },
-  "subtiteddip": {
-   "name": "subsymmetrical triangular-tetradecagonal duoprism",
-   "short": "subtiteddip"
+  "ditihedip": {
+   "name": "ditrigonal-heptagonal duoprism",
+   "short": "ditihedip"
   },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
+  },
+  "tidihedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tidihedip"
   }
  },
  "duoprism_3_7_fullrefl_p2mm_7_3_map.json": {
-  "subhahedip": {
-   "name": "subsymmetrical hexagonal-heptagonal duoprism",
-   "short": "subhahedip"
+  "ditidihedip": {
+   "name": "ditrigonal-diheptagonal duoprism",
+   "short": "ditidihedip"
   },
-  "subhateddip": {
-   "name": "subsymmetrical hexagonal-tetradecagonal duoprism",
-   "short": "subhateddip"
-  },
-  "subtiteddip": {
-   "name": "subsymmetrical triangular-tetradecagonal duoprism",
-   "short": "subtiteddip"
+  "ditihedip": {
+   "name": "ditrigonal-heptagonal duoprism",
+   "short": "ditihedip"
   },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
+  },
+  "tidihedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tidihedip"
   }
  },
  "duoprism_3_7_refl_pm_3_7_map.json": {
-  "subtiteddip": {
-   "name": "subsymmetrical triangular-tetradecagonal duoprism",
-   "short": "subtiteddip"
-  },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
+  },
+  "tidihedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tidihedip"
   }
  },
  "duoprism_3_7_refl_pm_7_3_map.json": {
-  "subhahedip": {
-   "name": "subsymmetrical hexagonal-heptagonal duoprism",
-   "short": "subhahedip"
+  "ditihedip": {
+   "name": "ditrigonal-heptagonal duoprism",
+   "short": "ditihedip"
   },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
@@ -4996,17 +4988,17 @@
   }
  },
  "duoprism_3_8_flip_1_24_8_map.json": {
-  "subhodip-2": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
+  "ditidiodap": {
+   "name": "ditrigonal-dioctagonal duoantiprism",
+   "short": "ditidiodap"
   },
-  "subtheddip": {
-   "name": "subsymmetrical triangular-hexadecagonal duoprism",
-   "short": "subtheddip"
+  "ditiodip": {
+   "name": "ditrigonal-octagonal duoprism",
+   "short": "ditiodip"
   },
-  "subtodap": {
-   "name": "subsymmetrical triangular-octagonal duoantiprism",
-   "short": "subtodap"
+  "tidiodip": {
+   "name": "triangular-dioctagonal duoprism",
+   "short": "tidiodip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -5014,13 +5006,13 @@
   }
  },
  "duoprism_3_8_fullrefl_p2mg_3_4_map.json": {
-  "subhodip-3": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
+  "ditiodip-2": {
+   "name": "ditrigonal-octagonal duoprism",
+   "short": "ditiodip"
   },
-  "subtisdap-2": {
-   "name": "subsymmetrical triangular-square duoantiprism",
-   "short": "subtisdap"
+  "ditisdap": {
+   "name": "ditrigonal-square duoantiprism",
+   "short": "ditisdap"
   },
   "theddip": {
    "name": "triangular-hexadecagonal duoprism",
@@ -5036,17 +5028,17 @@
   }
  },
  "duoprism_3_8_fullrefl_p2mm_8_3_map.json": {
-  "subhaheddip": {
-   "name": "subsymmetrical hexagonal-hexadecagonal duoprism",
-   "short": "subhaheddip"
+  "ditidiodip": {
+   "name": "ditrigonal-dioctagonal duoprism",
+   "short": "ditidiodip"
   },
-  "subhodip-2": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
+  "ditiodip": {
+   "name": "ditrigonal-octagonal duoprism",
+   "short": "ditiodip"
   },
-  "subtheddip": {
-   "name": "subsymmetrical triangular-hexadecagonal duoprism",
-   "short": "subtheddip"
+  "tidiodip": {
+   "name": "triangular-dioctagonal duoprism",
+   "short": "tidiodip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -5054,9 +5046,9 @@
   }
  },
  "duoprism_3_8_refl_pg_4_3_map.json": {
-  "subtisdap-3": {
-   "name": "subsymmetrical triangular-square duoantiprism",
-   "short": "subtisdap"
+  "ditisdap-2": {
+   "name": "ditrigonal-square duoantiprism",
+   "short": "ditisdap"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -5064,9 +5056,9 @@
   }
  },
  "duoprism_3_8_refl_pm_3_8_map.json": {
-  "subtheddip": {
-   "name": "subsymmetrical triangular-hexadecagonal duoprism",
-   "short": "subtheddip"
+  "tidiodip": {
+   "name": "triangular-dioctagonal duoprism",
+   "short": "tidiodip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -5074,9 +5066,9 @@
   }
  },
  "duoprism_3_8_refl_pm_8_3_map.json": {
-  "subhodip-2": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
+  "ditiodip": {
+   "name": "ditrigonal-octagonal duoprism",
+   "short": "ditiodip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -5090,55 +5082,55 @@
   }
  },
  "duoprism_3_9_flip_3_9_0_map.json": {
-  "subhendip": {
-   "name": "subsymmetrical hexagonal-enneagonal duoprism",
-   "short": "subhendip"
+  "ditidiedap": {
+   "name": "ditrigonal-dienneagonal duoantiprism",
+   "short": "ditidiedap"
   },
-  "subtedap": {
-   "name": "subsymmetrical triangular-enneagonal duoantiprism",
-   "short": "subtedap"
-  },
-  "subtokeddip": {
-   "name": "subsymmetrical triangular-octadecagonal duoprism",
-   "short": "subtokeddip"
+  "ditiedip": {
+   "name": "ditrigonal-enneagonal duoprism",
+   "short": "ditiedip"
   },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
+  },
+  "tidiedip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tidiedip"
   }
  },
  "duoprism_3_9_fullrefl_p2mm_9_3_map.json": {
-  "subhaokeddip": {
-   "name": "subsymmetrical hexagonal-octadecagonal duoprism",
-   "short": "subhaokeddip"
+  "ditidiedip": {
+   "name": "ditrigonal-dienneagonal duoprism",
+   "short": "ditidiedip"
   },
-  "subhendip": {
-   "name": "subsymmetrical hexagonal-enneagonal duoprism",
-   "short": "subhendip"
-  },
-  "subtokeddip": {
-   "name": "subsymmetrical triangular-octadecagonal duoprism",
-   "short": "subtokeddip"
+  "ditiedip": {
+   "name": "ditrigonal-enneagonal duoprism",
+   "short": "ditiedip"
   },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
+  },
+  "tidiedip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tidiedip"
   }
  },
  "duoprism_3_9_refl_pm_3_9_map.json": {
-  "subtokeddip": {
-   "name": "subsymmetrical triangular-octadecagonal duoprism",
-   "short": "subtokeddip"
-  },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
+  },
+  "tidiedip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tidiedip"
   }
  },
  "duoprism_3_9_refl_pm_9_3_map.json": {
-  "subhendip": {
-   "name": "subsymmetrical hexagonal-enneagonal duoprism",
-   "short": "subhendip"
+  "ditiedip": {
+   "name": "ditrigonal-enneagonal duoprism",
+   "short": "ditiedip"
   },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
@@ -5152,21 +5144,21 @@
   }
  },
  "duoprism_4_10_flip_2_20_8_map.json": {
+  "disidadip": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "disidadip"
+  },
+  "disididadap": {
+   "name": "ditetragonal-didecagonal duoantiprism",
+   "short": "disididadap"
+  },
+  "sididadip": {
+   "name": "square-didecagonal duoprism",
+   "short": "sididadip"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subodedip-2": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subsicdip": {
-   "name": "subsymmetrical square-icosagonal duoprism",
-   "short": "subsicdip"
-  },
-  "subsquadedap": {
-   "name": "subsymmetrical square-decagonal duoantiprism",
-   "short": "subsquadedap"
   }
  },
  "duoprism_4_10_fullrefl_p2mg_10_2_map.json": {
@@ -5174,24 +5166,32 @@
    "name": "decagonal-square prismantiprismoid",
    "short": "daispap"
   },
+  "dididadap": {
+   "name": "digonal-didecagonal duoantiprism",
+   "short": "dididadap"
+  },
   "odedip-7": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
+  "sididadip-2": {
+   "name": "square-didecagonal duoprism",
+   "short": "sididadip"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subdidedap": {
-   "name": "subsymmetrical digonal-decagonal duoantiprism",
-   "short": "subdidedap"
-  },
-  "subsicdip-2": {
-   "name": "subsymmetrical square-icosagonal duoprism",
-   "short": "subsicdip"
   }
  },
  "duoprism_4_10_fullrefl_p2mg_4_5_map.json": {
+  "disidadip-2": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "disidadip"
+  },
+  "disipdap": {
+   "name": "ditetragonal-pentagonal duoantiprism",
+   "short": "disipdap"
+  },
   "sdepap-4": {
    "name": "square-decagonal prismantiprismoid",
    "short": "sdepap"
@@ -5203,72 +5203,64 @@
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subodedip-3": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subsquipdap-2": {
-   "name": "subsymmetrical square-pentagonal duoantiprism",
-   "short": "subsquipdap"
   }
  },
  "duoprism_4_10_fullrefl_p2mm_10_4_map.json": {
+  "disidadip": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "disidadip"
+  },
+  "disididadip": {
+   "name": "ditetragonal-didecagonal duoprism",
+   "short": "disididadip"
+  },
+  "sididadip": {
+   "name": "square-didecagonal duoprism",
+   "short": "sididadip"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subodedip-2": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "suboicdip": {
-   "name": "subsymmetrical octagonal-icosagonal duoprism",
-   "short": "suboicdip"
-  },
-  "subsicdip": {
-   "name": "subsymmetrical square-icosagonal duoprism",
-   "short": "subsicdip"
   }
  },
  "duoprism_4_10_refl_pg_2_10_map.json": {
+  "dididadap-2": {
+   "name": "digonal-didecagonal duoantiprism",
+   "short": "dididadap"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subdidedap-2": {
-   "name": "subsymmetrical digonal-decagonal duoantiprism",
-   "short": "subdidedap"
   }
  },
  "duoprism_4_10_refl_pg_5_4_map.json": {
+  "disipdap-2": {
+   "name": "ditetragonal-pentagonal duoantiprism",
+   "short": "disipdap"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subsquipdap-3": {
-   "name": "subsymmetrical square-pentagonal duoantiprism",
-   "short": "subsquipdap"
   }
  },
  "duoprism_4_10_refl_pm_10_4_map.json": {
+  "disidadip": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "disidadip"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subodedip-2": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
   }
  },
  "duoprism_4_10_refl_pm_4_10_map.json": {
+  "sididadip": {
+   "name": "square-didecagonal duoprism",
+   "short": "sididadip"
+  },
   "squadedip": {
    "name": "square-decagonal duoprism",
    "short": "squadedip"
-  },
-  "subsicdip": {
-   "name": "subsymmetrical square-icosagonal duoprism",
-   "short": "subsicdip"
   }
  },
  "duoprism_4_10_trans_2_20_8_map.json": {
@@ -5278,14 +5270,13 @@
   }
  },
  "duoprism_4_4_flip_4_4_0_map.json": {
-  "subsodip": {
-   "name": "subsymmetrical square-octagonal duoprism",
-   "short": "subsodip"
+  "disdap": {
+   "name": "ditetragonal duoantiprism",
+   "short": "disdap"
   },
-  "subsquiddap": {
-   "listed": true,
-   "name": "subsymmetrical square duoantiprism",
-   "short": "subsquiddap"
+  "sidisdip": {
+   "name": "square-ditetragonal duoprism",
+   "short": "sidisdip"
   },
   "tes": {
    "listed": true,
@@ -5294,6 +5285,14 @@
   }
  },
  "duoprism_4_4_fullrefl_p2mg_4_2_map.json": {
+  "didisdap": {
+   "name": "digonal-ditetragonal duoantiprism",
+   "short": "didisdap"
+  },
+  "sidisdip-2": {
+   "name": "square-ditetragonal duoprism",
+   "short": "sidisdip"
+  },
   "sodip": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
@@ -5302,15 +5301,6 @@
    "name": "square prismantiprismoid",
    "short": "squipap"
   },
-  "subdiisdap": {
-   "listed": true,
-   "name": "subsymmetrical digonal-square duoantiprism",
-   "short": "subdiisdap"
-  },
-  "subsodip-2": {
-   "name": "subsymmetrical square-octagonal duoprism",
-   "short": "subsodip"
-  },
   "tes": {
    "listed": true,
    "name": "tesseract",
@@ -5318,14 +5308,13 @@
   }
  },
  "duoprism_4_4_fullrefl_p2mm_4_4_map.json": {
-  "subodip": {
-   "listed": true,
-   "name": "subsymmetrical octagonal duoprism",
-   "short": "subodip"
+  "disdip": {
+   "name": "ditetragonal duoprism",
+   "short": "disdip"
   },
-  "subsodip": {
-   "name": "subsymmetrical square-octagonal duoprism",
-   "short": "subsodip"
+  "sidisdip": {
+   "name": "square-ditetragonal duoprism",
+   "short": "sidisdip"
   },
   "tes": {
    "listed": true,
@@ -5334,10 +5323,9 @@
   }
  },
  "duoprism_4_4_refl_pg_2_4_map.json": {
-  "subdiisdap-2": {
-   "listed": true,
-   "name": "subsymmetrical digonal-square duoantiprism",
-   "short": "subdiisdap"
+  "didisdap-2": {
+   "name": "digonal-ditetragonal duoantiprism",
+   "short": "didisdap"
   },
   "tes": {
    "listed": true,
@@ -5346,9 +5334,9 @@
   }
  },
  "duoprism_4_4_refl_pm_4_4_map.json": {
-  "subsodip": {
-   "name": "subsymmetrical square-octagonal duoprism",
-   "short": "subsodip"
+  "sidisdip": {
+   "name": "square-ditetragonal duoprism",
+   "short": "sidisdip"
   },
   "tes": {
    "listed": true,
@@ -5364,24 +5352,28 @@
   }
  },
  "duoprism_4_5_flip_1_20_4_map.json": {
+  "disidipedap": {
+   "name": "ditetragonal-dipentagonal duoantiprism",
+   "short": "disidipedap"
+  },
+  "pidisdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pidisdip"
+  },
+  "sidipedip": {
+   "name": "square-dipentagonal duoprism",
+   "short": "sidipedip"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subpodip": {
-   "name": "subsymmetrical pentagonal-octagonal duoprism",
-   "short": "subpodip"
-  },
-  "subsquadedip": {
-   "name": "subsymmetrical square-decagonal duoprism",
-   "short": "subsquadedip"
-  },
-  "subsquipdap": {
-   "name": "subsymmetrical square-pentagonal duoantiprism",
-   "short": "subsquipdap"
   }
  },
  "duoprism_4_5_fullrefl_p2mg_5_2_map.json": {
+  "didipedap": {
+   "name": "digonal-dipentagonal duoantiprism",
+   "short": "didipedap"
+  },
   "pispap": {
    "name": "pentagonal-square prismantiprismoid",
    "short": "pispap"
@@ -5390,65 +5382,61 @@
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
   },
+  "sidipedip-2": {
+   "name": "square-dipentagonal duoprism",
+   "short": "sidipedip"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subdipedap": {
-   "name": "subsymmetrical digonal-pentagonal duoantiprism",
-   "short": "subdipedap"
-  },
-  "subsquadedip-2": {
-   "name": "subsymmetrical square-decagonal duoprism",
-   "short": "subsquadedip"
   }
  },
  "duoprism_4_5_fullrefl_p2mm_5_4_map.json": {
+  "disidipedip": {
+   "name": "ditetragonal-dipentagonal duoprism",
+   "short": "disidipedip"
+  },
+  "pidisdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pidisdip"
+  },
+  "sidipedip": {
+   "name": "square-dipentagonal duoprism",
+   "short": "sidipedip"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subodedip": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subpodip": {
-   "name": "subsymmetrical pentagonal-octagonal duoprism",
-   "short": "subpodip"
-  },
-  "subsquadedip": {
-   "name": "subsymmetrical square-decagonal duoprism",
-   "short": "subsquadedip"
   }
  },
  "duoprism_4_5_refl_pg_2_5_map.json": {
+  "didipedap-2": {
+   "name": "digonal-dipentagonal duoantiprism",
+   "short": "didipedap"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subdipedap-2": {
-   "name": "subsymmetrical digonal-pentagonal duoantiprism",
-   "short": "subdipedap"
   }
  },
  "duoprism_4_5_refl_pm_4_5_map.json": {
+  "sidipedip": {
+   "name": "square-dipentagonal duoprism",
+   "short": "sidipedip"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subsquadedip": {
-   "name": "subsymmetrical square-decagonal duoprism",
-   "short": "subsquadedip"
   }
  },
  "duoprism_4_5_refl_pm_5_4_map.json": {
+  "pidisdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pidisdip"
+  },
   "squipdip": {
    "name": "square-pentagonal duoprism",
    "short": "squipdip"
-  },
-  "subpodip": {
-   "name": "subsymmetrical pentagonal-octagonal duoprism",
-   "short": "subpodip"
   }
  },
  "duoprism_4_5_trans_1_20_4_map.json": {
@@ -5458,24 +5446,28 @@
   }
  },
  "duoprism_4_6_flip_2_12_4_map.json": {
+  "disidihadap": {
+   "name": "ditetragonal-dihexagonal duoantiprism",
+   "short": "disidihadap"
+  },
+  "hadisdip": {
+   "name": "hexagonal-ditetragonal duoprism",
+   "short": "hadisdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
   },
-  "subhodip-4": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
-  },
-  "subshiddap": {
-   "name": "subsymmetrical square-hexagonal duoantiprism",
-   "short": "subshiddap"
-  },
-  "subsitwadip": {
-   "name": "subsymmetrical square-dodecagonal duoprism",
-   "short": "subsitwadip"
+  "sidihadip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sidihadip"
   }
  },
  "duoprism_4_6_fullrefl_p2mg_4_3_map.json": {
+  "hadisdip-2": {
+   "name": "hexagonal-ditetragonal duoprism",
+   "short": "hadisdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
@@ -5488,16 +5480,16 @@
    "name": "square-dodecagonal duoprism",
    "short": "sitwadip"
   },
-  "subhodip-5": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
-  },
-  "subtisdap-4": {
-   "name": "subsymmetrical triangular-square duoantiprism",
-   "short": "subtisdap"
+  "tidisdap": {
+   "name": "triangular-ditetragonal duoantiprism",
+   "short": "tidisdap"
   }
  },
  "duoprism_4_6_fullrefl_p2mg_6_2_map.json": {
+  "didihadap": {
+   "name": "digonal-dihexagonal duoantiprism",
+   "short": "didihadap"
+  },
   "haispap": {
    "name": "hexagonal-square prismantiprismoid",
    "short": "haispap"
@@ -5510,41 +5502,37 @@
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
   },
-  "subdihiddap": {
-   "name": "subsymmetrical digonal-hexagonal duoantiprism",
-   "short": "subdihiddap"
-  },
-  "subsitwadip-2": {
-   "name": "subsymmetrical square-dodecagonal duoprism",
-   "short": "subsitwadip"
+  "sidihadip-2": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sidihadip"
   }
  },
  "duoprism_4_6_fullrefl_p2mm_6_4_map.json": {
+  "disidihadip": {
+   "name": "ditetragonal-dihexagonal duoprism",
+   "short": "disidihadip"
+  },
+  "hadisdip": {
+   "name": "hexagonal-ditetragonal duoprism",
+   "short": "hadisdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
   },
-  "subhodip-4": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
-  },
-  "subotwadip": {
-   "name": "subsymmetrical octagonal-dodecagonal duoprism",
-   "short": "subotwadip"
-  },
-  "subsitwadip": {
-   "name": "subsymmetrical square-dodecagonal duoprism",
-   "short": "subsitwadip"
+  "sidihadip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sidihadip"
   }
  },
  "duoprism_4_6_refl_pg_2_6_map.json": {
+  "didihadap-2": {
+   "name": "digonal-dihexagonal duoantiprism",
+   "short": "didihadap"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "subdihiddap-2": {
-   "name": "subsymmetrical digonal-hexagonal duoantiprism",
-   "short": "subdihiddap"
   }
  },
  "duoprism_4_6_refl_pg_3_4_map.json": {
@@ -5552,9 +5540,9 @@
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
   },
-  "subtisdap-5": {
-   "name": "subsymmetrical triangular-square duoantiprism",
-   "short": "subtisdap"
+  "tidisdap-2": {
+   "name": "triangular-ditetragonal duoantiprism",
+   "short": "tidisdap"
   }
  },
  "duoprism_4_6_refl_pm_4_6_map.json": {
@@ -5562,19 +5550,19 @@
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
   },
-  "subsitwadip": {
-   "name": "subsymmetrical square-dodecagonal duoprism",
-   "short": "subsitwadip"
+  "sidihadip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sidihadip"
   }
  },
  "duoprism_4_6_refl_pm_6_4_map.json": {
+  "hadisdip": {
+   "name": "hexagonal-ditetragonal duoprism",
+   "short": "hadisdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "subhodip-4": {
-   "name": "subsymmetrical hexagonal-octagonal duoprism",
-   "short": "subhodip"
   }
  },
  "duoprism_4_6_trans_2_12_4_map.json": {
@@ -5584,24 +5572,28 @@
   }
  },
  "duoprism_4_7_flip_1_28_7_map.json": {
+  "disidihedap": {
+   "name": "ditetragonal-diheptagonal duoantiprism",
+   "short": "disidihedap"
+  },
+  "hedisdip": {
+   "name": "heptagonal-ditetragonal duoprism",
+   "short": "hedisdip"
+  },
+  "sidihedip": {
+   "name": "square-diheptagonal duoprism",
+   "short": "sidihedip"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "subheodip": {
-   "name": "subsymmetrical heptagonal-octagonal duoprism",
-   "short": "subheodip"
-  },
-  "subsquahedap": {
-   "name": "subsymmetrical square-heptagonal duoantiprism",
-   "short": "subsquahedap"
-  },
-  "substeddip": {
-   "name": "subsymmetrical square-tetradecagonal duoprism",
-   "short": "substeddip"
   }
  },
  "duoprism_4_7_fullrefl_p2mg_7_2_map.json": {
+  "didihedap": {
+   "name": "digonal-diheptagonal duoantiprism",
+   "short": "didihedap"
+  },
   "heispap": {
    "name": "heptagonal-square prismantiprismoid",
    "short": "heispap"
@@ -5610,65 +5602,61 @@
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
   },
+  "sidihedip-2": {
+   "name": "square-diheptagonal duoprism",
+   "short": "sidihedip"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "subdihedap": {
-   "name": "subsymmetrical digonal-heptagonal duoantiprism",
-   "short": "subdihedap"
-  },
-  "substeddip-2": {
-   "name": "subsymmetrical square-tetradecagonal duoprism",
-   "short": "substeddip"
   }
  },
  "duoprism_4_7_fullrefl_p2mm_7_4_map.json": {
+  "disidihedip": {
+   "name": "ditetragonal-diheptagonal duoprism",
+   "short": "disidihedip"
+  },
+  "hedisdip": {
+   "name": "heptagonal-ditetragonal duoprism",
+   "short": "hedisdip"
+  },
+  "sidihedip": {
+   "name": "square-diheptagonal duoprism",
+   "short": "sidihedip"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "subheodip": {
-   "name": "subsymmetrical heptagonal-octagonal duoprism",
-   "short": "subheodip"
-  },
-  "suboteddip": {
-   "name": "subsymmetrical octagonal-tetradecagonal duoprism",
-   "short": "suboteddip"
-  },
-  "substeddip": {
-   "name": "subsymmetrical square-tetradecagonal duoprism",
-   "short": "substeddip"
   }
  },
  "duoprism_4_7_refl_pg_2_7_map.json": {
+  "didihedap-2": {
+   "name": "digonal-diheptagonal duoantiprism",
+   "short": "didihedap"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "subdihedap-2": {
-   "name": "subsymmetrical digonal-heptagonal duoantiprism",
-   "short": "subdihedap"
   }
  },
  "duoprism_4_7_refl_pm_4_7_map.json": {
+  "sidihedip": {
+   "name": "square-diheptagonal duoprism",
+   "short": "sidihedip"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "substeddip": {
-   "name": "subsymmetrical square-tetradecagonal duoprism",
-   "short": "substeddip"
   }
  },
  "duoprism_4_7_refl_pm_7_4_map.json": {
+  "hedisdip": {
+   "name": "heptagonal-ditetragonal duoprism",
+   "short": "hedisdip"
+  },
   "squahedip": {
    "name": "square-heptagonal duoprism",
    "short": "squahedip"
-  },
-  "subheodip": {
-   "name": "subsymmetrical heptagonal-octagonal duoprism",
-   "short": "subheodip"
   }
  },
  "duoprism_4_7_trans_1_28_7_map.json": {
@@ -5678,28 +5666,35 @@
   }
  },
  "duoprism_4_8_flip_4_8_0_map.json": {
+  "disidiodap": {
+   "name": "ditetragonal-dioctagonal duoantiprism",
+   "short": "disidiodap"
+  },
+  "odisdip": {
+   "name": "octagonal-ditetragonal duoprism",
+   "short": "odisdip"
+  },
+  "sidiodip": {
+   "name": "square-dioctagonal duoprism",
+   "short": "sidiodip"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subodip-2": {
-   "listed": true,
-   "name": "subsymmetrical octagonal duoprism",
-   "short": "subodip"
-  },
-  "subsheddip": {
-   "name": "subsymmetrical square-hexadecagonal duoprism",
-   "short": "subsheddip"
-  },
-  "subsodap": {
-   "name": "subsymmetrical square-octagonal duoantiprism",
-   "short": "subsodap"
   }
  },
  "duoprism_4_8_fullrefl_p2mg_4_4_map.json": {
+  "odisdip-2": {
+   "name": "octagonal-ditetragonal duoprism",
+   "short": "odisdip"
+  },
   "sheddip": {
    "name": "square-hexadecagonal duoprism",
    "short": "sheddip"
+  },
+  "sidisdap": {
+   "name": "square-ditetragonal duoantiprism",
+   "short": "sidisdap"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -5708,19 +5703,13 @@
   "sopap-4": {
    "name": "square-octagonal prismantiprismoid",
    "short": "sopap"
-  },
-  "subodip-3": {
-   "listed": true,
-   "name": "subsymmetrical octagonal duoprism",
-   "short": "subodip"
-  },
-  "subsquiddap-2": {
-   "listed": true,
-   "name": "subsymmetrical square duoantiprism",
-   "short": "subsquiddap"
   }
  },
  "duoprism_4_8_fullrefl_p2mg_8_2_map.json": {
+  "didiodap": {
+   "name": "digonal-dioctagonal duoantiprism",
+   "short": "didiodap"
+  },
   "odip-5": {
    "listed": true,
    "name": "octagonal duoprism",
@@ -5730,78 +5719,71 @@
    "name": "octagonal-square prismantiprismoid",
    "short": "oispap"
   },
+  "sidiodip-2": {
+   "name": "square-dioctagonal duoprism",
+   "short": "sidiodip"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subdiodap": {
-   "name": "subsymmetrical digonal-octagonal duoantiprism",
-   "short": "subdiodap"
-  },
-  "subsheddip-2": {
-   "name": "subsymmetrical square-hexadecagonal duoprism",
-   "short": "subsheddip"
   }
  },
  "duoprism_4_8_fullrefl_p2mm_8_4_map.json": {
+  "disidiodip": {
+   "name": "ditetragonal-dioctagonal duoprism",
+   "short": "disidiodip"
+  },
+  "odisdip": {
+   "name": "octagonal-ditetragonal duoprism",
+   "short": "odisdip"
+  },
+  "sidiodip": {
+   "name": "square-dioctagonal duoprism",
+   "short": "sidiodip"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subodip-2": {
-   "listed": true,
-   "name": "subsymmetrical octagonal duoprism",
-   "short": "subodip"
-  },
-  "suboheddip": {
-   "name": "subsymmetrical octagonal-hexadecagonal duoprism",
-   "short": "suboheddip"
-  },
-  "subsheddip": {
-   "name": "subsymmetrical square-hexadecagonal duoprism",
-   "short": "subsheddip"
   }
  },
  "duoprism_4_8_refl_pg_2_8_map.json": {
+  "didiodap-2": {
+   "name": "digonal-dioctagonal duoantiprism",
+   "short": "didiodap"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subdiodap-2": {
-   "name": "subsymmetrical digonal-octagonal duoantiprism",
-   "short": "subdiodap"
   }
  },
  "duoprism_4_8_refl_pg_4_4_map.json": {
+  "sidisdap-2": {
+   "name": "square-ditetragonal duoantiprism",
+   "short": "sidisdap"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subsquiddap-3": {
-   "listed": true,
-   "name": "subsymmetrical square duoantiprism",
-   "short": "subsquiddap"
   }
  },
  "duoprism_4_8_refl_pm_4_8_map.json": {
+  "sidiodip": {
+   "name": "square-dioctagonal duoprism",
+   "short": "sidiodip"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subsheddip": {
-   "name": "subsymmetrical square-hexadecagonal duoprism",
-   "short": "subsheddip"
   }
  },
  "duoprism_4_8_refl_pm_8_4_map.json": {
+  "odisdip": {
+   "name": "octagonal-ditetragonal duoprism",
+   "short": "odisdip"
+  },
   "sodip-2": {
    "name": "square-octagonal duoprism",
    "short": "sodip"
-  },
-  "subodip-2": {
-   "listed": true,
-   "name": "subsymmetrical octagonal duoprism",
-   "short": "subodip"
   }
  },
  "duoprism_4_8_trans_4_8_0_map.json": {
@@ -5811,24 +5793,28 @@
   }
  },
  "duoprism_4_9_flip_1_36_8_map.json": {
+  "disidiedap": {
+   "name": "ditetragonal-dienneagonal duoantiprism",
+   "short": "disidiedap"
+  },
+  "disiedip": {
+   "name": "ditetragonal-enneagonal duoprism",
+   "short": "disiedip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
   },
-  "suboedip": {
-   "name": "subsymmetrical octagonal-enneagonal duoprism",
-   "short": "suboedip"
-  },
-  "subsendap": {
-   "name": "subsymmetrical square-enneagonal duoantiprism",
-   "short": "subsendap"
-  },
-  "subsokeddip": {
-   "name": "subsymmetrical square-octadecagonal duoprism",
-   "short": "subsokeddip"
+  "sidiedip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sidiedip"
   }
  },
  "duoprism_4_9_fullrefl_p2mg_9_2_map.json": {
+  "didiedap": {
+   "name": "digonal-dienneagonal duoantiprism",
+   "short": "didiedap"
+  },
   "eispap": {
    "name": "enneagonal-square prismantiprismoid",
    "short": "eispap"
@@ -5841,41 +5827,37 @@
    "name": "square-enneagonal duoprism",
    "short": "sendip"
   },
-  "subdiendap": {
-   "name": "subsymmetrical digonal-enneagonal duoantiprism",
-   "short": "subdiendap"
-  },
-  "subsokeddip-2": {
-   "name": "subsymmetrical square-octadecagonal duoprism",
-   "short": "subsokeddip"
+  "sidiedip-2": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sidiedip"
   }
  },
  "duoprism_4_9_fullrefl_p2mm_9_4_map.json": {
+  "disidiedip": {
+   "name": "ditetragonal-dienneagonal duoprism",
+   "short": "disidiedip"
+  },
+  "disiedip": {
+   "name": "ditetragonal-enneagonal duoprism",
+   "short": "disiedip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
   },
-  "suboedip": {
-   "name": "subsymmetrical octagonal-enneagonal duoprism",
-   "short": "suboedip"
-  },
-  "subookeddip": {
-   "name": "subsymmetrical octagonal-octadecagonal duoprism",
-   "short": "subookeddip"
-  },
-  "subsokeddip": {
-   "name": "subsymmetrical square-octadecagonal duoprism",
-   "short": "subsokeddip"
+  "sidiedip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sidiedip"
   }
  },
  "duoprism_4_9_refl_pg_2_9_map.json": {
+  "didiedap-2": {
+   "name": "digonal-dienneagonal duoantiprism",
+   "short": "didiedap"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "subdiendap-2": {
-   "name": "subsymmetrical digonal-enneagonal duoantiprism",
-   "short": "subdiendap"
   }
  },
  "duoprism_4_9_refl_pm_4_9_map.json": {
@@ -5883,19 +5865,19 @@
    "name": "square-enneagonal duoprism",
    "short": "sendip"
   },
-  "subsokeddip": {
-   "name": "subsymmetrical square-octadecagonal duoprism",
-   "short": "subsokeddip"
+  "sidiedip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sidiedip"
   }
  },
  "duoprism_4_9_refl_pm_9_4_map.json": {
+  "disiedip": {
+   "name": "ditetragonal-enneagonal duoprism",
+   "short": "disiedip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "suboedip": {
-   "name": "subsymmetrical octagonal-enneagonal duoprism",
-   "short": "suboedip"
   }
  },
  "duoprism_4_9_trans_1_36_8_map.json": {
@@ -5905,24 +5887,28 @@
   }
  },
  "duoprism_5_10_flip_5_10_0_map.json": {
+  "dadipedip": {
+   "name": "decagonal-dipentagonal duoprism",
+   "short": "dadipedip"
+  },
+  "dipedidadap": {
+   "name": "dipentagonal-didecagonal duoantiprism",
+   "short": "dipedidadap"
+  },
   "padedip": {
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
-  "subdedip-2": {
-   "name": "subsymmetrical decagonal duoprism",
-   "short": "subdedip"
-  },
-  "subpadedap": {
-   "name": "subsymmetrical pentagonal-decagonal duoantiprism",
-   "short": "subpadedap"
-  },
-  "subpicdip": {
-   "name": "subsymmetrical pentagonal-icosagonal duoprism",
-   "short": "subpicdip"
+  "pididadip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pididadip"
   }
  },
  "duoprism_5_10_fullrefl_p2mg_5_5_map.json": {
+  "dadipedip-2": {
+   "name": "decagonal-dipentagonal duoprism",
+   "short": "dadipedip"
+  },
   "padedip": {
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
@@ -5935,31 +5921,27 @@
    "name": "pentagonal-icosagonal duoprism",
    "short": "picdip"
   },
-  "subdedip-3": {
-   "name": "subsymmetrical decagonal duoprism",
-   "short": "subdedip"
-  },
-  "subpedap-2": {
-   "name": "subsymmetrical pentagonal duoantiprism",
-   "short": "subpedap"
+  "pidipedap": {
+   "name": "pentagonal-dipentagonal duoantiprism",
+   "short": "pidipedap"
   }
  },
  "duoprism_5_10_fullrefl_p2mm_10_5_map.json": {
+  "dadipedip": {
+   "name": "decagonal-dipentagonal duoprism",
+   "short": "dadipedip"
+  },
+  "dipedidadip": {
+   "name": "dipentagonal-didecagonal duoprism",
+   "short": "dipedidadip"
+  },
   "padedip": {
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
-  "subdaicdip": {
-   "name": "subsymmetrical decagonal-icosagonal duoprism",
-   "short": "subdaicdip"
-  },
-  "subdedip-2": {
-   "name": "subsymmetrical decagonal duoprism",
-   "short": "subdedip"
-  },
-  "subpicdip": {
-   "name": "subsymmetrical pentagonal-icosagonal duoprism",
-   "short": "subpicdip"
+  "pididadip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pididadip"
   }
  },
  "duoprism_5_10_refl_pg_5_5_map.json": {
@@ -5967,19 +5949,19 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
-  "subpedap-3": {
-   "name": "subsymmetrical pentagonal duoantiprism",
-   "short": "subpedap"
+  "pidipedap-2": {
+   "name": "pentagonal-dipentagonal duoantiprism",
+   "short": "pidipedap"
   }
  },
  "duoprism_5_10_refl_pm_10_5_map.json": {
+  "dadipedip": {
+   "name": "decagonal-dipentagonal duoprism",
+   "short": "dadipedip"
+  },
   "padedip": {
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
-  },
-  "subdedip-2": {
-   "name": "subsymmetrical decagonal duoprism",
-   "short": "subdedip"
   }
  },
  "duoprism_5_10_refl_pm_5_10_map.json": {
@@ -5987,9 +5969,9 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
-  "subpicdip": {
-   "name": "subsymmetrical pentagonal-icosagonal duoprism",
-   "short": "subpicdip"
+  "pididadip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pididadip"
   }
  },
  "duoprism_5_10_trans_5_10_0_map.json": {
@@ -5999,31 +5981,31 @@
   }
  },
  "duoprism_5_5_flip_5_5_0_map.json": {
+  "dipeddap": {
+   "name": "dipentagonal duoantiprism",
+   "short": "dipeddap"
+  },
   "pedip": {
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
-  "subpadedip": {
-   "name": "subsymmetrical pentagonal-decagonal duoprism",
-   "short": "subpadedip"
-  },
-  "subpedap": {
-   "name": "subsymmetrical pentagonal duoantiprism",
-   "short": "subpedap"
+  "pidipedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pidipedip"
   }
  },
  "duoprism_5_5_fullrefl_p2mm_5_5_map.json": {
+  "dipeddip": {
+   "name": "dipentagonal duoprism",
+   "short": "dipeddip"
+  },
   "pedip": {
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
-  "subdedip": {
-   "name": "subsymmetrical decagonal duoprism",
-   "short": "subdedip"
-  },
-  "subpadedip": {
-   "name": "subsymmetrical pentagonal-decagonal duoprism",
-   "short": "subpadedip"
+  "pidipedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pidipedip"
   }
  },
  "duoprism_5_5_refl_pm_5_5_map.json": {
@@ -6031,9 +6013,9 @@
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
-  "subpadedip": {
-   "name": "subsymmetrical pentagonal-decagonal duoprism",
-   "short": "subpadedip"
+  "pidipedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pidipedip"
   }
  },
  "duoprism_5_5_trans_5_5_0_map.json": {
@@ -6043,24 +6025,28 @@
   }
  },
  "duoprism_5_6_flip_1_30_5_map.json": {
+  "dipedihadap": {
+   "name": "dipentagonal-dihexagonal duoantiprism",
+   "short": "dipedihadap"
+  },
+  "hadipedip": {
+   "name": "hexagonal-dipentagonal duoprism",
+   "short": "hadipedip"
+  },
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
   },
-  "subhadedip-4": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
-  },
-  "subphiddap": {
-   "name": "subsymmetrical pentagonal-hexagonal duoantiprism",
-   "short": "subphiddap"
-  },
-  "subpitwadip": {
-   "name": "subsymmetrical pentagonal-dodecagonal duoprism",
-   "short": "subpitwadip"
+  "pidihadip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pidihadip"
   }
  },
  "duoprism_5_6_fullrefl_p2mg_5_3_map.json": {
+  "hadipedip-2": {
+   "name": "hexagonal-dipentagonal duoprism",
+   "short": "hadipedip"
+  },
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
@@ -6073,31 +6059,27 @@
    "name": "pentagonal-dodecagonal duoprism",
    "short": "pitwadip"
   },
-  "subhadedip-5": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
-  },
-  "subtrapedap-4": {
-   "name": "subsymmetrical triangular-pentagonal duoantiprism",
-   "short": "subtrapedap"
+  "tidipedap": {
+   "name": "triangular-dipentagonal duoantiprism",
+   "short": "tidipedap"
   }
  },
  "duoprism_5_6_fullrefl_p2mm_6_5_map.json": {
+  "dipedihadip": {
+   "name": "dipentagonal-dihexagonal duoprism",
+   "short": "dipedihadip"
+  },
+  "hadipedip": {
+   "name": "hexagonal-dipentagonal duoprism",
+   "short": "hadipedip"
+  },
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
   },
-  "subdatwadip": {
-   "name": "subsymmetrical decagonal-dodecagonal duoprism",
-   "short": "subdatwadip"
-  },
-  "subhadedip-4": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
-  },
-  "subpitwadip": {
-   "name": "subsymmetrical pentagonal-dodecagonal duoprism",
-   "short": "subpitwadip"
+  "pidihadip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pidihadip"
   }
  },
  "duoprism_5_6_refl_pg_3_5_map.json": {
@@ -6105,9 +6087,9 @@
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
   },
-  "subtrapedap-5": {
-   "name": "subsymmetrical triangular-pentagonal duoantiprism",
-   "short": "subtrapedap"
+  "tidipedap-2": {
+   "name": "triangular-dipentagonal duoantiprism",
+   "short": "tidipedap"
   }
  },
  "duoprism_5_6_refl_pm_5_6_map.json": {
@@ -6115,19 +6097,19 @@
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
   },
-  "subpitwadip": {
-   "name": "subsymmetrical pentagonal-dodecagonal duoprism",
-   "short": "subpitwadip"
+  "pidihadip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pidihadip"
   }
  },
  "duoprism_5_6_refl_pm_6_5_map.json": {
+  "hadipedip": {
+   "name": "hexagonal-dipentagonal duoprism",
+   "short": "hadipedip"
+  },
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
-  },
-  "subhadedip-4": {
-   "name": "subsymmetrical hexagonal-decagonal duoprism",
-   "short": "subhadedip"
   }
  },
  "duoprism_5_6_trans_1_30_5_map.json": {
@@ -6137,39 +6119,39 @@
   }
  },
  "duoprism_5_7_flip_1_35_14_map.json": {
+  "dipedihedap": {
+   "name": "dipentagonal-diheptagonal duoantiprism",
+   "short": "dipedihedap"
+  },
+  "hedipedip": {
+   "name": "heptagonal-dipentagonal duoprism",
+   "short": "hedipedip"
+  },
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
   },
-  "subhedadip": {
-   "name": "subsymmetrical heptagonal-decagonal duoprism",
-   "short": "subhedadip"
-  },
-  "subphedap": {
-   "name": "subsymmetrical pentagonal-heptagonal duoantiprism",
-   "short": "subphedap"
-  },
-  "subpteddip": {
-   "name": "subsymmetrical pentagonal-tetradecagonal duoprism",
-   "short": "subpteddip"
+  "pidihedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pidihedip"
   }
  },
  "duoprism_5_7_fullrefl_p2mm_7_5_map.json": {
+  "dipedihedip": {
+   "name": "dipentagonal-diheptagonal duoprism",
+   "short": "dipedihedip"
+  },
+  "hedipedip": {
+   "name": "heptagonal-dipentagonal duoprism",
+   "short": "hedipedip"
+  },
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
   },
-  "subdateddip": {
-   "name": "subsymmetrical decagonal-tetradecagonal duoprism",
-   "short": "subdateddip"
-  },
-  "subhedadip": {
-   "name": "subsymmetrical heptagonal-decagonal duoprism",
-   "short": "subhedadip"
-  },
-  "subpteddip": {
-   "name": "subsymmetrical pentagonal-tetradecagonal duoprism",
-   "short": "subpteddip"
+  "pidihedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pidihedip"
   }
  },
  "duoprism_5_7_refl_pm_5_7_map.json": {
@@ -6177,19 +6159,19 @@
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
   },
-  "subpteddip": {
-   "name": "subsymmetrical pentagonal-tetradecagonal duoprism",
-   "short": "subpteddip"
+  "pidihedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pidihedip"
   }
  },
  "duoprism_5_7_refl_pm_7_5_map.json": {
+  "hedipedip": {
+   "name": "heptagonal-dipentagonal duoprism",
+   "short": "hedipedip"
+  },
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
-  },
-  "subhedadip": {
-   "name": "subsymmetrical heptagonal-decagonal duoprism",
-   "short": "subhedadip"
   }
  },
  "duoprism_5_7_trans_1_35_14_map.json": {
@@ -6199,24 +6181,28 @@
   }
  },
  "duoprism_5_8_flip_1_40_15_map.json": {
+  "dipediodap": {
+   "name": "dipentagonal-dioctagonal duoantiprism",
+   "short": "dipediodap"
+  },
+  "odipedip": {
+   "name": "octagonal-dipentagonal duoprism",
+   "short": "odipedip"
+  },
+  "pidiodip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pidiodip"
+  },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
-  },
-  "subodedip-4": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subpheddip": {
-   "name": "subsymmetrical pentagonal-hexadecagonal duoprism",
-   "short": "subpheddip"
-  },
-  "subpodap": {
-   "name": "subsymmetrical pentagonal-octagonal duoantiprism",
-   "short": "subpodap"
   }
  },
  "duoprism_5_8_fullrefl_p2mg_5_4_map.json": {
+  "odipedip-2": {
+   "name": "octagonal-dipentagonal duoprism",
+   "short": "odipedip"
+  },
   "pheddip": {
    "name": "pentagonal-hexadecagonal duoprism",
    "short": "pheddip"
@@ -6229,31 +6215,27 @@
    "name": "pentagonal-octagonal prismantiprismoid",
    "short": "popap"
   },
-  "subodedip-5": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subsquipdap-4": {
-   "name": "subsymmetrical square-pentagonal duoantiprism",
-   "short": "subsquipdap"
+  "sidipedap": {
+   "name": "square-dipentagonal duoantiprism",
+   "short": "sidipedap"
   }
  },
  "duoprism_5_8_fullrefl_p2mm_8_5_map.json": {
+  "dipediodip": {
+   "name": "dipentagonal-dioctagonal duoprism",
+   "short": "dipediodip"
+  },
+  "odipedip": {
+   "name": "octagonal-dipentagonal duoprism",
+   "short": "odipedip"
+  },
+  "pidiodip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pidiodip"
+  },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
-  },
-  "subdaheddip": {
-   "name": "subsymmetrical decagonal-hexadecagonal duoprism",
-   "short": "subdaheddip"
-  },
-  "subodedip-4": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
-  },
-  "subpheddip": {
-   "name": "subsymmetrical pentagonal-hexadecagonal duoprism",
-   "short": "subpheddip"
   }
  },
  "duoprism_5_8_refl_pg_4_5_map.json": {
@@ -6261,29 +6243,29 @@
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
   },
-  "subsquipdap-5": {
-   "name": "subsymmetrical square-pentagonal duoantiprism",
-   "short": "subsquipdap"
+  "sidipedap-2": {
+   "name": "square-dipentagonal duoantiprism",
+   "short": "sidipedap"
   }
  },
  "duoprism_5_8_refl_pm_5_8_map.json": {
+  "pidiodip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pidiodip"
+  },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
-  },
-  "subpheddip": {
-   "name": "subsymmetrical pentagonal-hexadecagonal duoprism",
-   "short": "subpheddip"
   }
  },
  "duoprism_5_8_refl_pm_8_5_map.json": {
+  "odipedip": {
+   "name": "octagonal-dipentagonal duoprism",
+   "short": "odipedip"
+  },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
-  },
-  "subodedip-4": {
-   "name": "subsymmetrical octagonal-decagonal duoprism",
-   "short": "subodedip"
   }
  },
  "duoprism_5_8_trans_1_40_15_map.json": {
@@ -6293,39 +6275,39 @@
   }
  },
  "duoprism_5_9_flip_1_45_9_map.json": {
+  "dipediedap": {
+   "name": "dipentagonal-dienneagonal duoantiprism",
+   "short": "dipediedap"
+  },
+  "edipedip": {
+   "name": "enneagonal-dipentagonal duoprism",
+   "short": "edipedip"
+  },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
    "short": "peendip"
   },
-  "subedidip": {
-   "name": "subsymmetrical enneagonal-decagonal duoprism",
-   "short": "subedidip"
-  },
-  "subpeendap": {
-   "name": "subsymmetrical pentagonal-enneagonal duoantiprism",
-   "short": "subpeendap"
-  },
-  "subpokeddip": {
-   "name": "subsymmetrical pentagonal-octadecagonal duoprism",
-   "short": "subpokeddip"
+  "pidiedip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pidiedip"
   }
  },
  "duoprism_5_9_fullrefl_p2mm_9_5_map.json": {
+  "dipediedip": {
+   "name": "dipentagonal-dienneagonal duoprism",
+   "short": "dipediedip"
+  },
+  "edipedip": {
+   "name": "enneagonal-dipentagonal duoprism",
+   "short": "edipedip"
+  },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
    "short": "peendip"
   },
-  "subdaokeddip": {
-   "name": "subsymmetrical decagonal-octadecagonal duoprism",
-   "short": "subdaokeddip"
-  },
-  "subedidip": {
-   "name": "subsymmetrical enneagonal-decagonal duoprism",
-   "short": "subedidip"
-  },
-  "subpokeddip": {
-   "name": "subsymmetrical pentagonal-octadecagonal duoprism",
-   "short": "subpokeddip"
+  "pidiedip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pidiedip"
   }
  },
  "duoprism_5_9_refl_pm_5_9_map.json": {
@@ -6333,19 +6315,19 @@
    "name": "pentagonal-enneagonal duoprism",
    "short": "peendip"
   },
-  "subpokeddip": {
-   "name": "subsymmetrical pentagonal-octadecagonal duoprism",
-   "short": "subpokeddip"
+  "pidiedip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pidiedip"
   }
  },
  "duoprism_5_9_refl_pm_9_5_map.json": {
+  "edipedip": {
+   "name": "enneagonal-dipentagonal duoprism",
+   "short": "edipedip"
+  },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
    "short": "peendip"
-  },
-  "subedidip": {
-   "name": "subsymmetrical enneagonal-decagonal duoprism",
-   "short": "subedidip"
   }
  },
  "duoprism_5_9_trans_1_45_9_map.json": {
@@ -6355,21 +6337,21 @@
   }
  },
  "duoprism_6_10_flip_2_30_10_map.json": {
+  "dadihadip": {
+   "name": "decagonal-dihexagonal duoprism",
+   "short": "dadihadip"
+  },
+  "dihadidadap": {
+   "name": "dihexagonal-didecagonal duoantiprism",
+   "short": "dihadidadap"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subdatwadip-2": {
-   "name": "subsymmetrical decagonal-dodecagonal duoprism",
-   "short": "subdatwadip"
-  },
-  "subhadedap": {
-   "name": "subsymmetrical hexagonal-decagonal duoantiprism",
-   "short": "subhadedap"
-  },
-  "subhaicdip-2": {
-   "name": "subsymmetrical hexagonal-icosagonal duoprism",
-   "short": "subhaicdip"
+  "hadidadip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadidadip"
   }
  },
  "duoprism_6_10_fullrefl_p2mg_10_3_map.json": {
@@ -6385,16 +6367,20 @@
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subhaicdip-3": {
-   "name": "subsymmetrical hexagonal-icosagonal duoprism",
-   "short": "subhaicdip"
+  "hadidadip-2": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadidadip"
   },
-  "subtradedap-2": {
-   "name": "subsymmetrical triangular-decagonal duoantiprism",
-   "short": "subtradedap"
+  "tididadap": {
+   "name": "triangular-didecagonal duoantiprism",
+   "short": "tididadap"
   }
  },
  "duoprism_6_10_fullrefl_p2mg_6_5_map.json": {
+  "dadihadip-2": {
+   "name": "decagonal-dihexagonal duoprism",
+   "short": "dadihadip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
@@ -6407,31 +6393,27 @@
    "name": "hexagonal-icosagonal duoprism",
    "short": "haicdip"
   },
-  "subdatwadip-3": {
-   "name": "subsymmetrical decagonal-dodecagonal duoprism",
-   "short": "subdatwadip"
-  },
-  "subphiddap-2": {
-   "name": "subsymmetrical pentagonal-hexagonal duoantiprism",
-   "short": "subphiddap"
+  "pidihadap": {
+   "name": "pentagonal-dihexagonal duoantiprism",
+   "short": "pidihadap"
   }
  },
  "duoprism_6_10_fullrefl_p2mm_10_6_map.json": {
+  "dadihadip": {
+   "name": "decagonal-dihexagonal duoprism",
+   "short": "dadihadip"
+  },
+  "dihadidadip": {
+   "name": "dihexagonal-didecagonal duoprism",
+   "short": "dihadidadip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subdatwadip-2": {
-   "name": "subsymmetrical decagonal-dodecagonal duoprism",
-   "short": "subdatwadip"
-  },
-  "subhaicdip-2": {
-   "name": "subsymmetrical hexagonal-icosagonal duoprism",
-   "short": "subhaicdip"
-  },
-  "subtwaicdip": {
-   "name": "subsymmetrical dodecagonal-icosagonal duoprism",
-   "short": "subtwaicdip"
+  "hadidadip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadidadip"
   }
  },
  "duoprism_6_10_refl_pg_3_10_map.json": {
@@ -6439,9 +6421,9 @@
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subtradedap-3": {
-   "name": "subsymmetrical triangular-decagonal duoantiprism",
-   "short": "subtradedap"
+  "tididadap-2": {
+   "name": "triangular-didecagonal duoantiprism",
+   "short": "tididadap"
   }
  },
  "duoprism_6_10_refl_pg_5_6_map.json": {
@@ -6449,19 +6431,19 @@
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subphiddap-3": {
-   "name": "subsymmetrical pentagonal-hexagonal duoantiprism",
-   "short": "subphiddap"
+  "pidihadap-2": {
+   "name": "pentagonal-dihexagonal duoantiprism",
+   "short": "pidihadap"
   }
  },
  "duoprism_6_10_refl_pm_10_6_map.json": {
+  "dadihadip": {
+   "name": "decagonal-dihexagonal duoprism",
+   "short": "dadihadip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
-  },
-  "subdatwadip-2": {
-   "name": "subsymmetrical decagonal-dodecagonal duoprism",
-   "short": "subdatwadip"
   }
  },
  "duoprism_6_10_refl_pm_6_10_map.json": {
@@ -6469,9 +6451,9 @@
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
   },
-  "subhaicdip-2": {
-   "name": "subsymmetrical hexagonal-icosagonal duoprism",
-   "short": "subhaicdip"
+  "hadidadip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadidadip"
   }
  },
  "duoprism_6_10_trans_2_30_10_map.json": {
@@ -6481,22 +6463,25 @@
   }
  },
  "duoprism_6_6_flip_6_6_0_map.json": {
+  "dihaddap": {
+   "name": "dihexagonal duoantiprism",
+   "short": "dihaddap"
+  },
+  "hadihadip": {
+   "name": "hexagonal-dihexagonal duoprism",
+   "short": "hadihadip"
+  },
   "hiddip-5": {
    "listed": true,
    "name": "hexagonal duoprism",
    "short": "hiddip"
-  },
-  "subhiddap": {
-   "listed": true,
-   "name": "subsymmetrical hexagonal duoantiprism",
-   "short": "subhiddap"
-  },
-  "subhitwadip-2": {
-   "name": "subsymmetrical hexagonal-dodecagonal duoprism",
-   "short": "subhitwadip"
   }
  },
  "duoprism_6_6_fullrefl_p2mg_6_3_map.json": {
+  "hadihadip-2": {
+   "name": "hexagonal-dihexagonal duoprism",
+   "short": "hadihadip"
+  },
   "hiddip-5": {
    "listed": true,
    "name": "hexagonal duoprism",
@@ -6510,29 +6495,24 @@
    "name": "hexagonal-dodecagonal duoprism",
    "short": "hitwadip"
   },
-  "subhitwadip-3": {
-   "name": "subsymmetrical hexagonal-dodecagonal duoprism",
-   "short": "subhitwadip"
-  },
-  "subthiddap-2": {
-   "name": "subsymmetrical triangular-hexagonal duoantiprism",
-   "short": "subthiddap"
+  "tidihadap": {
+   "name": "triangular-dihexagonal duoantiprism",
+   "short": "tidihadap"
   }
  },
  "duoprism_6_6_fullrefl_p2mm_6_6_map.json": {
+  "dihaddip": {
+   "name": "dihexagonal duoprism",
+   "short": "dihaddip"
+  },
+  "hadihadip": {
+   "name": "hexagonal-dihexagonal duoprism",
+   "short": "hadihadip"
+  },
   "hiddip-5": {
    "listed": true,
    "name": "hexagonal duoprism",
    "short": "hiddip"
-  },
-  "subhitwadip-2": {
-   "name": "subsymmetrical hexagonal-dodecagonal duoprism",
-   "short": "subhitwadip"
-  },
-  "subtwaddip": {
-   "listed": true,
-   "name": "subsymmetrical dodecagonal duoprism",
-   "short": "subtwaddip"
   }
  },
  "duoprism_6_6_refl_pg_3_6_map.json": {
@@ -6541,20 +6521,20 @@
    "name": "hexagonal duoprism",
    "short": "hiddip"
   },
-  "subthiddap-3": {
-   "name": "subsymmetrical triangular-hexagonal duoantiprism",
-   "short": "subthiddap"
+  "tidihadap-2": {
+   "name": "triangular-dihexagonal duoantiprism",
+   "short": "tidihadap"
   }
  },
  "duoprism_6_6_refl_pm_6_6_map.json": {
+  "hadihadip": {
+   "name": "hexagonal-dihexagonal duoprism",
+   "short": "hadihadip"
+  },
   "hiddip-5": {
    "listed": true,
    "name": "hexagonal duoprism",
    "short": "hiddip"
-  },
-  "subhitwadip-2": {
-   "name": "subsymmetrical hexagonal-dodecagonal duoprism",
-   "short": "subhitwadip"
   }
  },
  "duoprism_6_6_trans_6_6_0_map.json": {
@@ -6565,24 +6545,28 @@
   }
  },
  "duoprism_6_7_flip_1_42_6_map.json": {
+  "dihadihedap": {
+   "name": "dihexagonal-diheptagonal duoantiprism",
+   "short": "dihadihedap"
+  },
+  "hadihedip": {
+   "name": "hexagonal-diheptagonal duoprism",
+   "short": "hadihedip"
+  },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "subhahedap": {
-   "name": "subsymmetrical hexagonal-heptagonal duoantiprism",
-   "short": "subhahedap"
-  },
-  "subhateddip-2": {
-   "name": "subsymmetrical hexagonal-tetradecagonal duoprism",
-   "short": "subhateddip"
-  },
-  "subhetwadip": {
-   "name": "subsymmetrical heptagonal-dodecagonal duoprism",
-   "short": "subhetwadip"
+  "hedihadip": {
+   "name": "heptagonal-dihexagonal duoprism",
+   "short": "hedihadip"
   }
  },
  "duoprism_6_7_fullrefl_p2mg_7_3_map.json": {
+  "hadihedip-2": {
+   "name": "hexagonal-diheptagonal duoprism",
+   "short": "hadihedip"
+  },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
@@ -6595,31 +6579,27 @@
    "name": "heptagonal-dodecagonal duoprism",
    "short": "hetwadip"
   },
-  "subhateddip-3": {
-   "name": "subsymmetrical hexagonal-tetradecagonal duoprism",
-   "short": "subhateddip"
-  },
-  "subthedap-2": {
-   "name": "subsymmetrical triangular-heptagonal duoantiprism",
-   "short": "subthedap"
+  "tidihedap": {
+   "name": "triangular-diheptagonal duoantiprism",
+   "short": "tidihedap"
   }
  },
  "duoprism_6_7_fullrefl_p2mm_7_6_map.json": {
+  "dihadihedip": {
+   "name": "dihexagonal-diheptagonal duoprism",
+   "short": "dihadihedip"
+  },
+  "hadihedip": {
+   "name": "hexagonal-diheptagonal duoprism",
+   "short": "hadihedip"
+  },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "subhateddip-2": {
-   "name": "subsymmetrical hexagonal-tetradecagonal duoprism",
-   "short": "subhateddip"
-  },
-  "subhetwadip": {
-   "name": "subsymmetrical heptagonal-dodecagonal duoprism",
-   "short": "subhetwadip"
-  },
-  "subtwateddip": {
-   "name": "subsymmetrical dodecagonal-tetradecagonal duoprism",
-   "short": "subtwateddip"
+  "hedihadip": {
+   "name": "heptagonal-dihexagonal duoprism",
+   "short": "hedihadip"
   }
  },
  "duoprism_6_7_refl_pg_3_7_map.json": {
@@ -6627,19 +6607,19 @@
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "subthedap-3": {
-   "name": "subsymmetrical triangular-heptagonal duoantiprism",
-   "short": "subthedap"
+  "tidihedap-2": {
+   "name": "triangular-diheptagonal duoantiprism",
+   "short": "tidihedap"
   }
  },
  "duoprism_6_7_refl_pm_6_7_map.json": {
+  "hadihedip": {
+   "name": "hexagonal-diheptagonal duoprism",
+   "short": "hadihedip"
+  },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
-  },
-  "subhateddip-2": {
-   "name": "subsymmetrical hexagonal-tetradecagonal duoprism",
-   "short": "subhateddip"
   }
  },
  "duoprism_6_7_refl_pm_7_6_map.json": {
@@ -6647,9 +6627,9 @@
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "subhetwadip": {
-   "name": "subsymmetrical heptagonal-dodecagonal duoprism",
-   "short": "subhetwadip"
+  "hedihadip": {
+   "name": "heptagonal-dihexagonal duoprism",
+   "short": "hedihadip"
   }
  },
  "duoprism_6_7_trans_1_42_6_map.json": {
@@ -6659,21 +6639,21 @@
   }
  },
  "duoprism_6_8_flip_2_24_6_map.json": {
+  "dihadiodap": {
+   "name": "dihexagonal-dioctagonal duoantiprism",
+   "short": "dihadiodap"
+  },
+  "hadiodip": {
+   "name": "hexagonal-dioctagonal duoprism",
+   "short": "hadiodip"
+  },
   "hodip-8": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subhaheddip-2": {
-   "name": "subsymmetrical hexagonal-hexadecagonal duoprism",
-   "short": "subhaheddip"
-  },
-  "subhodap": {
-   "name": "subsymmetrical hexagonal-octagonal duoantiprism",
-   "short": "subhodap"
-  },
-  "subotwadip-2": {
-   "name": "subsymmetrical octagonal-dodecagonal duoprism",
-   "short": "subotwadip"
+  "odihadip": {
+   "name": "octagonal-dihexagonal duoprism",
+   "short": "odihadip"
   }
  },
  "duoprism_6_8_fullrefl_p2mg_6_4_map.json": {
@@ -6689,16 +6669,20 @@
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subotwadip-3": {
-   "name": "subsymmetrical octagonal-dodecagonal duoprism",
-   "short": "subotwadip"
+  "odihadip-2": {
+   "name": "octagonal-dihexagonal duoprism",
+   "short": "odihadip"
   },
-  "subshiddap-2": {
-   "name": "subsymmetrical square-hexagonal duoantiprism",
-   "short": "subshiddap"
+  "sidihadap": {
+   "name": "square-dihexagonal duoantiprism",
+   "short": "sidihadap"
   }
  },
  "duoprism_6_8_fullrefl_p2mg_8_3_map.json": {
+  "hadiodip-2": {
+   "name": "hexagonal-dioctagonal duoprism",
+   "short": "hadiodip"
+  },
   "hodip-8": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
@@ -6711,31 +6695,27 @@
    "name": "octagonal-dodecagonal duoprism",
    "short": "otwadip"
   },
-  "subhaheddip-3": {
-   "name": "subsymmetrical hexagonal-hexadecagonal duoprism",
-   "short": "subhaheddip"
-  },
-  "subtodap-2": {
-   "name": "subsymmetrical triangular-octagonal duoantiprism",
-   "short": "subtodap"
+  "tidiodap": {
+   "name": "triangular-dioctagonal duoantiprism",
+   "short": "tidiodap"
   }
  },
  "duoprism_6_8_fullrefl_p2mm_8_6_map.json": {
+  "dihadiodip": {
+   "name": "dihexagonal-dioctagonal duoprism",
+   "short": "dihadiodip"
+  },
+  "hadiodip": {
+   "name": "hexagonal-dioctagonal duoprism",
+   "short": "hadiodip"
+  },
   "hodip-8": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subhaheddip-2": {
-   "name": "subsymmetrical hexagonal-hexadecagonal duoprism",
-   "short": "subhaheddip"
-  },
-  "subotwadip-2": {
-   "name": "subsymmetrical octagonal-dodecagonal duoprism",
-   "short": "subotwadip"
-  },
-  "subtwaheddip": {
-   "name": "subsymmetrical dodecagonal-hexadecagonal duoprism",
-   "short": "subtwaheddip"
+  "odihadip": {
+   "name": "octagonal-dihexagonal duoprism",
+   "short": "odihadip"
   }
  },
  "duoprism_6_8_refl_pg_3_8_map.json": {
@@ -6743,9 +6723,9 @@
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subtodap-3": {
-   "name": "subsymmetrical triangular-octagonal duoantiprism",
-   "short": "subtodap"
+  "tidiodap-2": {
+   "name": "triangular-dioctagonal duoantiprism",
+   "short": "tidiodap"
   }
  },
  "duoprism_6_8_refl_pg_4_6_map.json": {
@@ -6753,19 +6733,19 @@
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subshiddap-3": {
-   "name": "subsymmetrical square-hexagonal duoantiprism",
-   "short": "subshiddap"
+  "sidihadap-2": {
+   "name": "square-dihexagonal duoantiprism",
+   "short": "sidihadap"
   }
  },
  "duoprism_6_8_refl_pm_6_8_map.json": {
+  "hadiodip": {
+   "name": "hexagonal-dioctagonal duoprism",
+   "short": "hadiodip"
+  },
   "hodip-8": {
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
-  },
-  "subhaheddip-2": {
-   "name": "subsymmetrical hexagonal-hexadecagonal duoprism",
-   "short": "subhaheddip"
   }
  },
  "duoprism_6_8_refl_pm_8_6_map.json": {
@@ -6773,9 +6753,9 @@
    "name": "hexagonal-octagonal duoprism",
    "short": "hodip"
   },
-  "subotwadip-2": {
-   "name": "subsymmetrical octagonal-dodecagonal duoprism",
-   "short": "subotwadip"
+  "odihadip": {
+   "name": "octagonal-dihexagonal duoprism",
+   "short": "odihadip"
   }
  },
  "duoprism_6_8_trans_2_24_6_map.json": {
@@ -6785,21 +6765,21 @@
   }
  },
  "duoprism_6_9_flip_3_18_6_map.json": {
+  "dihadiedap": {
+   "name": "dihexagonal-dienneagonal duoantiprism",
+   "short": "dihadiedap"
+  },
+  "edihadip": {
+   "name": "enneagonal-dihexagonal duoprism",
+   "short": "edihadip"
+  },
+  "hadiedip": {
+   "name": "hexagonal-dienneagonal duoprism",
+   "short": "hadiedip"
+  },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
-  },
-  "subetwadip": {
-   "name": "subsymmetrical enneagonal-dodecagonal duoprism",
-   "short": "subetwadip"
-  },
-  "subhaokeddip-2": {
-   "name": "subsymmetrical hexagonal-octadecagonal duoprism",
-   "short": "subhaokeddip"
-  },
-  "subhendap": {
-   "name": "subsymmetrical hexagonal-enneagonal duoantiprism",
-   "short": "subhendap"
   }
  },
  "duoprism_6_9_fullrefl_p2mg_9_3_map.json": {
@@ -6811,35 +6791,35 @@
    "name": "enneagonal-dodecagonal duoprism",
    "short": "etwadip"
   },
+  "hadiedip-2": {
+   "name": "hexagonal-dienneagonal duoprism",
+   "short": "hadiedip"
+  },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
   },
-  "subhaokeddip-3": {
-   "name": "subsymmetrical hexagonal-octadecagonal duoprism",
-   "short": "subhaokeddip"
-  },
-  "subtedap-2": {
-   "name": "subsymmetrical triangular-enneagonal duoantiprism",
-   "short": "subtedap"
+  "tidiedap": {
+   "name": "triangular-dienneagonal duoantiprism",
+   "short": "tidiedap"
   }
  },
  "duoprism_6_9_fullrefl_p2mm_9_6_map.json": {
+  "dihadiedip": {
+   "name": "dihexagonal-dienneagonal duoprism",
+   "short": "dihadiedip"
+  },
+  "edihadip": {
+   "name": "enneagonal-dihexagonal duoprism",
+   "short": "edihadip"
+  },
+  "hadiedip": {
+   "name": "hexagonal-dienneagonal duoprism",
+   "short": "hadiedip"
+  },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
-  },
-  "subetwadip": {
-   "name": "subsymmetrical enneagonal-dodecagonal duoprism",
-   "short": "subetwadip"
-  },
-  "subhaokeddip-2": {
-   "name": "subsymmetrical hexagonal-octadecagonal duoprism",
-   "short": "subhaokeddip"
-  },
-  "subtwaokeddip": {
-   "name": "subsymmetrical dodecagonal-octadecagonal duoprism",
-   "short": "subtwaokeddip"
   }
  },
  "duoprism_6_9_refl_pg_3_9_map.json": {
@@ -6847,29 +6827,29 @@
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
   },
-  "subtedap-3": {
-   "name": "subsymmetrical triangular-enneagonal duoantiprism",
-   "short": "subtedap"
+  "tidiedap-2": {
+   "name": "triangular-dienneagonal duoantiprism",
+   "short": "tidiedap"
   }
  },
  "duoprism_6_9_refl_pm_6_9_map.json": {
+  "hadiedip": {
+   "name": "hexagonal-dienneagonal duoprism",
+   "short": "hadiedip"
+  },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
-  },
-  "subhaokeddip-2": {
-   "name": "subsymmetrical hexagonal-octadecagonal duoprism",
-   "short": "subhaokeddip"
   }
  },
  "duoprism_6_9_refl_pm_9_6_map.json": {
+  "edihadip": {
+   "name": "enneagonal-dihexagonal duoprism",
+   "short": "edihadip"
+  },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
    "short": "hendip"
-  },
-  "subetwadip": {
-   "name": "subsymmetrical enneagonal-dodecagonal duoprism",
-   "short": "subetwadip"
   }
  },
  "duoprism_6_9_trans_3_18_6_map.json": {
@@ -6879,24 +6859,28 @@
   }
  },
  "duoprism_7_10_flip_1_70_20_map.json": {
+  "dadihedip": {
+   "name": "decagonal-diheptagonal duoprism",
+   "short": "dadihedip"
+  },
+  "dihedidadap": {
+   "name": "diheptagonal-didecagonal duoantiprism",
+   "short": "dihedidadap"
+  },
   "hedadip": {
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "subdateddip-2": {
-   "name": "subsymmetrical decagonal-tetradecagonal duoprism",
-   "short": "subdateddip"
-  },
-  "subhedadap": {
-   "name": "subsymmetrical heptagonal-decagonal duoantiprism",
-   "short": "subhedadap"
-  },
-  "subheicdip": {
-   "name": "subsymmetrical heptagonal-icosagonal duoprism",
-   "short": "subheicdip"
+  "hedidadip": {
+   "name": "heptagonal-didecagonal duoprism",
+   "short": "hedidadip"
   }
  },
  "duoprism_7_10_fullrefl_p2mg_7_5_map.json": {
+  "dadihedip-2": {
+   "name": "decagonal-diheptagonal duoprism",
+   "short": "dadihedip"
+  },
   "hedadip": {
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
@@ -6909,31 +6893,27 @@
    "name": "heptagonal-icosagonal duoprism",
    "short": "heicdip"
   },
-  "subdateddip-3": {
-   "name": "subsymmetrical decagonal-tetradecagonal duoprism",
-   "short": "subdateddip"
-  },
-  "subphedap-2": {
-   "name": "subsymmetrical pentagonal-heptagonal duoantiprism",
-   "short": "subphedap"
+  "pidihedap": {
+   "name": "pentagonal-diheptagonal duoantiprism",
+   "short": "pidihedap"
   }
  },
  "duoprism_7_10_fullrefl_p2mm_10_7_map.json": {
+  "dadihedip": {
+   "name": "decagonal-diheptagonal duoprism",
+   "short": "dadihedip"
+  },
+  "dihedidadip": {
+   "name": "diheptagonal-didecagonal duoprism",
+   "short": "dihedidadip"
+  },
   "hedadip": {
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "subdateddip-2": {
-   "name": "subsymmetrical decagonal-tetradecagonal duoprism",
-   "short": "subdateddip"
-  },
-  "subheicdip": {
-   "name": "subsymmetrical heptagonal-icosagonal duoprism",
-   "short": "subheicdip"
-  },
-  "subtedaicdip": {
-   "name": "subsymmetrical tetradecagonal-icosagonal duoprism",
-   "short": "subtedaicdip"
+  "hedidadip": {
+   "name": "heptagonal-didecagonal duoprism",
+   "short": "hedidadip"
   }
  },
  "duoprism_7_10_refl_pg_5_7_map.json": {
@@ -6941,19 +6921,19 @@
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "subphedap-3": {
-   "name": "subsymmetrical pentagonal-heptagonal duoantiprism",
-   "short": "subphedap"
+  "pidihedap-2": {
+   "name": "pentagonal-diheptagonal duoantiprism",
+   "short": "pidihedap"
   }
  },
  "duoprism_7_10_refl_pm_10_7_map.json": {
+  "dadihedip": {
+   "name": "decagonal-diheptagonal duoprism",
+   "short": "dadihedip"
+  },
   "hedadip": {
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
-  },
-  "subdateddip-2": {
-   "name": "subsymmetrical decagonal-tetradecagonal duoprism",
-   "short": "subdateddip"
   }
  },
  "duoprism_7_10_refl_pm_7_10_map.json": {
@@ -6961,9 +6941,9 @@
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "subheicdip": {
-   "name": "subsymmetrical heptagonal-icosagonal duoprism",
-   "short": "subheicdip"
+  "hedidadip": {
+   "name": "heptagonal-didecagonal duoprism",
+   "short": "hedidadip"
   }
  },
  "duoprism_7_10_trans_1_70_20_map.json": {
@@ -6973,41 +6953,41 @@
   }
  },
  "duoprism_7_7_flip_7_7_0_map.json": {
+  "diheddap": {
+   "name": "diheptagonal duoantiprism",
+   "short": "diheddap"
+  },
+  "hedihedip": {
+   "name": "heptagonal-diheptagonal duoprism",
+   "short": "hedihedip"
+  },
   "hedip": {
    "name": "heptagonal duoprism",
    "short": "hedip"
-  },
-  "subhedap": {
-   "name": "subsymmetrical heptagonal duoantiprism",
-   "short": "subhedap"
-  },
-  "subheteddip": {
-   "name": "subsymmetrical heptagonal-tetradecagonal duoprism",
-   "short": "subheteddip"
   }
  },
  "duoprism_7_7_fullrefl_p2mm_7_7_map.json": {
+  "diheddip": {
+   "name": "diheptagonal duoprism",
+   "short": "diheddip"
+  },
+  "hedihedip": {
+   "name": "heptagonal-diheptagonal duoprism",
+   "short": "hedihedip"
+  },
   "hedip": {
    "name": "heptagonal duoprism",
    "short": "hedip"
-  },
-  "subheteddip": {
-   "name": "subsymmetrical heptagonal-tetradecagonal duoprism",
-   "short": "subheteddip"
-  },
-  "subteddip": {
-   "name": "subsymmetrical tetradecagonal duoprism",
-   "short": "subteddip"
   }
  },
  "duoprism_7_7_refl_pm_7_7_map.json": {
+  "hedihedip": {
+   "name": "heptagonal-diheptagonal duoprism",
+   "short": "hedihedip"
+  },
   "hedip": {
    "name": "heptagonal duoprism",
    "short": "hedip"
-  },
-  "subheteddip": {
-   "name": "subsymmetrical heptagonal-tetradecagonal duoprism",
-   "short": "subheteddip"
   }
  },
  "duoprism_7_7_trans_7_7_0_map.json": {
@@ -7017,21 +6997,21 @@
   }
  },
  "duoprism_7_8_flip_1_56_7_map.json": {
+  "dihediodap": {
+   "name": "diheptagonal-dioctagonal duoantiprism",
+   "short": "dihediodap"
+  },
+  "hediodip": {
+   "name": "heptagonal-dioctagonal duoprism",
+   "short": "hediodip"
+  },
   "heodip-2": {
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
   },
-  "subheheddip": {
-   "name": "subsymmetrical heptagonal-hexadecagonal duoprism",
-   "short": "subheheddip"
-  },
-  "subheodap": {
-   "name": "subsymmetrical heptagonal-octagonal duoantiprism",
-   "short": "subheodap"
-  },
-  "suboteddip-2": {
-   "name": "subsymmetrical octagonal-tetradecagonal duoprism",
-   "short": "suboteddip"
+  "odihedip": {
+   "name": "octagonal-diheptagonal duoprism",
+   "short": "odihedip"
   }
  },
  "duoprism_7_8_fullrefl_p2mg_7_4_map.json": {
@@ -7047,31 +7027,31 @@
    "name": "heptagonal-octagonal prismantiprismoid",
    "short": "heopap"
   },
-  "suboteddip-3": {
-   "name": "subsymmetrical octagonal-tetradecagonal duoprism",
-   "short": "suboteddip"
+  "odihedip-2": {
+   "name": "octagonal-diheptagonal duoprism",
+   "short": "odihedip"
   },
-  "subsquahedap-2": {
-   "name": "subsymmetrical square-heptagonal duoantiprism",
-   "short": "subsquahedap"
+  "sidihedap": {
+   "name": "square-diheptagonal duoantiprism",
+   "short": "sidihedap"
   }
  },
  "duoprism_7_8_fullrefl_p2mm_8_7_map.json": {
+  "dihediodip": {
+   "name": "diheptagonal-dioctagonal duoprism",
+   "short": "dihediodip"
+  },
+  "hediodip": {
+   "name": "heptagonal-dioctagonal duoprism",
+   "short": "hediodip"
+  },
   "heodip-2": {
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
   },
-  "subheheddip": {
-   "name": "subsymmetrical heptagonal-hexadecagonal duoprism",
-   "short": "subheheddip"
-  },
-  "suboteddip-2": {
-   "name": "subsymmetrical octagonal-tetradecagonal duoprism",
-   "short": "suboteddip"
-  },
-  "subtedaheddip": {
-   "name": "subsymmetrical tetradecagonal-hexadecagonal duoprism",
-   "short": "subtedaheddip"
+  "odihedip": {
+   "name": "octagonal-diheptagonal duoprism",
+   "short": "odihedip"
   }
  },
  "duoprism_7_8_refl_pg_4_7_map.json": {
@@ -7079,19 +7059,19 @@
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
   },
-  "subsquahedap-3": {
-   "name": "subsymmetrical square-heptagonal duoantiprism",
-   "short": "subsquahedap"
+  "sidihedap-2": {
+   "name": "square-diheptagonal duoantiprism",
+   "short": "sidihedap"
   }
  },
  "duoprism_7_8_refl_pm_7_8_map.json": {
+  "hediodip": {
+   "name": "heptagonal-dioctagonal duoprism",
+   "short": "hediodip"
+  },
   "heodip-2": {
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
-  },
-  "subheheddip": {
-   "name": "subsymmetrical heptagonal-hexadecagonal duoprism",
-   "short": "subheheddip"
   }
  },
  "duoprism_7_8_refl_pm_8_7_map.json": {
@@ -7099,9 +7079,9 @@
    "name": "heptagonal-octagonal duoprism",
    "short": "heodip"
   },
-  "suboteddip-2": {
-   "name": "subsymmetrical octagonal-tetradecagonal duoprism",
-   "short": "suboteddip"
+  "odihedip": {
+   "name": "octagonal-diheptagonal duoprism",
+   "short": "odihedip"
   }
  },
  "duoprism_7_8_trans_1_56_7_map.json": {
@@ -7111,59 +7091,59 @@
   }
  },
  "duoprism_7_9_flip_1_63_27_map.json": {
+  "dihediedap": {
+   "name": "diheptagonal-dienneagonal duoantiprism",
+   "short": "dihediedap"
+  },
+  "edihedip": {
+   "name": "enneagonal-diheptagonal duoprism",
+   "short": "edihedip"
+  },
+  "hediedip": {
+   "name": "heptagonal-dienneagonal duoprism",
+   "short": "hediedip"
+  },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
    "short": "heendip"
-  },
-  "subeteddip": {
-   "name": "subsymmetrical enneagonal-tetradecagonal duoprism",
-   "short": "subeteddip"
-  },
-  "subheendap": {
-   "name": "subsymmetrical heptagonal-enneagonal duoantiprism",
-   "short": "subheendap"
-  },
-  "subheokeddip": {
-   "name": "subsymmetrical heptagonal-octadecagonal duoprism",
-   "short": "subheokeddip"
   }
  },
  "duoprism_7_9_fullrefl_p2mm_9_7_map.json": {
+  "dihediedip": {
+   "name": "diheptagonal-dienneagonal duoprism",
+   "short": "dihediedip"
+  },
+  "edihedip": {
+   "name": "enneagonal-diheptagonal duoprism",
+   "short": "edihedip"
+  },
+  "hediedip": {
+   "name": "heptagonal-dienneagonal duoprism",
+   "short": "hediedip"
+  },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
    "short": "heendip"
-  },
-  "subeteddip": {
-   "name": "subsymmetrical enneagonal-tetradecagonal duoprism",
-   "short": "subeteddip"
-  },
-  "subheokeddip": {
-   "name": "subsymmetrical heptagonal-octadecagonal duoprism",
-   "short": "subheokeddip"
-  },
-  "subtedaokeddip": {
-   "name": "subsymmetrical tetradecagonal-octadecagonal duoprism",
-   "short": "subtedaokeddip"
   }
  },
  "duoprism_7_9_refl_pm_7_9_map.json": {
+  "hediedip": {
+   "name": "heptagonal-dienneagonal duoprism",
+   "short": "hediedip"
+  },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
    "short": "heendip"
-  },
-  "subheokeddip": {
-   "name": "subsymmetrical heptagonal-octadecagonal duoprism",
-   "short": "subheokeddip"
   }
  },
  "duoprism_7_9_refl_pm_9_7_map.json": {
+  "edihedip": {
+   "name": "enneagonal-diheptagonal duoprism",
+   "short": "edihedip"
+  },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
    "short": "heendip"
-  },
-  "subeteddip": {
-   "name": "subsymmetrical enneagonal-tetradecagonal duoprism",
-   "short": "subeteddip"
   }
  },
  "duoprism_7_9_trans_1_63_27_map.json": {
@@ -7173,21 +7153,21 @@
   }
  },
  "duoprism_8_10_flip_2_40_8_map.json": {
+  "dadiodip": {
+   "name": "decagonal-dioctagonal duoprism",
+   "short": "dadiodip"
+  },
+  "diodidadap": {
+   "name": "dioctagonal-didecagonal duoantiprism",
+   "short": "diodidadap"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "subdaheddip-2": {
-   "name": "subsymmetrical decagonal-hexadecagonal duoprism",
-   "short": "subdaheddip"
-  },
-  "subodedap": {
-   "name": "subsymmetrical octagonal-decagonal duoantiprism",
-   "short": "subodedap"
-  },
-  "suboicdip-2": {
-   "name": "subsymmetrical octagonal-icosagonal duoprism",
-   "short": "suboicdip"
+  "odidadip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odidadip"
   }
  },
  "duoprism_8_10_fullrefl_p2mg_10_4_map.json": {
@@ -7203,16 +7183,20 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "suboicdip-3": {
-   "name": "subsymmetrical octagonal-icosagonal duoprism",
-   "short": "suboicdip"
+  "odidadip-2": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odidadip"
   },
-  "subsquadedap-2": {
-   "name": "subsymmetrical square-decagonal duoantiprism",
-   "short": "subsquadedap"
+  "sididadap": {
+   "name": "square-didecagonal duoantiprism",
+   "short": "sididadap"
   }
  },
  "duoprism_8_10_fullrefl_p2mg_8_5_map.json": {
+  "dadiodip-2": {
+   "name": "decagonal-dioctagonal duoprism",
+   "short": "dadiodip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
@@ -7225,31 +7209,27 @@
    "name": "octagonal-icosagonal duoprism",
    "short": "oicdip"
   },
-  "subdaheddip-3": {
-   "name": "subsymmetrical decagonal-hexadecagonal duoprism",
-   "short": "subdaheddip"
-  },
-  "subpodap-2": {
-   "name": "subsymmetrical pentagonal-octagonal duoantiprism",
-   "short": "subpodap"
+  "pidiodap": {
+   "name": "pentagonal-dioctagonal duoantiprism",
+   "short": "pidiodap"
   }
  },
  "duoprism_8_10_fullrefl_p2mm_10_8_map.json": {
+  "dadiodip": {
+   "name": "decagonal-dioctagonal duoprism",
+   "short": "dadiodip"
+  },
+  "diodidadip": {
+   "name": "dioctagonal-didecagonal duoprism",
+   "short": "diodidadip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "subdaheddip-2": {
-   "name": "subsymmetrical decagonal-hexadecagonal duoprism",
-   "short": "subdaheddip"
-  },
-  "subhedaicdip": {
-   "name": "subsymmetrical hexadecagonal-icosagonal duoprism",
-   "short": "subhedaicdip"
-  },
-  "suboicdip-2": {
-   "name": "subsymmetrical octagonal-icosagonal duoprism",
-   "short": "suboicdip"
+  "odidadip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odidadip"
   }
  },
  "duoprism_8_10_refl_pg_4_10_map.json": {
@@ -7257,9 +7237,9 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "subsquadedap-3": {
-   "name": "subsymmetrical square-decagonal duoantiprism",
-   "short": "subsquadedap"
+  "sididadap-2": {
+   "name": "square-didecagonal duoantiprism",
+   "short": "sididadap"
   }
  },
  "duoprism_8_10_refl_pg_5_8_map.json": {
@@ -7267,19 +7247,19 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "subpodap-3": {
-   "name": "subsymmetrical pentagonal-octagonal duoantiprism",
-   "short": "subpodap"
+  "pidiodap-2": {
+   "name": "pentagonal-dioctagonal duoantiprism",
+   "short": "pidiodap"
   }
  },
  "duoprism_8_10_refl_pm_10_8_map.json": {
+  "dadiodip": {
+   "name": "decagonal-dioctagonal duoprism",
+   "short": "dadiodip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
-  },
-  "subdaheddip-2": {
-   "name": "subsymmetrical decagonal-hexadecagonal duoprism",
-   "short": "subdaheddip"
   }
  },
  "duoprism_8_10_refl_pm_8_10_map.json": {
@@ -7287,9 +7267,9 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "suboicdip-2": {
-   "name": "subsymmetrical octagonal-icosagonal duoprism",
-   "short": "suboicdip"
+  "odidadip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odidadip"
   }
  },
  "duoprism_8_10_trans_2_40_8_map.json": {
@@ -7299,21 +7279,25 @@
   }
  },
  "duoprism_8_8_flip_8_8_0_map.json": {
+  "dioddap": {
+   "name": "dioctagonal duoantiprism",
+   "short": "dioddap"
+  },
+  "odiodip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odiodip"
+  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
-  },
-  "subodap": {
-   "name": "subsymmetrical octagonal duoantiprism",
-   "short": "subodap"
-  },
-  "suboheddip-2": {
-   "name": "subsymmetrical octagonal-hexadecagonal duoprism",
-   "short": "suboheddip"
   }
  },
  "duoprism_8_8_fullrefl_p2mg_8_4_map.json": {
+  "odiodip-2": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odiodip"
+  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
@@ -7327,28 +7311,24 @@
    "name": "octagonal prismantiprismoid",
    "short": "opap"
   },
-  "suboheddip-3": {
-   "name": "subsymmetrical octagonal-hexadecagonal duoprism",
-   "short": "suboheddip"
-  },
-  "subsodap-2": {
-   "name": "subsymmetrical square-octagonal duoantiprism",
-   "short": "subsodap"
+  "sidiodap": {
+   "name": "square-dioctagonal duoantiprism",
+   "short": "sidiodap"
   }
  },
  "duoprism_8_8_fullrefl_p2mm_8_8_map.json": {
+  "dioddip": {
+   "name": "dioctagonal duoprism",
+   "short": "dioddip"
+  },
+  "odiodip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odiodip"
+  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
-  },
-  "subheddip": {
-   "name": "subsymmetrical hexadecagonal duoprism",
-   "short": "subheddip"
-  },
-  "suboheddip-2": {
-   "name": "subsymmetrical octagonal-hexadecagonal duoprism",
-   "short": "suboheddip"
   }
  },
  "duoprism_8_8_refl_pg_4_8_map.json": {
@@ -7357,20 +7337,20 @@
    "name": "octagonal duoprism",
    "short": "odip"
   },
-  "subsodap-3": {
-   "name": "subsymmetrical square-octagonal duoantiprism",
-   "short": "subsodap"
+  "sidiodap-2": {
+   "name": "square-dioctagonal duoantiprism",
+   "short": "sidiodap"
   }
  },
  "duoprism_8_8_refl_pm_8_8_map.json": {
+  "odiodip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odiodip"
+  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
-  },
-  "suboheddip-2": {
-   "name": "subsymmetrical octagonal-hexadecagonal duoprism",
-   "short": "suboheddip"
   }
  },
  "duoprism_8_8_trans_8_8_0_map.json": {
@@ -7381,21 +7361,21 @@
   }
  },
  "duoprism_8_9_flip_1_72_8_map.json": {
+  "diodiedap": {
+   "name": "dioctagonal-dienneagonal duoantiprism",
+   "short": "diodiedap"
+  },
+  "ediodip": {
+   "name": "enneagonal-dioctagonal duoprism",
+   "short": "ediodip"
+  },
+  "odiedip": {
+   "name": "octagonal-dienneagonal duoprism",
+   "short": "odiedip"
+  },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
-  },
-  "subeheddip": {
-   "name": "subsymmetrical enneagonal-hexadecagonal duoprism",
-   "short": "subeheddip"
-  },
-  "suboedap": {
-   "name": "subsymmetrical octagonal-enneagonal duoantiprism",
-   "short": "suboedap"
-  },
-  "subookeddip-2": {
-   "name": "subsymmetrical octagonal-octadecagonal duoprism",
-   "short": "subookeddip"
   }
  },
  "duoprism_8_9_fullrefl_p2mg_9_4_map.json": {
@@ -7407,35 +7387,35 @@
    "name": "enneagonal-octagonal prismantiprismoid",
    "short": "eopap"
   },
+  "odiedip-2": {
+   "name": "octagonal-dienneagonal duoprism",
+   "short": "odiedip"
+  },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
   },
-  "subookeddip-3": {
-   "name": "subsymmetrical octagonal-octadecagonal duoprism",
-   "short": "subookeddip"
-  },
-  "subsendap-2": {
-   "name": "subsymmetrical square-enneagonal duoantiprism",
-   "short": "subsendap"
+  "sidiedap": {
+   "name": "square-dienneagonal duoantiprism",
+   "short": "sidiedap"
   }
  },
  "duoprism_8_9_fullrefl_p2mm_9_8_map.json": {
+  "diodiedip": {
+   "name": "dioctagonal-dienneagonal duoprism",
+   "short": "diodiedip"
+  },
+  "ediodip": {
+   "name": "enneagonal-dioctagonal duoprism",
+   "short": "ediodip"
+  },
+  "odiedip": {
+   "name": "octagonal-dienneagonal duoprism",
+   "short": "odiedip"
+  },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
-  },
-  "subeheddip": {
-   "name": "subsymmetrical enneagonal-hexadecagonal duoprism",
-   "short": "subeheddip"
-  },
-  "subhedaokeddip": {
-   "name": "subsymmetrical hexadecagonal-octadecagonal duoprism",
-   "short": "subhedaokeddip"
-  },
-  "subookeddip-2": {
-   "name": "subsymmetrical octagonal-octadecagonal duoprism",
-   "short": "subookeddip"
   }
  },
  "duoprism_8_9_refl_pg_4_9_map.json": {
@@ -7443,29 +7423,29 @@
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
   },
-  "subsendap-3": {
-   "name": "subsymmetrical square-enneagonal duoantiprism",
-   "short": "subsendap"
+  "sidiedap-2": {
+   "name": "square-dienneagonal duoantiprism",
+   "short": "sidiedap"
   }
  },
  "duoprism_8_9_refl_pm_8_9_map.json": {
+  "odiedip": {
+   "name": "octagonal-dienneagonal duoprism",
+   "short": "odiedip"
+  },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
-  },
-  "subookeddip-2": {
-   "name": "subsymmetrical octagonal-octadecagonal duoprism",
-   "short": "subookeddip"
   }
  },
  "duoprism_8_9_refl_pm_9_8_map.json": {
+  "ediodip": {
+   "name": "enneagonal-dioctagonal duoprism",
+   "short": "ediodip"
+  },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
-  },
-  "subeheddip": {
-   "name": "subsymmetrical enneagonal-hexadecagonal duoprism",
-   "short": "subeheddip"
   }
  },
  "duoprism_8_9_trans_1_72_8_map.json": {
@@ -7475,24 +7455,28 @@
   }
  },
  "duoprism_9_10_flip_1_90_9_map.json": {
+  "dadiedip": {
+   "name": "decagonal-dienneagonal duoprism",
+   "short": "dadiedip"
+  },
+  "diedidadap": {
+   "name": "dienneagonal-didecagonal duoantiprism",
+   "short": "diedidadap"
+  },
+  "edidadip": {
+   "name": "enneagonal-didecagonal duoprism",
+   "short": "edidadip"
+  },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
    "short": "edidip"
-  },
-  "subdaokeddip-2": {
-   "name": "subsymmetrical decagonal-octadecagonal duoprism",
-   "short": "subdaokeddip"
-  },
-  "subedidap": {
-   "name": "subsymmetrical enneagonal-decagonal duoantiprism",
-   "short": "subedidap"
-  },
-  "subeicdip": {
-   "name": "subsymmetrical enneagonal-icosagonal duoprism",
-   "short": "subeicdip"
   }
  },
  "duoprism_9_10_fullrefl_p2mg_9_5_map.json": {
+  "dadiedip-2": {
+   "name": "decagonal-dienneagonal duoprism",
+   "short": "dadiedip"
+  },
   "edepap-4": {
    "name": "enneagonal-decagonal prismantiprismoid",
    "short": "edepap"
@@ -7505,31 +7489,27 @@
    "name": "enneagonal-icosagonal duoprism",
    "short": "eicdip"
   },
-  "subdaokeddip-3": {
-   "name": "subsymmetrical decagonal-octadecagonal duoprism",
-   "short": "subdaokeddip"
-  },
-  "subpeendap-2": {
-   "name": "subsymmetrical pentagonal-enneagonal duoantiprism",
-   "short": "subpeendap"
+  "pidiedap": {
+   "name": "pentagonal-dienneagonal duoantiprism",
+   "short": "pidiedap"
   }
  },
  "duoprism_9_10_fullrefl_p2mm_10_9_map.json": {
+  "dadiedip": {
+   "name": "decagonal-dienneagonal duoprism",
+   "short": "dadiedip"
+  },
+  "diedidadip": {
+   "name": "dienneagonal-didecagonal duoprism",
+   "short": "diedidadip"
+  },
+  "edidadip": {
+   "name": "enneagonal-didecagonal duoprism",
+   "short": "edidadip"
+  },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
    "short": "edidip"
-  },
-  "subdaokeddip-2": {
-   "name": "subsymmetrical decagonal-octadecagonal duoprism",
-   "short": "subdaokeddip"
-  },
-  "subeicdip": {
-   "name": "subsymmetrical enneagonal-icosagonal duoprism",
-   "short": "subeicdip"
-  },
-  "subokedaicdip": {
-   "name": "subsymmetrical octadecagonal-icosagonal duoprism",
-   "short": "subokedaicdip"
   }
  },
  "duoprism_9_10_refl_pg_5_9_map.json": {
@@ -7537,29 +7517,29 @@
    "name": "enneagonal-decagonal duoprism",
    "short": "edidip"
   },
-  "subpeendap-3": {
-   "name": "subsymmetrical pentagonal-enneagonal duoantiprism",
-   "short": "subpeendap"
+  "pidiedap-2": {
+   "name": "pentagonal-dienneagonal duoantiprism",
+   "short": "pidiedap"
   }
  },
  "duoprism_9_10_refl_pm_10_9_map.json": {
+  "dadiedip": {
+   "name": "decagonal-dienneagonal duoprism",
+   "short": "dadiedip"
+  },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
    "short": "edidip"
-  },
-  "subdaokeddip-2": {
-   "name": "subsymmetrical decagonal-octadecagonal duoprism",
-   "short": "subdaokeddip"
   }
  },
  "duoprism_9_10_refl_pm_9_10_map.json": {
+  "edidadip": {
+   "name": "enneagonal-didecagonal duoprism",
+   "short": "edidadip"
+  },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
    "short": "edidip"
-  },
-  "subeicdip": {
-   "name": "subsymmetrical enneagonal-icosagonal duoprism",
-   "short": "subeicdip"
   }
  },
  "duoprism_9_10_trans_1_90_9_map.json": {
@@ -7569,41 +7549,41 @@
   }
  },
  "duoprism_9_9_flip_9_9_0_map.json": {
+  "dieddap": {
+   "name": "dienneagonal duoantiprism",
+   "short": "dieddap"
+  },
+  "ediedip": {
+   "name": "enneagonal-dienneagonal duoprism",
+   "short": "ediedip"
+  },
   "edip": {
    "name": "enneagonal duoprism",
    "short": "edip"
-  },
-  "subedap": {
-   "name": "subsymmetrical enneagonal duoantiprism",
-   "short": "subedap"
-  },
-  "subeokeddip": {
-   "name": "subsymmetrical enneagonal-octadecagonal duoprism",
-   "short": "subeokeddip"
   }
  },
  "duoprism_9_9_fullrefl_p2mm_9_9_map.json": {
+  "dieddip": {
+   "name": "dienneagonal duoprism",
+   "short": "dieddip"
+  },
+  "ediedip": {
+   "name": "enneagonal-dienneagonal duoprism",
+   "short": "ediedip"
+  },
   "edip": {
    "name": "enneagonal duoprism",
    "short": "edip"
-  },
-  "subeokeddip": {
-   "name": "subsymmetrical enneagonal-octadecagonal duoprism",
-   "short": "subeokeddip"
-  },
-  "subokeddip": {
-   "name": "subsymmetrical octadecagonal duoprism",
-   "short": "subokeddip"
   }
  },
  "duoprism_9_9_refl_pm_9_9_map.json": {
+  "ediedip": {
+   "name": "enneagonal-dienneagonal duoprism",
+   "short": "ediedip"
+  },
   "edip": {
    "name": "enneagonal duoprism",
    "short": "edip"
-  },
-  "subeokeddip": {
-   "name": "subsymmetrical enneagonal-octadecagonal duoprism",
-   "short": "subeokeddip"
   }
  },
  "duoprism_9_9_trans_9_9_0_map.json": {

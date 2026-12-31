@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "substeddip",
+"id": "sidihedip",
 "key": "c04da3414ba9",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "28×3 + 28×3 + 56×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Tetradecagonal Duoprism (Substeddip)",
-"short": "substeddip"
+"name": "Square-Diheptagonal Duoprism (Sidihedip)",
+"short": "sidihedip"
 },
 {
 "id": "squahedip",
@@ -322,7 +322,7 @@
 ],
 "examples": [
 {
-"id": "substeddip",
+"id": "sidihedip",
 "q": [
 -0.0,
 0.0,

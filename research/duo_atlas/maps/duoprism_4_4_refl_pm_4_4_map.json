@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "subsodip",
+"id": "sidisdip",
 "key": "ad5fabd6be5d",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -116,8 +116,8 @@
 "edges": "16×3 + 16×3 + 32×3",
 "degrees": 3,
 "locus": "",
-"name": "Subsymmetrical Square-Octagonal Duoprism (Subsodip)",
-"short": "subsodip"
+"name": "Square-Ditetragonal Duoprism (Sidisdip)",
+"short": "sidisdip"
 },
 {
 "id": "tes",
@@ -297,7 +297,7 @@
 ],
 "examples": [
 {
-"id": "subsodip",
+"id": "sidisdip",
 "q": [
 -0.0,
 -0.0,
