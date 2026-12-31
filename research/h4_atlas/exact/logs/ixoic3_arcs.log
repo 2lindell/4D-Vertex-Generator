@@ -50,3 +50,27 @@
   curve 875/1735 done (2842s)
   curve 942: traced from its 15 points (10 level traces had failed): 10 arcs, 0 traces failed
   curve 947: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 900/1735 done (3051s)
+  curve 965: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 967: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 974: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 925/1735 done (3219s)
+  curve 986: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 997: traced from its 21 points (10 level traces had failed): 15 arcs, 0 traces failed
+  curve 950/1735 done (3597s)
+  curve 1019: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 975/1735 done (3796s)
+  curve 1000/1735 done (3839s)
+  curve 1025/1735 done (3870s)
+  curve 1050/1735 done (3892s)
+  curve 1075/1735 done (3909s)
+  curve 1100/1735 done (3941s)
+  curve 1125/1735 done (4006s)
+  curve 1150/1735 done (4041s)
+  curve 1175/1735 done (4089s)
+/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2825: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+  curve 1200/1735 done (4147s)
+  curve 1225/1735 done (4175s)
+  curve 1250/1735 done (4219s)
+  curve 1275/1735 done (4254s)
