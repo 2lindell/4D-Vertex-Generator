@@ -269,8 +269,11 @@ def faces_on(k, S, segs, Pts):
     #  along them and back, cutting the corner beyond off the mirror's faces. Only that mirror is tested: an arc
     #  wrongly said to lie on another mirror too is still an arc of this one -- ixoic sheet 2's edge b3 = b4 = 0 was
     #  said to lie on b1 = 0 as well, and dropping it there left a strip of both b3 = 0 and b4 = 0 without faces)
+    #  (to the traces' own accuracy, 1e-6 at arrival: ixoic sheet 5's arc of a line on nine surfaces lay 1.3e-6 off
+    #  b3 = 0 at most, and dropped at 1e-7 the face beyond it on b3 = 0 took in its neighbour, reading two shapes.
+    #  The arcs off a mirror they were said to lie on were 1e-4 to 5e-4 off it; none of any sheet lay 1e-5 to 1e-4)
     if k < 4:
-        uniq = [i for i in uniq if abs(np.asarray(segs[i]["pts"], float)[:, k]).max() < 1e-7]
+        uniq = [i for i in uniq if abs(np.asarray(segs[i]["pts"], float)[:, k]).max() < 1e-5]
     uniq = _drop_spanning(segs, Pts, uniq)
     out = defaultdict(list)
     for i in uniq:

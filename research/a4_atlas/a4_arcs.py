@@ -508,7 +508,15 @@ def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
                 if pi in t_["ends"] or pi in hits or \
                         min(np.linalg.norm(PA[pi] - Q[0]), np.linalg.norm(PA[pi] - Q[-1])) <= 1e-6:
                     continue
-                tt = np.clip((PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30), 0, 1)
+                t0 = (PA[pi] - A_) @ (B_ - A_) / max(h * h, 1e-30)
+                # (not beyond the arc's ends: within the sag of its first or last step, but past its end, is a point
+                #  of the next arc along the curve. ixoic sheet 2's line b0 = 0 on surface 71 had its crossings with
+                #  surfaces 68 and 16 3.8e-5 apart; the arc from the first onward was cut at the second, behind its
+                #  start, and its halves ran back to it and then on over the first: the walk round surface 0 went up
+                #  and down them, and a face there took in the arc of surface 16 beside it, reading two shapes)
+                if (m == 0 and t0 < 0) or (m == len(Q) - 2 and t0 > 1):
+                    continue
+                tt = min(max(t0, 0.0), 1.0)
                 d_ = np.linalg.norm(A_ + tt * (B_ - A_) - PA[pi])
                 # (on the arc: on its traced chain to 1e-6, or beside it within the chain's sag between steps and
                 #  on the arc's curve, its surfaces vanishing there. The sag passes 1e-6 where the steps are long: on
@@ -517,7 +525,9 @@ def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
                 #  and the three were kept both, and every surface through the line had a face of no area between
                 #  them, reading nothing. And the first and last steps were skipped)
                 if d_ < 1e-6 or (d_ < sag and _on_curve(PA[pi], curves[t_["curve"]]["on"])):
-                    hits[pi] = (m, float(tt))
+                    # (its place along the arc's chain, unclamped: two points beside one step's end, both past it,
+                    #  keep their order, and the arc's steps before it are those before that place)
+                    hits[pi] = float(m + t0)
         if not hits:
             cut_segs.append(t_)
             continue
@@ -525,12 +535,12 @@ def _finish(group, D, curves, Pts, segs, bad, nseeds, only, cpath):
         order = sorted(hits, key=lambda q: hits[q])
         start_i, start_p, prev = 0, None, t_["ends"][0]
         for pi in order:
-            m, _ = hits[pi]
-            body = Q[start_i:m + 1]
+            m = min(max(int(np.floor(hits[pi])), 0), len(Q) - 2)
+            body = Q[start_i:m + 1]                     # (empty for a second point in the same step)
             piece = np.vstack(([start_p] if start_p is not None else []) + [body, PA[pi][None, :]]) \
                 if start_p is not None else np.vstack([body, PA[pi][None, :]])
             cut_segs.append(dict(t_, ends=(prev, pi), pts=piece))
-            start_i, start_p, prev = m + 1, PA[pi], pi
+            start_i, start_p, prev = max(start_i, m + 1), PA[pi], pi
         cut_segs.append(dict(t_, ends=(prev, t_["ends"][1]), pts=np.vstack([start_p[None, :], Q[start_i:]])))
     if ncut:
         print(f"  {ncut} arcs cut at an exact point they ran through", flush=True)
