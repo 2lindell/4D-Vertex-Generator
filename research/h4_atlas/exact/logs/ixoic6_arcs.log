@@ -1,0 +1,100 @@
+  2947 exact points
+  curve 0/1271 done (0s)
+  curve 25: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 26: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 25/1271 done (5s)
+  curve 32: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 47: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 50/1271 done (33s)
+  curve 60: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 72: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 80: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 75/1271 done (90s)
+  curve 93: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 106: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 100/1271 done (132s)
+  curve 125/1271 done (160s)
+  curve 150/1271 done (167s)
+  curve 175/1271 done (173s)
+  curve 200/1271 done (175s)
+  curve 225/1271 done (178s)
+  curve 252: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 250/1271 done (185s)
+  curve 275/1271 done (190s)
+  curve 292: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 300/1271 done (199s)
+  curve 325/1271 done (319s)
+  curve 350/1271 done (606s)
+  curve 375/1271 done (825s)
+  curve 401: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 400/1271 done (1103s)
+  curve 420: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 425/1271 done (1335s)
+  curve 439: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 450/1271 done (1448s)
+  curve 475/1271 done (1596s)
+  curve 493: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 494: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 495: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 496: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 501: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 500/1271 done (1709s)
+  curve 525/1271 done (1738s)
+  curve 550/1271 done (1968s)
+  curve 583: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 575/1271 done (2320s)
+  curve 615: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 600/1271 done (2498s)
+  curve 625/1271 done (2510s)
+  curve 649: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 650/1271 done (2530s)
+  curve 675/1271 done (2547s)
+  curve 735: traced from its 2 points (0 level traces had failed): 0 arcs, 1 traces failed
+  curve 700/1271 done (2582s)
+  curve 725/1271 done (2609s)
+  curve 750/1271 done (2652s)
+  curve 775/1271 done (2679s)
+  curve 800/1271 done (2710s)
+  curve 825/1271 done (2728s)
+  curve 850/1271 done (2741s)
+  curve 875/1271 done (2759s)
+  curve 900/1271 done (2771s)
+  curve 1001: traced from its 26 points (1 level traces had failed): 24 arcs, 0 traces failed
+  curve 925/1271 done (2781s)
+  curve 950/1271 done (2790s)
+  curve 975/1271 done (2797s)
+  curve 1000/1271 done (2802s)
+  curve 1025/1271 done (2809s)
+  curve 1050/1271 done (2816s)
+  curve 1075/1271 done (2817s)
+  curve 1100/1271 done (2819s)
+  curve 1125/1271 done (2821s)
+  curve 1150/1271 done (2823s)
+  curve 1175/1271 done (2824s)
+  curve 1200/1271 done (2826s)
+  curve 1225/1271 done (2831s)
+  curve 1250/1271 done (2832s)
+  curve 1351: traced from its 30 points (1 level traces had failed): 29 arcs, 0 traces failed
+  74691 arcs cut at an exact point they ran through
+  2388402 arcs of curves kept whole found on a further surface
+8810 arcs (86277 found twice) from 16478 level points; 32 traces failed
+    25 no arc found between its points
+    26 no arc found between its points
+    32 no arc found between its points
+    47 no arc found between its points
+    60 no arc found between its points
+    72 no arc found between its points
+    80 no arc found between its points
+    93 no arc found between its points
+    106 no arc found between its points
+    252 no arc found between its points
+    292 no arc found between its points
+    375 Newton failed
+    375 Newton failed
+    386 Newton failed
+    401 no arc found between its points
+    407 Newton failed
+    407 Newton failed
+    420 no arc found between its points
+    439 no arc found between its points
+    493 no arc found between its points
