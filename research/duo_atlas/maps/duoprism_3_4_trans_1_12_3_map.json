@@ -120,7 +120,7 @@
 "short": "tisdip"
 },
 {
-"id": "3gon",
+"id": "trig",
 "key": "flat-gon3",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "3-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Triangle",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "trig"
 },
 {
-"id": "4gon",
+"id": "square",
 "key": "flat-gon4",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "4-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Square",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "square"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "3gon",
+"id": "trig",
 "pts": [
 [
 0.165427,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "4gon",
+"id": "square",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "3gon",
+"id": "trig",
 "q": [
 0.165427,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "3gon",
+"id": "trig",
 "q": [
 -0.165427,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.0,
 0.124694,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.0,
 -0.124694,
@@ -253,7 +255,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.783208231914, 0.155789803561"
 },
 {
-"id": "3gon",
+"id": "trig",
 "q": [
 0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.965925826289, 0.258819045103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.0,
 -0.0,

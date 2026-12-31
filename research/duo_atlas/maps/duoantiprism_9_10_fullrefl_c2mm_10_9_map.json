@@ -340,7 +340,7 @@
 "short": "okedaicdip"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "key": "flat-gon36",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -360,11 +360,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "36-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Triacontahexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "trihig"
 },
 {
-"id": "40gon",
+"id": "tekog",
 "key": "flat-gon40",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -384,11 +385,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "40-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Tetracontagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "tekog"
 },
 {
-"id": "18gon",
+"id": "oked",
 "key": "flat-gon18",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -410,11 +412,12 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "18-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Octadecagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "oked"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -436,8 +439,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "20-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Icosagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "icog"
 }
 ],
 "walls": [
@@ -612,7 +616,7 @@
 ]
 },
 {
-"id": "36gon",
+"id": "trihig",
 "pts": [
 [
 0.057691,
@@ -628,7 +632,7 @@
 "flat": true
 },
 {
-"id": "40gon",
+"id": "tekog",
 "pts": [
 [
 0.0,
@@ -646,7 +650,7 @@
 ],
 "points": [
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.057691,
 0.0,
@@ -654,7 +658,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 -0.057691,
 0.0,
@@ -662,7 +666,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.051935,
@@ -670,7 +674,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 -0.051935,
@@ -770,7 +774,7 @@
 "seed": "0.659153344789, 0.116226519111, 0.733825361080, 0.116226519111"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "q": [
 0.0,
 0.0,
@@ -780,7 +784,7 @@
 "seed": "0.996194698092, 0.087155742748, 0.000000000000, 0.000000000000"
 },
 {
-"id": "40gon",
+"id": "tekog",
 "q": [
 0.0,
 0.0,
@@ -790,7 +794,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.996917333733, 0.078459095728"
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.057691,
 0.0,
@@ -800,7 +804,7 @@
 "seed": "1.000000000000, 0.000000000000, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.051935,

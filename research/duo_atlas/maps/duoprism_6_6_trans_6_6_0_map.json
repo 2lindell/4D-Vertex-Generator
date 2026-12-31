@@ -120,7 +120,7 @@
 "short": "hiddip"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,14 +142,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "6-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Hexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "hig"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "6gon",
+"id": "hig",
 "pts": [
 [
 0.086028,
@@ -165,7 +166,7 @@
 "flat": true
 },
 {
-"id": "6gon",
+"id": "hig",
 "pts": [
 [
 0.0,
@@ -183,7 +184,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.086028,
 0.0,
@@ -191,7 +192,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 -0.086028,
 0.0,
@@ -199,7 +200,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.086028,
@@ -207,7 +208,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 -0.086028,
@@ -227,7 +228,7 @@
 "seed": "0.701057384650, 0.092295955641, 0.701057384650, 0.092295955641"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.0,

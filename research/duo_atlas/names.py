@@ -265,6 +265,34 @@ def short_di(kind, mn, di):
     return f + ("" if f[-1] in "aeiou" else "i") + st(b) + end
 
 
+# The flat polygons (a seed on a circle edge or at a corner): Bowers's names (his polygon page: trig, square, peg, hig,
+# heg, oc, en, dec, heng, dog, tad, ted, ped, hed); the larger ones, past his list, extended (oked, icog, itig, iog,
+# tridig, trihig, tekog). A polygon with two edge lengths in turn is a di-n-gon: ditrigon, ditetragon, ... (short di +
+# the n-gon's: ditrig, disquare, dipeg, ...).
+GON_SHORT = {3: "trig", 4: "square", 5: "peg", 6: "hig", 7: "heg", 8: "oc", 9: "en", 10: "dec", 11: "heng", 12: "dog",
+             13: "tad", 14: "ted", 15: "ped", 16: "hed", 18: "oked", 20: "icog", 24: "itig", 28: "iog", 32: "tridig",
+             36: "trihig", 40: "tekog"}
+GON_NAME = {3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "enneagon",
+            10: "decagon", 11: "hendecagon", 12: "dodecagon", 13: "tridecagon", 14: "tetradecagon", 15: "pentadecagon",
+            16: "hexadecagon", 18: "octadecagon", 20: "icosagon", 24: "icositetragon", 28: "icosioctagon",
+            32: "triacontadigon", 36: "triacontahexagon", 40: "tetracontagon"}
+
+
+def name_flat(G, t):
+    """-> (name, short) of a flat type (a polygon), or None (not a polygon on one circle)."""
+    x = [float(v) for v in t["seed"].split(",")]
+    r1, r2 = np.hypot(x[0], x[1]), np.hypot(x[2], x[3])
+    if min(r1, r2) > 1e-9 or t.get("vertices", 0) < 3:
+        return None
+    pts = orbit(G, t["seed"])
+    vals = {a for a, b in pts} if r2 < 1e-9 else {b for a, b in pts}
+    n = len(vals)
+    if even(vals):
+        return GON_NAME[n], GON_SHORT[n]
+    assert alternate(vals), (t["id"], n)
+    return "di" + GONAL[n // 2][:-2], "di" + GON_SHORT[n // 2]
+
+
 def title(nm):
     return " ".join("-".join(w[:1].upper() + w[1:] for w in word.split("-")) if not word.startswith("(") else word
                     for word in nm.split(" "))
@@ -274,7 +302,13 @@ def name_types(m, G, counts=None, unnamed=None):
     """Name the map's shapes in place (type "name", "listed", "short"); -> {type id: entry}."""
     names = {}
     for t in m["types"]:
-        if t.get("dim") == "flat" or "seed" not in t:
+        if t.get("dim") == "flat" and "seed" in t:
+            fl = name_flat(G, t)
+            if fl:
+                t["name"], t["short"] = title(fl[0]), fl[1]
+                names[t["id"]] = {"name": fl[0], "short": fl[1]}
+            continue
+        if "seed" not in t:
             continue
         pts = orbit(G, t["seed"])
         kind, mn, reg, extra = classify(pts)
@@ -316,6 +350,9 @@ def assign_ids(m, reg=None, extra=None):
         used[b] = used.get(b, 0) + 1
     ren = {}
     for t in m["types"]:
+        if t.get("dim") == "flat" and "short" in t:
+            ren[t["id"]] = t["short"]
+            continue
         if t.get("dim") == "flat" or "short" not in t:
             continue
         rk = t["key"] + "|" + t["name"]

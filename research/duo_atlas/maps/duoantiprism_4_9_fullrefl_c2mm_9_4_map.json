@@ -340,7 +340,7 @@
 "short": "ookeddip"
 },
 {
-"id": "16gon",
+"id": "hed",
 "key": "flat-gon16",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -360,11 +360,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "16-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Hexadecagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "hed"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "key": "flat-gon36",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -384,11 +385,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "36-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Triacontahexagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "trihig"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -410,11 +412,12 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "8-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Octagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "oc"
 },
 {
-"id": "18gon",
+"id": "oked",
 "key": "flat-gon18",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -436,8 +439,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "18-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Octadecagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "oked"
 }
 ],
 "walls": [
@@ -612,7 +616,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "pts": [
 [
 0.12635,
@@ -628,7 +632,7 @@
 "flat": true
 },
 {
-"id": "36gon",
+"id": "trihig",
 "pts": [
 [
 0.0,
@@ -646,7 +650,7 @@
 ],
 "points": [
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.12635,
 0.0,
@@ -654,7 +658,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 -0.12635,
 0.0,
@@ -662,7 +666,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.0,
 0.056446,
@@ -670,7 +674,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.0,
 -0.056446,
@@ -770,7 +774,7 @@
 "seed": "0.381759504800, 0.158129964453, 0.896799592539, 0.158129964453"
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 0.0,
@@ -780,7 +784,7 @@
 "seed": "0.980785280403, 0.195090322016, 0.000000000000, 0.000000000000"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "q": [
 0.0,
 0.0,
@@ -790,7 +794,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.996194698092, 0.087155742748"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.12635,
 0.0,
@@ -800,7 +804,7 @@
 "seed": "1.000000000000, 0.000000000000, 0.000000000000, 0.000000000000"
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.0,
 0.056446,

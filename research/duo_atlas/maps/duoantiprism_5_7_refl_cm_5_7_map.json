@@ -174,7 +174,7 @@
 "short": "phedap"
 },
 {
-"id": "10gon",
+"id": "dec",
 "key": "flat-gon10",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -196,11 +196,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "10-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Decagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dec"
 },
 {
-"id": "28gon",
+"id": "iog",
 "key": "flat-gon28",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -220,11 +221,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "28-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Icosioctagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "iog"
 },
 {
-"id": "14gon",
+"id": "ted",
 "key": "flat-gon14",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -246,8 +248,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "14-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Tetradecagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "ted"
 }
 ],
 "walls": [
@@ -308,7 +311,7 @@
 ],
 "lines": [
 {
-"id": "10gon",
+"id": "dec",
 "pts": [
 [
 0.102432,
@@ -324,7 +327,7 @@
 "flat": true
 },
 {
-"id": "28gon",
+"id": "iog",
 "pts": [
 [
 0.0,
@@ -342,7 +345,7 @@
 ],
 "points": [
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.102432,
 0.0,
@@ -350,7 +353,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 -0.102432,
 0.0,
@@ -358,7 +361,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.073313,
@@ -366,7 +369,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 -0.073313,
@@ -406,7 +409,7 @@
 "seed": "0.808001539876, 0.127974871675, 0.575113852883, 0.000000000000"
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.0,
@@ -416,7 +419,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "28gon",
+"id": "iog",
 "q": [
 0.0,
 0.0,
@@ -426,7 +429,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.993712209893, 0.111964476103"
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.073313,

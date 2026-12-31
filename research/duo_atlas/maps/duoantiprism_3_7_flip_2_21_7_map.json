@@ -236,7 +236,7 @@
 "short": "hateddip"
 },
 {
-"id": "12gon",
+"id": "dog",
 "key": "flat-gon12",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -256,11 +256,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "12-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dodecagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dog"
 },
 {
-"id": "28gon",
+"id": "iog",
 "key": "flat-gon28",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -280,11 +281,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "28-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Icosioctagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "iog"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -306,11 +308,12 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "6-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Hexagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "hig"
 },
 {
-"id": "14gon",
+"id": "ted",
 "key": "flat-gon14",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -332,8 +335,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "14-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Tetradecagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "ted"
 }
 ],
 "walls": [
@@ -508,7 +512,7 @@
 ]
 },
 {
-"id": "12gon",
+"id": "dog",
 "pts": [
 [
 0.164459,
@@ -524,7 +528,7 @@
 "flat": true
 },
 {
-"id": "28gon",
+"id": "iog",
 "pts": [
 [
 0.0,
@@ -542,7 +546,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.164459,
 0.0,
@@ -550,7 +554,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 -0.164459,
 0.0,
@@ -558,7 +562,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.071145,
@@ -566,7 +570,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 -0.071145,
@@ -626,7 +630,7 @@
 "seed": "0.406594196170, 0.000000000000, 0.890702784070, 0.203297098085"
 },
 {
-"id": "12gon",
+"id": "dog",
 "q": [
 0.0,
 0.0,
@@ -636,7 +640,7 @@
 "seed": "0.965925826289, 0.258819045103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "28gon",
+"id": "iog",
 "q": [
 0.0,
 0.0,
@@ -646,7 +650,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.993712209893, 0.111964476103"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.164459,
 0.0,
@@ -656,7 +660,7 @@
 "seed": "1.000000000000, 0.000000000000, 0.000000000000, 0.000000000000"
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.071145,

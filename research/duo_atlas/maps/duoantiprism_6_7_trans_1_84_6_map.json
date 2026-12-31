@@ -120,7 +120,7 @@
 "short": "hahedap"
 },
 {
-"id": "12gon",
+"id": "dog",
 "key": "flat-gon12",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "12-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dodecagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dog"
 },
 {
-"id": "14gon",
+"id": "ted",
 "key": "flat-gon14",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "14-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Tetradecagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "ted"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "12gon",
+"id": "dog",
 "pts": [
 [
 0.085933,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "14gon",
+"id": "ted",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "12gon",
+"id": "dog",
 "q": [
 0.085933,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "12gon",
+"id": "dog",
 "q": [
 -0.085933,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.073713,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 -0.073713,
@@ -253,7 +255,7 @@
 "seed": "0.645505826521, 0.084982454269, 0.754240142700, 0.084982454269"
 },
 {
-"id": "12gon",
+"id": "dog",
 "q": [
 0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.991444861374, 0.130526192220, 0.000000000000, 0.000000000000"
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.0,

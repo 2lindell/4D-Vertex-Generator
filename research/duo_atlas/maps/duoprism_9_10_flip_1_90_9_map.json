@@ -202,7 +202,7 @@
 "short": "edidip"
 },
 {
-"id": "18gon",
+"id": "dien",
 "key": "flat-gon18",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -223,11 +223,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "18-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dienneagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dien"
 },
 {
-"id": "20gon",
+"id": "didec",
 "key": "flat-gon20",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -248,11 +249,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "20-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Didecagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "didec"
 },
 {
-"id": "9gon",
+"id": "en",
 "key": "flat-gon9",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -273,11 +275,12 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "9-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Enneagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "en"
 },
 {
-"id": "10gon",
+"id": "dec",
 "key": "flat-gon10",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -298,8 +301,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "10-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Decagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "dec"
 }
 ],
 "walls": [
@@ -375,7 +379,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "dien",
 "pts": [
 [
 0.057691,
@@ -391,7 +395,7 @@
 "flat": true
 },
 {
-"id": "20gon",
+"id": "didec",
 "pts": [
 [
 0.0,
@@ -409,7 +413,7 @@
 ],
 "points": [
 {
-"id": "9gon",
+"id": "en",
 "q": [
 0.057691,
 0.0,
@@ -417,7 +421,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "dien",
 "q": [
 -0.057691,
 0.0,
@@ -425,7 +429,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.051935,
@@ -433,7 +437,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "didec",
 "q": [
 0.0,
 -0.051935,
@@ -483,7 +487,7 @@
 "seed": "0.669321847613, 0.000000000000, 0.742972586512, 0.000000000000"
 },
 {
-"id": "18gon",
+"id": "dien",
 "q": [
 0.0,
 0.0,
@@ -493,7 +497,7 @@
 "seed": "0.996194698092, 0.087155742748, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "didec",
 "q": [
 0.0,
 0.0,
@@ -503,7 +507,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.996917333733, 0.078459095728"
 },
 {
-"id": "9gon",
+"id": "en",
 "q": [
 0.057691,
 0.0,
@@ -513,7 +517,7 @@
 "seed": "1.000000000000, 0.000000000000, 0.000000000000, 0.000000000000"
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.051935,

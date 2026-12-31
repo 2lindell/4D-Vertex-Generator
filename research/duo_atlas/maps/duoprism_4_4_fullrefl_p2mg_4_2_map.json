@@ -230,7 +230,7 @@
 "short": "tes"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -252,11 +252,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "8-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Octagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "oc"
 },
 {
-"id": "4gon",
+"id": "square",
 "key": "flat-gon4",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -278,8 +279,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "4-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Square",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "square"
 }
 ],
 "walls": [
@@ -397,7 +399,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "pts": [
 [
 0.232138,
@@ -413,7 +415,7 @@
 "flat": true
 },
 {
-"id": "8gon",
+"id": "oc",
 "pts": [
 [
 0.0,
@@ -431,7 +433,7 @@
 ],
 "points": [
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.232138,
 0.0,
@@ -439,7 +441,7 @@
 ]
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 -0.232138,
 0.0,
@@ -447,7 +449,7 @@
 ]
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.0,
 0.118343,
@@ -455,7 +457,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.0,
 -0.118343,
@@ -515,7 +517,7 @@
 "seed": "0.475963149478, 0.000000000000, 0.879465224065, 0.000000000000"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.0,
 0.0,
@@ -525,7 +527,7 @@
 "seed": "0.923879532511, 0.382683432365, 0.000000000000, 0.000000000000"
 },
 {
-"id": "4gon",
+"id": "square",
 "q": [
 0.232138,
 0.0,

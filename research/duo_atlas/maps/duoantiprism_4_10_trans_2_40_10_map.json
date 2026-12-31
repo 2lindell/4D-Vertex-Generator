@@ -120,7 +120,7 @@
 "short": "squadedap"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "8-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Octagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "oc"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "20-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Icosagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "icog"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "8gon",
+"id": "oc",
 "pts": [
 [
 0.126307,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "20gon",
+"id": "icog",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.126307,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 -0.126307,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.050796,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 -0.050796,
@@ -253,7 +255,7 @@
 "seed": "0.365954591423, 0.072792894133, 0.924921416199, 0.072792894133"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 -0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.980785280403, 0.195090322016, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.0,

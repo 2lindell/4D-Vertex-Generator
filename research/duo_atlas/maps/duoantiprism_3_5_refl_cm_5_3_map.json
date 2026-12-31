@@ -174,7 +174,7 @@
 "short": "trapedap"
 },
 {
-"id": "12gon",
+"id": "dog",
 "key": "flat-gon12",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -194,11 +194,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "12-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dodecagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dog"
 },
 {
-"id": "10gon",
+"id": "dec",
 "key": "flat-gon10",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -220,11 +221,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "10-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Decagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "dec"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -246,8 +248,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "6-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Hexagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "hig"
 }
 ],
 "walls": [
@@ -308,7 +311,7 @@
 ],
 "lines": [
 {
-"id": "12gon",
+"id": "dog",
 "pts": [
 [
 0.16491,
@@ -324,7 +327,7 @@
 "flat": true
 },
 {
-"id": "10gon",
+"id": "dec",
 "pts": [
 [
 0.0,
@@ -342,7 +345,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.16491,
 0.0,
@@ -350,7 +353,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 -0.16491,
 0.0,
@@ -358,7 +361,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.099674,
@@ -366,7 +369,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 -0.099674,
@@ -406,7 +409,7 @@
 "seed": "0.298595750098, 0.000000000000, 0.942629684728, 0.149297875049"
 },
 {
-"id": "12gon",
+"id": "dog",
 "q": [
 0.0,
 0.0,
@@ -416,7 +419,7 @@
 "seed": "0.965925826289, 0.258819045103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.0,
@@ -426,7 +429,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.987688340595, 0.156434465040"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.16491,
 0.0,

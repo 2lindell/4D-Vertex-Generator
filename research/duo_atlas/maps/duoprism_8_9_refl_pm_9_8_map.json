@@ -147,7 +147,7 @@
 "short": "oedip"
 },
 {
-"id": "16gon",
+"id": "dioc",
 "key": "flat-gon16",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,11 +168,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "16-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dioctagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dioc"
 },
 {
-"id": "9gon",
+"id": "en",
 "key": "flat-gon9",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -194,11 +195,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "9-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Enneagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "en"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -219,8 +221,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "8-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Octagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "oc"
 }
 ],
 "walls": [
@@ -254,7 +257,7 @@
 ],
 "lines": [
 {
-"id": "16gon",
+"id": "dioc",
 "pts": [
 [
 0.064807,
@@ -270,7 +273,7 @@
 "flat": true
 },
 {
-"id": "9gon",
+"id": "en",
 "pts": [
 [
 0.0,
@@ -288,7 +291,7 @@
 ],
 "points": [
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.064807,
 0.0,
@@ -296,7 +299,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "dioc",
 "q": [
 -0.064807,
 0.0,
@@ -304,7 +307,7 @@
 ]
 },
 {
-"id": "9gon",
+"id": "en",
 "q": [
 0.0,
 0.057626,
@@ -312,7 +315,7 @@
 ]
 },
 {
-"id": "9gon",
+"id": "en",
 "q": [
 0.0,
 -0.057626,
@@ -342,7 +345,7 @@
 "seed": "0.407892180249, 0.000000000000, 0.909555747975, 0.079575816793"
 },
 {
-"id": "16gon",
+"id": "dioc",
 "q": [
 0.0,
 0.0,
@@ -352,7 +355,7 @@
 "seed": "0.995184726672, 0.098017140330, 0.000000000000, 0.000000000000"
 },
 {
-"id": "9gon",
+"id": "en",
 "q": [
 0.0,
 0.0,
@@ -362,7 +365,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.996194698092, 0.087155742748"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.064807,
 0.0,

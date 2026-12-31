@@ -230,7 +230,7 @@
 "short": "padedip"
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "key": "flat-gon10",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -252,11 +252,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "10-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dipentagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dipeg"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -276,11 +277,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "20-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Icosagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "icog"
 },
 {
-"id": "5gon",
+"id": "peg",
 "key": "flat-gon5",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -301,8 +303,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "5-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Pentagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "peg"
 }
 ],
 "walls": [
@@ -420,7 +423,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "pts": [
 [
 0.10273,
@@ -436,7 +439,7 @@
 "flat": true
 },
 {
-"id": "20gon",
+"id": "icog",
 "pts": [
 [
 0.0,
@@ -454,7 +457,7 @@
 ],
 "points": [
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.10273,
 0.0,
@@ -462,7 +465,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 -0.10273,
 0.0,
@@ -470,7 +473,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 0.0,
 0.10273,
@@ -478,7 +481,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 0.0,
 -0.10273,
@@ -538,7 +541,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.707106781187, 0.000000000000"
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 -0.0,
 0.0,
@@ -548,7 +551,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.0,
@@ -558,7 +561,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.987688340595, 0.156434465040"
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.10273,
 0.0,

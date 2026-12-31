@@ -120,7 +120,7 @@
 "short": "phedip"
 },
 {
-"id": "5gon",
+"id": "peg",
 "key": "flat-gon5",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "5-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Pentagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "peg"
 },
 {
-"id": "7gon",
+"id": "heg",
 "key": "flat-gon7",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "7-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Heptagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "heg"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "5gon",
+"id": "peg",
 "pts": [
 [
 0.102432,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "7gon",
+"id": "heg",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.102432,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 -0.102432,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 0.073313,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 -0.073313,
@@ -253,7 +255,7 @@
 "seed": "0.574848799507, 0.091047105381, 0.808065410043, 0.091047105381"
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 0.0,

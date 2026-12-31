@@ -262,7 +262,7 @@
 "short": "heddip"
 },
 {
-"id": "32gon",
+"id": "tridig",
 "key": "flat-gon32",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -284,11 +284,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "32-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Triacontadigon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "tridig"
 },
 {
-"id": "16gon",
+"id": "hed",
 "key": "flat-gon16",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -310,8 +311,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "16-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Hexadecagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "hed"
 }
 ],
 "walls": [
@@ -486,7 +488,7 @@
 ]
 },
 {
-"id": "32gon",
+"id": "tridig",
 "pts": [
 [
 0.064839,
@@ -502,7 +504,7 @@
 "flat": true
 },
 {
-"id": "32gon",
+"id": "tridig",
 "pts": [
 [
 0.0,
@@ -520,7 +522,7 @@
 ],
 "points": [
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.064839,
 0.0,
@@ -528,7 +530,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 -0.064839,
 0.0,
@@ -536,7 +538,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 0.064839,
@@ -544,7 +546,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 -0.064839,
@@ -614,7 +616,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "32gon",
+"id": "tridig",
 "q": [
 -0.0,
 0.0,
@@ -624,7 +626,7 @@
 "seed": "0.995184726672, 0.098017140330, 0.000000000000, 0.000000000000"
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.064839,
 0.0,

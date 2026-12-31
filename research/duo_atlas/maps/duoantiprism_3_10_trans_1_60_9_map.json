@@ -120,7 +120,7 @@
 "short": "tradedap"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "6-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Hexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "hig"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "20-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Icosagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "icog"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "6gon",
+"id": "hig",
 "pts": [
 [
 0.16422,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "20gon",
+"id": "icog",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.16422,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 -0.16422,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.049782,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 -0.049782,
@@ -253,7 +255,7 @@
 "seed": "0.280220763782, 0.075084927358, 0.954044459610, 0.075084927358"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.965925826289, 0.258819045103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.0,

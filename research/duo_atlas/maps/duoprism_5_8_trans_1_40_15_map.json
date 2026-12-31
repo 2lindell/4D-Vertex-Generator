@@ -120,7 +120,7 @@
 "short": "podip"
 },
 {
-"id": "5gon",
+"id": "peg",
 "key": "flat-gon5",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "5-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Pentagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "peg"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "8-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Octagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "oc"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "5gon",
+"id": "peg",
 "pts": [
 [
 0.102359,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "8gon",
+"id": "oc",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.102359,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 -0.102359,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.0,
 0.064135,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.0,
 -0.064135,
@@ -253,7 +255,7 @@
 "seed": "0.524418357342, 0.083059708024, 0.843319367908, 0.083059708024"
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.0,
 -0.0,

@@ -210,7 +210,7 @@
 "short": "okeddip"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "key": "flat-gon36",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -232,11 +232,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "36-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Triacontahexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "trihig"
 },
 {
-"id": "18gon",
+"id": "oked",
 "key": "flat-gon18",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -258,8 +259,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "18-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Octadecagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "oked"
 }
 ],
 "walls": [
@@ -434,7 +436,7 @@
 ]
 },
 {
-"id": "36gon",
+"id": "trihig",
 "pts": [
 [
 0.057712,
@@ -450,7 +452,7 @@
 "flat": true
 },
 {
-"id": "36gon",
+"id": "trihig",
 "pts": [
 [
 0.0,
@@ -468,7 +470,7 @@
 ],
 "points": [
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.057712,
 0.0,
@@ -476,7 +478,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 -0.057712,
 0.0,
@@ -484,7 +486,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.0,
 0.057712,
@@ -492,7 +494,7 @@
 ]
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.0,
 -0.057712,
@@ -542,7 +544,7 @@
 "seed": "0.707106781187, 0.000000000000, 0.696364240320, 0.122787803969"
 },
 {
-"id": "36gon",
+"id": "trihig",
 "q": [
 0.0,
 0.0,
@@ -552,7 +554,7 @@
 "seed": "0.996194698092, 0.087155742748, 0.000000000000, 0.000000000000"
 },
 {
-"id": "18gon",
+"id": "oked",
 "q": [
 0.057712,
 0.0,

@@ -230,7 +230,7 @@
 "short": "dedip"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -252,11 +252,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "20-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Icosagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "icog"
 },
 {
-"id": "10gon",
+"id": "dec",
 "key": "flat-gon10",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -278,8 +279,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "10-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Decagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "dec"
 }
 ],
 "walls": [
@@ -397,7 +399,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "pts": [
 [
 0.102273,
@@ -413,7 +415,7 @@
 "flat": true
 },
 {
-"id": "20gon",
+"id": "icog",
 "pts": [
 [
 0.0,
@@ -431,7 +433,7 @@
 ],
 "points": [
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.102273,
 0.0,
@@ -439,7 +441,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 -0.102273,
 0.0,
@@ -447,7 +449,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.0,
 0.051295,
@@ -455,7 +457,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 -0.051295,
@@ -515,7 +517,7 @@
 "seed": "0.451656577758, 0.000000000000, 0.892191871610, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.0,
@@ -525,7 +527,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "10gon",
+"id": "dec",
 "q": [
 0.102273,
 0.0,

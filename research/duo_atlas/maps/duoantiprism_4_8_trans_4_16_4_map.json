@@ -120,7 +120,7 @@
 "short": "sodap"
 },
 {
-"id": "8gon",
+"id": "oc",
 "key": "flat-gon8",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,11 +142,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "8-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Octagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "oc"
 },
 {
-"id": "16gon",
+"id": "hed",
 "key": "flat-gon16",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,14 +169,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "16-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Hexadecagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "hed"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "8gon",
+"id": "oc",
 "pts": [
 [
 0.12641,
@@ -191,7 +193,7 @@
 "flat": true
 },
 {
-"id": "16gon",
+"id": "hed",
 "pts": [
 [
 0.0,
@@ -209,7 +211,7 @@
 ],
 "points": [
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 0.12641,
 0.0,
@@ -217,7 +219,7 @@
 ]
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 -0.12641,
 0.0,
@@ -225,7 +227,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 0.063511,
@@ -233,7 +235,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 -0.063511,
@@ -253,7 +255,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "8gon",
+"id": "oc",
 "q": [
 -0.0,
 0.0,
@@ -263,7 +265,7 @@
 "seed": "0.980785280403, 0.195090322016, 0.000000000000, 0.000000000000"
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 -0.0,

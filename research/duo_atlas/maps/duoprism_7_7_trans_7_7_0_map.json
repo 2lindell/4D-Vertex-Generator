@@ -120,7 +120,7 @@
 "short": "hedip"
 },
 {
-"id": "7gon",
+"id": "heg",
 "key": "flat-gon7",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -142,14 +142,15 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "7-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Heptagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "heg"
 }
 ],
 "walls": [],
 "lines": [
 {
-"id": "7gon",
+"id": "heg",
 "pts": [
 [
 0.073958,
@@ -165,7 +166,7 @@
 "flat": true
 },
 {
-"id": "7gon",
+"id": "heg",
 "pts": [
 [
 0.0,
@@ -183,7 +184,7 @@
 ],
 "points": [
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.073958,
 0.0,
@@ -191,7 +192,7 @@
 ]
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 -0.073958,
 0.0,
@@ -199,7 +200,7 @@
 ]
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 0.073958,
@@ -207,7 +208,7 @@
 ]
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 -0.073958,
@@ -227,7 +228,7 @@
 "seed": "0.702660642163, 0.079170840305, 0.702660642163, 0.079170840305"
 },
 {
-"id": "7gon",
+"id": "heg",
 "q": [
 0.0,
 0.0,

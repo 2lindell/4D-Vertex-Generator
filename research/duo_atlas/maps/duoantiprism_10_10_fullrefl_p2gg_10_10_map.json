@@ -262,7 +262,7 @@
 "short": "icdip"
 },
 {
-"id": "40gon",
+"id": "tekog",
 "key": "flat-gon40",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -284,11 +284,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "40-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Tetracontagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "tekog"
 },
 {
-"id": "20gon",
+"id": "icog",
 "key": "flat-gon20",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -310,8 +311,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "20-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Icosagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "icog"
 }
 ],
 "walls": [
@@ -486,7 +488,7 @@
 ]
 },
 {
-"id": "40gon",
+"id": "tekog",
 "pts": [
 [
 0.05199,
@@ -502,7 +504,7 @@
 "flat": true
 },
 {
-"id": "40gon",
+"id": "tekog",
 "pts": [
 [
 0.0,
@@ -520,7 +522,7 @@
 ],
 "points": [
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.05199,
 0.0,
@@ -528,7 +530,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 -0.05199,
 0.0,
@@ -536,7 +538,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 0.05199,
@@ -544,7 +546,7 @@
 ]
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.0,
 -0.05199,
@@ -614,7 +616,7 @@
 "seed": "0.698401123334, 0.110615871041, 0.698401123334, 0.110615871041"
 },
 {
-"id": "40gon",
+"id": "tekog",
 "q": [
 0.0,
 0.0,
@@ -624,7 +626,7 @@
 "seed": "0.996917333733, 0.078459095728, 0.000000000000, 0.000000000000"
 },
 {
-"id": "20gon",
+"id": "icog",
 "q": [
 0.05199,
 0.0,

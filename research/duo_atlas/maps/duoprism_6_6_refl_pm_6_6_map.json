@@ -147,7 +147,7 @@
 "short": "hiddip"
 },
 {
-"id": "12gon",
+"id": "dihig",
 "key": "flat-gon12",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,11 +168,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "12-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dihexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dihig"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -194,8 +195,9 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "6-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Hexagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "hig"
 }
 ],
 "walls": [
@@ -229,7 +231,7 @@
 ],
 "lines": [
 {
-"id": "12gon",
+"id": "dihig",
 "pts": [
 [
 0.086028,
@@ -245,7 +247,7 @@
 "flat": true
 },
 {
-"id": "6gon",
+"id": "hig",
 "pts": [
 [
 0.0,
@@ -263,7 +265,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.086028,
 0.0,
@@ -271,7 +273,7 @@
 ]
 },
 {
-"id": "12gon",
+"id": "dihig",
 "q": [
 -0.086028,
 0.0,
@@ -279,7 +281,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.086028,
@@ -287,7 +289,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 -0.086028,
@@ -317,7 +319,7 @@
 "seed": "0.450292794594, 0.000000000000, 0.885242234284, 0.116544351113"
 },
 {
-"id": "12gon",
+"id": "dihig",
 "q": [
 0.0,
 0.0,
@@ -327,7 +329,7 @@
 "seed": "0.991444861374, 0.130526192220, 0.000000000000, 0.000000000000"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.0,

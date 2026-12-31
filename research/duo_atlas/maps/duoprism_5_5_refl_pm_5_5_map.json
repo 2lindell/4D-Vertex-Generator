@@ -147,7 +147,7 @@
 "short": "pedip"
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "key": "flat-gon10",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -168,11 +168,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "10-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Dipentagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "dipeg"
 },
 {
-"id": "5gon",
+"id": "peg",
 "key": "flat-gon5",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -194,8 +195,9 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "5-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Pentagon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "peg"
 }
 ],
 "walls": [
@@ -229,7 +231,7 @@
 ],
 "lines": [
 {
-"id": "10gon",
+"id": "dipeg",
 "pts": [
 [
 0.10273,
@@ -245,7 +247,7 @@
 "flat": true
 },
 {
-"id": "5gon",
+"id": "peg",
 "pts": [
 [
 0.0,
@@ -263,7 +265,7 @@
 ],
 "points": [
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.10273,
 0.0,
@@ -271,7 +273,7 @@
 ]
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 -0.10273,
 0.0,
@@ -279,7 +281,7 @@
 ]
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.0,
 0.10273,
@@ -287,7 +289,7 @@
 ]
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.0,
 -0.10273,
@@ -317,7 +319,7 @@
 "seed": "0.451656577758, 0.000000000000, 0.881207509163, 0.139569558149"
 },
 {
-"id": "10gon",
+"id": "dipeg",
 "q": [
 -0.0,
 0.0,
@@ -327,7 +329,7 @@
 "seed": "0.987688340595, 0.156434465040, 0.000000000000, 0.000000000000"
 },
 {
-"id": "5gon",
+"id": "peg",
 "q": [
 0.0,
 0.0,

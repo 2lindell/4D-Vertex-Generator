@@ -174,7 +174,7 @@
 "short": "todap"
 },
 {
-"id": "6gon",
+"id": "hig",
 "key": "flat-gon6",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -196,11 +196,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "6-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Hexagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "hig"
 },
 {
-"id": "32gon",
+"id": "tridig",
 "key": "flat-gon32",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -220,11 +221,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "32-gon",
-"locus": "on β₁ = 0 and β₂ = 0"
+"name": "Triacontadigon",
+"locus": "on β₁ = 0 and β₂ = 0",
+"short": "tridig"
 },
 {
-"id": "16gon",
+"id": "hed",
 "key": "flat-gon16",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -246,8 +248,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "16-gon",
-"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0"
+"name": "Hexadecagon",
+"locus": "on β₁ = 0 and β₂ = 0 and β₄ = 0",
+"short": "hed"
 }
 ],
 "walls": [
@@ -308,7 +311,7 @@
 ],
 "lines": [
 {
-"id": "6gon",
+"id": "hig",
 "pts": [
 [
 0.164349,
@@ -324,7 +327,7 @@
 "flat": true
 },
 {
-"id": "32gon",
+"id": "tridig",
 "pts": [
 [
 0.0,
@@ -342,7 +345,7 @@
 ],
 "points": [
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.164349,
 0.0,
@@ -350,7 +353,7 @@
 ]
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 -0.164349,
 0.0,
@@ -358,7 +361,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 0.062241,
@@ -366,7 +369,7 @@
 ]
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 -0.062241,
@@ -406,7 +409,7 @@
 "seed": "0.581415462192, 0.155789803561, 0.798552188295, 0.000000000000"
 },
 {
-"id": "6gon",
+"id": "hig",
 "q": [
 0.0,
 0.0,
@@ -416,7 +419,7 @@
 "seed": "0.965925826289, 0.258819045103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "32gon",
+"id": "tridig",
 "q": [
 0.0,
 -0.0,
@@ -426,7 +429,7 @@
 "seed": "0.000000000000, 0.000000000000, 0.995184726672, 0.098017140330"
 },
 {
-"id": "16gon",
+"id": "hed",
 "q": [
 0.0,
 0.062241,

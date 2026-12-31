@@ -156,7 +156,10 @@ def notes_duo(g, maps, syms):
                 "symmetry) has a uniform point there: then every map of the pair marks that place at it (uniform.py; "
                 "read again on each map). Each map adds its own shapes' uniform and scaliform points beside the "
                 "markers (squares), never in place of them.",
-                "Degenerate (flat): on the circle edges and at the corners the images make a polygon."]},
+                "Degenerate (flat): on the circle edges and at the corners the images make a polygon, named as on "
+                "Bowers's polygon page (trig, square, peg, hig, heg, oc, en, dec, dog, ted, hed; past his list, "
+                "extended: oked 18, icog 20, itig 24, iog 28, tridig 32, trihig 36, tekog 40). One with two edge "
+                "lengths in turn is a di-n-gon: ditrigon (ditrig), ditetragon (disquare), dipentagon (dipeg), ..."]},
             {"title": "Status", "status": True, "items": [
                 "Mapped: the groups without the swap of the two circles. The swap groups (p = q) depend on the "
                 "radii too: their maps are to come."]}]

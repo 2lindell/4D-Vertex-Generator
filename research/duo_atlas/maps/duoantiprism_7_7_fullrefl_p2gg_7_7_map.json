@@ -262,7 +262,7 @@
 "short": "teddip"
 },
 {
-"id": "28gon",
+"id": "iog",
 "key": "flat-gon28",
 "example": "the edge's middle (equal β)",
 "dim": "flat",
@@ -284,11 +284,12 @@
 "listed": false,
 "symbol": "diamond",
 "flatDim": 1,
-"name": "28-gon",
-"locus": "on β₃ = 0 and β₄ = 0"
+"name": "Icosioctagon",
+"locus": "on β₃ = 0 and β₄ = 0",
+"short": "iog"
 },
 {
-"id": "14gon",
+"id": "ted",
 "key": "flat-gon14",
 "example": "the corner (equal β)",
 "dim": "flat",
@@ -310,8 +311,9 @@
 "listed": false,
 "symbol": "triangle",
 "flatDim": 0,
-"name": "14-gon",
-"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0"
+"name": "Tetradecagon",
+"locus": "on β₂ = 0 and β₃ = 0 and β₄ = 0",
+"short": "ted"
 }
 ],
 "walls": [
@@ -486,7 +488,7 @@
 ]
 },
 {
-"id": "28gon",
+"id": "iog",
 "pts": [
 [
 0.073958,
@@ -502,7 +504,7 @@
 "flat": true
 },
 {
-"id": "28gon",
+"id": "iog",
 "pts": [
 [
 0.0,
@@ -520,7 +522,7 @@
 ],
 "points": [
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.073958,
 0.0,
@@ -528,7 +530,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 -0.073958,
 0.0,
@@ -536,7 +538,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 0.073958,
@@ -544,7 +546,7 @@
 ]
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.0,
 -0.073958,
@@ -614,7 +616,7 @@
 "seed": "0.689378137872, 0.157346061356, 0.689378137872, 0.157346061356"
 },
 {
-"id": "28gon",
+"id": "iog",
 "q": [
 0.0,
 0.0,
@@ -624,7 +626,7 @@
 "seed": "0.993712209893, 0.111964476103, 0.000000000000, 0.000000000000"
 },
 {
-"id": "14gon",
+"id": "ted",
 "q": [
 0.073958,
 0.0,
