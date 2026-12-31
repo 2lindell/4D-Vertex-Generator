@@ -241,3 +241,21 @@
   curve 2000/4268 done (8158s)
   curve 2025/4268 done (8558s)
   curve 2057: traced from its 21 points (0 level traces had failed): 18 arcs, 0 traces failed
+  curve 2050/4268 done (9047s)
+  curve 2083: traced from its 9 points (0 level traces had failed): 8 arcs, 0 traces failed
+  curve 2100: traced from its 53 points (4 level traces had failed): 52 arcs, 0 traces failed
+  curve 2075/4268 done (9548s)
+  curve 2114: traced from its 6 points (0 level traces had failed): 4 arcs, 0 traces failed
+  curve 2116: traced from its 17 points (0 level traces had failed): 15 arcs, 0 traces failed
+  curve 2119: traced from its 6 points (0 level traces had failed): 4 arcs, 0 traces failed
+  curve 2121: traced from its 9 points (0 level traces had failed): 8 arcs, 0 traces failed
+  curve 2100/4268 done (9934s)
+  curve 2125/4268 done (10307s)
+  curve 2167: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 2174: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 2173: Singular too slow; 142 level points found numerically
+  curve 2175: Singular too slow; 115 level points found numerically
+  curve 2177: Singular too slow; 173 level points found numerically
+  curve 2150/4268 done (10670s)
+  curve 2187: traced from its 31 points (1 level traces had failed): 30 arcs, 0 traces failed
+  curve 2191: traced from its 46 points (4 level traces had failed): 45 arcs, 0 traces failed
