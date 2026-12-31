@@ -2490,3 +2490,5 @@ eigenvectors at 48 digits 27 (n
   curve 2292: a4_fieldsolve: unresolved 100 [0.706988117, 0.000133608, 3.4182e-05]
   curve 2294: a4_fieldsolve: eigenvectors at 48 digits 100 (n 32)
   curve 2293: a4_fieldsolve: eigenvectors at 48 digits 100 (n 59)
+  curve 2296: a4_fieldsolve: eigenvectors at 48 digits 100 (n 28)
+  curve 2297: a4_fieldsolve: eigenvectors at 48 digits 100 (n 27)

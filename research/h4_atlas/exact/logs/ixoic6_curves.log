@@ -110,3 +110,6 @@
   surfaces on curves: 1434/1450
   surfaces on curves: 1450/1450
   curves: 579s
+  curve 12: a4_fieldsolve: eigenvectors at 48 digits 57 (n 32)
+  curve 26: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 27: a4_fieldsolve: eigenvectors at 48 digits 57 (n 32)
