@@ -247,6 +247,13 @@ def faces_on(k, S, segs, Pts):
         for j in uniq:
             t = segs[j]
             if set(t["ends"]) == set(s["ends"]):
+                # (on two of the domain's planes both: a piece of their line, so the same arc whatever their points.
+                #  ixoic sheet 9 (round 6) had two 3-point copies of a chamber-edge arc b1 = b2 = 0, 1.4e-3 long, each
+                #  stepping 2-7e-5 past one end the other way, so neither middle point lay on the other copy; kept,
+                #  the cycle round the outside of surfaces 1 and 2 became a face: 1626 glued points in two faces)
+                if len(set(s["on"]) & set(t["on"]) & {0, 1, 2, 3}) >= 2:
+                    dup = True
+                    break
                 # (either way round: a trace can step past its end and come back to it, its middle point then off
                 #  the other copy -- ixoic sheet 9's chamber edge b1 = b2 = 0 had a 3-point copy whose middle point
                 #  lay 2.8e-5 beyond its end, kept beside the 5-point copy; the walk round the outside went up one
