@@ -118,6 +118,10 @@ td.pending { color: var(--faint); font-style: italic; }
 .symbar .lbl { font-size: 0.82rem; color: var(--muted); margin-right: 4px; }
 .symbar[hidden], .symbar [hidden] { display: none; }
 .symbar .lbl[data-pair] { flex-basis: 100%; margin-top: 4px; font-weight: 600; }
+.pairslider { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; min-width: 0; }
+.pairslider span { font-family: var(--font-data); color: var(--muted); }
+.pairslider input { width: min(220px, 40vw); accent-color: var(--ink); }
+.pairslider output { font-family: var(--font-data); min-width: 9.5em; }
 #facePick { max-width: 100%; }
 .symbtn { font: inherit; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel);
   color: var(--ink); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; }
@@ -225,20 +229,56 @@ const SHAPE_MAPS = { ixitic: "ixitic_shape_map.html" };   // (research/symmap/sh
       b.addEventListener("click", () => { location.hash = g.key; });
       el("symbar").appendChild(b);
     }
+    // (numeric pairs, the duo pages: two sliders, p and q, instead of a button per pair; a move keeps the
+    //  symmetry's class (g.cls) where the new pair has it, else goes to the pair's first symmetry)
+    const NUMERIC = PAIRS.length && PAIRS.every((pr) => /^\d+,\d+$/.test(pr));
+    const GONS = {2: "digon", 3: "triangle", 4: "square", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon",
+                  9: "enneagon", 10: "decagon", 12: "dodecagon"};
     const showPair = (pair) => {
       document.querySelectorAll("#symbar [data-pair]").forEach((n) => { n.hidden = n.dataset.pair !== pair; });
       document.querySelectorAll(".pairbtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pair === pair)));
+      if (NUMERIC) {
+        const [p, q] = pair.split(",");
+        for (const [k, v] of [["p", p], ["q", q]]) {
+          el("pair" + k).value = v;
+          el("pair" + k + "v").textContent = `${v} (${GONS[v] || v + "-gon"})`;
+          el("pair" + k).setAttribute("aria-valuetext", `${v}, ${GONS[v] || v + "-gon"}`);
+        }
+      }
+    };
+    const goPair = (pr) => {
+      const cur = ALL.symmetries.find((g) => g.key === location.hash.slice(1));
+      const mapped = ALL.symmetries.filter((g) => g.pair === pr && ALL.maps[g.key]);
+      const same = cur && cur.cls && mapped.find((g) => g.cls === cur.cls);
+      const to = same || mapped[0];
+      if (to) location.hash = to.key; else showPair(pr);
     };
     if (PAIRS.length) {
       el("pairbar").hidden = false;
-      for (const pr of PAIRS) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "symbtn pairbtn"; b.dataset.pair = pr; b.textContent = pr;
-        b.addEventListener("click", () => {
-          const first = ALL.symmetries.find((g) => g.pair === pr && ALL.maps[g.key]);
-          if (first) location.hash = first.key; else showPair(pr);
-        });
-        el("pairbar").appendChild(b);
+      if (NUMERIC) {
+        const vals = PAIRS.flatMap((pr) => pr.split(",").map(Number));
+        const lo = Math.min(...vals), hi = Math.max(...vals);
+        for (const k of ["p", "q"]) {
+          const w = document.createElement("label");
+          w.className = "pairslider";
+          w.innerHTML = `<span>${k}</span><input type="range" id="pair${k}" min="${lo}" max="${hi}" step="1">` +
+                        `<output id="pair${k}v"></output>`;
+          el("pairbar").appendChild(w);
+        }
+        const onSlide = (moved) => {
+          let p = +el("pairp").value, q = +el("pairq").value;
+          if (p > q) { if (moved === "p") q = p; else p = q; }      // (p ≤ q: the other slider follows)
+          goPair(`${p},${q}`);
+        };
+        el("pairp").addEventListener("input", () => onSlide("p"));
+        el("pairq").addEventListener("input", () => onSlide("q"));
+      } else {
+        for (const pr of PAIRS) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "symbtn pairbtn"; b.dataset.pair = pr; b.textContent = pr;
+          b.addEventListener("click", () => goPair(pr));
+          el("pairbar").appendChild(b);
+        }
       }
     }
 

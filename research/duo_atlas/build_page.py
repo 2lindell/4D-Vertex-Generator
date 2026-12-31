@@ -1,5 +1,5 @@
 """The Duoprism and Duoantiprism Symmetry Domain page (assets/duo_domain.html): every map of maps/ (build_maps.py),
-in the viewer of ../a4_atlas/build_page.py, with a bar to choose the polygons p, q and, under it, that pair's
+in the viewer of ../a4_atlas/build_page.py, with two sliders to choose the polygons p ≤ q and, under them, that pair's
 duoprism and duoantiprism groups.
 
     python3 build_page.py
@@ -47,6 +47,10 @@ def symmetries():
             name += f" {prm}"
         out.append({"key": m["group"], "name": name, "bracket": f"{SYMBOL.get(key, key)} · {m['order']}",
                     "order": m["order"], "pair": f"{p},{q}",
+                    # (its class across the pairs, for the p, q sliders: a move keeps the class, and the chiral
+                    #  polygon's role: the first or the second slider's)
+                    "cls": "|".join([du["kind"], du["bowers"], "p" if du["free"][0] and not du["free"][1] else
+                                     "q" if du["free"][1] and not du["free"][0] else ""]),
                     "section": ("Duoprism" if k == 0 else "Duoantiprism") + f" {p},{q} family",
                     "title": f"{key} {tuple(prm)}: index {idx} in the family's full group",
                     "chamber": f"{p},{q}", "path": path,
