@@ -116,7 +116,7 @@
 "edges": "81×4 + 81×4 + 81×4 + 81×4 + 162×3 + 162×3",
 "degrees": 3,
 "locus": "",
-"name": "Dienneagonal Duoantiprism (Dieddap)",
+"name": "Dienneagonal Duoantiprism",
 "short": "dieddap"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "81×3 + 81×3 + 162×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Dienneagonal Duoprism (Ediedip)",
+"name": "Enneagonal-Dienneagonal Duoprism",
 "short": "ediedip"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "81×3 + 81×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Enneagonal Duoprism (Edip)",
+"name": "Enneagonal Duoprism",
 "short": "edip"
 },
 {

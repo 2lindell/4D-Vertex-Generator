@@ -116,7 +116,7 @@
 "edges": "20×4 + 40×3 + 40×4 + 40×4",
 "degrees": 3,
 "locus": "",
-"name": "Digonal-Didecagonal Duoantiprism (Dididadap)",
+"name": "Digonal-Didecagonal Duoantiprism",
 "short": "dididadap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Decagonal Duoprism (Squadedip)",
+"name": "Square-Decagonal Duoprism",
 "short": "squadedip"
 },
 {

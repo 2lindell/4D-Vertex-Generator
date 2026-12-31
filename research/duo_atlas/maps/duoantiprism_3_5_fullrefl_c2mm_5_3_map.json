@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×3 + 60×4 + 60×4 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Pentagonal Truncatoprismantiprismoid (Tpetapap)",
+"name": "Triangular-Pentagonal Truncatoprismantiprismoid",
 "short": "tpetapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "60×3 + 60×3 + 60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Icosagonal Duoprism (Haicdip)",
+"name": "Hexagonal-Icosagonal Duoprism",
 "short": "haicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "30×3 + 30×5 + 60×3 + 60×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Decagonal Prismantiprismoid (Tdepap)",
+"name": "Triangular-Decagonal Prismantiprismoid",
 "short": "tdepap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "60×3 + 60×3 + 60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Dodecagonal Duoprism (Datwadip)",
+"name": "Decagonal-Dodecagonal Duoprism",
 "short": "datwadip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "30×3 + 30×5 + 60×3 + 60×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Hexagonal Prismantiprismoid (Phipap)",
+"name": "Pentagonal-Hexagonal Prismantiprismoid",
 "short": "phipap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "30×3 + 30×3 + 60×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Pentagonal Duoantiprism (Trapedap)",
+"name": "Triangular-Pentagonal Duoantiprism",
 "short": "trapedap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"name": "Hexagonal-Decagonal Duoprism",
 "short": "hadedip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"name": "Hexagonal-Decagonal Duoprism",
 "short": "hadedip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "60×3 + 60×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"name": "Hexagonal-Decagonal Duoprism",
 "short": "hadedip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "80×4 + 80×4 + 80×4 + 80×4 + 80×8 + 80×8 + 160×3 + 160×3 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Octagonal Tetraswirlprism (Potetswip)",
+"name": "Pentagonal-Octagonal Tetraswirlprism",
 "short": "potetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Pentagonal-Hexadecagonal Prismantiprismoid (Phedpap)",
+"name": "Pentagonal-Hexadecagonal Prismantiprismoid",
 "short": "phedpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "80×3 + 80×4 + 80×4 + 80×5 + 160×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Decagonal Prismantiprismoid (Odepap)",
+"name": "Octagonal-Decagonal Prismantiprismoid",
 "short": "odepap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Octagonal Duoantiprism (Podap)",
+"name": "Pentagonal-Octagonal Duoantiprism",
 "short": "podap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)",
+"name": "Decagonal-Hexadecagonal Duoprism",
 "short": "daheddip"
 },
 {

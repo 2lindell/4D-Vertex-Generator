@@ -116,7 +116,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Dioctagonal Duoprism (Hadiodip)",
+"name": "Hexagonal-Dioctagonal Duoprism",
 "short": "hadiodip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"name": "Hexagonal-Octagonal Duoprism",
 "short": "hodip"
 },
 {

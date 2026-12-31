@@ -116,7 +116,7 @@
 "edges": "96×4 + 96×4 + 96×4 + 96×4 + 96×8 + 96×8 + 192×3 + 192×3 + 192×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Octagonal Tetraswirlprism (Haotetswip)",
+"name": "Hexagonal-Octagonal Tetraswirlprism",
 "short": "haotetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "96×3 + 96×4 + 96×4 + 96×5 + 192×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Hexadecagonal Prismantiprismoid (Hahedpap)",
+"name": "Hexagonal-Hexadecagonal Prismantiprismoid",
 "short": "hahedpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "96×3 + 96×4 + 96×4 + 96×5 + 192×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Dodecagonal Prismantiprismoid (Otwapap)",
+"name": "Octagonal-Dodecagonal Prismantiprismoid",
 "short": "otwapap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "96×3 + 96×3 + 96×4 + 96×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Hexagonal-Octagonal Duoantiprism (Hodap)",
+"name": "Hexagonal-Octagonal Duoantiprism",
 "short": "hodap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "96×3 + 96×3 + 96×3 + 96×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Dodecagonal-Hexadecagonal Duoprism (Twaheddip)",
+"name": "Dodecagonal-Hexadecagonal Duoprism",
 "short": "twaheddip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "50×3 + 50×5 + 100×3 + 100×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Decagonal Prismantiprismoid (Pdepap)",
+"name": "Pentagonal-Decagonal Prismantiprismoid",
 "short": "pdepap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "50×3 + 50×3 + 100×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Decagonal Duoprism (Dedip)",
+"name": "Decagonal Duoprism",
 "short": "dedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "50×3 + 50×3 + 100×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal Duoantiprism (Pedap)",
+"name": "Pentagonal Duoantiprism",
 "short": "pedap"
 },
 {

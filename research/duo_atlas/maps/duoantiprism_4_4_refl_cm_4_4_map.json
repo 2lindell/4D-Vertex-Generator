@@ -116,7 +116,7 @@
 "edges": "32×3 + 32×5 + 64×3 + 64×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Octagonal Prismantiprismoid (Sopap)",
+"name": "Square-Octagonal Prismantiprismoid",
 "short": "sopap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal Duoprism (Odip)",
+"name": "Octagonal Duoprism",
 "short": "odip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "32×3 + 32×3 + 64×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square Duoantiprism (Squiddap)",
+"name": "Square Duoantiprism",
 "short": "squiddap"
 },
 {

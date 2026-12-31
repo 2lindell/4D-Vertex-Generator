@@ -116,7 +116,7 @@
 "edges": "21×3 + 21×3 + 42×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Diheptagonal Duoprism (Tidihedip)",
+"name": "Triangular-Diheptagonal Duoprism",
 "short": "tidihedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "21×3 + 21×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Heptagonal Duoprism (Thedip)",
+"name": "Triangular-Heptagonal Duoprism",
 "short": "thedip"
 },
 {

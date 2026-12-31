@@ -116,7 +116,7 @@
 "edges": "56×3 + 56×5 + 112×3 + 112×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octagonal Prismantiprismoid (Heopap)",
+"name": "Heptagonal-Octagonal Prismantiprismoid",
 "short": "heopap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Tetradecagonal Duoprism (Oteddip)",
+"name": "Octagonal-Tetradecagonal Duoprism",
 "short": "oteddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "56×3 + 56×3 + 112×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Heptagonal Duoantiprism (Squahedap)",
+"name": "Square-Heptagonal Duoantiprism",
 "short": "squahedap"
 },
 {

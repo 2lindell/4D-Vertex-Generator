@@ -116,7 +116,7 @@
 "edges": "20×3 + 20×3 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Dipentagonal Duoprism (Sidipedip)",
+"name": "Square-Dipentagonal Duoprism",
 "short": "sidipedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "20×3 + 20×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Pentagonal Duoprism (Squipdip)",
+"name": "Square-Pentagonal Duoprism",
 "short": "squipdip"
 },
 {

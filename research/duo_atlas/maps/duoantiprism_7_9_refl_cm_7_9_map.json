@@ -116,7 +116,7 @@
 "edges": "126×3 + 126×5 + 252×3 + 252×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octadecagonal Prismantiprismoid (Heokedpap)",
+"name": "Heptagonal-Octadecagonal Prismantiprismoid",
 "short": "heokedpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "126×3 + 126×3 + 252×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Tetradecagonal-Octadecagonal Duoprism (Tedaokeddip)",
+"name": "Tetradecagonal-Octadecagonal Duoprism",
 "short": "tedaokeddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "126×3 + 126×3 + 252×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Enneagonal Duoantiprism (Heendap)",
+"name": "Heptagonal-Enneagonal Duoantiprism",
 "short": "heendap"
 },
 {

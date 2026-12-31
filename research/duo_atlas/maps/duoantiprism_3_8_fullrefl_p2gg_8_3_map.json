@@ -116,7 +116,7 @@
 "edges": "48×4 + 48×4 + 48×6 + 96×3 + 96×3 + 96×5 + 96×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Triangular-Octagonal Prismantiprismoid (Tosnap)",
+"name": "Snub Triangular-Octagonal Prismantiprismoid",
 "short": "tosnap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "48×4 + 48×4 + 96×3 + 96×3 + 96×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Hexadecagonal Duoantiprism (Theddap)",
+"name": "Triangular-Hexadecagonal Duoantiprism",
 "short": "theddap"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "48×3 + 48×5 + 96×3 + 96×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Hexadecagonal Prismantiprismoid (Thedpap)",
+"name": "Triangular-Hexadecagonal Prismantiprismoid",
 "short": "thedpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "48×4 + 48×4 + 96×3 + 96×3 + 96×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Octagonal Duoantiprism (Hodap)",
+"name": "Hexagonal-Octagonal Duoantiprism",
 "short": "hodap"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "48×3 + 48×5 + 96×3 + 96×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Hexagonal Prismantiprismoid (Ohipap)",
+"name": "Octagonal-Hexagonal Prismantiprismoid",
 "short": "ohipap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "48×3 + 48×3 + 96×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Octagonal Duoantiprism (Todap)",
+"name": "Triangular-Octagonal Duoantiprism",
 "short": "todap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Hexadecagonal Duoprism (Haheddip)",
+"name": "Hexagonal-Hexadecagonal Duoprism",
 "short": "haheddip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Hexagonal-Hexadecagonal Duoprism (Haheddip)",
+"name": "Hexagonal-Hexadecagonal Duoprism",
 "short": "haheddip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "96×3 + 96×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal-Hexadecagonal Duoprism (Haheddip)",
+"name": "Hexagonal-Hexadecagonal Duoprism",
 "short": "haheddip"
 },
 {

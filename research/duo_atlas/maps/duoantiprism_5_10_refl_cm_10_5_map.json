@@ -116,7 +116,7 @@
 "edges": "100×3 + 100×5 + 200×3 + 200×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal Prismantiprismoid (Depap)",
+"name": "Decagonal Prismantiprismoid",
 "short": "depap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "100×3 + 100×3 + 200×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Decagonal-Icosagonal Duoprism (Daicdip)",
+"name": "Decagonal-Icosagonal Duoprism",
 "short": "daicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "100×3 + 100×3 + 200×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Decagonal Duoantiprism (Padedap)",
+"name": "Pentagonal-Decagonal Duoantiprism",
 "short": "padedap"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "54×3 + 54×5 + 108×3 + 108×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Hexagonal Prismantiprismoid (Ehipap)",
+"name": "Enneagonal-Hexagonal Prismantiprismoid",
 "short": "ehipap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "54×3 + 54×3 + 108×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Octadecagonal Duoprism (Haokeddip)",
+"name": "Hexagonal-Octadecagonal Duoprism",
 "short": "haokeddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "54×3 + 54×3 + 108×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Enneagonal Duoantiprism (Tedap)",
+"name": "Triangular-Enneagonal Duoantiprism",
 "short": "tedap"
 },
 {

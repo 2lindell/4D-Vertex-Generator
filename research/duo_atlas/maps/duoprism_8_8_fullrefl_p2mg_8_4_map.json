@@ -116,7 +116,7 @@
 "edges": "64×3 + 64×4 + 64×4 + 64×5 + 128×3",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal Prismantiprismoid (Opap)",
+"name": "Octagonal Prismantiprismoid",
 "short": "opap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "64×3 + 64×3 + 64×3 + 64×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Dioctagonal Duoprism (Odiodip)",
+"name": "Octagonal-Dioctagonal Duoprism",
 "short": "odiodip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "64×3 + 64×3 + 64×4 + 64×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Dioctagonal Duoantiprism (Sidiodap)",
+"name": "Square-Dioctagonal Duoantiprism",
 "short": "sidiodap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"name": "Octagonal-Hexadecagonal Duoprism",
 "short": "oheddip"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "64×3 + 64×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal Duoprism (Odip)",
+"name": "Octagonal Duoprism",
 "short": "odip"
 },
 {

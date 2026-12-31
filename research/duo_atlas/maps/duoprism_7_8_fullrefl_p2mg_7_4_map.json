@@ -116,7 +116,7 @@
 "edges": "56×3 + 56×4 + 56×4 + 56×5 + 112×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Octagonal Prismantiprismoid (Heopap)",
+"name": "Heptagonal-Octagonal Prismantiprismoid",
 "short": "heopap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "56×3 + 56×3 + 112×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Hexadecagonal Duoprism (Heheddip)",
+"name": "Heptagonal-Hexadecagonal Duoprism",
 "short": "heheddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "56×3 + 56×3 + 56×3 + 56×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Diheptagonal Duoprism (Odihedip)",
+"name": "Octagonal-Diheptagonal Duoprism",
 "short": "odihedip"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "56×3 + 56×3 + 56×4 + 56×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Diheptagonal Duoantiprism (Sidihedap)",
+"name": "Square-Diheptagonal Duoantiprism",
 "short": "sidihedap"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "56×3 + 56×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal-Octagonal Duoprism (Heodip)",
+"name": "Heptagonal-Octagonal Duoprism",
 "short": "heodip"
 },
 {

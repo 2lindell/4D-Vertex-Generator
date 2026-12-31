@@ -116,7 +116,7 @@
 "edges": "90×3 + 90×3 + 90×4 + 90×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Dienneagonal Duoantiprism (Pidiedap)",
+"name": "Pentagonal-Dienneagonal Duoantiprism",
 "short": "pidiedap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "90×3 + 90×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Decagonal Duoprism (Edidip)",
+"name": "Enneagonal-Decagonal Duoprism",
 "short": "edidip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "90×3 + 90×3 + 180×3",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Dienneagonal Duoprism (Dadiedip)",
+"name": "Decagonal-Dienneagonal Duoprism",
 "short": "dadiedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "90×3 + 90×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Decagonal Duoprism (Edidip)",
+"name": "Enneagonal-Decagonal Duoprism",
 "short": "edidip"
 },
 {

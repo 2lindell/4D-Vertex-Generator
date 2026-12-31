@@ -116,7 +116,7 @@
 "edges": "36×3 + 36×3 + 36×4 + 36×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Dihexagonal Duoantiprism (Tidihadap)",
+"name": "Triangular-Dihexagonal Duoantiprism",
 "short": "tidihadap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal Duoprism (Hiddip)",
+"name": "Hexagonal Duoprism",
 "short": "hiddip"
 },
 {

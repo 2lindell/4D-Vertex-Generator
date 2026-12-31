@@ -116,7 +116,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Dihexagonal Duoprism (Pidihadip)",
+"name": "Pentagonal-Dihexagonal Duoprism",
 "short": "pidihadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Hexagonal Duoprism (Phiddip)",
+"name": "Pentagonal-Hexagonal Duoprism",
 "short": "phiddip"
 },
 {

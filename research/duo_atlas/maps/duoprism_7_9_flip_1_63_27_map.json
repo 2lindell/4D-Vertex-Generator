@@ -116,7 +116,7 @@
 "edges": "63×4 + 63×4 + 63×4 + 63×4 + 126×3 + 126×3",
 "degrees": 3,
 "locus": "",
-"name": "Diheptagonal-Dienneagonal Duoantiprism (Dihediedap)",
+"name": "Diheptagonal-Dienneagonal Duoantiprism",
 "short": "dihediedap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Dienneagonal Duoprism (Hediedip)",
+"name": "Heptagonal-Dienneagonal Duoprism",
 "short": "hediedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Enneagonal-Diheptagonal Duoprism (Edihedip)",
+"name": "Enneagonal-Diheptagonal Duoprism",
 "short": "edihedip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "63×3 + 63×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal-Enneagonal Duoprism (Heendip)",
+"name": "Heptagonal-Enneagonal Duoprism",
 "short": "heendip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "50×3 + 50×3 + 100×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Didecagonal Duoprism (Pididadip)",
+"name": "Pentagonal-Didecagonal Duoprism",
 "short": "pididadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "50×3 + 50×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Decagonal Duoprism (Padedip)",
+"name": "Pentagonal-Decagonal Duoprism",
 "short": "padedip"
 },
 {

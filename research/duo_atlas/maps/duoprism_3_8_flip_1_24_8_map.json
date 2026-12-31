@@ -116,7 +116,7 @@
 "edges": "24×4 + 24×4 + 24×4 + 24×4 + 48×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditrigonal-Dioctagonal Duoantiprism (Ditidiodap)",
+"name": "Ditrigonal-Dioctagonal Duoantiprism",
 "short": "ditidiodap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Dioctagonal Duoprism (Tidiodip)",
+"name": "Triangular-Dioctagonal Duoprism",
 "short": "tidiodip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Ditrigonal-Octagonal Duoprism (Ditiodip)",
+"name": "Ditrigonal-Octagonal Duoprism",
 "short": "ditiodip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Octagonal Duoprism (Todip)",
+"name": "Triangular-Octagonal Duoprism",
 "short": "todip"
 },
 {

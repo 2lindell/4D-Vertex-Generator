@@ -116,7 +116,7 @@
 "edges": "63×3 + 63×3 + 126×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Dienneagonal Duoprism (Hediedip)",
+"name": "Heptagonal-Dienneagonal Duoprism",
 "short": "hediedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "63×3 + 63×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Enneagonal Duoprism (Heendip)",
+"name": "Heptagonal-Enneagonal Duoprism",
 "short": "heendip"
 },
 {

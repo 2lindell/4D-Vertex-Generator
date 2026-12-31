@@ -292,7 +292,7 @@ def name_types(m, G, counts=None, unnamed=None):
         if not any(di) and (kind,) + tuple(sorted(mn)) in LISTED:
             e["listed"] = True
         names[t["id"]] = e
-        t["name"] = title(nm) + f" ({e['short'].capitalize()})"
+        t["name"] = title(nm)                       # (the short name is the id, shown beside it)
         t["short"] = e["short"]
         t["listed"] = bool(e.get("listed"))
         if counts is not None:

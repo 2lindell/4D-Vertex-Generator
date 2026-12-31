@@ -116,7 +116,7 @@
 "edges": "70×4 + 70×4 + 70×4 + 70×4 + 70×8 + 70×8 + 140×3 + 140×3 + 140×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Heptagonal Tetraswirlprism (Phetetswip)",
+"name": "Pentagonal-Heptagonal Tetraswirlprism",
 "short": "phetetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "70×3 + 70×4 + 70×4 + 70×5 + 140×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Pentagonal-Tetradecagonal Prismantiprismoid (Ptedpap)",
+"name": "Pentagonal-Tetradecagonal Prismantiprismoid",
 "short": "ptedpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "70×3 + 70×4 + 70×4 + 70×5 + 140×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Heptagonal-Decagonal Prismantiprismoid (Hedepap)",
+"name": "Heptagonal-Decagonal Prismantiprismoid",
 "short": "hedepap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Heptagonal Duoantiprism (Phedap)",
+"name": "Pentagonal-Heptagonal Duoantiprism",
 "short": "phedap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "70×3 + 70×3 + 70×3 + 70×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Decagonal-Tetradecagonal Duoprism (Dateddip)",
+"name": "Decagonal-Tetradecagonal Duoprism",
 "short": "dateddip"
 },
 {

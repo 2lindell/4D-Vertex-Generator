@@ -116,7 +116,7 @@
 "edges": "48×3 + 48×3 + 96×3",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Dihexagonal Duoprism (Odihadip)",
+"name": "Octagonal-Dihexagonal Duoprism",
 "short": "odihadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"name": "Hexagonal-Octagonal Duoprism",
 "short": "hodip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "160×3 + 160×3 + 160×3 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "Dioctagonal-Didecagonal Duoprism (Diodidadip)",
+"name": "Dioctagonal-Didecagonal Duoprism",
 "short": "diodidadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Octagonal-Didecagonal Duoprism (Odidadip)",
+"name": "Octagonal-Didecagonal Duoprism",
 "short": "odidadip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Decagonal-Dioctagonal Duoprism (Dadiodip)",
+"name": "Decagonal-Dioctagonal Duoprism",
 "short": "dadiodip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {

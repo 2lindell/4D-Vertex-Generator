@@ -116,7 +116,7 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Tetradecagonal Prismantiprismoid (Datedpap)",
+"name": "Decagonal-Tetradecagonal Prismantiprismoid",
 "short": "datedpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Tetradecagonal-Icosagonal Duoprism (Tedaicdip)",
+"name": "Tetradecagonal-Icosagonal Duoprism",
 "short": "tedaicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "140×3 + 140×3 + 280×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Decagonal Duoantiprism (Hedadap)",
+"name": "Heptagonal-Decagonal Duoantiprism",
 "short": "hedadap"
 },
 {

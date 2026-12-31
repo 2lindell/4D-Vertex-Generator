@@ -116,7 +116,7 @@
 "edges": "168×3 + 168×3 + 168×4 + 168×4 + 168×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Heptagonal Truncatoprismantiprismoid (Hahetapap)",
+"name": "Hexagonal-Heptagonal Truncatoprismantiprismoid",
 "short": "hahetapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "168×3 + 168×3 + 168×3 + 168×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal-Icosioctagonal Duoprism (Twaiokdip)",
+"name": "Dodecagonal-Icosioctagonal Duoprism",
 "short": "twaiokdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "84×3 + 84×5 + 168×3 + 168×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Tetradecagonal Prismantiprismoid (Hatedpap)",
+"name": "Hexagonal-Tetradecagonal Prismantiprismoid",
 "short": "hatedpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "168×3 + 168×3 + 168×3 + 168×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Tetradecagonal-Icositetragonal Duoprism (Tedaitetdip)",
+"name": "Tetradecagonal-Icositetragonal Duoprism",
 "short": "tedaitetdip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "84×3 + 84×5 + 168×3 + 168×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Dodecagonal Prismantiprismoid (Hetwapap)",
+"name": "Heptagonal-Dodecagonal Prismantiprismoid",
 "short": "hetwapap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "84×3 + 84×3 + 168×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Hexagonal-Heptagonal Duoantiprism (Hahedap)",
+"name": "Hexagonal-Heptagonal Duoantiprism",
 "short": "hahedap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "84×3 + 84×3 + 168×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Dodecagonal-Tetradecagonal Duoprism (Twateddip)",
+"name": "Dodecagonal-Tetradecagonal Duoprism",
 "short": "twateddip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "84×3 + 84×3 + 168×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Dodecagonal-Tetradecagonal Duoprism (Twateddip)",
+"name": "Dodecagonal-Tetradecagonal Duoprism",
 "short": "twateddip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "168×3 + 168×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Dodecagonal-Tetradecagonal Duoprism (Twateddip)",
+"name": "Dodecagonal-Tetradecagonal Duoprism",
 "short": "twateddip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "16×4 + 32×3 + 32×4 + 32×4",
 "degrees": 3,
 "locus": "",
-"name": "Digonal-Dioctagonal Duoantiprism (Didiodap)",
+"name": "Digonal-Dioctagonal Duoantiprism",
 "short": "didiodap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "32×3 + 32×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)",
+"name": "Square-Octagonal Duoprism",
 "short": "sodip"
 },
 {

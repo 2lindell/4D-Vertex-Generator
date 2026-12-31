@@ -116,7 +116,7 @@
 "edges": "240×3 + 240×3 + 240×4 + 240×4 + 240×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Decagonal Truncatoprismantiprismoid (Hadetapap)",
+"name": "Hexagonal-Decagonal Truncatoprismantiprismoid",
 "short": "hadetapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "240×3 + 240×3 + 240×3 + 240×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal-Tetracontagonal Duoprism (Twatekdip)",
+"name": "Dodecagonal-Tetracontagonal Duoprism",
 "short": "twatekdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Icosagonal Prismantiprismoid (Haicpap)",
+"name": "Hexagonal-Icosagonal Prismantiprismoid",
 "short": "haicpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "240×3 + 240×3 + 240×3 + 240×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Icosagonal-Icositetragonal Duoprism (Icaitetdip)",
+"name": "Icosagonal-Icositetragonal Duoprism",
 "short": "icaitetdip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Decagonal-Dodecagonal Prismantiprismoid (Datwapap)",
+"name": "Decagonal-Dodecagonal Prismantiprismoid",
 "short": "datwapap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "120×3 + 120×3 + 240×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Hexagonal-Decagonal Duoantiprism (Hadedap)",
+"name": "Hexagonal-Decagonal Duoantiprism",
 "short": "hadedap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "120×3 + 120×3 + 240×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Dodecagonal-Icosagonal Duoprism (Twaicdip)",
+"name": "Dodecagonal-Icosagonal Duoprism",
 "short": "twaicdip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "120×3 + 120×3 + 240×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Dodecagonal-Icosagonal Duoprism (Twaicdip)",
+"name": "Dodecagonal-Icosagonal Duoprism",
 "short": "twaicdip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "240×3 + 240×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Dodecagonal-Icosagonal Duoprism (Twaicdip)",
+"name": "Dodecagonal-Icosagonal Duoprism",
 "short": "twaicdip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "140×4 + 140×4 + 140×6 + 280×3 + 280×3 + 280×5 + 280×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Heptagonal-Decagonal Prismantiprismoid (Hedesnap)",
+"name": "Snub Heptagonal-Decagonal Prismantiprismoid",
 "short": "hedesnap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "140×4 + 140×4 + 280×3 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Heptagonal-Icosagonal Duoantiprism (Heicdap)",
+"name": "Heptagonal-Icosagonal Duoantiprism",
 "short": "heicdap"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Icosagonal Prismantiprismoid (Heicpap)",
+"name": "Heptagonal-Icosagonal Prismantiprismoid",
 "short": "heicpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "140×4 + 140×4 + 280×3 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Tetradecagonal Duoantiprism (Dateddap)",
+"name": "Decagonal-Tetradecagonal Duoantiprism",
 "short": "dateddap"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "140×3 + 140×5 + 280×3 + 280×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Decagonal-Tetradecagonal Prismantiprismoid (Datedpap)",
+"name": "Decagonal-Tetradecagonal Prismantiprismoid",
 "short": "datedpap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "140×3 + 140×3 + 280×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal-Decagonal Duoantiprism (Hedadap)",
+"name": "Heptagonal-Decagonal Duoantiprism",
 "short": "hedadap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Tetradecagonal-Icosagonal Duoprism (Tedaicdip)",
+"name": "Tetradecagonal-Icosagonal Duoprism",
 "short": "tedaicdip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "140×3 + 140×3 + 280×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Tetradecagonal-Icosagonal Duoprism (Tedaicdip)",
+"name": "Tetradecagonal-Icosagonal Duoprism",
 "short": "tedaicdip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "280×3 + 280×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Tetradecagonal-Icosagonal Duoprism (Tedaicdip)",
+"name": "Tetradecagonal-Icosagonal Duoprism",
 "short": "tedaicdip"
 },
 {

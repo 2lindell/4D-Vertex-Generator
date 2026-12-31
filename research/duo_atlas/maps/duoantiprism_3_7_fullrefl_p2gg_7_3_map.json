@@ -116,7 +116,7 @@
 "edges": "42×4 + 42×4 + 42×6 + 84×3 + 84×3 + 84×5 + 84×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Triangular-Heptagonal Prismantiprismoid (Thesnap)",
+"name": "Snub Triangular-Heptagonal Prismantiprismoid",
 "short": "thesnap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "42×4 + 42×4 + 84×3 + 84×3 + 84×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Tetradecagonal Duoantiprism (Titeddap)",
+"name": "Triangular-Tetradecagonal Duoantiprism",
 "short": "titeddap"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "42×3 + 42×5 + 84×3 + 84×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Tetradecagonal Prismantiprismoid (Titedpap)",
+"name": "Triangular-Tetradecagonal Prismantiprismoid",
 "short": "titedpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "42×4 + 42×4 + 84×3 + 84×3 + 84×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Heptagonal Duoantiprism (Hahedap)",
+"name": "Hexagonal-Heptagonal Duoantiprism",
 "short": "hahedap"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "42×3 + 42×5 + 84×3 + 84×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Hexagonal Prismantiprismoid (Hehipap)",
+"name": "Heptagonal-Hexagonal Prismantiprismoid",
 "short": "hehipap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "42×3 + 42×3 + 84×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Heptagonal Duoantiprism (Thedap)",
+"name": "Triangular-Heptagonal Duoantiprism",
 "short": "thedap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Tetradecagonal Duoprism (Hateddip)",
+"name": "Hexagonal-Tetradecagonal Duoprism",
 "short": "hateddip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Hexagonal-Tetradecagonal Duoprism (Hateddip)",
+"name": "Hexagonal-Tetradecagonal Duoprism",
 "short": "hateddip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "84×3 + 84×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal-Tetradecagonal Duoprism (Hateddip)",
+"name": "Hexagonal-Tetradecagonal Duoprism",
 "short": "hateddip"
 },
 {

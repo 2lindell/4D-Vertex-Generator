@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×5 + 120×3 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Icosagonal Prismantiprismoid (Ticpap)",
+"name": "Triangular-Icosagonal Prismantiprismoid",
 "short": "ticpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Icosagonal Duoprism (Haicdip)",
+"name": "Hexagonal-Icosagonal Duoprism",
 "short": "haicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "60×3 + 60×3 + 120×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Decagonal Duoantiprism (Tradedap)",
+"name": "Triangular-Decagonal Duoantiprism",
 "short": "tradedap"
 },
 {

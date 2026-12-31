@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Octagonal Prismantiprismoid (Popap)",
+"name": "Pentagonal-Octagonal Prismantiprismoid",
 "short": "popap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "40×3 + 40×3 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Pentagonal Duoantiprism (Squipdap)",
+"name": "Square-Pentagonal Duoantiprism",
 "short": "squipdap"
 },
 {

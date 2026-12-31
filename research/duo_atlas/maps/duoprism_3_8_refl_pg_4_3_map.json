@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 3,
 "locus": "",
-"name": "Ditrigonal-Square Duoantiprism (Ditisdap)",
+"name": "Ditrigonal-Square Duoantiprism",
 "short": "ditisdap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Octagonal Duoprism (Todip)",
+"name": "Triangular-Octagonal Duoprism",
 "short": "todip"
 },
 {

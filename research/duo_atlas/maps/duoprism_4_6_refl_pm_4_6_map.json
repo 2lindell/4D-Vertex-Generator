@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Dihexagonal Duoprism (Sidihadip)",
+"name": "Square-Dihexagonal Duoprism",
 "short": "sidihadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Hexagonal Duoprism (Shiddip)",
+"name": "Square-Hexagonal Duoprism",
 "short": "shiddip"
 },
 {

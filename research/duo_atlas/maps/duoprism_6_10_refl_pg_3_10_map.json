@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×3 + 60×4 + 60×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Didecagonal Duoantiprism (Tididadap)",
+"name": "Triangular-Didecagonal Duoantiprism",
 "short": "tididadap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"name": "Hexagonal-Decagonal Duoprism",
 "short": "hadedip"
 },
 {

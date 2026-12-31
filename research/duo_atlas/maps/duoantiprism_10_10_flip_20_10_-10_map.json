@@ -116,7 +116,7 @@
 "edges": "200×4 + 200×4 + 200×4 + 200×4 + 200×8 + 200×8 + 400×3 + 400×3 + 400×4",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal Tetraswirlprism (Detetswip)",
+"name": "Decagonal Tetraswirlprism",
 "short": "detetswip"
 },
 {
@@ -146,7 +146,7 @@
 "edges": "200×3 + 200×4 + 200×4 + 200×5 + 400×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Decagonal-Icosagonal Prismantiprismoid (Daicpap)",
+"name": "Decagonal-Icosagonal Prismantiprismoid",
 "short": "daicpap"
 },
 {
@@ -176,7 +176,7 @@
 "edges": "200×3 + 200×3 + 200×4 + 200×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Decagonal Duoantiprism (Dedap)",
+"name": "Decagonal Duoantiprism",
 "short": "dedap"
 },
 {
@@ -206,7 +206,7 @@
 "edges": "200×3 + 200×3 + 200×3 + 200×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Icosagonal Duoprism (Icdip)",
+"name": "Icosagonal Duoprism",
 "short": "icdip"
 },
 {

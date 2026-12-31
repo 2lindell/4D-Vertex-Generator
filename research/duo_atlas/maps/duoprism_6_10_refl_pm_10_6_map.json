@@ -116,7 +116,7 @@
 "edges": "60×3 + 60×3 + 120×3",
 "degrees": 3,
 "locus": "",
-"name": "Decagonal-Dihexagonal Duoprism (Dadihadip)",
+"name": "Decagonal-Dihexagonal Duoprism",
 "short": "dadihadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "60×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal-Decagonal Duoprism (Hadedip)",
+"name": "Hexagonal-Decagonal Duoprism",
 "short": "hadedip"
 },
 {

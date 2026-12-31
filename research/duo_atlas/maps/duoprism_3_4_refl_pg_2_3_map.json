@@ -116,7 +116,7 @@
 "edges": "6×4 + 12×3 + 12×4 + 12×4",
 "degrees": 3,
 "locus": "",
-"name": "Digonal-Ditrigonal Duoantiprism (Diditdap)",
+"name": "Digonal-Ditrigonal Duoantiprism",
 "short": "diditdap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "12×3 + 12×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Square Duoprism (Tisdip)",
+"name": "Triangular-Square Duoprism",
 "short": "tisdip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "70×4 + 70×4 + 70×6 + 140×3 + 140×3 + 140×5 + 140×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Pentagonal-Heptagonal Prismantiprismoid (Phesnap)",
+"name": "Snub Pentagonal-Heptagonal Prismantiprismoid",
 "short": "phesnap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "70×4 + 70×4 + 140×3 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Pentagonal-Tetradecagonal Duoantiprism (Pteddap)",
+"name": "Pentagonal-Tetradecagonal Duoantiprism",
 "short": "pteddap"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "70×3 + 70×5 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Tetradecagonal Prismantiprismoid (Ptedpap)",
+"name": "Pentagonal-Tetradecagonal Prismantiprismoid",
 "short": "ptedpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "70×4 + 70×4 + 140×3 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Heptagonal-Decagonal Duoantiprism (Hedadap)",
+"name": "Heptagonal-Decagonal Duoantiprism",
 "short": "hedadap"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "70×3 + 70×5 + 140×3 + 140×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Decagonal Prismantiprismoid (Hedepap)",
+"name": "Heptagonal-Decagonal Prismantiprismoid",
 "short": "hedepap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "70×3 + 70×3 + 140×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Heptagonal Duoantiprism (Phedap)",
+"name": "Pentagonal-Heptagonal Duoantiprism",
 "short": "phedap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Decagonal-Tetradecagonal Duoprism (Dateddip)",
+"name": "Decagonal-Tetradecagonal Duoprism",
 "short": "dateddip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Decagonal-Tetradecagonal Duoprism (Dateddip)",
+"name": "Decagonal-Tetradecagonal Duoprism",
 "short": "dateddip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "140×3 + 140×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Decagonal-Tetradecagonal Duoprism (Dateddip)",
+"name": "Decagonal-Tetradecagonal Duoprism",
 "short": "dateddip"
 },
 {

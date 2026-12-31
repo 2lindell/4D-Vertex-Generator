@@ -116,7 +116,7 @@
 "edges": "80×3 + 80×3 + 80×4 + 80×4 + 80×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Pentagonal Truncatoprismantiprismoid (Spetapap)",
+"name": "Square-Pentagonal Truncatoprismantiprismoid",
 "short": "spetapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Icosagonal Duoprism (Oicdip)",
+"name": "Octagonal-Icosagonal Duoprism",
 "short": "oicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Decagonal Prismantiprismoid (Sdepap)",
+"name": "Square-Decagonal Prismantiprismoid",
 "short": "sdepap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "80×3 + 80×3 + 80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)",
+"name": "Decagonal-Hexadecagonal Duoprism",
 "short": "daheddip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "40×3 + 40×5 + 80×3 + 80×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Octagonal Prismantiprismoid (Popap)",
+"name": "Pentagonal-Octagonal Prismantiprismoid",
 "short": "popap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "40×3 + 40×3 + 80×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Pentagonal Duoantiprism (Squipdap)",
+"name": "Square-Pentagonal Duoantiprism",
 "short": "squipdap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {

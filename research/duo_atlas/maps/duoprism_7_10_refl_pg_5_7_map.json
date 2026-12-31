@@ -116,7 +116,7 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Diheptagonal Duoantiprism (Pidihedap)",
+"name": "Pentagonal-Diheptagonal Duoantiprism",
 "short": "pidihedap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "70×3 + 70×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Decagonal Duoprism (Hedadip)",
+"name": "Heptagonal-Decagonal Duoprism",
 "short": "hedadip"
 },
 {

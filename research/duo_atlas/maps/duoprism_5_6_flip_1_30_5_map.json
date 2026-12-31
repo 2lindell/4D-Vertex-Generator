@@ -116,7 +116,7 @@
 "edges": "30×4 + 30×4 + 30×4 + 30×4 + 60×3 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Dipentagonal-Dihexagonal Duoantiprism (Dipedihadap)",
+"name": "Dipentagonal-Dihexagonal Duoantiprism",
 "short": "dipedihadap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Dihexagonal Duoprism (Pidihadip)",
+"name": "Pentagonal-Dihexagonal Duoprism",
 "short": "pidihadip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Dipentagonal Duoprism (Hadipedip)",
+"name": "Hexagonal-Dipentagonal Duoprism",
 "short": "hadipedip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "30×3 + 30×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Hexagonal Duoprism (Phiddip)",
+"name": "Pentagonal-Hexagonal Duoprism",
 "short": "phiddip"
 },
 {

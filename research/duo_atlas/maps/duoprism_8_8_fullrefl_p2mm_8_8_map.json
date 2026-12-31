@@ -116,7 +116,7 @@
 "edges": "128×3 + 128×3 + 128×3 + 128×3",
 "degrees": 3,
 "locus": "",
-"name": "Dioctagonal Duoprism (Dioddip)",
+"name": "Dioctagonal Duoprism",
 "short": "dioddip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Octagonal-Dioctagonal Duoprism (Odiodip)",
+"name": "Octagonal-Dioctagonal Duoprism",
 "short": "odiodip"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "64×3 + 64×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Octagonal Duoprism (Odip)",
+"name": "Octagonal Duoprism",
 "short": "odip"
 },
 {

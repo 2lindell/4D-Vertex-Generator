@@ -116,7 +116,7 @@
 "edges": "180×4 + 180×4 + 180×4 + 180×4 + 180×8 + 180×8 + 360×3 + 360×3 + 360×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Decagonal Tetraswirlprism (Edetetswip)",
+"name": "Enneagonal-Decagonal Tetraswirlprism",
 "short": "edetetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "180×3 + 180×4 + 180×4 + 180×5 + 360×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Enneagonal-Icosagonal Prismantiprismoid (Eicpap)",
+"name": "Enneagonal-Icosagonal Prismantiprismoid",
 "short": "eicpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "180×3 + 180×4 + 180×4 + 180×5 + 360×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Octadecagonal Prismantiprismoid (Daokedpap)",
+"name": "Decagonal-Octadecagonal Prismantiprismoid",
 "short": "daokedpap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "180×3 + 180×3 + 180×4 + 180×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Enneagonal-Decagonal Duoantiprism (Edidap)",
+"name": "Enneagonal-Decagonal Duoantiprism",
 "short": "edidap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "180×3 + 180×3 + 180×3 + 180×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octadecagonal-Icosagonal Duoprism (Okedaicdip)",
+"name": "Octadecagonal-Icosagonal Duoprism",
 "short": "okedaicdip"
 },
 {

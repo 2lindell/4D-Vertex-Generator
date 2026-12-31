@@ -116,7 +116,7 @@
 "edges": "64×3 + 64×3 + 64×3 + 64×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditetragonal-Dioctagonal Duoprism (Disidiodip)",
+"name": "Ditetragonal-Dioctagonal Duoprism",
 "short": "disidiodip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Dioctagonal Duoprism (Sidiodip)",
+"name": "Square-Dioctagonal Duoprism",
 "short": "sidiodip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "32×3 + 32×3 + 64×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Ditetragonal Duoprism (Odisdip)",
+"name": "Octagonal-Ditetragonal Duoprism",
 "short": "odisdip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "32×3 + 32×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Octagonal Duoprism (Sodip)",
+"name": "Square-Octagonal Duoprism",
 "short": "sodip"
 },
 {

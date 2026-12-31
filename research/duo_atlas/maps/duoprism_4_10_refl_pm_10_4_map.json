@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×3 + 80×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditetragonal-Decagonal Duoprism (Disidadip)",
+"name": "Ditetragonal-Decagonal Duoprism",
 "short": "disidadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "40×3 + 40×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Decagonal Duoprism (Squadedip)",
+"name": "Square-Decagonal Duoprism",
 "short": "squadedip"
 },
 {

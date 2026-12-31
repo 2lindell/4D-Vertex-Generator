@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×4 + 42×4 + 42×5 + 84×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Hexagonal Prismantiprismoid (Hehipap)",
+"name": "Heptagonal-Hexagonal Prismantiprismoid",
 "short": "hehipap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "42×3 + 42×3 + 42×3 + 42×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Diheptagonal Duoprism (Hadihedip)",
+"name": "Hexagonal-Diheptagonal Duoprism",
 "short": "hadihedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "42×3 + 42×3 + 42×4 + 42×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Diheptagonal Duoantiprism (Tidihedap)",
+"name": "Triangular-Diheptagonal Duoantiprism",
 "short": "tidihedap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Heptagonal-Dodecagonal Duoprism (Hetwadip)",
+"name": "Heptagonal-Dodecagonal Duoprism",
 "short": "hetwadip"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "42×3 + 42×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Hexagonal-Heptagonal Duoprism (Hahedip)",
+"name": "Hexagonal-Heptagonal Duoprism",
 "short": "hahedip"
 },
 {

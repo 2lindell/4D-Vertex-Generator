@@ -116,7 +116,7 @@
 "edges": "18×4 + 18×4 + 18×6 + 36×3 + 36×3 + 36×5 + 36×5",
 "degrees": 3,
 "locus": "",
-"name": "Snub Triangular Prismantiprismoid (Trisnap)",
+"name": "Snub Triangular Prismantiprismoid",
 "short": "trisnap"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "18×4 + 18×4 + 36×3 + 36×3 + 36×4",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Hexagonal Duoantiprism (Thiddap)",
+"name": "Triangular-Hexagonal Duoantiprism",
 "short": "thiddap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "18×3 + 18×5 + 36×3 + 36×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Hexagonal Prismantiprismoid (Thipap)",
+"name": "Triangular-Hexagonal Prismantiprismoid",
 "short": "thipap"
 },
 {
@@ -200,7 +200,7 @@
 "edges": "18×3 + 18×3 + 36×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular Duoantiprism (Triddap)",
+"name": "Triangular Duoantiprism",
 "short": "triddap"
 },
 {
@@ -230,7 +230,7 @@
 "edges": "18×3 + 18×3 + 36×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal Duoprism (Hiddip)",
+"name": "Hexagonal Duoprism",
 "short": "hiddip"
 },
 {
@@ -258,7 +258,7 @@
 "edges": "36×3 + 36×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal Duoprism (Hiddip)",
+"name": "Hexagonal Duoprism",
 "short": "hiddip"
 },
 {

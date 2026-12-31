@@ -116,7 +116,7 @@
 "edges": "30×3 + 30×4 + 30×4 + 30×5 + 60×3",
 "degrees": 3,
 "locus": "",
-"name": "Pentagonal-Hexagonal Prismantiprismoid (Phipap)",
+"name": "Pentagonal-Hexagonal Prismantiprismoid",
 "short": "phipap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "30×3 + 30×3 + 60×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Dodecagonal Duoprism (Pitwadip)",
+"name": "Pentagonal-Dodecagonal Duoprism",
 "short": "pitwadip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "30×3 + 30×3 + 30×3 + 30×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexagonal-Dipentagonal Duoprism (Hadipedip)",
+"name": "Hexagonal-Dipentagonal Duoprism",
 "short": "hadipedip"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "30×3 + 30×3 + 30×4 + 30×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Triangular-Dipentagonal Duoantiprism (Tidipedap)",
+"name": "Triangular-Dipentagonal Duoantiprism",
 "short": "tidipedap"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "30×3 + 30×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Pentagonal-Hexagonal Duoprism (Phiddip)",
+"name": "Pentagonal-Hexagonal Duoprism",
 "short": "phiddip"
 },
 {

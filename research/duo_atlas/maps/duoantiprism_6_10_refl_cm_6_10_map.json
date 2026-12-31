@@ -116,7 +116,7 @@
 "edges": "120×3 + 120×5 + 240×3 + 240×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Icosagonal Prismantiprismoid (Haicpap)",
+"name": "Hexagonal-Icosagonal Prismantiprismoid",
 "short": "haicpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "120×3 + 120×3 + 240×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Dodecagonal-Icosagonal Duoprism (Twaicdip)",
+"name": "Dodecagonal-Icosagonal Duoprism",
 "short": "twaicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "120×3 + 120×3 + 240×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Decagonal Duoantiprism (Hadedap)",
+"name": "Hexagonal-Decagonal Duoantiprism",
 "short": "hadedap"
 },
 {

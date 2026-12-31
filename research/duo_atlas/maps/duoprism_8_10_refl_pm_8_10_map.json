@@ -116,7 +116,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Didecagonal Duoprism (Odidadip)",
+"name": "Octagonal-Didecagonal Duoprism",
 "short": "odidadip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "80×3 + 80×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Decagonal Duoprism (Odedip)",
+"name": "Octagonal-Decagonal Duoprism",
 "short": "odedip"
 },
 {

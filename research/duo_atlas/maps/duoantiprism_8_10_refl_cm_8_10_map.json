@@ -116,7 +116,7 @@
 "edges": "160×3 + 160×5 + 320×3 + 320×4",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Icosagonal Prismantiprismoid (Oicpap)",
+"name": "Octagonal-Icosagonal Prismantiprismoid",
 "short": "oicpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "160×3 + 160×3 + 320×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexadecagonal-Icosagonal Duoprism (Hedaicdip)",
+"name": "Hexadecagonal-Icosagonal Duoprism",
 "short": "hedaicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "160×3 + 160×3 + 320×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal-Decagonal Duoantiprism (Odedap)",
+"name": "Octagonal-Decagonal Duoantiprism",
 "short": "odedap"
 },
 {

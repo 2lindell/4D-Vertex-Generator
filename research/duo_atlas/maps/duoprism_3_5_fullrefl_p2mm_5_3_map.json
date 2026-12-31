@@ -116,7 +116,7 @@
 "edges": "30×3 + 30×3 + 30×3 + 30×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditrigonal-Dipentagonal Duoprism (Ditidipedip)",
+"name": "Ditrigonal-Dipentagonal Duoprism",
 "short": "ditidipedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "15×3 + 15×3 + 30×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Dipentagonal Duoprism (Tidipedip)",
+"name": "Triangular-Dipentagonal Duoprism",
 "short": "tidipedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "15×3 + 15×3 + 30×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Ditrigonal Duoprism (Piditdip)",
+"name": "Pentagonal-Ditrigonal Duoprism",
 "short": "piditdip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "15×3 + 15×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Pentagonal Duoprism (Trapedip)",
+"name": "Triangular-Pentagonal Duoprism",
 "short": "trapedip"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "72×4 + 72×4 + 72×4 + 72×4 + 72×8 + 72×8 + 144×3 + 144×3 + 144×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Enneagonal Tetraswirlprism (Sentetswip)",
+"name": "Square-Enneagonal Tetraswirlprism",
 "short": "sentetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "72×3 + 72×4 + 72×4 + 72×5 + 144×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Square-Octadecagonal Prismantiprismoid (Sokedpap)",
+"name": "Square-Octadecagonal Prismantiprismoid",
 "short": "sokedpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "72×3 + 72×4 + 72×4 + 72×5 + 144×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Enneagonal-Octagonal Prismantiprismoid (Eopap)",
+"name": "Enneagonal-Octagonal Prismantiprismoid",
 "short": "eopap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "72×3 + 72×3 + 72×4 + 72×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Enneagonal Duoantiprism (Sendap)",
+"name": "Square-Enneagonal Duoantiprism",
 "short": "sendap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "72×3 + 72×3 + 72×3 + 72×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Octadecagonal Duoprism (Ookeddip)",
+"name": "Octagonal-Octadecagonal Duoprism",
 "short": "ookeddip"
 },
 {

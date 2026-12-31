@@ -116,7 +116,7 @@
 "edges": "70×3 + 70×4 + 70×4 + 70×5 + 140×3",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Decagonal Prismantiprismoid (Hedepap)",
+"name": "Heptagonal-Decagonal Prismantiprismoid",
 "short": "hedepap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "70×3 + 70×3 + 140×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Heptagonal-Icosagonal Duoprism (Heicdip)",
+"name": "Heptagonal-Icosagonal Duoprism",
 "short": "heicdip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "70×3 + 70×3 + 70×3 + 70×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Diheptagonal Duoprism (Dadihedip)",
+"name": "Decagonal-Diheptagonal Duoprism",
 "short": "dadihedip"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "70×3 + 70×3 + 70×4 + 70×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Diheptagonal Duoantiprism (Pidihedap)",
+"name": "Pentagonal-Diheptagonal Duoantiprism",
 "short": "pidihedap"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "70×3 + 70×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Heptagonal-Decagonal Duoprism (Hedadip)",
+"name": "Heptagonal-Decagonal Duoprism",
 "short": "hedadip"
 },
 {

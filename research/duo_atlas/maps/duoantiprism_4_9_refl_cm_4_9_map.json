@@ -116,7 +116,7 @@
 "edges": "72×3 + 72×5 + 144×3 + 144×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Octadecagonal Prismantiprismoid (Sokedpap)",
+"name": "Square-Octadecagonal Prismantiprismoid",
 "short": "sokedpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Octadecagonal Duoprism (Ookeddip)",
+"name": "Octagonal-Octadecagonal Duoprism",
 "short": "ookeddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "72×3 + 72×3 + 144×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Enneagonal Duoantiprism (Sendap)",
+"name": "Square-Enneagonal Duoantiprism",
 "short": "sendap"
 },
 {

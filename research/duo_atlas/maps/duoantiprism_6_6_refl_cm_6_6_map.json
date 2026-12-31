@@ -116,7 +116,7 @@
 "edges": "72×3 + 72×5 + 144×3 + 144×4",
 "degrees": 3,
 "locus": "",
-"name": "Hexagonal-Dodecagonal Prismantiprismoid (Hatwapap)",
+"name": "Hexagonal-Dodecagonal Prismantiprismoid",
 "short": "hatwapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "72×3 + 72×3 + 144×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Dodecagonal Duoprism (Twaddip)",
+"name": "Dodecagonal Duoprism",
 "short": "twaddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "72×3 + 72×3 + 144×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Hexagonal Duoantiprism (Hiddap)",
+"name": "Hexagonal Duoantiprism",
 "short": "hiddap"
 },
 {

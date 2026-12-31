@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×5 + 84×3 + 84×4",
 "degrees": 3,
 "locus": "",
-"name": "Heptagonal-Hexagonal Prismantiprismoid (Hehipap)",
+"name": "Heptagonal-Hexagonal Prismantiprismoid",
 "short": "hehipap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "42×3 + 42×3 + 84×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Tetradecagonal Duoprism (Hateddip)",
+"name": "Hexagonal-Tetradecagonal Duoprism",
 "short": "hateddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "42×3 + 42×3 + 84×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Heptagonal Duoantiprism (Thedap)",
+"name": "Triangular-Heptagonal Duoantiprism",
 "short": "thedap"
 },
 {

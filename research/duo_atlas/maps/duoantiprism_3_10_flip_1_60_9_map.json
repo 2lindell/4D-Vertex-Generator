@@ -116,7 +116,7 @@
 "edges": "60×4 + 60×4 + 60×4 + 60×4 + 60×8 + 60×8 + 120×3 + 120×3 + 120×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Decagonal Tetraswirlprism (Tdetetswip)",
+"name": "Triangular-Decagonal Tetraswirlprism",
 "short": "tdetetswip"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "60×3 + 60×4 + 60×4 + 60×5 + 120×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Triangular-Icosagonal Prismantiprismoid (Ticpap)",
+"name": "Triangular-Icosagonal Prismantiprismoid",
 "short": "ticpap"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "60×3 + 60×4 + 60×4 + 60×5 + 120×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Decagonal-Hexagonal Prismantiprismoid (Dahipap)",
+"name": "Decagonal-Hexagonal Prismantiprismoid",
 "short": "dahipap"
 },
 {
@@ -202,7 +202,7 @@
 "edges": "60×3 + 60×3 + 60×4 + 60×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Decagonal Duoantiprism (Tradedap)",
+"name": "Triangular-Decagonal Duoantiprism",
 "short": "tradedap"
 },
 {
@@ -232,7 +232,7 @@
 "edges": "60×3 + 60×3 + 60×3 + 60×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Icosagonal Duoprism (Haicdip)",
+"name": "Hexagonal-Icosagonal Duoprism",
 "short": "haicdip"
 },
 {

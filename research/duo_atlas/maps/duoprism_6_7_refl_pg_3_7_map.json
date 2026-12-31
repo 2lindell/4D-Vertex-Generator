@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×3 + 42×4 + 42×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Diheptagonal Duoantiprism (Tidihedap)",
+"name": "Triangular-Diheptagonal Duoantiprism",
 "short": "tidihedap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "42×3 + 42×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Hexagonal-Heptagonal Duoprism (Hahedip)",
+"name": "Hexagonal-Heptagonal Duoprism",
 "short": "hahedip"
 },
 {

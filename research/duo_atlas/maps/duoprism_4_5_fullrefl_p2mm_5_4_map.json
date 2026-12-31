@@ -116,7 +116,7 @@
 "edges": "40×3 + 40×3 + 40×3 + 40×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditetragonal-Dipentagonal Duoprism (Disidipedip)",
+"name": "Ditetragonal-Dipentagonal Duoprism",
 "short": "disidipedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "20×3 + 20×3 + 40×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Dipentagonal Duoprism (Sidipedip)",
+"name": "Square-Dipentagonal Duoprism",
 "short": "sidipedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "20×3 + 20×3 + 40×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Pentagonal-Ditetragonal Duoprism (Pidisdip)",
+"name": "Pentagonal-Ditetragonal Duoprism",
 "short": "pidisdip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "20×3 + 20×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Pentagonal Duoprism (Squipdip)",
+"name": "Square-Pentagonal Duoprism",
 "short": "squipdip"
 },
 {

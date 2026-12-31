@@ -116,7 +116,7 @@
 "edges": "36×3 + 36×3 + 72×3",
 "degrees": 3,
 "locus": "",
-"name": "Square-Dienneagonal Duoprism (Sidiedip)",
+"name": "Square-Dienneagonal Duoprism",
 "short": "sidiedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "36×3 + 36×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Enneagonal Duoprism (Sendip)",
+"name": "Square-Enneagonal Duoprism",
 "short": "sendip"
 },
 {

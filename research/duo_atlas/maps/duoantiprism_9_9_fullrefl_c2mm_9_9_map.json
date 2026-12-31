@@ -116,7 +116,7 @@
 "edges": "324×3 + 324×3 + 324×4 + 324×4 + 324×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal Truncatoprismantiprismoid (Etapap)",
+"name": "Enneagonal Truncatoprismantiprismoid",
 "short": "etapap"
 },
 {
@@ -144,7 +144,7 @@
 "edges": "324×3 + 324×3 + 324×3 + 324×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octadecagonal-Triacontahexagonal Duoprism (Okedatrihdip)",
+"name": "Octadecagonal-Triacontahexagonal Duoprism",
 "short": "okedatrihdip"
 },
 {
@@ -172,7 +172,7 @@
 "edges": "162×3 + 162×5 + 324×3 + 324×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal-Octadecagonal Prismantiprismoid (Eokedpap)",
+"name": "Enneagonal-Octadecagonal Prismantiprismoid",
 "short": "eokedpap"
 },
 {
@@ -200,7 +200,7 @@
 "edges": "162×3 + 162×3 + 324×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Enneagonal Duoantiprism (Edap)",
+"name": "Enneagonal Duoantiprism",
 "short": "edap"
 },
 {
@@ -230,7 +230,7 @@
 "edges": "162×3 + 162×3 + 324×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octadecagonal Duoprism (Okeddip)",
+"name": "Octadecagonal Duoprism",
 "short": "okeddip"
 },
 {
@@ -258,7 +258,7 @@
 "edges": "324×3 + 324×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Octadecagonal Duoprism (Okeddip)",
+"name": "Octadecagonal Duoprism",
 "short": "okeddip"
 },
 {

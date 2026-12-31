@@ -116,7 +116,7 @@
 "edges": "24×3 + 24×4 + 24×4 + 24×5 + 48×3",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Octagonal Prismantiprismoid (Topap)",
+"name": "Triangular-Octagonal Prismantiprismoid",
 "short": "topap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Hexadecagonal Duoprism (Theddip)",
+"name": "Triangular-Hexadecagonal Duoprism",
 "short": "theddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "24×3 + 24×3 + 24×3 + 24×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Ditrigonal-Octagonal Duoprism (Ditiodip)",
+"name": "Ditrigonal-Octagonal Duoprism",
 "short": "ditiodip"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "24×3 + 24×3 + 24×4 + 24×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Ditrigonal-Square Duoantiprism (Ditisdap)",
+"name": "Ditrigonal-Square Duoantiprism",
 "short": "ditisdap"
 },
 {
@@ -226,7 +226,7 @@
 "edges": "24×3 + 24×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Octagonal Duoprism (Todip)",
+"name": "Triangular-Octagonal Duoprism",
 "short": "todip"
 },
 {

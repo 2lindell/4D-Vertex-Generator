@@ -116,7 +116,7 @@
 "edges": "162×3 + 162×5 + 324×3 + 324×4",
 "degrees": 3,
 "locus": "",
-"name": "Enneagonal-Octadecagonal Prismantiprismoid (Eokedpap)",
+"name": "Enneagonal-Octadecagonal Prismantiprismoid",
 "short": "eokedpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "162×3 + 162×3 + 324×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octadecagonal Duoprism (Okeddip)",
+"name": "Octadecagonal Duoprism",
 "short": "okeddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "162×3 + 162×3 + 324×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Enneagonal Duoantiprism (Edap)",
+"name": "Enneagonal Duoantiprism",
 "short": "edap"
 },
 {

@@ -116,7 +116,7 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Hexadecagonal Prismantiprismoid (Shedpap)",
+"name": "Square-Hexadecagonal Prismantiprismoid",
 "short": "shedpap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"name": "Octagonal-Hexadecagonal Duoprism",
 "short": "oheddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "64×3 + 64×3 + 128×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Octagonal Duoantiprism (Sodap)",
+"name": "Square-Octagonal Duoantiprism",
 "short": "sodap"
 },
 {

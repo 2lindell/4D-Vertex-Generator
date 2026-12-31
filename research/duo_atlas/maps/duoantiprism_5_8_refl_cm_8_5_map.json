@@ -116,7 +116,7 @@
 "edges": "80×3 + 80×5 + 160×3 + 160×4",
 "degrees": 3,
 "locus": "",
-"name": "Octagonal-Decagonal Prismantiprismoid (Odepap)",
+"name": "Octagonal-Decagonal Prismantiprismoid",
 "short": "odepap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "80×3 + 80×3 + 160×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Decagonal-Hexadecagonal Duoprism (Daheddip)",
+"name": "Decagonal-Hexadecagonal Duoprism",
 "short": "daheddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "80×3 + 80×3 + 160×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Pentagonal-Octagonal Duoantiprism (Podap)",
+"name": "Pentagonal-Octagonal Duoantiprism",
 "short": "podap"
 },
 {

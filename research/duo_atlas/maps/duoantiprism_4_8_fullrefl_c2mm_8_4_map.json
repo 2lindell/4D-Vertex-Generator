@@ -116,7 +116,7 @@
 "edges": "128×3 + 128×3 + 128×4 + 128×4 + 128×4",
 "degrees": 3,
 "locus": "",
-"name": "Square-Octagonal Truncatoprismantiprismoid (Sotapap)",
+"name": "Square-Octagonal Truncatoprismantiprismoid",
 "short": "sotapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "128×3 + 128×3 + 128×3 + 128×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Octagonal-Triacontadigonal Duoprism (Otriddip)",
+"name": "Octagonal-Triacontadigonal Duoprism",
 "short": "otriddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Square-Hexadecagonal Prismantiprismoid (Shedpap)",
+"name": "Square-Hexadecagonal Prismantiprismoid",
 "short": "shedpap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "128×3 + 128×3 + 128×3 + 128×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Hexadecagonal Duoprism (Heddip)",
+"name": "Hexadecagonal Duoprism",
 "short": "heddip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "64×3 + 64×5 + 128×3 + 128×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Octagonal Prismantiprismoid (Opap)",
+"name": "Octagonal Prismantiprismoid",
 "short": "opap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "64×3 + 64×3 + 128×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Square-Octagonal Duoantiprism (Sodap)",
+"name": "Square-Octagonal Duoantiprism",
 "short": "sodap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"name": "Octagonal-Hexadecagonal Duoprism",
 "short": "oheddip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "64×3 + 64×3 + 128×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"name": "Octagonal-Hexadecagonal Duoprism",
 "short": "oheddip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "128×3 + 128×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Octagonal-Hexadecagonal Duoprism (Oheddip)",
+"name": "Octagonal-Hexadecagonal Duoprism",
 "short": "oheddip"
 },
 {

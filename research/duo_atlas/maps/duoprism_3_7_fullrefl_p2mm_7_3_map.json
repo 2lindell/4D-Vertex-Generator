@@ -116,7 +116,7 @@
 "edges": "42×3 + 42×3 + 42×3 + 42×3",
 "degrees": 3,
 "locus": "",
-"name": "Ditrigonal-Diheptagonal Duoprism (Ditidihedip)",
+"name": "Ditrigonal-Diheptagonal Duoprism",
 "short": "ditidihedip"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "21×3 + 21×3 + 42×3",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Diheptagonal Duoprism (Tidihedip)",
+"name": "Triangular-Diheptagonal Duoprism",
 "short": "tidihedip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "21×3 + 21×3 + 42×3",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Ditrigonal-Heptagonal Duoprism (Ditihedip)",
+"name": "Ditrigonal-Heptagonal Duoprism",
 "short": "ditihedip"
 },
 {
@@ -198,7 +198,7 @@
 "edges": "21×3 + 21×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Heptagonal Duoprism (Thedip)",
+"name": "Triangular-Heptagonal Duoprism",
 "short": "thedip"
 },
 {

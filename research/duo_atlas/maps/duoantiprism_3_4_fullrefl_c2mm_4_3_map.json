@@ -116,7 +116,7 @@
 "edges": "48×3 + 48×3 + 48×4 + 48×4 + 48×4",
 "degrees": 3,
 "locus": "",
-"name": "Triangular-Square Truncatoprismantiprismoid (Tistapap)",
+"name": "Triangular-Square Truncatoprismantiprismoid",
 "short": "tistapap"
 },
 {
@@ -143,7 +143,7 @@
 "edges": "48×3 + 48×3 + 48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₁ = 0",
-"name": "Hexagonal-Hexadecagonal Duoprism (Haheddip)",
+"name": "Hexagonal-Hexadecagonal Duoprism",
 "short": "haheddip"
 },
 {
@@ -170,7 +170,7 @@
 "edges": "24×3 + 24×5 + 48×3 + 48×4",
 "degrees": 2,
 "locus": "on β₂ = 0",
-"name": "Triangular-Octagonal Prismantiprismoid (Topap)",
+"name": "Triangular-Octagonal Prismantiprismoid",
 "short": "topap"
 },
 {
@@ -197,7 +197,7 @@
 "edges": "48×3 + 48×3 + 48×3 + 48×3",
 "degrees": 2,
 "locus": "on β₃ = 0",
-"name": "Octagonal-Dodecagonal Duoprism (Otwadip)",
+"name": "Octagonal-Dodecagonal Duoprism",
 "short": "otwadip"
 },
 {
@@ -224,7 +224,7 @@
 "edges": "24×3 + 24×5 + 48×3 + 48×4",
 "degrees": 2,
 "locus": "on β₄ = 0",
-"name": "Square-Hexagonal Prismantiprismoid (Shipap)",
+"name": "Square-Hexagonal Prismantiprismoid",
 "short": "shipap"
 },
 {
@@ -252,7 +252,7 @@
 "edges": "24×3 + 24×3 + 48×4",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
-"name": "Triangular-Square Duoantiprism (Tisdap)",
+"name": "Triangular-Square Duoantiprism",
 "short": "tisdap"
 },
 {
@@ -280,7 +280,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 1,
 "locus": "on β₂ = 0 and β₃ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"name": "Hexagonal-Octagonal Duoprism",
 "short": "hodip"
 },
 {
@@ -308,7 +308,7 @@
 "edges": "24×3 + 24×3 + 48×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₄ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"name": "Hexagonal-Octagonal Duoprism",
 "short": "hodip"
 },
 {
@@ -336,7 +336,7 @@
 "edges": "48×3 + 48×3",
 "degrees": 1,
 "locus": "on β₁ = 0 and β₃ = 0",
-"name": "Hexagonal-Octagonal Duoprism (Hodip)",
+"name": "Hexagonal-Octagonal Duoprism",
 "short": "hodip"
 },
 {
