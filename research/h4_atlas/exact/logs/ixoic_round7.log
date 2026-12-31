@@ -1,1 +1,2 @@
 === round 7 Thu Dec 31 21:05:31 2026: arcs re-cut (no cut past an arc's end; cuts in order along it), faces (mirror test to 1e-5), sphere
+ixoic0: re-cut exit 0 Thu Dec 31 21:06:00 2026; 5431 arcs (1 found twice) from 0 level points; 0 traces failed
