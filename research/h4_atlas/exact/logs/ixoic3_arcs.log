@@ -75,3 +75,42 @@
   curve 1250/1735 done (4219s)
   curve 1275/1735 done (4254s)
   curve 1300/1735 done (4285s)
+  curve 1487: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 1325/1735 done (4305s)
+  curve 1350/1735 done (4327s)
+  curve 1375/1735 done (4344s)
+  curve 1400/1735 done (4366s)
+  curve 1425/1735 done (4382s)
+  curve 1450/1735 done (4392s)
+  curve 1475/1735 done (4406s)
+  curve 1500/1735 done (4407s)
+  curve 1525/1735 done (4420s)
+  curve 1550/1735 done (4427s)
+  curve 1575/1735 done (4432s)
+  curve 1600/1735 done (4433s)
+  curve 1625/1735 done (4435s)
+  curve 1650/1735 done (4436s)
+  curve 1675/1735 done (4437s)
+  curve 1700/1735 done (4440s)
+  curve 1725/1735 done (4442s)
+  15548 arcs cut at an exact point they ran through
+  567076 arcs of curves kept whole found on a further surface
+10513 arcs (23437 found twice) from 13923 level points; 18 traces failed
+    107 no arc found between its points
+    335 no arc found between its points
+    533 no arc found between its points
+    534 no arc found between its points
+    535 no arc found between its points
+    536 no arc found between its points
+    562 no arc found between its points
+    593 no arc found between its points
+    815 no arc found between its points
+    819 no arc found between its points
+    931 no arc found between its points
+    947 no arc found between its points
+    965 no arc found between its points
+    967 no arc found between its points
+    974 no arc found between its points
+    986 no arc found between its points
+    1019 no arc found between its points
+    1487 no arc found between its points
