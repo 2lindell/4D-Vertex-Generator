@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "sidipedip",
+"id": "sadpedip",
 "key": "2de070e8cf3d",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Square-Dipentagonal Duoprism",
-"short": "sidipedip"
+"short": "sadpedip"
 },
 {
 "id": "squipdip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "sidipedip",
+"id": "sadpedip",
 "q": [
 0.0,
 0.0,

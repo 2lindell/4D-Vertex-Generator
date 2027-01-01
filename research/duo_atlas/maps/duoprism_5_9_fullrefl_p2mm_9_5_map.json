@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "dipediedip",
+"id": "depdendip",
 "key": "52939e4d7f87",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Dipentagonal-Dienneagonal Duoprism",
-"short": "dipediedip"
+"short": "depdendip"
 },
 {
-"id": "pidiedip",
+"id": "pedendip",
 "key": "41a17dea2c8f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Pentagonal-Dienneagonal Duoprism",
-"short": "pidiedip"
+"short": "pedendip"
 },
 {
-"id": "edipedip",
+"id": "edpedip",
 "key": "4d9c0960f3e8",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Enneagonal-Dipentagonal Duoprism",
-"short": "edipedip"
+"short": "edpedip"
 },
 {
 "id": "peendip",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "pidiedip",
+"id": "pedendip",
 "verts": [
 [
 0.102309,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "edipedip",
+"id": "edpedip",
 "verts": [
 [
 0.102309,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "dipediedip",
+"id": "depdendip",
 "q": [
 -0.0,
 0.0,
@@ -457,7 +457,7 @@
 "seed": "0.480707512941, 0.076136590397, 0.870245210391, 0.076136590397"
 },
 {
-"id": "pidiedip",
+"id": "pedendip",
 "q": [
 0.007539,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.271451807923, 0.000000000000, 0.958789612520, 0.083883221802"
 },
 {
-"id": "edipedip",
+"id": "edpedip",
 "q": [
 0.0,
 0.025536,

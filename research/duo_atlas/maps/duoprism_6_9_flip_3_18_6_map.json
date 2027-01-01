@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "dihadiedap",
+"id": "dexdendap",
 "key": "1dad5d3a58e0",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Dihexagonal-Dienneagonal Duoantiprism",
-"short": "dihadiedap"
+"short": "dexdendap"
 },
 {
-"id": "hadiedip",
+"id": "hadendip",
 "key": "2bf141570ce0",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Hexagonal-Dienneagonal Duoprism",
-"short": "hadiedip"
+"short": "hadendip"
 },
 {
-"id": "edihadip",
+"id": "edexdip",
 "key": "10566fb408f7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Enneagonal-Dihexagonal Duoprism",
-"short": "edihadip"
+"short": "edexdip"
 },
 {
 "id": "hendip",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "hadiedip",
+"id": "hadendip",
 "verts": [
 [
 0.08583,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "edihadip",
+"id": "edexdip",
 "verts": [
 [
 0.08583,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "dihadiedap",
+"id": "dexdendap",
 "q": [
 0.0,
 0.0,
@@ -457,7 +457,7 @@
 "seed": "0.550559253982, 0.072482500857, 0.828478775826, 0.072482500857"
 },
 {
-"id": "hadiedip",
+"id": "hadendip",
 "q": [
 0.008742,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.319135308772, 0.000000000000, 0.944102841969, 0.082598295875"
 },
 {
-"id": "edihadip",
+"id": "edexdip",
 "q": [
 0.0,
 0.020691,

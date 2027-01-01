@@ -120,7 +120,7 @@
 "short": "ehipap"
 },
 {
-"id": "hadiedip-2",
+"id": "hadendip-2",
 "key": "0e6f6cd8352b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₁ = 0",
 "name": "Hexagonal-Dienneagonal Duoprism",
-"short": "hadiedip"
+"short": "hadendip"
 },
 {
-"id": "tidiedap",
+"id": "tadendap",
 "key": "a9d130a07926",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Triangular-Dienneagonal Duoantiprism",
-"short": "tidiedap"
+"short": "tadendap"
 },
 {
 "id": "etwadip",
@@ -336,7 +336,7 @@
 ],
 "walls": [
 {
-"id": "hadiedip-2",
+"id": "hadendip-2",
 "verts": [
 [
 -0.164274,
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "tidiedap",
+"id": "tadendap",
 "verts": [
 [
 0.164274,
@@ -527,7 +527,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "hadiedip-2",
+"id": "hadendip-2",
 "q": [
 -0.004844,
 0.0,
@@ -537,7 +537,7 @@
 "seed": "0.148715754379, 0.085861080823, 0.981396644583, 0.085861080823"
 },
 {
-"id": "tidiedap",
+"id": "tadendap",
 "q": [
 0.004844,
 0.0,

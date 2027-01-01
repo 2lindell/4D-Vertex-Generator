@@ -2,7 +2,7 @@
 "group": "duoprism_4_4_flip_4_4_0",
 "seeds": [
 {
-"id": "tes",
+"id": "sisdip",
 "kind": "uniform",
 "family": false,
 "beta": "(0.5000, 0.0000, 0.5000, 0.0000)",
@@ -16,8 +16,8 @@
 ],
 "moves": [],
 "none": [
-"disdap",
-"sidisdip"
+"detdetdap",
+"sadetdip"
 ],
 "skipped": {}
 }

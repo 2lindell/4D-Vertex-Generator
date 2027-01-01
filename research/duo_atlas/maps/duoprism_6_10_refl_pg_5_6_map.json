@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "pidihadap-2",
+"id": "pedexdap-2",
 "key": "3fad4c67a059",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Pentagonal-Dihexagonal Duoantiprism",
-"short": "pidihadap"
+"short": "pedexdap"
 },
 {
 "id": "hadedip-7",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "pidihadap-2",
+"id": "pedexdap-2",
 "q": [
 0.0,
 0.0,

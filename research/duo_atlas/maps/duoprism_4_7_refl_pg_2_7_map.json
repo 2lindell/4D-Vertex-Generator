@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "didihedap-2",
+"id": "didhedap-2",
 "key": "b6b7cf406d21",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Digonal-Diheptagonal Duoantiprism",
-"short": "didihedap"
+"short": "didhedap"
 },
 {
 "id": "squahedip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "didihedap-2",
+"id": "didhedap-2",
 "q": [
 -0.0,
 0.0,

@@ -120,7 +120,7 @@
 "short": "eopap"
 },
 {
-"id": "odiedip-2",
+"id": "odendip-2",
 "key": "a6ffee7522e4",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₁ = 0",
 "name": "Octagonal-Dienneagonal Duoprism",
-"short": "odiedip"
+"short": "odendip"
 },
 {
-"id": "sidiedap",
+"id": "sadendap",
 "key": "0e6a18097c37",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Square-Dienneagonal Duoantiprism",
-"short": "sidiedap"
+"short": "sadendap"
 },
 {
 "id": "eheddip",
@@ -336,7 +336,7 @@
 ],
 "walls": [
 {
-"id": "odiedip-2",
+"id": "odendip-2",
 "verts": [
 [
 -0.12635,
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "sidiedap",
+"id": "sadendap",
 "verts": [
 [
 0.12635,
@@ -527,7 +527,7 @@
 "seed": "0.400054646380, 0.079575816793, 0.909555747975, 0.079575816793"
 },
 {
-"id": "odiedip-2",
+"id": "odendip-2",
 "q": [
 -0.006231,
 0.0,
@@ -537,7 +537,7 @@
 "seed": "0.205159081848, 0.084979674145, 0.971322120154, 0.084979674145"
 },
 {
-"id": "sidiedap",
+"id": "sadendap",
 "q": [
 0.006231,
 0.0,

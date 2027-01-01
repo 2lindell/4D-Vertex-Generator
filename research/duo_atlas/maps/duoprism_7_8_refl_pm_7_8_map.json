@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "hediodip",
+"id": "hedokdip",
 "key": "aab9b17e681e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Heptagonal-Dioctagonal Duoprism",
-"short": "hediodip"
+"short": "hedokdip"
 },
 {
 "id": "heodip-2",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "hediodip",
+"id": "hedokdip",
 "q": [
 0.0,
 -0.0,

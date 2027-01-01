@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "sidiodap-2",
+"id": "sadokdap-2",
 "key": "1739af73dbda",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Square-Dioctagonal Duoantiprism",
-"short": "sidiodap"
+"short": "sadokdap"
 },
 {
 "id": "odip-6",
@@ -299,7 +299,7 @@
 ],
 "examples": [
 {
-"id": "sidiodap-2",
+"id": "sadokdap-2",
 "q": [
 -0.0,
 -0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "disipdap-2",
+"id": "detpedap-2",
 "key": "3f934c46d1a5",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Ditetragonal-Pentagonal Duoantiprism",
-"short": "disipdap"
+"short": "detpedap"
 },
 {
 "id": "squadedip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "disipdap-2",
+"id": "detpedap-2",
 "q": [
 -0.0,
 0.0,

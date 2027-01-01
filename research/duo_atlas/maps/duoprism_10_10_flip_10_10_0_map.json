@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "didaddap",
+"id": "deddeddap",
 "key": "26f4cf1fe07b",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Didecagonal Duoantiprism",
-"short": "didaddap"
+"short": "deddeddap"
 },
 {
-"id": "dadidadip",
+"id": "dadeddip",
 "key": "d63bf2243442",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -145,7 +145,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Decagonal-Didecagonal Duoprism",
-"short": "dadidadip"
+"short": "dadeddip"
 },
 {
 "id": "dedip-5",
@@ -232,7 +232,7 @@
 ],
 "walls": [
 {
-"id": "dadidadip",
+"id": "dadeddip",
 "verts": [
 [
 0.05199,
@@ -259,7 +259,7 @@
 ]
 },
 {
-"id": "dadidadip",
+"id": "dadeddip",
 "verts": [
 [
 0.05199,
@@ -371,7 +371,7 @@
 ],
 "examples": [
 {
-"id": "didaddap",
+"id": "deddeddap",
 "q": [
 0.0,
 0.0,
@@ -381,7 +381,7 @@
 "seed": "0.704927006965, 0.055478958635, 0.704927006965, 0.055478958635"
 },
 {
-"id": "dadidadip",
+"id": "dadeddip",
 "q": [
 0.01045,
 -0.0,

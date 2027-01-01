@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "ditidihadap",
+"id": "ditdexdap",
 "key": "96ff0c782747",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Ditrigonal-Dihexagonal Duoantiprism",
-"short": "ditidihadap"
+"short": "ditdexdap"
 },
 {
-"id": "tidihadip",
+"id": "tadexdip",
 "key": "f3507a90af99",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,7 +144,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Triangular-Dihexagonal Duoprism",
-"short": "tidihadip"
+"short": "tadexdip"
 },
 {
 "id": "haditdip",
@@ -283,7 +283,7 @@
 ],
 "walls": [
 {
-"id": "tidihadip",
+"id": "tadexdip",
 "verts": [
 [
 0.164629,
@@ -422,7 +422,7 @@
 ],
 "examples": [
 {
-"id": "ditidihadap",
+"id": "ditdexdap",
 "q": [
 0.0,
 0.0,
@@ -432,7 +432,7 @@
 "seed": "0.434949439690, 0.116544351113, 0.885242234284, 0.116544351113"
 },
 {
-"id": "tidihadip",
+"id": "tadexdip",
 "q": [
 0.010503,
 0.0,

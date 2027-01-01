@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "tidiodip",
+"id": "tadokdip",
 "key": "065627377882",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Triangular-Dioctagonal Duoprism",
-"short": "tidiodip"
+"short": "tadokdip"
 },
 {
 "id": "todip-2",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "tidiodip",
+"id": "tadokdip",
 "q": [
 0.0,
 -0.0,

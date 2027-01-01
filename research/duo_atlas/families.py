@@ -106,13 +106,18 @@ def bowers_name(key, prm, G):
 BOWERS_OWN = {(3, 4, "prodippic", 1): "protisdip", (3, 4, "prodippic", 2): "prositdip", (3, 4, "dukipic", 0): "tisdukipic"}
 
 
+# the same-polygon stems of the symmetries (the confirmed list: triddippic, squiddippic), Klitzing's duoprism acronyms
+# but for these (the shapes themselves are now titdip, sisdip)
+GROUP_SAME = {3: "trid", 4: "squid"}
+
+
 def pair_name(p, q, bowers, free):
     """-> (name, numeric name, Bowers's own name or None) of the class `bowers` on the p,q pair; free: the map's
     (circle 1 free, circle 2 free), the circles without a mirror."""
     import names as N                                   # (the acronym stems live with the shape names)
     chiral = 1 if free[0] and not free[1] else 2 if free[1] and not free[0] else 0
     if p == q:
-        st = "tes" if p == 4 else N.SHORT[(p, p)][:-3]
+        st = GROUP_SAME.get(p) or N.SHORT[(p, p)][:-3]
     elif chiral == 2:                                   # (the second polygon chiral: written first)
         f, s = N.STEM_F[q], N.STEM_F[p]
         st = f + ("" if f[-1] in "aeiou" else "i") + s

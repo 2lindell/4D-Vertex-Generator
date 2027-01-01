@@ -2,7 +2,7 @@
 "group": "duoprism_3_3_flip_3_3_0",
 "seeds": [
 {
-"id": "triddip",
+"id": "titdip",
 "kind": "uniform",
 "family": false,
 "beta": "(0.5000, 0.0000, 0.5000, 0.0000)",
@@ -16,8 +16,8 @@
 ],
 "moves": [],
 "none": [
-"ditdap",
-"tiditdip"
+"ditditdap",
+"taditdip"
 ],
 "skipped": {}
 }

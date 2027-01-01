@@ -120,7 +120,7 @@
 "short": "heispap"
 },
 {
-"id": "sidihedip-2",
+"id": "sadhedip-2",
 "key": "1920115dc65d",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₁ = 0",
 "name": "Square-Diheptagonal Duoprism",
-"short": "sidihedip"
+"short": "sadhedip"
 },
 {
-"id": "didihedap",
+"id": "didhedap",
 "key": "6ae720ca448b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Digonal-Diheptagonal Duoantiprism",
-"short": "didihedap"
+"short": "didhedap"
 },
 {
 "id": "heodip",
@@ -336,7 +336,7 @@
 ],
 "walls": [
 {
-"id": "sidihedip-2",
+"id": "sadhedip-2",
 "verts": [
 [
 -0.230914,
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "didihedap",
+"id": "didhedap",
 "verts": [
 [
 0.230914,
@@ -527,7 +527,7 @@
 "seed": "0.259430317907, 0.107459556168, 0.953729939620, 0.107459556168"
 },
 {
-"id": "sidihedip-2",
+"id": "sadhedip-2",
 "q": [
 -0.005648,
 0.0,
@@ -537,7 +537,7 @@
 "seed": "0.110586738130, 0.110586738130, 0.981484447177, 0.110586738130"
 },
 {
-"id": "didihedap",
+"id": "didhedap",
 "q": [
 0.005648,
 0.0,

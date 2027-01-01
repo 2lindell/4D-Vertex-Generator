@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "diodiedap",
+"id": "dokdendap",
 "key": "5d905302cd3e",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Dioctagonal-Dienneagonal Duoantiprism",
-"short": "diodiedap"
+"short": "dokdendap"
 },
 {
-"id": "odiedip",
+"id": "odendip",
 "key": "997cb9ef46d4",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Octagonal-Dienneagonal Duoprism",
-"short": "odiedip"
+"short": "odendip"
 },
 {
-"id": "ediodip",
+"id": "edokdip",
 "key": "fbf8510f139f",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Enneagonal-Dioctagonal Duoprism",
-"short": "ediodip"
+"short": "edokdip"
 },
 {
 "id": "oedip-2",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "odiedip",
+"id": "odendip",
 "verts": [
 [
 0.064807,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "ediodip",
+"id": "edokdip",
 "verts": [
 [
 0.064807,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "diodiedap",
+"id": "dokdendap",
 "q": [
 0.0,
 0.0,
@@ -457,7 +457,7 @@
 "seed": "0.661289330225, 0.065131314159, 0.744454327385, 0.065131314159"
 },
 {
-"id": "odiedip",
+"id": "odendip",
 "q": [
 0.010782,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.407892180249, 0.000000000000, 0.909555747975, 0.079575816793"
 },
 {
-"id": "ediodip",
+"id": "edokdip",
 "q": [
 0.0,
 0.013924,

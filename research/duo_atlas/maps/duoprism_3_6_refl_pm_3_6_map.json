@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "tidihadip",
+"id": "tadexdip",
 "key": "f3507a90af99",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Triangular-Dihexagonal Duoprism",
-"short": "tidihadip"
+"short": "tadexdip"
 },
 {
 "id": "thiddip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "tidihadip",
+"id": "tadexdip",
 "q": [
 0.0,
 0.0,

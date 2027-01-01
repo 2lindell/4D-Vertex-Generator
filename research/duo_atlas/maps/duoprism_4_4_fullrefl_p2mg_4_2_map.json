@@ -120,7 +120,7 @@
 "short": "squipap"
 },
 {
-"id": "sidisdip-2",
+"id": "sadetdip-2",
 "key": "dc6c3b63ff5b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₁ = 0",
 "name": "Square-Ditetragonal Duoprism",
-"short": "sidisdip"
+"short": "sadetdip"
 },
 {
-"id": "didisdap",
+"id": "didetdap",
 "key": "4f17ebe5d622",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Digonal-Ditetragonal Duoantiprism",
-"short": "didisdap"
+"short": "didetdap"
 },
 {
 "id": "sodip",
@@ -201,7 +201,7 @@
 "short": "sodip"
 },
 {
-"id": "tes",
+"id": "sisdip",
 "key": "3a73dd9039e5",
 "example": "the edge's middle (equal β)",
 "dim": "line",
@@ -227,7 +227,7 @@
 "degrees": 1,
 "locus": "on β₂ = 0 and β₄ = 0",
 "name": "Tesseract",
-"short": "tes"
+"short": "sisdip"
 },
 {
 "id": "oc",
@@ -286,7 +286,7 @@
 ],
 "walls": [
 {
-"id": "sidisdip-2",
+"id": "sadetdip-2",
 "verts": [
 [
 -0.232138,
@@ -313,7 +313,7 @@
 ]
 },
 {
-"id": "didisdap",
+"id": "didetdap",
 "verts": [
 [
 0.232138,
@@ -369,7 +369,7 @@
 ],
 "lines": [
 {
-"id": "tes",
+"id": "sisdip",
 "pts": [
 [
 0.232138,
@@ -384,7 +384,7 @@
 ]
 },
 {
-"id": "tes",
+"id": "sisdip",
 "pts": [
 [
 -0.232138,
@@ -477,7 +477,7 @@
 "seed": "0.419609036472, 0.173807753801, 0.873790584722, 0.173807753801"
 },
 {
-"id": "sidisdip-2",
+"id": "sadetdip-2",
 "q": [
 -0.016421,
 -0.0,
@@ -487,7 +487,7 @@
 "seed": "0.188063831432, 0.188063831432, 0.945460726800, 0.188063831432"
 },
 {
-"id": "didisdap",
+"id": "didetdap",
 "q": [
 0.016421,
 -0.0,
@@ -507,7 +507,7 @@
 "seed": "0.653281482438, 0.270598050073, 0.707106781187, 0.000000000000"
 },
 {
-"id": "tes",
+"id": "sisdip",
 "q": [
 0.052589,
 0.091533,

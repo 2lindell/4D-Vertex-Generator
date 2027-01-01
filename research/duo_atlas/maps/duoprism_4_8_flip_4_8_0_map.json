@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "disidiodap",
+"id": "detdokdap",
 "key": "0af5de9cc788",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Ditetragonal-Dioctagonal Duoantiprism",
-"short": "disidiodap"
+"short": "detdokdap"
 },
 {
-"id": "sidiodip",
+"id": "sadokdip",
 "key": "e1489f6899bb",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Square-Dioctagonal Duoprism",
-"short": "sidiodip"
+"short": "sadokdip"
 },
 {
-"id": "odisdip",
+"id": "odetdip",
 "key": "2f23754220dd",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Octagonal-Ditetragonal Duoprism",
-"short": "odisdip"
+"short": "odetdip"
 },
 {
 "id": "sodip-2",
@@ -283,7 +283,7 @@
 ],
 "walls": [
 {
-"id": "sidiodip",
+"id": "sadokdip",
 "verts": [
 [
 0.12641,
@@ -310,7 +310,7 @@
 ]
 },
 {
-"id": "odisdip",
+"id": "odetdip",
 "verts": [
 [
 0.12641,
@@ -422,7 +422,7 @@
 ],
 "examples": [
 {
-"id": "disidiodap",
+"id": "detdokdap",
 "q": [
 -0.0,
 -0.0,
@@ -432,7 +432,7 @@
 "seed": "0.440315884810, 0.087584275042, 0.889258067781, 0.087584275042"
 },
 {
-"id": "sidiodip",
+"id": "sadokdip",
 "q": [
 0.007782,
 0.0,
@@ -442,7 +442,7 @@
 "seed": "0.248121625726, 0.000000000000, 0.964064193830, 0.094952035377"
 },
 {
-"id": "odisdip",
+"id": "odetdip",
 "q": [
 -0.0,
 0.031755,

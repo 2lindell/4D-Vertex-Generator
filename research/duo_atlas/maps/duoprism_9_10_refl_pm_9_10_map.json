@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "edidadip",
+"id": "ededdip",
 "key": "7dfeda5ebed7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Enneagonal-Didecagonal Duoprism",
-"short": "edidadip"
+"short": "ededdip"
 },
 {
 "id": "edidip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "edidadip",
+"id": "ededdip",
 "q": [
 0.0,
 0.0,

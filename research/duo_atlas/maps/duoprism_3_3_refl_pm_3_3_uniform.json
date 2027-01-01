@@ -2,7 +2,7 @@
 "group": "duoprism_3_3_refl_pm_3_3",
 "seeds": [
 {
-"id": "tiditdip",
+"id": "taditdip",
 "kind": "uniform",
 "family": true,
 "beta": "(0.0000, 0.6340, 0.0000, 0.3660)",
@@ -14,7 +14,7 @@
 ]
 },
 {
-"id": "triddip",
+"id": "titdip",
 "kind": "uniform",
 "family": true,
 "beta": "(0.4913, 0.0000, 0.2553, 0.2534)",

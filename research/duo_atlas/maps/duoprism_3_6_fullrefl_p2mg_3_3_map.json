@@ -174,7 +174,7 @@
 "short": "haditdip"
 },
 {
-"id": "tiditdap",
+"id": "taditdap",
 "key": "1dafbace69c5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -198,7 +198,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Triangular-Ditrigonal Duoantiprism",
-"short": "tiditdap"
+"short": "taditdap"
 },
 {
 "id": "thiddip",
@@ -364,7 +364,7 @@
 ]
 },
 {
-"id": "tiditdap",
+"id": "taditdap",
 "verts": [
 [
 0.166544,
@@ -521,7 +521,7 @@
 "seed": "0.857813451890, 0.229850421690, 0.398112608509, 0.229850421690"
 },
 {
-"id": "tiditdap",
+"id": "taditdap",
 "q": [
 0.0,
 0.035195,

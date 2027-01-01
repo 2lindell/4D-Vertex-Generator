@@ -6938,21 +6938,21 @@
   }
  },
  "duoprism_10_10_flip_10_10_0_map.json": {
-  "dadidadip": {
+  "dadeddip": {
    "name": "decagonal-didecagonal duoprism",
-   "short": "dadidadip"
+   "short": "dadeddip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "deddeddap": {
+   "name": "didecagonal duoantiprism",
+   "short": "deddeddap"
+  },
   "dedip-5": {
    "name": "decagonal duoprism",
    "short": "dedip"
-  },
-  "didaddap": {
-   "name": "didecagonal duoantiprism",
-   "short": "didaddap"
   },
   "didec": {
    "name": "didecagon",
@@ -6960,9 +6960,9 @@
   }
  },
  "duoprism_10_10_fullrefl_p2mg_10_5_map.json": {
-  "dadidadip-2": {
+  "dadeddip-2": {
    "name": "decagonal-didecagonal duoprism",
-   "short": "dadidadip"
+   "short": "dadeddip"
   },
   "daicdip-8": {
    "name": "decagonal-icosagonal duoprism",
@@ -6984,27 +6984,27 @@
    "name": "icosagon",
    "short": "icog"
   },
-  "pididadap": {
+  "pededdap": {
    "name": "pentagonal-didecagonal duoantiprism",
-   "short": "pididadap"
+   "short": "pededdap"
   }
  },
  "duoprism_10_10_fullrefl_p2mm_10_10_map.json": {
-  "dadidadip": {
+  "dadeddip": {
    "name": "decagonal-didecagonal duoprism",
-   "short": "dadidadip"
+   "short": "dadeddip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "deddeddip": {
+   "name": "didecagonal duoprism",
+   "short": "deddeddip"
+  },
   "dedip-5": {
    "name": "decagonal duoprism",
    "short": "dedip"
-  },
-  "didaddip": {
-   "name": "didecagonal duoprism",
-   "short": "didaddip"
   },
   "didec": {
    "name": "didecagon",
@@ -7024,15 +7024,15 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "pididadap-2": {
+  "pededdap-2": {
    "name": "pentagonal-didecagonal duoantiprism",
-   "short": "pididadap"
+   "short": "pededdap"
   }
  },
  "duoprism_10_10_refl_pm_10_10_map.json": {
-  "dadidadip": {
+  "dadeddip": {
    "name": "decagonal-didecagonal duoprism",
-   "short": "dadidadip"
+   "short": "dadeddip"
   },
   "dec": {
    "name": "decagon",
@@ -7066,21 +7066,21 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "ditidadip": {
-   "name": "ditrigonal-decagonal duoprism",
-   "short": "ditidadip"
-  },
-  "ditididadap": {
+  "ditdeddap": {
    "name": "ditrigonal-didecagonal duoantiprism",
-   "short": "ditididadap"
+   "short": "ditdeddap"
+  },
+  "ditdedip": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditdedip"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "tididadip": {
+  "tadeddip": {
    "name": "triangular-didecagonal duoprism",
-   "short": "tididadip"
+   "short": "tadeddip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -7096,13 +7096,13 @@
    "name": "decagon",
    "short": "dec"
   },
-  "ditidadip-2": {
+  "ditdedip-2": {
    "name": "ditrigonal-decagonal duoprism",
-   "short": "ditidadip"
+   "short": "ditdedip"
   },
-  "ditipdap": {
+  "ditpedap": {
    "name": "ditrigonal-pentagonal duoantiprism",
-   "short": "ditipdap"
+   "short": "ditpedap"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7138,21 +7138,21 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "ditidadip": {
-   "name": "ditrigonal-decagonal duoprism",
-   "short": "ditidadip"
-  },
-  "ditididadip": {
+  "ditdeddip": {
    "name": "ditrigonal-didecagonal duoprism",
-   "short": "ditididadip"
+   "short": "ditdeddip"
+  },
+  "ditdedip": {
+   "name": "ditrigonal-decagonal duoprism",
+   "short": "ditdedip"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "tididadip": {
+  "tadeddip": {
    "name": "triangular-didecagonal duoprism",
-   "short": "tididadip"
+   "short": "tadeddip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -7168,9 +7168,9 @@
    "name": "decagon",
    "short": "dec"
   },
-  "ditipdap-2": {
+  "ditpedap-2": {
    "name": "ditrigonal-pentagonal duoantiprism",
-   "short": "ditipdap"
+   "short": "ditpedap"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7190,9 +7190,9 @@
    "name": "decagon",
    "short": "dec"
   },
-  "ditidadip": {
+  "ditdedip": {
    "name": "ditrigonal-decagonal duoprism",
-   "short": "ditidadip"
+   "short": "ditdedip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7216,9 +7216,9 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "tididadip": {
+  "tadeddip": {
    "name": "triangular-didecagonal duoprism",
-   "short": "tididadip"
+   "short": "tadeddip"
   },
   "tradedip": {
    "name": "triangular-decagonal duoprism",
@@ -7244,22 +7244,22 @@
   }
  },
  "duoprism_3_3_flip_3_3_0_map.json": {
-  "ditdap": {
+  "ditditdap": {
    "name": "ditrigonal duoantiprism",
-   "short": "ditdap"
+   "short": "ditditdap"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "tiditdip": {
+  "taditdip": {
    "name": "triangular-ditrigonal duoprism",
-   "short": "tiditdip"
+   "short": "taditdip"
   },
-  "triddip": {
+  "titdip": {
    "listed": true,
    "name": "triangular duoprism",
-   "short": "triddip"
+   "short": "titdip"
   },
   "trig": {
    "name": "triangle",
@@ -7267,22 +7267,22 @@
   }
  },
  "duoprism_3_3_fullrefl_p2mm_3_3_map.json": {
-  "ditdip": {
+  "ditditdip": {
    "name": "ditrigonal duoprism",
-   "short": "ditdip"
+   "short": "ditditdip"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "tiditdip": {
+  "taditdip": {
    "name": "triangular-ditrigonal duoprism",
-   "short": "tiditdip"
+   "short": "taditdip"
   },
-  "triddip": {
+  "titdip": {
    "listed": true,
    "name": "triangular duoprism",
-   "short": "triddip"
+   "short": "titdip"
   },
   "trig": {
    "name": "triangle",
@@ -7294,14 +7294,14 @@
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "tiditdip": {
+  "taditdip": {
    "name": "triangular-ditrigonal duoprism",
-   "short": "tiditdip"
+   "short": "taditdip"
   },
-  "triddip": {
+  "titdip": {
    "listed": true,
    "name": "triangular duoprism",
-   "short": "triddip"
+   "short": "titdip"
   },
   "trig": {
    "name": "triangle",
@@ -7309,10 +7309,10 @@
   }
  },
  "duoprism_3_3_trans_3_3_0_map.json": {
-  "triddip": {
+  "titdip": {
    "listed": true,
    "name": "triangular duoprism",
-   "short": "triddip"
+   "short": "titdip"
   },
   "trig": {
    "name": "triangle",
@@ -7324,25 +7324,25 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "ditidisdap": {
+  "ditdetdap": {
    "name": "ditrigonal-ditetragonal duoantiprism",
-   "short": "ditidisdap"
+   "short": "ditdetdap"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "siditdip": {
+  "saditdip": {
    "name": "square-ditrigonal duoprism",
-   "short": "siditdip"
+   "short": "saditdip"
   },
   "square": {
    "name": "square",
    "short": "square"
   },
-  "tidisdip": {
+  "tadetdip": {
    "name": "triangular-ditetragonal duoprism",
-   "short": "tidisdip"
+   "short": "tadetdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -7366,9 +7366,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "siditdip-2": {
+  "saditdip-2": {
    "name": "square-ditrigonal duoprism",
-   "short": "siditdip"
+   "short": "saditdip"
   },
   "square": {
    "name": "square",
@@ -7396,25 +7396,25 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "ditidisdip": {
+  "ditdetdip": {
    "name": "ditrigonal-ditetragonal duoprism",
-   "short": "ditidisdip"
+   "short": "ditdetdip"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "siditdip": {
+  "saditdip": {
    "name": "square-ditrigonal duoprism",
-   "short": "siditdip"
+   "short": "saditdip"
   },
   "square": {
    "name": "square",
    "short": "square"
   },
-  "tidisdip": {
+  "tadetdip": {
    "name": "triangular-ditetragonal duoprism",
-   "short": "tidisdip"
+   "short": "tadetdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -7456,9 +7456,9 @@
    "name": "square",
    "short": "square"
   },
-  "tidisdip": {
+  "tadetdip": {
    "name": "triangular-ditetragonal duoprism",
-   "short": "tidisdip"
+   "short": "tadetdip"
   },
   "tisdip": {
    "name": "triangular-square duoprism",
@@ -7474,9 +7474,9 @@
    "name": "ditrigon",
    "short": "ditrig"
   },
-  "siditdip": {
+  "saditdip": {
    "name": "square-ditrigonal duoprism",
-   "short": "siditdip"
+   "short": "saditdip"
   },
   "square": {
    "name": "square",
@@ -7510,25 +7510,25 @@
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "ditidipedap": {
+  "ditdepdap": {
    "name": "ditrigonal-dipentagonal duoantiprism",
-   "short": "ditidipedap"
+   "short": "ditdepdap"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
+  "peditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "peditdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
   },
-  "piditdip": {
-   "name": "pentagonal-ditrigonal duoprism",
-   "short": "piditdip"
-  },
-  "tidipedip": {
+  "tadpedip": {
    "name": "triangular-dipentagonal duoprism",
-   "short": "tidipedip"
+   "short": "tadpedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -7544,25 +7544,25 @@
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "ditidipedip": {
+  "ditdepdip": {
    "name": "ditrigonal-dipentagonal duoprism",
-   "short": "ditidipedip"
+   "short": "ditdepdip"
   },
   "ditrig": {
    "name": "ditrigon",
    "short": "ditrig"
   },
+  "peditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "peditdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
   },
-  "piditdip": {
-   "name": "pentagonal-ditrigonal duoprism",
-   "short": "piditdip"
-  },
-  "tidipedip": {
+  "tadpedip": {
    "name": "triangular-dipentagonal duoprism",
-   "short": "tidipedip"
+   "short": "tadpedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -7582,9 +7582,9 @@
    "name": "pentagon",
    "short": "peg"
   },
-  "tidipedip": {
+  "tadpedip": {
    "name": "triangular-dipentagonal duoprism",
-   "short": "tidipedip"
+   "short": "tadpedip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -7600,13 +7600,13 @@
    "name": "ditrigon",
    "short": "ditrig"
   },
+  "peditdip": {
+   "name": "pentagonal-ditrigonal duoprism",
+   "short": "peditdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "piditdip": {
-   "name": "pentagonal-ditrigonal duoprism",
-   "short": "piditdip"
   },
   "trapedip": {
    "name": "triangular-pentagonal duoprism",
@@ -7636,9 +7636,9 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "ditidihadap": {
+  "ditdexdap": {
    "name": "ditrigonal-dihexagonal duoantiprism",
-   "short": "ditidihadap"
+   "short": "ditdexdap"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7648,13 +7648,13 @@
    "name": "hexagonal-ditrigonal duoprism",
    "short": "haditdip"
   },
+  "tadexdip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tadexdip"
+  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
-  },
-  "tidihadip": {
-   "name": "triangular-dihexagonal duoprism",
-   "short": "tidihadip"
   },
   "trig": {
    "name": "triangle",
@@ -7674,6 +7674,10 @@
    "name": "hexagonal-ditrigonal duoprism",
    "short": "haditdip"
   },
+  "taditdap": {
+   "name": "triangular-ditrigonal duoantiprism",
+   "short": "taditdap"
+  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
@@ -7681,10 +7685,6 @@
   "thipap-4": {
    "name": "triangular-hexagonal prismantiprismoid",
    "short": "thipap"
-  },
-  "tiditdap": {
-   "name": "triangular-ditrigonal duoantiprism",
-   "short": "tiditdap"
   },
   "titwadip": {
    "name": "triangular-dodecagonal duoprism",
@@ -7700,9 +7700,9 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "ditidihadip": {
+  "ditdexdip": {
    "name": "ditrigonal-dihexagonal duoprism",
-   "short": "ditidihadip"
+   "short": "ditdexdip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7712,13 +7712,13 @@
    "name": "hexagonal-ditrigonal duoprism",
    "short": "haditdip"
   },
+  "tadexdip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tadexdip"
+  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
-  },
-  "tidihadip": {
-   "name": "triangular-dihexagonal duoprism",
-   "short": "tidihadip"
   },
   "trig": {
    "name": "triangle",
@@ -7730,13 +7730,13 @@
    "name": "ditrigon",
    "short": "ditrig"
   },
+  "taditdap-2": {
+   "name": "triangular-ditrigonal duoantiprism",
+   "short": "taditdap"
+  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
-  },
-  "tiditdap-2": {
-   "name": "triangular-ditrigonal duoantiprism",
-   "short": "tiditdap"
   },
   "trig": {
    "name": "triangle",
@@ -7752,13 +7752,13 @@
    "name": "hexagon",
    "short": "hig"
   },
+  "tadexdip": {
+   "name": "triangular-dihexagonal duoprism",
+   "short": "tadexdip"
+  },
   "thiddip": {
    "name": "triangular-hexagonal duoprism",
    "short": "thiddip"
-  },
-  "tidihadip": {
-   "name": "triangular-dihexagonal duoprism",
-   "short": "tidihadip"
   },
   "trig": {
    "name": "triangle",
@@ -7802,13 +7802,13 @@
    "name": "diheptagon",
    "short": "diheg"
   },
-  "ditidihedap": {
+  "ditdehdap": {
    "name": "ditrigonal-diheptagonal duoantiprism",
-   "short": "ditidihedap"
+   "short": "ditdehdap"
   },
-  "ditihedip": {
+  "dithedip": {
    "name": "ditrigonal-heptagonal duoprism",
-   "short": "ditihedip"
+   "short": "dithedip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7818,13 +7818,13 @@
    "name": "heptagon",
    "short": "heg"
   },
+  "tadhedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tadhedip"
+  },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
-  },
-  "tidihedip": {
-   "name": "triangular-diheptagonal duoprism",
-   "short": "tidihedip"
   },
   "trig": {
    "name": "triangle",
@@ -7836,13 +7836,13 @@
    "name": "diheptagon",
    "short": "diheg"
   },
-  "ditidihedip": {
+  "ditdehdip": {
    "name": "ditrigonal-diheptagonal duoprism",
-   "short": "ditidihedip"
+   "short": "ditdehdip"
   },
-  "ditihedip": {
+  "dithedip": {
    "name": "ditrigonal-heptagonal duoprism",
-   "short": "ditihedip"
+   "short": "dithedip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7852,13 +7852,13 @@
    "name": "heptagon",
    "short": "heg"
   },
+  "tadhedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tadhedip"
+  },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
-  },
-  "tidihedip": {
-   "name": "triangular-diheptagonal duoprism",
-   "short": "tidihedip"
   },
   "trig": {
    "name": "triangle",
@@ -7874,13 +7874,13 @@
    "name": "heptagon",
    "short": "heg"
   },
+  "tadhedip": {
+   "name": "triangular-diheptagonal duoprism",
+   "short": "tadhedip"
+  },
   "thedip": {
    "name": "triangular-heptagonal duoprism",
    "short": "thedip"
-  },
-  "tidihedip": {
-   "name": "triangular-diheptagonal duoprism",
-   "short": "tidihedip"
   },
   "trig": {
    "name": "triangle",
@@ -7888,9 +7888,9 @@
   }
  },
  "duoprism_3_7_refl_pm_7_3_map.json": {
-  "ditihedip": {
+  "dithedip": {
    "name": "ditrigonal-heptagonal duoprism",
-   "short": "ditihedip"
+   "short": "dithedip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7928,13 +7928,13 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "ditidiodap": {
+  "ditdokdap": {
    "name": "ditrigonal-dioctagonal duoantiprism",
-   "short": "ditidiodap"
+   "short": "ditdokdap"
   },
-  "ditiodip": {
+  "ditodip": {
    "name": "ditrigonal-octagonal duoprism",
-   "short": "ditiodip"
+   "short": "ditodip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -7944,9 +7944,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "tidiodip": {
+  "tadokdip": {
    "name": "triangular-dioctagonal duoprism",
-   "short": "tidiodip"
+   "short": "tadokdip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -7958,13 +7958,13 @@
   }
  },
  "duoprism_3_8_fullrefl_p2mg_3_4_map.json": {
-  "ditiodip-2": {
-   "name": "ditrigonal-octagonal duoprism",
-   "short": "ditiodip"
-  },
   "ditisdap": {
    "name": "ditrigonal-square duoantiprism",
    "short": "ditisdap"
+  },
+  "ditodip-2": {
+   "name": "ditrigonal-octagonal duoprism",
+   "short": "ditodip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8000,13 +8000,13 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "ditidiodip": {
+  "ditdokdip": {
    "name": "ditrigonal-dioctagonal duoprism",
-   "short": "ditidiodip"
+   "short": "ditdokdip"
   },
-  "ditiodip": {
+  "ditodip": {
    "name": "ditrigonal-octagonal duoprism",
-   "short": "ditiodip"
+   "short": "ditodip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8016,9 +8016,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "tidiodip": {
+  "tadokdip": {
    "name": "triangular-dioctagonal duoprism",
-   "short": "tidiodip"
+   "short": "tadokdip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -8060,9 +8060,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "tidiodip": {
+  "tadokdip": {
    "name": "triangular-dioctagonal duoprism",
-   "short": "tidiodip"
+   "short": "tadokdip"
   },
   "todip-2": {
    "name": "triangular-octagonal duoprism",
@@ -8074,9 +8074,9 @@
   }
  },
  "duoprism_3_8_refl_pm_8_3_map.json": {
-  "ditiodip": {
+  "ditodip": {
    "name": "ditrigonal-octagonal duoprism",
-   "short": "ditiodip"
+   "short": "ditodip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8114,13 +8114,13 @@
    "name": "dienneagon",
    "short": "dien"
   },
-  "ditidiedap": {
+  "ditdendap": {
    "name": "ditrigonal-dienneagonal duoantiprism",
-   "short": "ditidiedap"
+   "short": "ditdendap"
   },
-  "ditiedip": {
+  "ditendip": {
    "name": "ditrigonal-enneagonal duoprism",
-   "short": "ditiedip"
+   "short": "ditendip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8130,13 +8130,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "tadendip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tadendip"
+  },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
-  },
-  "tidiedip": {
-   "name": "triangular-dienneagonal duoprism",
-   "short": "tidiedip"
   },
   "trig": {
    "name": "triangle",
@@ -8148,13 +8148,13 @@
    "name": "dienneagon",
    "short": "dien"
   },
-  "ditidiedip": {
+  "ditdendip": {
    "name": "ditrigonal-dienneagonal duoprism",
-   "short": "ditidiedip"
+   "short": "ditdendip"
   },
-  "ditiedip": {
+  "ditendip": {
    "name": "ditrigonal-enneagonal duoprism",
-   "short": "ditiedip"
+   "short": "ditendip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8164,13 +8164,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "tadendip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tadendip"
+  },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
-  },
-  "tidiedip": {
-   "name": "triangular-dienneagonal duoprism",
-   "short": "tidiedip"
   },
   "trig": {
    "name": "triangle",
@@ -8186,13 +8186,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "tadendip": {
+   "name": "triangular-dienneagonal duoprism",
+   "short": "tadendip"
+  },
   "tedip": {
    "name": "triangular-enneagonal duoprism",
    "short": "tedip"
-  },
-  "tidiedip": {
-   "name": "triangular-dienneagonal duoprism",
-   "short": "tidiedip"
   },
   "trig": {
    "name": "triangle",
@@ -8200,9 +8200,9 @@
   }
  },
  "duoprism_3_9_refl_pm_9_3_map.json": {
-  "ditiedip": {
+  "ditendip": {
    "name": "ditrigonal-enneagonal duoprism",
-   "short": "ditiedip"
+   "short": "ditendip"
   },
   "ditrig": {
    "name": "ditrigon",
@@ -8240,25 +8240,25 @@
    "name": "decagon",
    "short": "dec"
   },
+  "detdeddap": {
+   "name": "ditetragonal-didecagonal duoantiprism",
+   "short": "detdeddap"
+  },
+  "detdedip": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "detdedip"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "disidadip": {
-   "name": "ditetragonal-decagonal duoprism",
-   "short": "disidadip"
-  },
-  "disididadap": {
-   "name": "ditetragonal-didecagonal duoantiprism",
-   "short": "disididadap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sididadip": {
+  "sadeddip": {
    "name": "square-didecagonal duoprism",
-   "short": "sididadip"
+   "short": "sadeddip"
   },
   "squadedip": {
    "name": "square-decagonal duoprism",
@@ -8282,9 +8282,9 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "dididadap": {
+  "dideddap": {
    "name": "digonal-didecagonal duoantiprism",
-   "short": "dididadap"
+   "short": "dideddap"
   },
   "oc": {
    "name": "octagon",
@@ -8294,9 +8294,9 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "sididadip-2": {
+  "sadeddip-2": {
    "name": "square-didecagonal duoprism",
-   "short": "sididadip"
+   "short": "sadeddip"
   },
   "squadedip": {
    "name": "square-decagonal duoprism",
@@ -8312,13 +8312,13 @@
    "name": "decagon",
    "short": "dec"
   },
-  "disidadip-2": {
+  "detdedip-2": {
    "name": "ditetragonal-decagonal duoprism",
-   "short": "disidadip"
+   "short": "detdedip"
   },
-  "disipdap": {
+  "detpedap": {
    "name": "ditetragonal-pentagonal duoantiprism",
-   "short": "disipdap"
+   "short": "detpedap"
   },
   "disquare": {
    "name": "ditetragon",
@@ -8350,25 +8350,25 @@
    "name": "decagon",
    "short": "dec"
   },
+  "detdeddip": {
+   "name": "ditetragonal-didecagonal duoprism",
+   "short": "detdeddip"
+  },
+  "detdedip": {
+   "name": "ditetragonal-decagonal duoprism",
+   "short": "detdedip"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "disidadip": {
-   "name": "ditetragonal-decagonal duoprism",
-   "short": "disidadip"
-  },
-  "disididadip": {
-   "name": "ditetragonal-didecagonal duoprism",
-   "short": "disididadip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sididadip": {
+  "sadeddip": {
    "name": "square-didecagonal duoprism",
-   "short": "sididadip"
+   "short": "sadeddip"
   },
   "squadedip": {
    "name": "square-decagonal duoprism",
@@ -8388,9 +8388,9 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "dididadap-2": {
+  "dideddap-2": {
    "name": "digonal-didecagonal duoantiprism",
-   "short": "dididadap"
+   "short": "dideddap"
   },
   "squadedip": {
    "name": "square-decagonal duoprism",
@@ -8406,9 +8406,9 @@
    "name": "decagon",
    "short": "dec"
   },
-  "disipdap-2": {
+  "detpedap-2": {
    "name": "ditetragonal-pentagonal duoantiprism",
-   "short": "disipdap"
+   "short": "detpedap"
   },
   "disquare": {
    "name": "ditetragon",
@@ -8428,9 +8428,9 @@
    "name": "decagon",
    "short": "dec"
   },
-  "disidadip": {
+  "detdedip": {
    "name": "ditetragonal-decagonal duoprism",
-   "short": "disidadip"
+   "short": "detdedip"
   },
   "disquare": {
    "name": "ditetragon",
@@ -8454,9 +8454,9 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "sididadip": {
+  "sadeddip": {
    "name": "square-didecagonal duoprism",
-   "short": "sididadip"
+   "short": "sadeddip"
   },
   "squadedip": {
    "name": "square-decagonal duoprism",
@@ -8482,40 +8482,45 @@
   }
  },
  "duoprism_4_4_flip_4_4_0_map.json": {
-  "disdap": {
+  "detdetdap": {
    "name": "ditetragonal duoantiprism",
-   "short": "disdap"
+   "short": "detdetdap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sidisdip": {
+  "sadetdip": {
    "name": "square-ditetragonal duoprism",
-   "short": "sidisdip"
+   "short": "sadetdip"
+  },
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
   },
   "square": {
    "name": "square",
    "short": "square"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_4_fullrefl_p2mg_4_2_map.json": {
-  "didisdap": {
+  "didetdap": {
    "name": "digonal-ditetragonal duoantiprism",
-   "short": "didisdap"
+   "short": "didetdap"
   },
   "oc": {
    "name": "octagon",
    "short": "oc"
   },
-  "sidisdip-2": {
+  "sadetdip-2": {
    "name": "square-ditetragonal duoprism",
-   "short": "sidisdip"
+   "short": "sadetdip"
+  },
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
   },
   "sodip": {
    "name": "square-octagonal duoprism",
@@ -8528,53 +8533,48 @@
   "squipap": {
    "name": "square prismantiprismoid",
    "short": "squipap"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_4_fullrefl_p2mm_4_4_map.json": {
-  "disdip": {
+  "detdetdip": {
    "name": "ditetragonal duoprism",
-   "short": "disdip"
+   "short": "detdetdip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sidisdip": {
+  "sadetdip": {
    "name": "square-ditetragonal duoprism",
-   "short": "sidisdip"
+   "short": "sadetdip"
+  },
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
   },
   "square": {
    "name": "square",
    "short": "square"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_4_refl_pg_2_4_map.json": {
-  "didisdap-2": {
+  "didetdap-2": {
    "name": "digonal-ditetragonal duoantiprism",
-   "short": "didisdap"
+   "short": "didetdap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
+  },
   "square": {
    "name": "square",
    "short": "square"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_4_refl_pm_4_4_map.json": {
@@ -8582,55 +8582,55 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sidisdip": {
+  "sadetdip": {
    "name": "square-ditetragonal duoprism",
-   "short": "sidisdip"
+   "short": "sadetdip"
+  },
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
   },
   "square": {
    "name": "square",
    "short": "square"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_4_trans_4_4_0_map.json": {
+  "sisdip": {
+   "listed": true,
+   "name": "tesseract",
+   "short": "sisdip"
+  },
   "square": {
    "name": "square",
    "short": "square"
-  },
-  "tes": {
-   "listed": true,
-   "name": "tesseract",
-   "short": "tes"
   }
  },
  "duoprism_4_5_flip_1_20_4_map.json": {
+  "detdepdap": {
+   "name": "ditetragonal-dipentagonal duoantiprism",
+   "short": "detdepdap"
+  },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
-  },
-  "disidipedap": {
-   "name": "ditetragonal-dipentagonal duoantiprism",
-   "short": "disidipedap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
+  "pedetdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pedetdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
   },
-  "pidisdip": {
-   "name": "pentagonal-ditetragonal duoprism",
-   "short": "pidisdip"
-  },
-  "sidipedip": {
+  "sadpedip": {
    "name": "square-dipentagonal duoprism",
-   "short": "sidipedip"
+   "short": "sadpedip"
   },
   "square": {
    "name": "square",
@@ -8642,9 +8642,9 @@
   }
  },
  "duoprism_4_5_fullrefl_p2mg_5_2_map.json": {
-  "didipedap": {
+  "didpedap": {
    "name": "digonal-dipentagonal duoantiprism",
-   "short": "didipedap"
+   "short": "didpedap"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -8666,9 +8666,9 @@
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
   },
-  "sidipedip-2": {
+  "sadpedip-2": {
    "name": "square-dipentagonal duoprism",
-   "short": "sidipedip"
+   "short": "sadpedip"
   },
   "square": {
    "name": "square",
@@ -8680,29 +8680,29 @@
   }
  },
  "duoprism_4_5_fullrefl_p2mm_5_4_map.json": {
+  "detdepdip": {
+   "name": "ditetragonal-dipentagonal duoprism",
+   "short": "detdepdip"
+  },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
-  },
-  "disidipedip": {
-   "name": "ditetragonal-dipentagonal duoprism",
-   "short": "disidipedip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
+  "pedetdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pedetdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
   },
-  "pidisdip": {
-   "name": "pentagonal-ditetragonal duoprism",
-   "short": "pidisdip"
-  },
-  "sidipedip": {
+  "sadpedip": {
    "name": "square-dipentagonal duoprism",
-   "short": "sidipedip"
+   "short": "sadpedip"
   },
   "square": {
    "name": "square",
@@ -8714,9 +8714,9 @@
   }
  },
  "duoprism_4_5_refl_pg_2_5_map.json": {
-  "didipedap-2": {
+  "didpedap-2": {
    "name": "digonal-dipentagonal duoantiprism",
-   "short": "didipedap"
+   "short": "didpedap"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -8744,9 +8744,9 @@
    "name": "pentagon",
    "short": "peg"
   },
-  "sidipedip": {
+  "sadpedip": {
    "name": "square-dipentagonal duoprism",
-   "short": "sidipedip"
+   "short": "sadpedip"
   },
   "square": {
    "name": "square",
@@ -8762,13 +8762,13 @@
    "name": "ditetragon",
    "short": "disquare"
   },
+  "pedetdip": {
+   "name": "pentagonal-ditetragonal duoprism",
+   "short": "pedetdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidisdip": {
-   "name": "pentagonal-ditetragonal duoprism",
-   "short": "pidisdip"
   },
   "square": {
    "name": "square",
@@ -8794,33 +8794,33 @@
   }
  },
  "duoprism_4_6_flip_2_12_4_map.json": {
+  "detdexdap": {
+   "name": "ditetragonal-dihexagonal duoantiprism",
+   "short": "detdexdap"
+  },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
-  },
-  "disidihadap": {
-   "name": "ditetragonal-dihexagonal duoantiprism",
-   "short": "disidihadap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hadisdip": {
+  "hadetdip": {
    "name": "hexagonal-ditetragonal duoprism",
-   "short": "hadisdip"
+   "short": "hadetdip"
   },
   "hig": {
    "name": "hexagon",
    "short": "hig"
   },
+  "sadexdip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sadexdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "sidihadip": {
-   "name": "square-dihexagonal duoprism",
-   "short": "sidihadip"
   },
   "square": {
    "name": "square",
@@ -8836,9 +8836,9 @@
    "name": "dodecagon",
    "short": "dog"
   },
-  "hadisdip-2": {
+  "hadetdip-2": {
    "name": "hexagonal-ditetragonal duoprism",
-   "short": "hadisdip"
+   "short": "hadetdip"
   },
   "hig": {
    "name": "hexagon",
@@ -8860,15 +8860,15 @@
    "name": "square",
    "short": "square"
   },
-  "tidisdap": {
+  "tadetdap": {
    "name": "triangular-ditetragonal duoantiprism",
-   "short": "tidisdap"
+   "short": "tadetdap"
   }
  },
  "duoprism_4_6_fullrefl_p2mg_6_2_map.json": {
-  "didihadap": {
+  "didexdap": {
    "name": "digonal-dihexagonal duoantiprism",
-   "short": "didihadap"
+   "short": "didexdap"
   },
   "dihig": {
    "name": "dihexagon",
@@ -8890,13 +8890,13 @@
    "name": "octagon",
    "short": "oc"
   },
+  "sadexdip-2": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sadexdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "sidihadip-2": {
-   "name": "square-dihexagonal duoprism",
-   "short": "sidihadip"
   },
   "square": {
    "name": "square",
@@ -8904,33 +8904,33 @@
   }
  },
  "duoprism_4_6_fullrefl_p2mm_6_4_map.json": {
+  "detdexdip": {
+   "name": "ditetragonal-dihexagonal duoprism",
+   "short": "detdexdip"
+  },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
-  },
-  "disidihadip": {
-   "name": "ditetragonal-dihexagonal duoprism",
-   "short": "disidihadip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hadisdip": {
+  "hadetdip": {
    "name": "hexagonal-ditetragonal duoprism",
-   "short": "hadisdip"
+   "short": "hadetdip"
   },
   "hig": {
    "name": "hexagon",
    "short": "hig"
   },
+  "sadexdip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sadexdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "sidihadip": {
-   "name": "square-dihexagonal duoprism",
-   "short": "sidihadip"
   },
   "square": {
    "name": "square",
@@ -8938,9 +8938,9 @@
   }
  },
  "duoprism_4_6_refl_pg_2_6_map.json": {
-  "didihadap-2": {
+  "didexdap-2": {
    "name": "digonal-dihexagonal duoantiprism",
-   "short": "didihadap"
+   "short": "didexdap"
   },
   "dihig": {
    "name": "dihexagon",
@@ -8976,9 +8976,9 @@
    "name": "square",
    "short": "square"
   },
-  "tidisdap-2": {
+  "tadetdap-2": {
    "name": "triangular-ditetragonal duoantiprism",
-   "short": "tidisdap"
+   "short": "tadetdap"
   }
  },
  "duoprism_4_6_refl_pm_4_6_map.json": {
@@ -8990,13 +8990,13 @@
    "name": "hexagon",
    "short": "hig"
   },
+  "sadexdip": {
+   "name": "square-dihexagonal duoprism",
+   "short": "sadexdip"
+  },
   "shiddip": {
    "name": "square-hexagonal duoprism",
    "short": "shiddip"
-  },
-  "sidihadip": {
-   "name": "square-dihexagonal duoprism",
-   "short": "sidihadip"
   },
   "square": {
    "name": "square",
@@ -9008,9 +9008,9 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hadisdip": {
+  "hadetdip": {
    "name": "hexagonal-ditetragonal duoprism",
-   "short": "hadisdip"
+   "short": "hadetdip"
   },
   "hig": {
    "name": "hexagon",
@@ -9040,29 +9040,29 @@
   }
  },
  "duoprism_4_7_flip_1_28_7_map.json": {
+  "detdehdap": {
+   "name": "ditetragonal-diheptagonal duoantiprism",
+   "short": "detdehdap"
+  },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
-  },
-  "disidihedap": {
-   "name": "ditetragonal-diheptagonal duoantiprism",
-   "short": "disidihedap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hedisdip": {
+  "hedetdip": {
    "name": "heptagonal-ditetragonal duoprism",
-   "short": "hedisdip"
+   "short": "hedetdip"
   },
   "heg": {
    "name": "heptagon",
    "short": "heg"
   },
-  "sidihedip": {
+  "sadhedip": {
    "name": "square-diheptagonal duoprism",
-   "short": "sidihedip"
+   "short": "sadhedip"
   },
   "squahedip": {
    "name": "square-heptagonal duoprism",
@@ -9074,9 +9074,9 @@
   }
  },
  "duoprism_4_7_fullrefl_p2mg_7_2_map.json": {
-  "didihedap": {
+  "didhedap": {
    "name": "digonal-diheptagonal duoantiprism",
-   "short": "didihedap"
+   "short": "didhedap"
   },
   "diheg": {
    "name": "diheptagon",
@@ -9098,9 +9098,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "sidihedip-2": {
+  "sadhedip-2": {
    "name": "square-diheptagonal duoprism",
-   "short": "sidihedip"
+   "short": "sadhedip"
   },
   "squahedip": {
    "name": "square-heptagonal duoprism",
@@ -9112,29 +9112,29 @@
   }
  },
  "duoprism_4_7_fullrefl_p2mm_7_4_map.json": {
+  "detdehdip": {
+   "name": "ditetragonal-diheptagonal duoprism",
+   "short": "detdehdip"
+  },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
-  },
-  "disidihedip": {
-   "name": "ditetragonal-diheptagonal duoprism",
-   "short": "disidihedip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hedisdip": {
+  "hedetdip": {
    "name": "heptagonal-ditetragonal duoprism",
-   "short": "hedisdip"
+   "short": "hedetdip"
   },
   "heg": {
    "name": "heptagon",
    "short": "heg"
   },
-  "sidihedip": {
+  "sadhedip": {
    "name": "square-diheptagonal duoprism",
-   "short": "sidihedip"
+   "short": "sadhedip"
   },
   "squahedip": {
    "name": "square-heptagonal duoprism",
@@ -9146,9 +9146,9 @@
   }
  },
  "duoprism_4_7_refl_pg_2_7_map.json": {
-  "didihedap-2": {
+  "didhedap-2": {
    "name": "digonal-diheptagonal duoantiprism",
-   "short": "didihedap"
+   "short": "didhedap"
   },
   "diheg": {
    "name": "diheptagon",
@@ -9176,9 +9176,9 @@
    "name": "heptagon",
    "short": "heg"
   },
-  "sidihedip": {
+  "sadhedip": {
    "name": "square-diheptagonal duoprism",
-   "short": "sidihedip"
+   "short": "sadhedip"
   },
   "squahedip": {
    "name": "square-heptagonal duoprism",
@@ -9194,9 +9194,9 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "hedisdip": {
+  "hedetdip": {
    "name": "heptagonal-ditetragonal duoprism",
-   "short": "hedisdip"
+   "short": "hedetdip"
   },
   "heg": {
    "name": "heptagon",
@@ -9226,25 +9226,25 @@
   }
  },
  "duoprism_4_8_flip_4_8_0_map.json": {
+  "detdokdap": {
+   "name": "ditetragonal-dioctagonal duoantiprism",
+   "short": "detdokdap"
+  },
   "dioc": {
    "name": "dioctagon",
    "short": "dioc"
-  },
-  "disidiodap": {
-   "name": "ditetragonal-dioctagonal duoantiprism",
-   "short": "disidiodap"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "odisdip": {
+  "odetdip": {
    "name": "octagonal-ditetragonal duoprism",
-   "short": "odisdip"
+   "short": "odetdip"
   },
-  "sidiodip": {
+  "sadokdip": {
    "name": "square-dioctagonal duoprism",
-   "short": "sidiodip"
+   "short": "sadokdip"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9264,17 +9264,17 @@
    "name": "hexadecagon",
    "short": "hed"
   },
-  "odisdip-2": {
+  "odetdip-2": {
    "name": "octagonal-ditetragonal duoprism",
-   "short": "odisdip"
+   "short": "odetdip"
+  },
+  "sadetdap": {
+   "name": "square-ditetragonal duoantiprism",
+   "short": "sadetdap"
   },
   "sheddip": {
    "name": "square-hexadecagonal duoprism",
    "short": "sheddip"
-  },
-  "sidisdap": {
-   "name": "square-ditetragonal duoantiprism",
-   "short": "sidisdap"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9290,9 +9290,9 @@
   }
  },
  "duoprism_4_8_fullrefl_p2mg_8_2_map.json": {
-  "didiodap": {
+  "didokdap": {
    "name": "digonal-dioctagonal duoantiprism",
-   "short": "didiodap"
+   "short": "didokdap"
   },
   "dioc": {
    "name": "dioctagon",
@@ -9311,9 +9311,9 @@
    "name": "octagonal-square prismantiprismoid",
    "short": "oispap"
   },
-  "sidiodip-2": {
+  "sadokdip-2": {
    "name": "square-dioctagonal duoprism",
-   "short": "sidiodip"
+   "short": "sadokdip"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9325,25 +9325,25 @@
   }
  },
  "duoprism_4_8_fullrefl_p2mm_8_4_map.json": {
+  "detdokdip": {
+   "name": "ditetragonal-dioctagonal duoprism",
+   "short": "detdokdip"
+  },
   "dioc": {
    "name": "dioctagon",
    "short": "dioc"
-  },
-  "disidiodip": {
-   "name": "ditetragonal-dioctagonal duoprism",
-   "short": "disidiodip"
   },
   "disquare": {
    "name": "ditetragon",
    "short": "disquare"
   },
-  "odisdip": {
+  "odetdip": {
    "name": "octagonal-ditetragonal duoprism",
-   "short": "odisdip"
+   "short": "odetdip"
   },
-  "sidiodip": {
+  "sadokdip": {
    "name": "square-dioctagonal duoprism",
-   "short": "sidiodip"
+   "short": "sadokdip"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9355,9 +9355,9 @@
   }
  },
  "duoprism_4_8_refl_pg_2_8_map.json": {
-  "didiodap-2": {
+  "didokdap-2": {
    "name": "digonal-dioctagonal duoantiprism",
-   "short": "didiodap"
+   "short": "didokdap"
   },
   "dioc": {
    "name": "dioctagon",
@@ -9381,9 +9381,9 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "sidisdap-2": {
+  "sadetdap-2": {
    "name": "square-ditetragonal duoantiprism",
-   "short": "sidisdap"
+   "short": "sadetdap"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9403,9 +9403,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "sidiodip": {
+  "sadokdip": {
    "name": "square-dioctagonal duoprism",
-   "short": "sidiodip"
+   "short": "sadokdip"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9421,9 +9421,9 @@
    "name": "ditetragon",
    "short": "disquare"
   },
-  "odisdip": {
+  "odetdip": {
    "name": "octagonal-ditetragonal duoprism",
-   "short": "odisdip"
+   "short": "odetdip"
   },
   "sodip-2": {
    "name": "square-octagonal duoprism",
@@ -9449,17 +9449,17 @@
   }
  },
  "duoprism_4_9_flip_1_36_8_map.json": {
+  "detdendap": {
+   "name": "ditetragonal-dienneagonal duoantiprism",
+   "short": "detdendap"
+  },
+  "detendip": {
+   "name": "ditetragonal-enneagonal duoprism",
+   "short": "detendip"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "disidiedap": {
-   "name": "ditetragonal-dienneagonal duoantiprism",
-   "short": "disidiedap"
-  },
-  "disiedip": {
-   "name": "ditetragonal-enneagonal duoprism",
-   "short": "disiedip"
   },
   "disquare": {
    "name": "ditetragon",
@@ -9469,13 +9469,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "sadendip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sadendip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "sidiedip": {
-   "name": "square-dienneagonal duoprism",
-   "short": "sidiedip"
   },
   "square": {
    "name": "square",
@@ -9483,9 +9483,9 @@
   }
  },
  "duoprism_4_9_fullrefl_p2mg_9_2_map.json": {
-  "didiedap": {
+  "didendap": {
    "name": "digonal-dienneagonal duoantiprism",
-   "short": "didiedap"
+   "short": "didendap"
   },
   "dien": {
    "name": "dienneagon",
@@ -9507,13 +9507,13 @@
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
   },
+  "sadendip-2": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sadendip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "sidiedip-2": {
-   "name": "square-dienneagonal duoprism",
-   "short": "sidiedip"
   },
   "square": {
    "name": "square",
@@ -9521,17 +9521,17 @@
   }
  },
  "duoprism_4_9_fullrefl_p2mm_9_4_map.json": {
+  "detdendip": {
+   "name": "ditetragonal-dienneagonal duoprism",
+   "short": "detdendip"
+  },
+  "detendip": {
+   "name": "ditetragonal-enneagonal duoprism",
+   "short": "detendip"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "disidiedip": {
-   "name": "ditetragonal-dienneagonal duoprism",
-   "short": "disidiedip"
-  },
-  "disiedip": {
-   "name": "ditetragonal-enneagonal duoprism",
-   "short": "disiedip"
   },
   "disquare": {
    "name": "ditetragon",
@@ -9541,13 +9541,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "sadendip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sadendip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "sidiedip": {
-   "name": "square-dienneagonal duoprism",
-   "short": "sidiedip"
   },
   "square": {
    "name": "square",
@@ -9555,9 +9555,9 @@
   }
  },
  "duoprism_4_9_refl_pg_2_9_map.json": {
-  "didiedap-2": {
+  "didendap-2": {
    "name": "digonal-dienneagonal duoantiprism",
-   "short": "didiedap"
+   "short": "didendap"
   },
   "dien": {
    "name": "dienneagon",
@@ -9585,13 +9585,13 @@
    "name": "enneagon",
    "short": "en"
   },
+  "sadendip": {
+   "name": "square-dienneagonal duoprism",
+   "short": "sadendip"
+  },
   "sendip": {
    "name": "square-enneagonal duoprism",
    "short": "sendip"
-  },
-  "sidiedip": {
-   "name": "square-dienneagonal duoprism",
-   "short": "sidiedip"
   },
   "square": {
    "name": "square",
@@ -9599,9 +9599,9 @@
   }
  },
  "duoprism_4_9_refl_pm_9_4_map.json": {
-  "disiedip": {
+  "detendip": {
    "name": "ditetragonal-enneagonal duoprism",
-   "short": "disiedip"
+   "short": "detendip"
   },
   "disquare": {
    "name": "ditetragon",
@@ -9635,17 +9635,17 @@
   }
  },
  "duoprism_5_10_flip_5_10_0_map.json": {
-  "dadipedip": {
+  "dadpedip": {
    "name": "decagonal-dipentagonal duoprism",
-   "short": "dadipedip"
+   "short": "dadpedip"
+  },
+  "depdeddap": {
+   "name": "dipentagonal-didecagonal duoantiprism",
+   "short": "depdeddap"
   },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dipedidadap": {
-   "name": "dipentagonal-didecagonal duoantiprism",
-   "short": "dipedidadap"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9655,19 +9655,19 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
+  "pededdip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pededdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pididadip": {
-   "name": "pentagonal-didecagonal duoprism",
-   "short": "pididadip"
   }
  },
  "duoprism_5_10_fullrefl_p2mg_5_5_map.json": {
-  "dadipedip-2": {
+  "dadpedip-2": {
    "name": "decagonal-dipentagonal duoprism",
-   "short": "dadipedip"
+   "short": "dadpedip"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9685,6 +9685,10 @@
    "name": "pentagonal-decagonal prismantiprismoid",
    "short": "pdepap"
   },
+  "pedpedap": {
+   "name": "pentagonal-dipentagonal duoantiprism",
+   "short": "pedpedap"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
@@ -9692,24 +9696,20 @@
   "picdip": {
    "name": "pentagonal-icosagonal duoprism",
    "short": "picdip"
-  },
-  "pidipedap": {
-   "name": "pentagonal-dipentagonal duoantiprism",
-   "short": "pidipedap"
   }
  },
  "duoprism_5_10_fullrefl_p2mm_10_5_map.json": {
-  "dadipedip": {
+  "dadpedip": {
    "name": "decagonal-dipentagonal duoprism",
-   "short": "dadipedip"
+   "short": "dadpedip"
+  },
+  "depdeddip": {
+   "name": "dipentagonal-didecagonal duoprism",
+   "short": "depdeddip"
   },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dipedidadip": {
-   "name": "dipentagonal-didecagonal duoprism",
-   "short": "dipedidadip"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9719,13 +9719,13 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
+  "pededdip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pededdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pididadip": {
-   "name": "pentagonal-didecagonal duoprism",
-   "short": "pididadip"
   }
  },
  "duoprism_5_10_refl_pg_5_5_map.json": {
@@ -9737,19 +9737,19 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
+  "pedpedap-2": {
+   "name": "pentagonal-dipentagonal duoantiprism",
+   "short": "pedpedap"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidipedap-2": {
-   "name": "pentagonal-dipentagonal duoantiprism",
-   "short": "pidipedap"
   }
  },
  "duoprism_5_10_refl_pm_10_5_map.json": {
-  "dadipedip": {
+  "dadpedip": {
    "name": "decagonal-dipentagonal duoprism",
-   "short": "dadipedip"
+   "short": "dadpedip"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9777,13 +9777,13 @@
    "name": "pentagonal-decagonal duoprism",
    "short": "padedip"
   },
+  "pededdip": {
+   "name": "pentagonal-didecagonal duoprism",
+   "short": "pededdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pididadip": {
-   "name": "pentagonal-didecagonal duoprism",
-   "short": "pididadip"
   }
  },
  "duoprism_5_10_trans_5_10_0_map.json": {
@@ -9801,9 +9801,9 @@
   }
  },
  "duoprism_5_5_flip_5_5_0_map.json": {
-  "dipeddap": {
+  "depdepdap": {
    "name": "dipentagonal duoantiprism",
-   "short": "dipeddap"
+   "short": "depdepdap"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9813,19 +9813,19 @@
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
+  "pedpedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pedpedip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidipedip": {
-   "name": "pentagonal-dipentagonal duoprism",
-   "short": "pidipedip"
   }
  },
  "duoprism_5_5_fullrefl_p2mm_5_5_map.json": {
-  "dipeddip": {
+  "depdepdip": {
    "name": "dipentagonal duoprism",
-   "short": "dipeddip"
+   "short": "depdepdip"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -9835,13 +9835,13 @@
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
+  "pedpedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pedpedip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidipedip": {
-   "name": "pentagonal-dipentagonal duoprism",
-   "short": "pidipedip"
   }
  },
  "duoprism_5_5_refl_pm_5_5_map.json": {
@@ -9853,13 +9853,13 @@
    "name": "pentagonal duoprism",
    "short": "pedip"
   },
+  "pedpedip": {
+   "name": "pentagonal-dipentagonal duoprism",
+   "short": "pedpedip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidipedip": {
-   "name": "pentagonal-dipentagonal duoprism",
-   "short": "pidipedip"
   }
  },
  "duoprism_5_5_trans_5_5_0_map.json": {
@@ -9873,25 +9873,29 @@
   }
  },
  "duoprism_5_6_flip_1_30_5_map.json": {
+  "depdexdap": {
+   "name": "dipentagonal-dihexagonal duoantiprism",
+   "short": "depdexdap"
+  },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
-  },
-  "dipedihadap": {
-   "name": "dipentagonal-dihexagonal duoantiprism",
-   "short": "dipedihadap"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hadipedip": {
+  "hadpedip": {
    "name": "hexagonal-dipentagonal duoprism",
-   "short": "hadipedip"
+   "short": "hadpedip"
   },
   "hig": {
    "name": "hexagon",
    "short": "hig"
+  },
+  "pedexdip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pedexdip"
   },
   "peg": {
    "name": "pentagon",
@@ -9900,10 +9904,6 @@
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
-  },
-  "pidihadip": {
-   "name": "pentagonal-dihexagonal duoprism",
-   "short": "pidihadip"
   }
  },
  "duoprism_5_6_fullrefl_p2mg_5_3_map.json": {
@@ -9915,9 +9915,9 @@
    "name": "dodecagon",
    "short": "dog"
   },
-  "hadipedip-2": {
+  "hadpedip-2": {
    "name": "hexagonal-dipentagonal duoprism",
-   "short": "hadipedip"
+   "short": "hadpedip"
   },
   "hig": {
    "name": "hexagon",
@@ -9939,31 +9939,35 @@
    "name": "pentagonal-dodecagonal duoprism",
    "short": "pitwadip"
   },
-  "tidipedap": {
+  "tadpedap": {
    "name": "triangular-dipentagonal duoantiprism",
-   "short": "tidipedap"
+   "short": "tadpedap"
   }
  },
  "duoprism_5_6_fullrefl_p2mm_6_5_map.json": {
+  "depdexdip": {
+   "name": "dipentagonal-dihexagonal duoprism",
+   "short": "depdexdip"
+  },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
-  },
-  "dipedihadip": {
-   "name": "dipentagonal-dihexagonal duoprism",
-   "short": "dipedihadip"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hadipedip": {
+  "hadpedip": {
    "name": "hexagonal-dipentagonal duoprism",
-   "short": "hadipedip"
+   "short": "hadpedip"
   },
   "hig": {
    "name": "hexagon",
    "short": "hig"
+  },
+  "pedexdip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pedexdip"
   },
   "peg": {
    "name": "pentagon",
@@ -9972,10 +9976,6 @@
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
-  },
-  "pidihadip": {
-   "name": "pentagonal-dihexagonal duoprism",
-   "short": "pidihadip"
   }
  },
  "duoprism_5_6_refl_pg_3_5_map.json": {
@@ -9995,9 +9995,9 @@
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
   },
-  "tidipedap-2": {
+  "tadpedap-2": {
    "name": "triangular-dipentagonal duoantiprism",
-   "short": "tidipedap"
+   "short": "tadpedap"
   }
  },
  "duoprism_5_6_refl_pm_5_6_map.json": {
@@ -10009,6 +10009,10 @@
    "name": "hexagon",
    "short": "hig"
   },
+  "pedexdip": {
+   "name": "pentagonal-dihexagonal duoprism",
+   "short": "pedexdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
@@ -10016,10 +10020,6 @@
   "phiddip": {
    "name": "pentagonal-hexagonal duoprism",
    "short": "phiddip"
-  },
-  "pidihadip": {
-   "name": "pentagonal-dihexagonal duoprism",
-   "short": "pidihadip"
   }
  },
  "duoprism_5_6_refl_pm_6_5_map.json": {
@@ -10027,9 +10027,9 @@
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hadipedip": {
+  "hadpedip": {
    "name": "hexagonal-dipentagonal duoprism",
-   "short": "hadipedip"
+   "short": "hadpedip"
   },
   "hig": {
    "name": "hexagon",
@@ -10059,25 +10059,29 @@
   }
  },
  "duoprism_5_7_flip_1_35_14_map.json": {
+  "depdehdap": {
+   "name": "dipentagonal-diheptagonal duoantiprism",
+   "short": "depdehdap"
+  },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
-  },
-  "dipedihedap": {
-   "name": "dipentagonal-diheptagonal duoantiprism",
-   "short": "dipedihedap"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hedipedip": {
+  "hedpedip": {
    "name": "heptagonal-dipentagonal duoprism",
-   "short": "hedipedip"
+   "short": "hedpedip"
   },
   "heg": {
    "name": "heptagon",
    "short": "heg"
+  },
+  "pedhedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pedhedip"
   },
   "peg": {
    "name": "pentagon",
@@ -10086,32 +10090,32 @@
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
-  },
-  "pidihedip": {
-   "name": "pentagonal-diheptagonal duoprism",
-   "short": "pidihedip"
   }
  },
  "duoprism_5_7_fullrefl_p2mm_7_5_map.json": {
+  "depdehdip": {
+   "name": "dipentagonal-diheptagonal duoprism",
+   "short": "depdehdip"
+  },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
-  },
-  "dipedihedip": {
-   "name": "dipentagonal-diheptagonal duoprism",
-   "short": "dipedihedip"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hedipedip": {
+  "hedpedip": {
    "name": "heptagonal-dipentagonal duoprism",
-   "short": "hedipedip"
+   "short": "hedpedip"
   },
   "heg": {
    "name": "heptagon",
    "short": "heg"
+  },
+  "pedhedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pedhedip"
   },
   "peg": {
    "name": "pentagon",
@@ -10120,10 +10124,6 @@
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
-  },
-  "pidihedip": {
-   "name": "pentagonal-diheptagonal duoprism",
-   "short": "pidihedip"
   }
  },
  "duoprism_5_7_refl_pm_5_7_map.json": {
@@ -10135,6 +10135,10 @@
    "name": "heptagon",
    "short": "heg"
   },
+  "pedhedip": {
+   "name": "pentagonal-diheptagonal duoprism",
+   "short": "pedhedip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
@@ -10142,10 +10146,6 @@
   "phedip": {
    "name": "pentagonal-heptagonal duoprism",
    "short": "phedip"
-  },
-  "pidihedip": {
-   "name": "pentagonal-diheptagonal duoprism",
-   "short": "pidihedip"
   }
  },
  "duoprism_5_7_refl_pm_7_5_map.json": {
@@ -10153,9 +10153,9 @@
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "hedipedip": {
+  "hedpedip": {
    "name": "heptagonal-dipentagonal duoprism",
-   "short": "hedipedip"
+   "short": "hedpedip"
   },
   "heg": {
    "name": "heptagon",
@@ -10185,13 +10185,13 @@
   }
  },
  "duoprism_5_8_flip_1_40_15_map.json": {
+  "depdokdap": {
+   "name": "dipentagonal-dioctagonal duoantiprism",
+   "short": "depdokdap"
+  },
   "dioc": {
    "name": "dioctagon",
    "short": "dioc"
-  },
-  "dipediodap": {
-   "name": "dipentagonal-dioctagonal duoantiprism",
-   "short": "dipediodap"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -10201,17 +10201,17 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odipedip": {
+  "odpedip": {
    "name": "octagonal-dipentagonal duoprism",
-   "short": "odipedip"
+   "short": "odpedip"
+  },
+  "pedokdip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pedokdip"
   },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiodip": {
-   "name": "pentagonal-dioctagonal duoprism",
-   "short": "pidiodip"
   },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
@@ -10231,9 +10231,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odipedip-2": {
+  "odpedip-2": {
    "name": "octagonal-dipentagonal duoprism",
-   "short": "odipedip"
+   "short": "odpedip"
   },
   "peg": {
    "name": "pentagon",
@@ -10251,19 +10251,19 @@
    "name": "pentagonal-octagonal prismantiprismoid",
    "short": "popap"
   },
-  "sidipedap": {
+  "sadpedap": {
    "name": "square-dipentagonal duoantiprism",
-   "short": "sidipedap"
+   "short": "sadpedap"
   }
  },
  "duoprism_5_8_fullrefl_p2mm_8_5_map.json": {
+  "depdokdip": {
+   "name": "dipentagonal-dioctagonal duoprism",
+   "short": "depdokdip"
+  },
   "dioc": {
    "name": "dioctagon",
    "short": "dioc"
-  },
-  "dipediodip": {
-   "name": "dipentagonal-dioctagonal duoprism",
-   "short": "dipediodip"
   },
   "dipeg": {
    "name": "dipentagon",
@@ -10273,17 +10273,17 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odipedip": {
+  "odpedip": {
    "name": "octagonal-dipentagonal duoprism",
-   "short": "odipedip"
+   "short": "odpedip"
+  },
+  "pedokdip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pedokdip"
   },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiodip": {
-   "name": "pentagonal-dioctagonal duoprism",
-   "short": "pidiodip"
   },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
@@ -10307,9 +10307,9 @@
    "name": "pentagonal-octagonal duoprism",
    "short": "podip"
   },
-  "sidipedap-2": {
+  "sadpedap-2": {
    "name": "square-dipentagonal duoantiprism",
-   "short": "sidipedap"
+   "short": "sadpedap"
   }
  },
  "duoprism_5_8_refl_pm_5_8_map.json": {
@@ -10321,13 +10321,13 @@
    "name": "octagon",
    "short": "oc"
   },
+  "pedokdip": {
+   "name": "pentagonal-dioctagonal duoprism",
+   "short": "pedokdip"
+  },
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiodip": {
-   "name": "pentagonal-dioctagonal duoprism",
-   "short": "pidiodip"
   },
   "podip-2": {
    "name": "pentagonal-octagonal duoprism",
@@ -10343,9 +10343,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odipedip": {
+  "odpedip": {
    "name": "octagonal-dipentagonal duoprism",
-   "short": "odipedip"
+   "short": "odpedip"
   },
   "peg": {
    "name": "pentagon",
@@ -10371,25 +10371,29 @@
   }
  },
  "duoprism_5_9_flip_1_45_9_map.json": {
+  "depdendap": {
+   "name": "dipentagonal-dienneagonal duoantiprism",
+   "short": "depdendap"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dipediedap": {
-   "name": "dipentagonal-dienneagonal duoantiprism",
-   "short": "dipediedap"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "edipedip": {
+  "edpedip": {
    "name": "enneagonal-dipentagonal duoprism",
-   "short": "edipedip"
+   "short": "edpedip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
+  },
+  "pedendip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pedendip"
   },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
@@ -10398,32 +10402,32 @@
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiedip": {
-   "name": "pentagonal-dienneagonal duoprism",
-   "short": "pidiedip"
   }
  },
  "duoprism_5_9_fullrefl_p2mm_9_5_map.json": {
+  "depdendip": {
+   "name": "dipentagonal-dienneagonal duoprism",
+   "short": "depdendip"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dipediedip": {
-   "name": "dipentagonal-dienneagonal duoprism",
-   "short": "dipediedip"
   },
   "dipeg": {
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "edipedip": {
+  "edpedip": {
    "name": "enneagonal-dipentagonal duoprism",
-   "short": "edipedip"
+   "short": "edpedip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
+  },
+  "pedendip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pedendip"
   },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
@@ -10432,10 +10436,6 @@
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiedip": {
-   "name": "pentagonal-dienneagonal duoprism",
-   "short": "pidiedip"
   }
  },
  "duoprism_5_9_refl_pm_5_9_map.json": {
@@ -10447,6 +10447,10 @@
    "name": "enneagon",
    "short": "en"
   },
+  "pedendip": {
+   "name": "pentagonal-dienneagonal duoprism",
+   "short": "pedendip"
+  },
   "peendip": {
    "name": "pentagonal-enneagonal duoprism",
    "short": "peendip"
@@ -10454,10 +10458,6 @@
   "peg": {
    "name": "pentagon",
    "short": "peg"
-  },
-  "pidiedip": {
-   "name": "pentagonal-dienneagonal duoprism",
-   "short": "pidiedip"
   }
  },
  "duoprism_5_9_refl_pm_9_5_map.json": {
@@ -10465,9 +10465,9 @@
    "name": "dipentagon",
    "short": "dipeg"
   },
-  "edipedip": {
+  "edpedip": {
    "name": "enneagonal-dipentagonal duoprism",
-   "short": "edipedip"
+   "short": "edpedip"
   },
   "en": {
    "name": "enneagon",
@@ -10497,33 +10497,33 @@
   }
  },
  "duoprism_6_10_flip_2_30_10_map.json": {
-  "dadihadip": {
+  "dadexdip": {
    "name": "decagonal-dihexagonal duoprism",
-   "short": "dadihadip"
+   "short": "dadexdip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dexdeddap": {
+   "name": "dihexagonal-didecagonal duoantiprism",
+   "short": "dexdeddap"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dihadidadap": {
-   "name": "dihexagonal-didecagonal duoantiprism",
-   "short": "dihadidadap"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
+  "hadeddip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadeddip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
-  },
-  "hadidadip": {
-   "name": "hexagonal-didecagonal duoprism",
-   "short": "hadidadip"
   },
   "hig": {
    "name": "hexagon",
@@ -10551,27 +10551,27 @@
    "name": "dodecagon",
    "short": "dog"
   },
+  "hadeddip-2": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadeddip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
-  },
-  "hadidadip-2": {
-   "name": "hexagonal-didecagonal duoprism",
-   "short": "hadidadip"
   },
   "hig": {
    "name": "hexagon",
    "short": "hig"
   },
-  "tididadap": {
+  "tadeddap": {
    "name": "triangular-didecagonal duoantiprism",
-   "short": "tididadap"
+   "short": "tadeddap"
   }
  },
  "duoprism_6_10_fullrefl_p2mg_6_5_map.json": {
-  "dadihadip-2": {
+  "dadexdip-2": {
    "name": "decagonal-dihexagonal duoprism",
-   "short": "dadihadip"
+   "short": "dadexdip"
   },
   "dec": {
    "name": "decagon",
@@ -10601,39 +10601,39 @@
    "name": "icosagon",
    "short": "icog"
   },
-  "pidihadap": {
+  "pedexdap": {
    "name": "pentagonal-dihexagonal duoantiprism",
-   "short": "pidihadap"
+   "short": "pedexdap"
   }
  },
  "duoprism_6_10_fullrefl_p2mm_10_6_map.json": {
-  "dadihadip": {
+  "dadexdip": {
    "name": "decagonal-dihexagonal duoprism",
-   "short": "dadihadip"
+   "short": "dadexdip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dexdeddip": {
+   "name": "dihexagonal-didecagonal duoprism",
+   "short": "dexdeddip"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dihadidadip": {
-   "name": "dihexagonal-didecagonal duoprism",
-   "short": "dihadidadip"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
+  "hadeddip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadeddip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
-  },
-  "hadidadip": {
-   "name": "hexagonal-didecagonal duoprism",
-   "short": "hadidadip"
   },
   "hig": {
    "name": "hexagon",
@@ -10657,9 +10657,9 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tididadap-2": {
+  "tadeddap-2": {
    "name": "triangular-didecagonal duoantiprism",
-   "short": "tididadap"
+   "short": "tadeddap"
   }
  },
  "duoprism_6_10_refl_pg_5_6_map.json": {
@@ -10679,15 +10679,15 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "pidihadap-2": {
+  "pedexdap-2": {
    "name": "pentagonal-dihexagonal duoantiprism",
-   "short": "pidihadap"
+   "short": "pedexdap"
   }
  },
  "duoprism_6_10_refl_pm_10_6_map.json": {
-  "dadihadip": {
+  "dadexdip": {
    "name": "decagonal-dihexagonal duoprism",
-   "short": "dadihadip"
+   "short": "dadexdip"
   },
   "dec": {
    "name": "decagon",
@@ -10715,13 +10715,13 @@
    "name": "didecagon",
    "short": "didec"
   },
+  "hadeddip": {
+   "name": "hexagonal-didecagonal duoprism",
+   "short": "hadeddip"
+  },
   "hadedip-7": {
    "name": "hexagonal-decagonal duoprism",
    "short": "hadedip"
-  },
-  "hadidadip": {
-   "name": "hexagonal-didecagonal duoprism",
-   "short": "hadidadip"
   },
   "hig": {
    "name": "hexagon",
@@ -10743,17 +10743,17 @@
   }
  },
  "duoprism_6_6_flip_6_6_0_map.json": {
-  "dihaddap": {
+  "dexdexdap": {
    "name": "dihexagonal duoantiprism",
-   "short": "dihaddap"
+   "short": "dexdexdap"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
-  "hadihadip": {
+  "hadexdip": {
    "name": "hexagonal-dihexagonal duoprism",
-   "short": "hadihadip"
+   "short": "hadexdip"
   },
   "hiddip-5": {
    "listed": true,
@@ -10770,9 +10770,9 @@
    "name": "dodecagon",
    "short": "dog"
   },
-  "hadihadip-2": {
+  "hadexdip-2": {
    "name": "hexagonal-dihexagonal duoprism",
-   "short": "hadihadip"
+   "short": "hadexdip"
   },
   "hiddip-5": {
    "listed": true,
@@ -10791,23 +10791,23 @@
    "name": "hexagonal-dodecagonal duoprism",
    "short": "hitwadip"
   },
-  "tidihadap": {
+  "tadexdap": {
    "name": "triangular-dihexagonal duoantiprism",
-   "short": "tidihadap"
+   "short": "tadexdap"
   }
  },
  "duoprism_6_6_fullrefl_p2mm_6_6_map.json": {
-  "dihaddip": {
+  "dexdexdip": {
    "name": "dihexagonal duoprism",
-   "short": "dihaddip"
+   "short": "dexdexdip"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
-  "hadihadip": {
+  "hadexdip": {
    "name": "hexagonal-dihexagonal duoprism",
-   "short": "hadihadip"
+   "short": "hadexdip"
   },
   "hiddip-5": {
    "listed": true,
@@ -10833,9 +10833,9 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tidihadap-2": {
+  "tadexdap-2": {
    "name": "triangular-dihexagonal duoantiprism",
-   "short": "tidihadap"
+   "short": "tadexdap"
   }
  },
  "duoprism_6_6_refl_pm_6_6_map.json": {
@@ -10843,9 +10843,9 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "hadihadip": {
+  "hadexdip": {
    "name": "hexagonal-dihexagonal duoprism",
-   "short": "hadihadip"
+   "short": "hadexdip"
   },
   "hiddip-5": {
    "listed": true,
@@ -10869,9 +10869,9 @@
   }
  },
  "duoprism_6_7_flip_1_42_6_map.json": {
-  "dihadihedap": {
+  "dexdehdap": {
    "name": "dihexagonal-diheptagonal duoantiprism",
-   "short": "dihadihedap"
+   "short": "dexdehdap"
   },
   "diheg": {
    "name": "diheptagon",
@@ -10881,17 +10881,17 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "hadihedip": {
+  "hadhedip": {
    "name": "hexagonal-diheptagonal duoprism",
-   "short": "hadihedip"
+   "short": "hadhedip"
   },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "hedihadip": {
+  "hedexdip": {
    "name": "heptagonal-dihexagonal duoprism",
-   "short": "hedihadip"
+   "short": "hedexdip"
   },
   "heg": {
    "name": "heptagon",
@@ -10911,9 +10911,9 @@
    "name": "dodecagon",
    "short": "dog"
   },
-  "hadihedip-2": {
+  "hadhedip-2": {
    "name": "hexagonal-diheptagonal duoprism",
-   "short": "hadihedip"
+   "short": "hadhedip"
   },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
@@ -10935,15 +10935,15 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tidihedap": {
+  "tadhedap": {
    "name": "triangular-diheptagonal duoantiprism",
-   "short": "tidihedap"
+   "short": "tadhedap"
   }
  },
  "duoprism_6_7_fullrefl_p2mm_7_6_map.json": {
-  "dihadihedip": {
+  "dexdehdip": {
    "name": "dihexagonal-diheptagonal duoprism",
-   "short": "dihadihedip"
+   "short": "dexdehdip"
   },
   "diheg": {
    "name": "diheptagon",
@@ -10953,17 +10953,17 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "hadihedip": {
+  "hadhedip": {
    "name": "hexagonal-diheptagonal duoprism",
-   "short": "hadihedip"
+   "short": "hadhedip"
   },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "hedihadip": {
+  "hedexdip": {
    "name": "heptagonal-dihexagonal duoprism",
-   "short": "hedihadip"
+   "short": "hedexdip"
   },
   "heg": {
    "name": "heptagon",
@@ -10991,9 +10991,9 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tidihedap-2": {
+  "tadhedap-2": {
    "name": "triangular-diheptagonal duoantiprism",
-   "short": "tidihedap"
+   "short": "tadhedap"
   }
  },
  "duoprism_6_7_refl_pm_6_7_map.json": {
@@ -11001,9 +11001,9 @@
    "name": "diheptagon",
    "short": "diheg"
   },
-  "hadihedip": {
+  "hadhedip": {
    "name": "hexagonal-diheptagonal duoprism",
-   "short": "hadihedip"
+   "short": "hadhedip"
   },
   "hahedip": {
    "name": "hexagonal-heptagonal duoprism",
@@ -11027,9 +11027,9 @@
    "name": "hexagonal-heptagonal duoprism",
    "short": "hahedip"
   },
-  "hedihadip": {
+  "hedexdip": {
    "name": "heptagonal-dihexagonal duoprism",
-   "short": "hedihadip"
+   "short": "hedexdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11055,9 +11055,9 @@
   }
  },
  "duoprism_6_8_flip_2_24_6_map.json": {
-  "dihadiodap": {
+  "dexdokdap": {
    "name": "dihexagonal-dioctagonal duoantiprism",
-   "short": "dihadiodap"
+   "short": "dexdokdap"
   },
   "dihig": {
    "name": "dihexagon",
@@ -11067,9 +11067,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hadiodip": {
+  "hadokdip": {
    "name": "hexagonal-dioctagonal duoprism",
-   "short": "hadiodip"
+   "short": "hadokdip"
   },
   "hig": {
    "name": "hexagon",
@@ -11083,9 +11083,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihadip": {
+  "odexdip": {
    "name": "octagonal-dihexagonal duoprism",
-   "short": "odihadip"
+   "short": "odexdip"
   }
  },
  "duoprism_6_8_fullrefl_p2mg_6_4_map.json": {
@@ -11117,13 +11117,13 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihadip-2": {
+  "odexdip-2": {
    "name": "octagonal-dihexagonal duoprism",
-   "short": "odihadip"
+   "short": "odexdip"
   },
-  "sidihadap": {
+  "sadexdap": {
    "name": "square-dihexagonal duoantiprism",
-   "short": "sidihadap"
+   "short": "sadexdap"
   }
  },
  "duoprism_6_8_fullrefl_p2mg_8_3_map.json": {
@@ -11135,9 +11135,9 @@
    "name": "dodecagon",
    "short": "dog"
   },
-  "hadiodip-2": {
+  "hadokdip-2": {
    "name": "hexagonal-dioctagonal duoprism",
-   "short": "hadiodip"
+   "short": "hadokdip"
   },
   "hig": {
    "name": "hexagon",
@@ -11159,15 +11159,15 @@
    "name": "octagonal-dodecagonal duoprism",
    "short": "otwadip"
   },
-  "tidiodap": {
+  "tadokdap": {
    "name": "triangular-dioctagonal duoantiprism",
-   "short": "tidiodap"
+   "short": "tadokdap"
   }
  },
  "duoprism_6_8_fullrefl_p2mm_8_6_map.json": {
-  "dihadiodip": {
+  "dexdokdip": {
    "name": "dihexagonal-dioctagonal duoprism",
-   "short": "dihadiodip"
+   "short": "dexdokdip"
   },
   "dihig": {
    "name": "dihexagon",
@@ -11177,9 +11177,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hadiodip": {
+  "hadokdip": {
    "name": "hexagonal-dioctagonal duoprism",
-   "short": "hadiodip"
+   "short": "hadokdip"
   },
   "hig": {
    "name": "hexagon",
@@ -11193,9 +11193,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihadip": {
+  "odexdip": {
    "name": "octagonal-dihexagonal duoprism",
-   "short": "odihadip"
+   "short": "odexdip"
   }
  },
  "duoprism_6_8_refl_pg_3_8_map.json": {
@@ -11215,9 +11215,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "tidiodap-2": {
+  "tadokdap-2": {
    "name": "triangular-dioctagonal duoantiprism",
-   "short": "tidiodap"
+   "short": "tadokdap"
   }
  },
  "duoprism_6_8_refl_pg_4_6_map.json": {
@@ -11237,9 +11237,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "sidihadap-2": {
+  "sadexdap-2": {
    "name": "square-dihexagonal duoantiprism",
-   "short": "sidihadap"
+   "short": "sadexdap"
   }
  },
  "duoprism_6_8_refl_pm_6_8_map.json": {
@@ -11247,9 +11247,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hadiodip": {
+  "hadokdip": {
    "name": "hexagonal-dioctagonal duoprism",
-   "short": "hadiodip"
+   "short": "hadokdip"
   },
   "hig": {
    "name": "hexagon",
@@ -11281,9 +11281,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihadip": {
+  "odexdip": {
    "name": "octagonal-dihexagonal duoprism",
-   "short": "odihadip"
+   "short": "odexdip"
   }
  },
  "duoprism_6_8_trans_2_24_6_map.json": {
@@ -11301,29 +11301,29 @@
   }
  },
  "duoprism_6_9_flip_3_18_6_map.json": {
+  "dexdendap": {
+   "name": "dihexagonal-dienneagonal duoantiprism",
+   "short": "dexdendap"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dihadiedap": {
-   "name": "dihexagonal-dienneagonal duoantiprism",
-   "short": "dihadiedap"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
-  "edihadip": {
+  "edexdip": {
    "name": "enneagonal-dihexagonal duoprism",
-   "short": "edihadip"
+   "short": "edexdip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
   },
-  "hadiedip": {
+  "hadendip": {
    "name": "hexagonal-dienneagonal duoprism",
-   "short": "hadiedip"
+   "short": "hadendip"
   },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
@@ -11355,9 +11355,9 @@
    "name": "enneagonal-dodecagonal duoprism",
    "short": "etwadip"
   },
-  "hadiedip-2": {
+  "hadendip-2": {
    "name": "hexagonal-dienneagonal duoprism",
-   "short": "hadiedip"
+   "short": "hadendip"
   },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
@@ -11367,35 +11367,35 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tidiedap": {
+  "tadendap": {
    "name": "triangular-dienneagonal duoantiprism",
-   "short": "tidiedap"
+   "short": "tadendap"
   }
  },
  "duoprism_6_9_fullrefl_p2mm_9_6_map.json": {
+  "dexdendip": {
+   "name": "dihexagonal-dienneagonal duoprism",
+   "short": "dexdendip"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dihadiedip": {
-   "name": "dihexagonal-dienneagonal duoprism",
-   "short": "dihadiedip"
   },
   "dihig": {
    "name": "dihexagon",
    "short": "dihig"
   },
-  "edihadip": {
+  "edexdip": {
    "name": "enneagonal-dihexagonal duoprism",
-   "short": "edihadip"
+   "short": "edexdip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
   },
-  "hadiedip": {
+  "hadendip": {
    "name": "hexagonal-dienneagonal duoprism",
-   "short": "hadiedip"
+   "short": "hadendip"
   },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
@@ -11423,9 +11423,9 @@
    "name": "hexagon",
    "short": "hig"
   },
-  "tidiedap-2": {
+  "tadendap-2": {
    "name": "triangular-dienneagonal duoantiprism",
-   "short": "tidiedap"
+   "short": "tadendap"
   }
  },
  "duoprism_6_9_refl_pm_6_9_map.json": {
@@ -11437,9 +11437,9 @@
    "name": "enneagon",
    "short": "en"
   },
-  "hadiedip": {
+  "hadendip": {
    "name": "hexagonal-dienneagonal duoprism",
-   "short": "hadiedip"
+   "short": "hadendip"
   },
   "hendip": {
    "name": "hexagonal-enneagonal duoprism",
@@ -11455,9 +11455,9 @@
    "name": "dihexagon",
    "short": "dihig"
   },
-  "edihadip": {
+  "edexdip": {
    "name": "enneagonal-dihexagonal duoprism",
-   "short": "edihadip"
+   "short": "edexdip"
   },
   "en": {
    "name": "enneagon",
@@ -11487,21 +11487,21 @@
   }
  },
  "duoprism_7_10_flip_1_70_20_map.json": {
-  "dadihedip": {
+  "dadhedip": {
    "name": "decagonal-diheptagonal duoprism",
-   "short": "dadihedip"
+   "short": "dadhedip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dehdeddap": {
+   "name": "diheptagonal-didecagonal duoantiprism",
+   "short": "dehdeddap"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dihedidadap": {
-   "name": "diheptagonal-didecagonal duoantiprism",
-   "short": "dihedidadap"
   },
   "diheg": {
    "name": "diheptagon",
@@ -11511,9 +11511,9 @@
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "hedidadip": {
+  "hededdip": {
    "name": "heptagonal-didecagonal duoprism",
-   "short": "hedidadip"
+   "short": "hededdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11521,9 +11521,9 @@
   }
  },
  "duoprism_7_10_fullrefl_p2mg_7_5_map.json": {
-  "dadihedip-2": {
+  "dadhedip-2": {
    "name": "decagonal-diheptagonal duoprism",
-   "short": "dadihedip"
+   "short": "dadhedip"
   },
   "dec": {
    "name": "decagon",
@@ -11553,27 +11553,27 @@
    "name": "icosagon",
    "short": "icog"
   },
-  "pidihedap": {
+  "pedhedap": {
    "name": "pentagonal-diheptagonal duoantiprism",
-   "short": "pidihedap"
+   "short": "pedhedap"
   }
  },
  "duoprism_7_10_fullrefl_p2mm_10_7_map.json": {
-  "dadihedip": {
+  "dadhedip": {
    "name": "decagonal-diheptagonal duoprism",
-   "short": "dadihedip"
+   "short": "dadhedip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dehdeddip": {
+   "name": "diheptagonal-didecagonal duoprism",
+   "short": "dehdeddip"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "dihedidadip": {
-   "name": "diheptagonal-didecagonal duoprism",
-   "short": "dihedidadip"
   },
   "diheg": {
    "name": "diheptagon",
@@ -11583,9 +11583,9 @@
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "hedidadip": {
+  "hededdip": {
    "name": "heptagonal-didecagonal duoprism",
-   "short": "hedidadip"
+   "short": "hededdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11609,15 +11609,15 @@
    "name": "heptagon",
    "short": "heg"
   },
-  "pidihedap-2": {
+  "pedhedap-2": {
    "name": "pentagonal-diheptagonal duoantiprism",
-   "short": "pidihedap"
+   "short": "pedhedap"
   }
  },
  "duoprism_7_10_refl_pm_10_7_map.json": {
-  "dadihedip": {
+  "dadhedip": {
    "name": "decagonal-diheptagonal duoprism",
-   "short": "dadihedip"
+   "short": "dadhedip"
   },
   "dec": {
    "name": "decagon",
@@ -11649,9 +11649,9 @@
    "name": "heptagonal-decagonal duoprism",
    "short": "hedadip"
   },
-  "hedidadip": {
+  "hededdip": {
    "name": "heptagonal-didecagonal duoprism",
-   "short": "hedidadip"
+   "short": "hededdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11673,17 +11673,17 @@
   }
  },
  "duoprism_7_7_flip_7_7_0_map.json": {
-  "diheddap": {
+  "dehdehdap": {
    "name": "diheptagonal duoantiprism",
-   "short": "diheddap"
+   "short": "dehdehdap"
   },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
   },
-  "hedihedip": {
+  "hedhedip": {
    "name": "heptagonal-diheptagonal duoprism",
-   "short": "hedihedip"
+   "short": "hedhedip"
   },
   "hedip": {
    "name": "heptagonal duoprism",
@@ -11695,17 +11695,17 @@
   }
  },
  "duoprism_7_7_fullrefl_p2mm_7_7_map.json": {
-  "diheddip": {
+  "dehdehdip": {
    "name": "diheptagonal duoprism",
-   "short": "diheddip"
+   "short": "dehdehdip"
   },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
   },
-  "hedihedip": {
+  "hedhedip": {
    "name": "heptagonal-diheptagonal duoprism",
-   "short": "hedihedip"
+   "short": "hedhedip"
   },
   "hedip": {
    "name": "heptagonal duoprism",
@@ -11721,9 +11721,9 @@
    "name": "diheptagon",
    "short": "diheg"
   },
-  "hedihedip": {
+  "hedhedip": {
    "name": "heptagonal-diheptagonal duoprism",
-   "short": "hedihedip"
+   "short": "hedhedip"
   },
   "hedip": {
    "name": "heptagonal duoprism",
@@ -11745,9 +11745,9 @@
   }
  },
  "duoprism_7_8_flip_1_56_7_map.json": {
-  "dihediodap": {
+  "dehdokdap": {
    "name": "diheptagonal-dioctagonal duoantiprism",
-   "short": "dihediodap"
+   "short": "dehdokdap"
   },
   "diheg": {
    "name": "diheptagon",
@@ -11757,9 +11757,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hediodip": {
+  "hedokdip": {
    "name": "heptagonal-dioctagonal duoprism",
-   "short": "hediodip"
+   "short": "hedokdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11773,9 +11773,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihedip": {
+  "odhedip": {
    "name": "octagonal-diheptagonal duoprism",
-   "short": "odihedip"
+   "short": "odhedip"
   }
  },
  "duoprism_7_8_fullrefl_p2mg_7_4_map.json": {
@@ -11807,19 +11807,19 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihedip-2": {
+  "odhedip-2": {
    "name": "octagonal-diheptagonal duoprism",
-   "short": "odihedip"
+   "short": "odhedip"
   },
-  "sidihedap": {
+  "sadhedap": {
    "name": "square-diheptagonal duoantiprism",
-   "short": "sidihedap"
+   "short": "sadhedap"
   }
  },
  "duoprism_7_8_fullrefl_p2mm_8_7_map.json": {
-  "dihediodip": {
+  "dehdokdip": {
    "name": "diheptagonal-dioctagonal duoprism",
-   "short": "dihediodip"
+   "short": "dehdokdip"
   },
   "diheg": {
    "name": "diheptagon",
@@ -11829,9 +11829,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hediodip": {
+  "hedokdip": {
    "name": "heptagonal-dioctagonal duoprism",
-   "short": "hediodip"
+   "short": "hedokdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11845,9 +11845,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihedip": {
+  "odhedip": {
    "name": "octagonal-diheptagonal duoprism",
-   "short": "odihedip"
+   "short": "odhedip"
   }
  },
  "duoprism_7_8_refl_pg_4_7_map.json": {
@@ -11867,9 +11867,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "sidihedap-2": {
+  "sadhedap-2": {
    "name": "square-diheptagonal duoantiprism",
-   "short": "sidihedap"
+   "short": "sadhedap"
   }
  },
  "duoprism_7_8_refl_pm_7_8_map.json": {
@@ -11877,9 +11877,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "hediodip": {
+  "hedokdip": {
    "name": "heptagonal-dioctagonal duoprism",
-   "short": "hediodip"
+   "short": "hedokdip"
   },
   "heg": {
    "name": "heptagon",
@@ -11911,9 +11911,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odihedip": {
+  "odhedip": {
    "name": "octagonal-diheptagonal duoprism",
-   "short": "odihedip"
+   "short": "odhedip"
   }
  },
  "duoprism_7_8_trans_1_56_7_map.json": {
@@ -11931,29 +11931,29 @@
   }
  },
  "duoprism_7_9_flip_1_63_27_map.json": {
+  "dehdendap": {
+   "name": "diheptagonal-dienneagonal duoantiprism",
+   "short": "dehdendap"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dihediedap": {
-   "name": "diheptagonal-dienneagonal duoantiprism",
-   "short": "dihediedap"
   },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
   },
-  "edihedip": {
+  "edhedip": {
    "name": "enneagonal-diheptagonal duoprism",
-   "short": "edihedip"
+   "short": "edhedip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
   },
-  "hediedip": {
+  "hedendip": {
    "name": "heptagonal-dienneagonal duoprism",
-   "short": "hediedip"
+   "short": "hedendip"
   },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
@@ -11965,29 +11965,29 @@
   }
  },
  "duoprism_7_9_fullrefl_p2mm_9_7_map.json": {
+  "dehdendip": {
+   "name": "diheptagonal-dienneagonal duoprism",
+   "short": "dehdendip"
+  },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
-  },
-  "dihediedip": {
-   "name": "diheptagonal-dienneagonal duoprism",
-   "short": "dihediedip"
   },
   "diheg": {
    "name": "diheptagon",
    "short": "diheg"
   },
-  "edihedip": {
+  "edhedip": {
    "name": "enneagonal-diheptagonal duoprism",
-   "short": "edihedip"
+   "short": "edhedip"
   },
   "en": {
    "name": "enneagon",
    "short": "en"
   },
-  "hediedip": {
+  "hedendip": {
    "name": "heptagonal-dienneagonal duoprism",
-   "short": "hediedip"
+   "short": "hedendip"
   },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
@@ -12007,9 +12007,9 @@
    "name": "enneagon",
    "short": "en"
   },
-  "hediedip": {
+  "hedendip": {
    "name": "heptagonal-dienneagonal duoprism",
-   "short": "hediedip"
+   "short": "hedendip"
   },
   "heendip": {
    "name": "heptagonal-enneagonal duoprism",
@@ -12025,9 +12025,9 @@
    "name": "diheptagon",
    "short": "diheg"
   },
-  "edihedip": {
+  "edhedip": {
    "name": "enneagonal-diheptagonal duoprism",
-   "short": "edihedip"
+   "short": "edhedip"
   },
   "en": {
    "name": "enneagon",
@@ -12057,9 +12057,9 @@
   }
  },
  "duoprism_8_10_flip_2_40_8_map.json": {
-  "dadiodip": {
+  "dadokdip": {
    "name": "decagonal-dioctagonal duoprism",
-   "short": "dadiodip"
+   "short": "dadokdip"
   },
   "dec": {
    "name": "decagon",
@@ -12073,21 +12073,21 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "diodidadap": {
+  "dokdeddap": {
    "name": "dioctagonal-didecagonal duoantiprism",
-   "short": "diodidadap"
+   "short": "dokdeddap"
   },
   "oc": {
    "name": "octagon",
    "short": "oc"
   },
+  "odeddip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odeddip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
-  },
-  "odidadip": {
-   "name": "octagonal-didecagonal duoprism",
-   "short": "odidadip"
   }
  },
  "duoprism_8_10_fullrefl_p2mg_10_4_map.json": {
@@ -12115,23 +12115,23 @@
    "name": "octagon",
    "short": "oc"
   },
+  "odeddip-2": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odeddip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "odidadip-2": {
-   "name": "octagonal-didecagonal duoprism",
-   "short": "odidadip"
-  },
-  "sididadap": {
+  "sadeddap": {
    "name": "square-didecagonal duoantiprism",
-   "short": "sididadap"
+   "short": "sadeddap"
   }
  },
  "duoprism_8_10_fullrefl_p2mg_8_5_map.json": {
-  "dadiodip-2": {
+  "dadokdip-2": {
    "name": "decagonal-dioctagonal duoprism",
-   "short": "dadiodip"
+   "short": "dadokdip"
   },
   "dec": {
    "name": "decagon",
@@ -12161,15 +12161,15 @@
    "name": "octagonal-icosagonal duoprism",
    "short": "oicdip"
   },
-  "pidiodap": {
+  "pedokdap": {
    "name": "pentagonal-dioctagonal duoantiprism",
-   "short": "pidiodap"
+   "short": "pedokdap"
   }
  },
  "duoprism_8_10_fullrefl_p2mm_10_8_map.json": {
-  "dadiodip": {
+  "dadokdip": {
    "name": "decagonal-dioctagonal duoprism",
-   "short": "dadiodip"
+   "short": "dadokdip"
   },
   "dec": {
    "name": "decagon",
@@ -12183,21 +12183,21 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "diodidadip": {
+  "dokdeddip": {
    "name": "dioctagonal-didecagonal duoprism",
-   "short": "diodidadip"
+   "short": "dokdeddip"
   },
   "oc": {
    "name": "octagon",
    "short": "oc"
   },
+  "odeddip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odeddip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
-  },
-  "odidadip": {
-   "name": "octagonal-didecagonal duoprism",
-   "short": "odidadip"
   }
  },
  "duoprism_8_10_refl_pg_4_10_map.json": {
@@ -12217,9 +12217,9 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "sididadap-2": {
+  "sadeddap-2": {
    "name": "square-didecagonal duoantiprism",
-   "short": "sididadap"
+   "short": "sadeddap"
   }
  },
  "duoprism_8_10_refl_pg_5_8_map.json": {
@@ -12239,15 +12239,15 @@
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
   },
-  "pidiodap-2": {
+  "pedokdap-2": {
    "name": "pentagonal-dioctagonal duoantiprism",
-   "short": "pidiodap"
+   "short": "pedokdap"
   }
  },
  "duoprism_8_10_refl_pm_10_8_map.json": {
-  "dadiodip": {
+  "dadokdip": {
    "name": "decagonal-dioctagonal duoprism",
-   "short": "dadiodip"
+   "short": "dadokdip"
   },
   "dec": {
    "name": "decagon",
@@ -12279,13 +12279,13 @@
    "name": "octagon",
    "short": "oc"
   },
+  "odeddip": {
+   "name": "octagonal-didecagonal duoprism",
+   "short": "odeddip"
+  },
   "odedip-8": {
    "name": "octagonal-decagonal duoprism",
    "short": "odedip"
-  },
-  "odidadip": {
-   "name": "octagonal-didecagonal duoprism",
-   "short": "odidadip"
   }
  },
  "duoprism_8_10_trans_2_40_8_map.json": {
@@ -12307,22 +12307,22 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "dioddap": {
+  "dokdokdap": {
    "name": "dioctagonal duoantiprism",
-   "short": "dioddap"
+   "short": "dokdokdap"
   },
   "oc": {
    "name": "octagon",
    "short": "oc"
   },
-  "odiodip": {
-   "name": "octagonal-dioctagonal duoprism",
-   "short": "odiodip"
-  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
+  },
+  "odokdip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odokdip"
   }
  },
  "duoprism_8_8_fullrefl_p2mg_8_4_map.json": {
@@ -12334,14 +12334,14 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiodip-2": {
-   "name": "octagonal-dioctagonal duoprism",
-   "short": "odiodip"
-  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
+  },
+  "odokdip-2": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odokdip"
   },
   "oheddip-8": {
    "name": "octagonal-hexadecagonal duoprism",
@@ -12351,9 +12351,9 @@
    "name": "octagonal prismantiprismoid",
    "short": "opap"
   },
-  "sidiodap": {
+  "sadokdap": {
    "name": "square-dioctagonal duoantiprism",
-   "short": "sidiodap"
+   "short": "sadokdap"
   }
  },
  "duoprism_8_8_fullrefl_p2mm_8_8_map.json": {
@@ -12361,22 +12361,22 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "dioddip": {
+  "dokdokdip": {
    "name": "dioctagonal duoprism",
-   "short": "dioddip"
+   "short": "dokdokdip"
   },
   "oc": {
    "name": "octagon",
    "short": "oc"
   },
-  "odiodip": {
-   "name": "octagonal-dioctagonal duoprism",
-   "short": "odiodip"
-  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
+  },
+  "odokdip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odokdip"
   }
  },
  "duoprism_8_8_refl_pg_4_8_map.json": {
@@ -12393,9 +12393,9 @@
    "name": "octagonal duoprism",
    "short": "odip"
   },
-  "sidiodap-2": {
+  "sadokdap-2": {
    "name": "square-dioctagonal duoantiprism",
-   "short": "sidiodap"
+   "short": "sadokdap"
   }
  },
  "duoprism_8_8_refl_pm_8_8_map.json": {
@@ -12407,14 +12407,14 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiodip": {
-   "name": "octagonal-dioctagonal duoprism",
-   "short": "odiodip"
-  },
   "odip-6": {
    "listed": true,
    "name": "octagonal duoprism",
    "short": "odip"
+  },
+  "odokdip": {
+   "name": "octagonal-dioctagonal duoprism",
+   "short": "odokdip"
   }
  },
  "duoprism_8_8_trans_8_8_0_map.json": {
@@ -12437,13 +12437,13 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "diodiedap": {
+  "dokdendap": {
    "name": "dioctagonal-dienneagonal duoantiprism",
-   "short": "diodiedap"
+   "short": "dokdendap"
   },
-  "ediodip": {
+  "edokdip": {
    "name": "enneagonal-dioctagonal duoprism",
-   "short": "ediodip"
+   "short": "edokdip"
   },
   "en": {
    "name": "enneagon",
@@ -12453,9 +12453,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiedip": {
+  "odendip": {
    "name": "octagonal-dienneagonal duoprism",
-   "short": "odiedip"
+   "short": "odendip"
   },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
@@ -12487,17 +12487,17 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiedip-2": {
+  "odendip-2": {
    "name": "octagonal-dienneagonal duoprism",
-   "short": "odiedip"
+   "short": "odendip"
   },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
   },
-  "sidiedap": {
+  "sadendap": {
    "name": "square-dienneagonal duoantiprism",
-   "short": "sidiedap"
+   "short": "sadendap"
   }
  },
  "duoprism_8_9_fullrefl_p2mm_9_8_map.json": {
@@ -12509,13 +12509,13 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "diodiedip": {
+  "dokdendip": {
    "name": "dioctagonal-dienneagonal duoprism",
-   "short": "diodiedip"
+   "short": "dokdendip"
   },
-  "ediodip": {
+  "edokdip": {
    "name": "enneagonal-dioctagonal duoprism",
-   "short": "ediodip"
+   "short": "edokdip"
   },
   "en": {
    "name": "enneagon",
@@ -12525,9 +12525,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiedip": {
+  "odendip": {
    "name": "octagonal-dienneagonal duoprism",
-   "short": "odiedip"
+   "short": "odendip"
   },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
@@ -12551,9 +12551,9 @@
    "name": "octagonal-enneagonal duoprism",
    "short": "oedip"
   },
-  "sidiedap-2": {
+  "sadendap-2": {
    "name": "square-dienneagonal duoantiprism",
-   "short": "sidiedap"
+   "short": "sadendap"
   }
  },
  "duoprism_8_9_refl_pm_8_9_map.json": {
@@ -12569,9 +12569,9 @@
    "name": "octagon",
    "short": "oc"
   },
-  "odiedip": {
+  "odendip": {
    "name": "octagonal-dienneagonal duoprism",
-   "short": "odiedip"
+   "short": "odendip"
   },
   "oedip-2": {
    "name": "octagonal-enneagonal duoprism",
@@ -12583,9 +12583,9 @@
    "name": "dioctagon",
    "short": "dioc"
   },
-  "ediodip": {
+  "edokdip": {
    "name": "enneagonal-dioctagonal duoprism",
-   "short": "ediodip"
+   "short": "edokdip"
   },
   "en": {
    "name": "enneagon",
@@ -12615,29 +12615,29 @@
   }
  },
  "duoprism_9_10_flip_1_90_9_map.json": {
-  "dadiedip": {
+  "dadendip": {
    "name": "decagonal-dienneagonal duoprism",
-   "short": "dadiedip"
+   "short": "dadendip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dendeddap": {
+   "name": "dienneagonal-didecagonal duoantiprism",
+   "short": "dendeddap"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "diedidadap": {
-   "name": "dienneagonal-didecagonal duoantiprism",
-   "short": "diedidadap"
   },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
   },
-  "edidadip": {
+  "ededdip": {
    "name": "enneagonal-didecagonal duoprism",
-   "short": "edidadip"
+   "short": "ededdip"
   },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
@@ -12649,9 +12649,9 @@
   }
  },
  "duoprism_9_10_fullrefl_p2mg_9_5_map.json": {
-  "dadiedip-2": {
+  "dadendip-2": {
    "name": "decagonal-dienneagonal duoprism",
-   "short": "dadiedip"
+   "short": "dadendip"
   },
   "dec": {
    "name": "decagon",
@@ -12681,35 +12681,35 @@
    "name": "icosagon",
    "short": "icog"
   },
-  "pidiedap": {
+  "pedendap": {
    "name": "pentagonal-dienneagonal duoantiprism",
-   "short": "pidiedap"
+   "short": "pedendap"
   }
  },
  "duoprism_9_10_fullrefl_p2mm_10_9_map.json": {
-  "dadiedip": {
+  "dadendip": {
    "name": "decagonal-dienneagonal duoprism",
-   "short": "dadiedip"
+   "short": "dadendip"
   },
   "dec": {
    "name": "decagon",
    "short": "dec"
   },
+  "dendeddip": {
+   "name": "dienneagonal-didecagonal duoprism",
+   "short": "dendeddip"
+  },
   "didec": {
    "name": "didecagon",
    "short": "didec"
-  },
-  "diedidadip": {
-   "name": "dienneagonal-didecagonal duoprism",
-   "short": "diedidadip"
   },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
   },
-  "edidadip": {
+  "ededdip": {
    "name": "enneagonal-didecagonal duoprism",
-   "short": "edidadip"
+   "short": "ededdip"
   },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
@@ -12737,15 +12737,15 @@
    "name": "enneagon",
    "short": "en"
   },
-  "pidiedap-2": {
+  "pedendap-2": {
    "name": "pentagonal-dienneagonal duoantiprism",
-   "short": "pidiedap"
+   "short": "pedendap"
   }
  },
  "duoprism_9_10_refl_pm_10_9_map.json": {
-  "dadiedip": {
+  "dadendip": {
    "name": "decagonal-dienneagonal duoprism",
-   "short": "dadiedip"
+   "short": "dadendip"
   },
   "dec": {
    "name": "decagon",
@@ -12773,9 +12773,9 @@
    "name": "didecagon",
    "short": "didec"
   },
-  "edidadip": {
+  "ededdip": {
    "name": "enneagonal-didecagonal duoprism",
-   "short": "edidadip"
+   "short": "ededdip"
   },
   "edidip": {
    "name": "enneagonal-decagonal duoprism",
@@ -12801,17 +12801,17 @@
   }
  },
  "duoprism_9_9_flip_9_9_0_map.json": {
-  "dieddap": {
+  "dendendap": {
    "name": "dienneagonal duoantiprism",
-   "short": "dieddap"
+   "short": "dendendap"
   },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
   },
-  "ediedip": {
+  "edendip": {
    "name": "enneagonal-dienneagonal duoprism",
-   "short": "ediedip"
+   "short": "edendip"
   },
   "edip": {
    "name": "enneagonal duoprism",
@@ -12823,17 +12823,17 @@
   }
  },
  "duoprism_9_9_fullrefl_p2mm_9_9_map.json": {
-  "dieddip": {
+  "dendendip": {
    "name": "dienneagonal duoprism",
-   "short": "dieddip"
+   "short": "dendendip"
   },
   "dien": {
    "name": "dienneagon",
    "short": "dien"
   },
-  "ediedip": {
+  "edendip": {
    "name": "enneagonal-dienneagonal duoprism",
-   "short": "ediedip"
+   "short": "edendip"
   },
   "edip": {
    "name": "enneagonal duoprism",
@@ -12849,9 +12849,9 @@
    "name": "dienneagon",
    "short": "dien"
   },
-  "ediedip": {
+  "edendip": {
    "name": "enneagonal-dienneagonal duoprism",
-   "short": "ediedip"
+   "short": "edendip"
   },
   "edip": {
    "name": "enneagonal duoprism",

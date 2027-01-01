@@ -2,7 +2,7 @@
 "group": "duoprism_8_9_refl_pm_8_9",
 "seeds": [
 {
-"id": "odiedip",
+"id": "odendip",
 "kind": "uniform",
 "family": true,
 "beta": "(0.1763, 0.1624, 0.0000, 0.6613)",

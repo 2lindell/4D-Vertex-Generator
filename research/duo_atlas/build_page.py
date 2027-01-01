@@ -119,8 +119,8 @@ def notes_duo(g, maps, syms):
             {"title": "Names and markers", "items": [
                 "Symmetry names: the pair's stem, then Bowers's class ending (as Bowers and Username5243 "
                 "agreed on tisdukipic): tisdippic, tiskidippic, tisdukipic, tiskidappic (kidappic: Bowers's rename of dugypic, "
-                "to match kidippic). The stem is the pair's duoprism acronym without dip (tis, thid, squip; tes for "
-                "4,4). A pro- class (mirrors on one circle only) writes the chiral polygon first, as Bowers's "
+                "to match kidippic). The stem is the pair's duoprism acronym without dip (tis, thid, squip); for one polygon twice "
+                "Klitzing's (trid, pe, hid, ...; squid for 4,4: triddippic, squiddippic). A pro- class (mirrors on one circle only) writes the chiral polygon first, as Bowers's "
                 "protisdip (ki3 × 4) and prositdip (ki4 × 3): tisprodippic and sitprodippic, the larger polygon's "
                 "first stem, an i, then the smaller's (sit, pis, hat). In brackets: the numeric form "
                 "(3,4-prodippic, the chiral polygon first) and Bowers's own name where it differs.",
@@ -144,12 +144,16 @@ def notes_duo(g, maps, syms):
                 "edges in different classes of the group): it has one name and two ids.",
                 "Ids: the short names (one id for one polychoron on every map of the page; a second shape of the "
                 "same name, the same polytope with its edges in other classes of the group, gets -2, -3, ...). "
-                "Klitzing's are kept where he gives one; the rest are built the same way: the polygons' stems, "
+                "Klitzing's are kept where he gives one, but for titdip and sisdip (his triddip and tes: both stems "
+                "written out, as in the confirmed list); the rest are built the same way: the polygons' stems, "
                 "smaller first (a prismantiprismoid's alternated one first), then dip (duoprism), dap "
                 "(duoantiprism), pap (prismantiprismoid), and, new, tapap (truncatoprismantiprismoid), snap "
-                "(snub prismantiprismoid), tetswip (tetraswirlprism). A di-n-gon's stem is di and its first stem "
-                "(dit, dis, dipe, diha, ...), with an i after a first stem that ends in a consonant: siditdip "
-                "(square-ditrigonal duoprism), tidisdip, ditidisdip, ditisdap. New stems: "
+                "(snub prismantiprismoid), tetswip (tetraswirlprism). A di-n-gon's stem (the confirmed list's rule) is d and the n-gon's letters: dit, det, dep (dpe after "
+                "a vowel), and, extended, dig 2, dex 6, deh 7 (dhe after a vowel), dok 8, den 9, ded 10. A regular "
+                "polygon before it takes its first stem with an a after a consonant (ta, sa, pe, ha, ...): taditdip "
+                "(triangular-ditrigonal duoprism), saditdip, tadpedip, peditdip; a di-n-gon first is followed by "
+                "the other's stem, both written out for two alike: ditdetdip, ditdepdip, ditditdip, detdetdip, "
+                "and a regular polygon second takes its second stem: dithedip. New stems: "
                 "ted 14, oked 18, ic 20, itet 24, iok 28, trid 32, trih 36, tek 40 (first: teda, okeda, ica, ...).",
                 "Markers: each shape is marked at the point of equal β of its place (the uniform points of the "
                 "reflection group whose chamber is drawn), except where the pair's duoprism group (its Wythoffian "

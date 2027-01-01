@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "tiditdip",
+"id": "taditdip",
 "key": "d50de70b1a75",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Triangular-Ditrigonal Duoprism",
-"short": "tiditdip"
+"short": "taditdip"
 },
 {
-"id": "triddip",
+"id": "titdip",
 "key": "8c502e7ddac7",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,7 +144,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Triangular Duoprism",
-"short": "triddip"
+"short": "titdip"
 },
 {
 "id": "ditrig",
@@ -202,7 +202,7 @@
 ],
 "walls": [
 {
-"id": "triddip",
+"id": "titdip",
 "verts": [
 [
 0.166544,
@@ -299,7 +299,7 @@
 ],
 "examples": [
 {
-"id": "tiditdip",
+"id": "taditdip",
 "q": [
 0.0,
 0.0,
@@ -309,7 +309,7 @@
 "seed": "0.683012701892, 0.183012701892, 0.683012701892, 0.183012701892"
 },
 {
-"id": "triddip",
+"id": "titdip",
 "q": [
 0.035195,
 0.0,

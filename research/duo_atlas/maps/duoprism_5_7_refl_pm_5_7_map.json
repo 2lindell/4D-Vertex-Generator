@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "pidihedip",
+"id": "pedhedip",
 "key": "4195d00f141a",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Pentagonal-Diheptagonal Duoprism",
-"short": "pidihedip"
+"short": "pedhedip"
 },
 {
 "id": "phedip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "pidihedip",
+"id": "pedhedip",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "sidisdip",
+"id": "sadetdip",
 "key": "ad5fabd6be5d",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Square-Ditetragonal Duoprism",
-"short": "sidisdip"
+"short": "sadetdip"
 },
 {
-"id": "tes",
+"id": "sisdip",
 "key": "3a73dd9039e5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,7 +144,7 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Tesseract",
-"short": "tes"
+"short": "sisdip"
 },
 {
 "id": "disquare",
@@ -202,7 +202,7 @@
 ],
 "walls": [
 {
-"id": "tes",
+"id": "sisdip",
 "verts": [
 [
 0.127273,
@@ -299,7 +299,7 @@
 ],
 "examples": [
 {
-"id": "sidisdip",
+"id": "sadetdip",
 "q": [
 -0.0,
 -0.0,
@@ -309,7 +309,7 @@
 "seed": "0.693519922661, 0.137949689641, 0.693519922661, 0.137949689641"
 },
 {
-"id": "tes",
+"id": "sisdip",
 "q": [
 0.026254,
 -0.0,

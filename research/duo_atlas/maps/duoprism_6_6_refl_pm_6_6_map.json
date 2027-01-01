@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "hadihadip",
+"id": "hadexdip",
 "key": "e7712af93762",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Hexagonal-Dihexagonal Duoprism",
-"short": "hadihadip"
+"short": "hadexdip"
 },
 {
 "id": "hiddip-5",
@@ -299,7 +299,7 @@
 ],
 "examples": [
 {
-"id": "hadihadip",
+"id": "hadexdip",
 "q": [
 0.0,
 0.0,

@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "triddip",
+"id": "titdip",
 "key": "8c502e7ddac7",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Triangular Duoprism",
-"short": "triddip"
+"short": "titdip"
 },
 {
 "id": "trig",
@@ -218,7 +218,7 @@
 ],
 "examples": [
 {
-"id": "triddip",
+"id": "titdip",
 "q": [
 0.0,
 0.0,

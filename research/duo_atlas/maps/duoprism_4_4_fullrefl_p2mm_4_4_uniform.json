@@ -2,7 +2,7 @@
 "group": "duoprism_4_4_fullrefl_p2mm_4_4",
 "seeds": [
 {
-"id": "tes",
+"id": "sisdip",
 "kind": "uniform",
 "family": false,
 "beta": "(0.5000, 0.0000, 0.5000, 0.0000)",
@@ -16,8 +16,8 @@
 ],
 "moves": [],
 "none": [
-"disdip",
-"sidisdip"
+"detdetdip",
+"sadetdip"
 ],
 "skipped": {}
 }

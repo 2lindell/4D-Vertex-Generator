@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "ditidihedap",
+"id": "ditdehdap",
 "key": "51a7214758b3",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Ditrigonal-Diheptagonal Duoantiprism",
-"short": "ditidihedap"
+"short": "ditdehdap"
 },
 {
-"id": "tidihedip",
+"id": "tadhedip",
 "key": "47b90bbea065",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Triangular-Diheptagonal Duoprism",
-"short": "tidihedip"
+"short": "tadhedip"
 },
 {
-"id": "ditihedip",
+"id": "dithedip",
 "key": "47d79bfa8fd6",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Ditrigonal-Heptagonal Duoprism",
-"short": "ditihedip"
+"short": "dithedip"
 },
 {
 "id": "thedip",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "tidihedip",
+"id": "tadhedip",
 "verts": [
 [
 0.164459,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "ditihedip",
+"id": "dithedip",
 "verts": [
 [
 0.164459,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "ditidihedap",
+"id": "ditdehdap",
 "q": [
 0.0,
 0.0,
@@ -457,7 +457,7 @@
 "seed": "0.383510023095, 0.102761200978, 0.912030883980, 0.102761200978"
 },
 {
-"id": "tidihedip",
+"id": "tadhedip",
 "q": [
 0.007853,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.218517278991, 0.000000000000, 0.969697245782, 0.109258639495"
 },
 {
-"id": "ditihedip",
+"id": "dithedip",
 "q": [
 0.0,
 0.040907,

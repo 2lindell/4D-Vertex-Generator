@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "odihedip",
+"id": "odhedip",
 "key": "89de1e5ea6f9",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Octagonal-Diheptagonal Duoprism",
-"short": "odihedip"
+"short": "odhedip"
 },
 {
 "id": "heodip-2",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "odihedip",
+"id": "odhedip",
 "q": [
 0.0,
 -0.0,

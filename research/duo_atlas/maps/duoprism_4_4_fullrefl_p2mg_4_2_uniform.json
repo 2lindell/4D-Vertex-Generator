@@ -14,7 +14,7 @@
 ]
 },
 {
-"id": "tes",
+"id": "sisdip",
 "kind": "uniform",
 "family": false,
 "beta": "(0.6488, 0.0000, 0.3512, 0.0000)",
@@ -29,8 +29,8 @@
 "moves": [],
 "none": [
 "squipap",
-"sidisdip-2",
-"didisdap"
+"sadetdip-2",
+"didetdap"
 ],
 "skipped": {}
 }

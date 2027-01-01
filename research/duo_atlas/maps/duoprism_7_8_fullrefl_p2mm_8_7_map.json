@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "dihediodip",
+"id": "dehdokdip",
 "key": "b3573a03d173",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Diheptagonal-Dioctagonal Duoprism",
-"short": "dihediodip"
+"short": "dehdokdip"
 },
 {
-"id": "hediodip",
+"id": "hedokdip",
 "key": "aab9b17e681e",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Heptagonal-Dioctagonal Duoprism",
-"short": "hediodip"
+"short": "hedokdip"
 },
 {
-"id": "odihedip",
+"id": "odhedip",
 "key": "89de1e5ea6f9",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Octagonal-Diheptagonal Duoprism",
-"short": "odihedip"
+"short": "odhedip"
 },
 {
 "id": "heodip-2",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "hediodip",
+"id": "hedokdip",
 "verts": [
 [
 0.073905,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "odihedip",
+"id": "odhedip",
 "verts": [
 [
 0.073905,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "dihediodip",
+"id": "dehdokdip",
 "q": [
 0.0,
 -0.0,
@@ -457,7 +457,7 @@
 "seed": "0.654546439576, 0.073749671648, 0.748792982274, 0.073749671648"
 },
 {
-"id": "hediodip",
+"id": "hedokdip",
 "q": [
 0.012009,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.403110461134, 0.000000000000, 0.910744625842, 0.089700516299"
 },
 {
-"id": "odihedip",
+"id": "odhedip",
 "q": [
 0.0,
 0.01603,

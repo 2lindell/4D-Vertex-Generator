@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "sidihadip",
+"id": "sadexdip",
 "key": "49ee610ffd77",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Square-Dihexagonal Duoprism",
-"short": "sidihadip"
+"short": "sadexdip"
 },
 {
 "id": "shiddip",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "sidihadip",
+"id": "sadexdip",
 "q": [
 -0.0,
 0.0,

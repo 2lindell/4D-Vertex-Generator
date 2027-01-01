@@ -147,7 +147,7 @@
 "short": "todip"
 },
 {
-"id": "siditdip-2",
+"id": "saditdip-2",
 "key": "1d6472d69094",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₃ = 0",
 "name": "Square-Ditrigonal Duoprism",
-"short": "siditdip"
+"short": "saditdip"
 },
 {
 "id": "diditdap",
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "siditdip-2",
+"id": "saditdip-2",
 "verts": [
 [
 0.157955,
@@ -537,7 +537,7 @@
 "seed": "0.607781262066, 0.000000000000, 0.733656882918, 0.303890631033"
 },
 {
-"id": "siditdip-2",
+"id": "saditdip-2",
 "q": [
 0.0,
 -0.027593,

@@ -147,7 +147,7 @@
 "short": "ticdip"
 },
 {
-"id": "ditidadip-2",
+"id": "ditdedip-2",
 "key": "27a8efca638b",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,10 +171,10 @@
 "degrees": 2,
 "locus": "on β₃ = 0",
 "name": "Ditrigonal-Decagonal Duoprism",
-"short": "ditidadip"
+"short": "ditdedip"
 },
 {
-"id": "ditipdap",
+"id": "ditpedap",
 "key": "c84c6dbc4975",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -198,7 +198,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Ditrigonal-Pentagonal Duoantiprism",
-"short": "ditipdap"
+"short": "ditpedap"
 },
 {
 "id": "tradedip",
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "ditidadip-2",
+"id": "ditdedip-2",
 "verts": [
 [
 0.16491,
@@ -390,7 +390,7 @@
 ]
 },
 {
-"id": "ditipdap",
+"id": "ditpedap",
 "verts": [
 [
 0.16491,
@@ -537,7 +537,7 @@
 "seed": "0.298595750098, 0.000000000000, 0.942629684728, 0.149297875049"
 },
 {
-"id": "ditidadip-2",
+"id": "ditdedip-2",
 "q": [
 0.0,
 -0.041094,
@@ -547,7 +547,7 @@
 "seed": "0.740504649137, 0.198417622728, 0.610666650955, 0.198417622728"
 },
 {
-"id": "ditipdap",
+"id": "ditpedap",
 "q": [
 0.0,
 0.041094,

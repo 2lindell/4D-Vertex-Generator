@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "tididadap-2",
+"id": "tadeddap-2",
 "key": "d27ce15ae2e4",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,7 +117,7 @@
 "degrees": 3,
 "locus": "",
 "name": "Triangular-Didecagonal Duoantiprism",
-"short": "tididadap"
+"short": "tadeddap"
 },
 {
 "id": "hadedip-7",
@@ -325,7 +325,7 @@
 ],
 "examples": [
 {
-"id": "tididadap-2",
+"id": "tadeddap-2",
 "q": [
 0.0,
 0.0,

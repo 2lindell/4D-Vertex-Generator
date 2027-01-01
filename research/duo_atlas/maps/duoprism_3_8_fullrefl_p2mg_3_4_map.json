@@ -147,7 +147,7 @@
 "short": "theddip"
 },
 {
-"id": "ditiodip-2",
+"id": "ditodip-2",
 "key": "2f80a26c4c94",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₃ = 0",
 "name": "Ditrigonal-Octagonal Duoprism",
-"short": "ditiodip"
+"short": "ditodip"
 },
 {
 "id": "ditisdap",
@@ -363,7 +363,7 @@
 ]
 },
 {
-"id": "ditiodip-2",
+"id": "ditodip-2",
 "verts": [
 [
 0.165427,
@@ -537,7 +537,7 @@
 "seed": "0.363491342282, 0.000000000000, 0.913697190051, 0.181745671141"
 },
 {
-"id": "ditiodip-2",
+"id": "ditodip-2",
 "q": [
 0.0,
 -0.039136,

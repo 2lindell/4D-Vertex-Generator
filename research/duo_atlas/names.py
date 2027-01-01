@@ -45,8 +45,9 @@ ADJ = {2: "digonal", 3: "triangular", 4: "square", 5: "pentagonal", 6: "hexagona
        8: "octagonal", 9: "enneagonal", 10: "decagonal", 12: "dodecagonal", 14: "tetradecagonal",
        16: "hexadecagonal", 18: "octadecagonal", 20: "icosagonal", 24: "icositetragonal", 28: "icosioctagonal", 30: "triacontagonal",
        32: "triacontadigonal", 36: "triacontahexagonal", 40: "tetracontagonal"}
-# polytope.net Category A: the convex duoprisms up to decagons
-SHORT = {(3, 3): "triddip", (4, 4): "tes", (5, 5): "pedip", (6, 6): "hiddip", (7, 7): "hedip", (8, 8): "odip",
+# polytope.net Category A: the convex duoprisms up to decagons, except the two the confirmed list (Dec 2026) names
+# anew, both stems written out: titdip (Klitzing's triddip), sisdip (tes)
+SHORT = {(3, 3): "titdip", (4, 4): "sisdip", (5, 5): "pedip", (6, 6): "hiddip", (7, 7): "hedip", (8, 8): "odip",
          (9, 9): "edip", (10, 10): "dedip", (3, 6): "thiddip", (3, 4): "tisdip", (3, 8): "todip",
          (4, 6): "shiddip", (6, 8): "hodip", (4, 8): "sodip", (3, 5): "trapedip", (3, 7): "thedip",
          (3, 9): "tedip", (3, 10): "tradedip", (4, 5): "squipdip", (4, 7): "squahedip", (4, 9): "sendip",
@@ -218,9 +219,16 @@ def classify(pts):
 # a di-n-gon (2n vertices, two edge lengths in turn: the polygon of a shape that is not regular in its place, as
 # Username5243 names them) takes the -gonal adjective: ditrigonal, ditetragonal, dipentagonal, ...
 GONAL = {**ADJ, 3: "trigonal", 4: "tetragonal"}
-# its stem in the short names: di + the polygon's first stem (dipe for 5, as dip ends the duoprisms)
-STEM_DI = {k: "di" + v for k, v in STEM_F.items()}
-STEM_DI[5] = "dipe"
+# its stem in the short names (the confirmed list, Dec 2026: taditdip, tadetdip, tadpedip, saditdip, peditdip,
+# ditditdip, ditdetdip, ditdepdip, detdepdip): d + the n-gon's letters, dit, det, dep; after a vowel dep turns to dpe
+# (tadpedip). Past the pentagon, extended the same way: dig (digon), dex (hexagon), deh/dhe (heptagon), dok, den, ded,
+# and for the larger ones d + their first stem.
+STEM_DI = {2: "dig", 3: "dit", 4: "det", 5: "dep", 6: "dex", 7: "deh", 8: "dok", 9: "den", 10: "ded"}
+STEM_DI.update({k: "d" + v for k, v in STEM_F.items() if k not in STEM_DI})
+STEM_DI_V = {**STEM_DI, 5: "dpe", 7: "dhe"}          # (after a vowel)
+# a regular polygon written before a di-n-gon: its first stem, with an a after a consonant (ta, sa: taditdip, sadetdip;
+# pe for the pentagon: peditdip)
+STEM_RD = {**STEM_F, 5: "pe"}
 
 
 def sides_of(kind, mn, di):
@@ -254,15 +262,19 @@ def name_of(kind, mn, reg, extra, di=(False, False)):
 
 
 def short_di(kind, mn, di):
-    """The short name of a duoprism or duoantiprism with a di-n-gon: the two stems (STEM_F, STEM_DI) in the name's
-    order, an i between them after a consonant, then dip or dap (one stem, doubled d after a vowel, for two alike)."""
+    """The short name of a duoprism or duoantiprism with a di-n-gon (the confirmed list's rule): the two stems in the
+    name's order, then dip or dap. A regular polygon first: its stem (STEM_RD), an a after a consonant, the di-n-gon's
+    (STEM_DI_V after a vowel): taditdip, peditdip, tadpedip. A di-n-gon first: its stem, then the other's, both written
+    out for two alike: ditdetdip, ditditdip; a regular one second takes its second stem (STEM_S): dithedip."""
     a, b = sides_of(kind, mn, di)
-    st = lambda s: STEM_DI[s[0]] if s[1] else STEM_F[s[0]]     # noqa: E731
     end = END[kind]
-    if a == b:
-        return st(a) + ("d" if st(a)[-1] in "aeiou" else "") + end
-    f = st(a)
-    return f + ("" if f[-1] in "aeiou" else "i") + st(b) + end
+    if not a[1]:                                              # (regular first, di-n-gon second)
+        f = STEM_RD[a[0]]
+        if f[-1] not in "aeiou":
+            f += "a"
+        return f + STEM_DI_V[b[0]] + end
+    f = STEM_DI[a[0]]
+    return f + (STEM_DI[b[0]] if b[1] else STEM_S[b[0]]) + end
 
 
 # The flat polygons (a seed on a circle edge or at a corner): Bowers's names (his polygon page: trig, square, peg, hig,

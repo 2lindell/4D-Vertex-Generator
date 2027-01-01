@@ -95,7 +95,7 @@
 },
 "types": [
 {
-"id": "ditidiedap",
+"id": "ditdendap",
 "key": "10db52d79eb1",
 "example": "the chamber's centre (equal β)",
 "dim": "region",
@@ -117,10 +117,10 @@
 "degrees": 3,
 "locus": "",
 "name": "Ditrigonal-Dienneagonal Duoantiprism",
-"short": "ditidiedap"
+"short": "ditdendap"
 },
 {
-"id": "tidiedip",
+"id": "tadendip",
 "key": "4fd283437d64",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -144,10 +144,10 @@
 "degrees": 2,
 "locus": "on β₂ = 0",
 "name": "Triangular-Dienneagonal Duoprism",
-"short": "tidiedip"
+"short": "tadendip"
 },
 {
-"id": "ditiedip",
+"id": "ditendip",
 "key": "344230389df5",
 "example": "the face's centre (equal β)",
 "dim": "wall",
@@ -171,7 +171,7 @@
 "degrees": 2,
 "locus": "on β₄ = 0",
 "name": "Ditrigonal-Enneagonal Duoprism",
-"short": "ditiedip"
+"short": "ditendip"
 },
 {
 "id": "tedip",
@@ -308,7 +308,7 @@
 ],
 "walls": [
 {
-"id": "tidiedip",
+"id": "tadendip",
 "verts": [
 [
 0.164274,
@@ -335,7 +335,7 @@
 ]
 },
 {
-"id": "ditiedip",
+"id": "ditendip",
 "verts": [
 [
 0.164274,
@@ -447,7 +447,7 @@
 ],
 "examples": [
 {
-"id": "ditidiedap",
+"id": "ditdendap",
 "q": [
 0.0,
 0.0,
@@ -457,7 +457,7 @@
 "seed": "0.308261036824, 0.082598295875, 0.944102841969, 0.082598295875"
 },
 {
-"id": "tidiedip",
+"id": "tadendip",
 "q": [
 0.004844,
 0.0,
@@ -467,7 +467,7 @@
 "seed": "0.171722161647, 0.000000000000, 0.981396644583, 0.085861080823"
 },
 {
-"id": "ditiedip",
+"id": "ditendip",
 "q": [
 0.0,
 0.038147,
