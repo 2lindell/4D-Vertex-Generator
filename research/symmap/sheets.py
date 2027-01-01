@@ -440,21 +440,12 @@ def mirror_faces(k, sides, ARC, areads, fns=None, tol=1e-5):
             area = 0.5 * np.sum(Pc[:, 0] * np.roll(Pc[:, 1], -1) - np.roll(Pc[:, 0], -1) * Pc[:, 1])
             if area > 1e-12:
                 faces.append((lp, Pc))
-    import triangle as tr
     res = []
     for cyc, Pc in faces:
         m = len(cyc)
-        try:
-            T = tr.triangulate({"vertices": Pc, "segments": np.array([[a, (a + 1) % m] for a in range(m)], np.int32)}, "p")
-        except Exception:
-            continue
-        if "triangles" not in T or not len(T["triangles"]):
-            continue
-        Tv = T["vertices"]
-        ar = [abs((Tv[t[1]][0] - Tv[t[0]][0]) * (Tv[t[2]][1] - Tv[t[0]][1])
-                  - (Tv[t[1]][1] - Tv[t[0]][1]) * (Tv[t[2]][0] - Tv[t[0]][0])) for t in T["triangles"]]   # (2D cross:
-        #                                                  numpy 2 takes only 3-vectors in np.cross)
-        inner = Tv[T["triangles"][int(np.argmax(ar))]].mean(0)
+        inner = inner_point(Pc)                         # (a point inside the face: triangle.triangulate exits the
+        if inner is None:                               #  whole process on a loop that touches itself, where nodes
+            continue                                    #  within tol were merged: "topological inconsistency")
         eds, cur, lab0 = [], [cyc[0]], edges[(min(cyc[0], cyc[1]), max(cyc[0], cyc[1]))]
         for a in range(m):
             u, v = cyc[a], cyc[(a + 1) % m]
@@ -466,6 +457,25 @@ def mirror_faces(k, sides, ARC, areads, fns=None, tol=1e-5):
         eds.append((np.array([to4(nodes[q]) for q in cur]), lab0))
         res.append({"loop": np.array([to4(q) for q in Pc]), "loop2": Pc, "edges": eds, "point": to4(inner)})
     return res
+
+
+def inner_point(P):
+    """A point inside the simple-or-touching polygon P (2D): on a few horizontal lines through it, the middle of the
+    widest stretch the even-odd rule puts inside. None when no stretch is found (a polygon of no width)."""
+    P = np.asarray(P, float)
+    Q = np.roll(P, -1, 0)
+    lo, hi = P[:, 1].min(), P[:, 1].max()
+    best, at = 0.0, None
+    for f in (0.5, 0.37, 0.63, 0.21, 0.79, 0.11, 0.89):
+        y = lo + f * (hi - lo)
+        m = (P[:, 1] > y) != (Q[:, 1] > y)
+        if not m.any():
+            continue
+        xs = np.sort(P[m, 0] + (y - P[m, 1]) * (Q[m, 0] - P[m, 0]) / (Q[m, 1] - P[m, 1]))
+        for a_, b_ in zip(xs[0::2], xs[1::2]):
+            if b_ - a_ > best:
+                best, at = b_ - a_, np.array([(a_ + b_) / 2, y])
+    return at if best > 1e-12 else None
 
 
 def mesh_folded(Sf, loop):
@@ -830,8 +840,13 @@ def build(S):
                 return SH[s_]["region"][pid]
         return None
     mirror_walls, off_map = 0, []
+    MF = {}
     for (i, j, k) in sorted({(min(i, sigma[k][i]), max(i, sigma[k][i]), k) for i in range(n) for k in range(4)}):
-        for c_, f in enumerate(mirror_faces(k, (i, j), ARC, areads, all_fns)):
+        MF[(i, j, k)] = mirror_faces(k, (i, j), ARC, areads, all_fns)
+        readers[i].read([f["point"] for f in MF[(i, j, k)]])   # (all at once, by the reader's worker processes:
+    print(f"  glued mirrors: {sum(map(len, MF.values()))} faces read", flush=True)   # the loop below finds them cached)
+    for (i, j, k), mf in MF.items():
+        for c_, f in enumerate(mf):
             y = f["point"]
             P2 = f["loop2"]
             if 0.5 * abs(np.sum(P2[:, 0] * np.roll(P2[:, 1], -1) - np.roll(P2[:, 0], -1) * P2[:, 1])) < 1e-9:

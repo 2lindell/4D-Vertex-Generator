@@ -45,3 +45,5 @@ Traceback (most recent call last):
     )
 ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 2 dimensional instead.
 === view exit 1 Fri Jan  1 18:24:53 2027
+=== view Fri Jan  1 18:28:29 2027
+=== view Fri Jan  1 19:51:47 2027
