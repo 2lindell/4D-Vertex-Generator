@@ -236,8 +236,32 @@ def sheet_map(S, i):
     region = {p: Counter(rs).most_common(1)[0][0] for p, rs in preads.items() if rs}
     split = {p: rs for p, rs in preads.items() if len(set(rs)) > 1}
     side_piece = {fs: pid[sig] for fs, (sig, _) in sides.items()}
+    # (a piece is the points of one sign on every surface, and that need not be one region: ixoic's pieces read as
+    #  two shapes were two pockets of the same signs, a straight line between their readings crossing a surface and
+    #  back (sheet 0's 1420: surface 25; 1677: surfaces 30, 43). Such a piece reads all its sides and is split by
+    #  reading: each reading past its most common one a piece of its own (sides reading nothing stay with the most
+    #  common). Gluing across a mirror reads the point in such a piece to find its part: "subs")
+    subs = {}
+    if split:
+        by_p = defaultdict(list)
+        for fs, (sig, y) in sides.items():
+            if pid[sig] in split:
+                by_p[pid[sig]].append((fs, y))
+        flat = [(p, fs, y) for p, L in by_p.items() for fs, y in L]
+        rs = R.read([y for _, _, y in flat])
+        nxt = len(pieces)
+        for (p, fs, _), r in zip(flat, rs):
+            if r is None or r == region[p]:
+                continue
+            sub = subs.setdefault(p, {region[p]: p})
+            if r not in sub:
+                sub[r] = nxt
+                region[nxt] = r
+                nxt += 1
+            side_piece[fs] = sub[r]
     return {"SP": SP, "R": R, "fns": fns, "pid": pid, "faces": faces, "pts": pts, "freads": freads,
-            "side_piece": side_piece, "region": region, "split": split, "unread": unread, "npieces": len(pieces),
+            "side_piece": side_piece, "region": region, "split": split, "subs": subs, "unread": unread,
+            "npieces": len(pieces),
             "names": SP.names}
 
 
@@ -342,6 +366,8 @@ def main(S, sheets=None):
             z = y + EPS * n / np.linalg.norm(n)
             sig = tuple(int(np.sign(float(f(z)))) for f in t["fns"][len(FACES):])
             b = t["pid"].get(sig)
+            if b in t.get("subs", {}):                  # (a piece split by reading: the part this point reads)
+                b = t["subs"][b].get(t["R"].read([z])[0], b)
             a = next((p for p in (s["side_piece"].get((fi, 0)), s["side_piece"].get((fi, 1))) if p is not None), None)
             if a is None or b is None:
                 report["glued faces with no piece found on a side (sheet, face, sheet)"].append((i, fi, j))
@@ -369,7 +395,8 @@ def main(S, sheets=None):
         if s["unread"]:
             report["pieces no reading reached (sheet: pieces)"].append((i, s["unread"]))
         if s["split"]:
-            report["pieces read as two shapes (sheet: count)"].append((i, len(s["split"])))
+            report["pieces of one sign read as two shapes, split by reading (sheet: count)"].append(
+                (i, len(s["split"])))
     wall_keys = Counter(w[2] for w in walls)
     region_keys = Counter(v["key"] for v in vols)
     out = {"sheets": sorted(T), "region volumes": len(vols), "regions": dict(region_keys),
