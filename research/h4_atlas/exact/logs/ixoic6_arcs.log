@@ -102,3 +102,113 @@
   re-cut: 8810 written arcs, 2947 exact points
   6 arcs cut at an exact point they ran through
 8808 arcs (8 found twice) from 0 level points; 0 traces failed
+  3213 exact points
+  curve 0/1375 done (0s)
+  curve 26: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 27: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 25/1375 done (4s)
+  curve 28: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 34: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 51: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 50/1375 done (27s)
+  curve 65: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 77: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 75/1375 done (75s)
+  curve 85: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 100: traced from its 3 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 100/1375 done (102s)
+  curve 113: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 125/1375 done (143s)
+  curve 150/1375 done (149s)
+  curve 175/1375 done (156s)
+  curve 200/1375 done (161s)
+  curve 225/1375 done (163s)
+  curve 250/1375 done (166s)
+  curve 271: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 275/1375 done (174s)
+  curve 300/1375 done (179s)
+  curve 315: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 325/1375 done (189s)
+  curve 350/1375 done (278s)
+  curve 366: traced from its 21 points (1 level traces had failed): 18 arcs, 0 traces failed
+  curve 375/1375 done (566s)
+  curve 405: traced from its 27 points (1 level traces had failed): 23 arcs, 0 traces failed
+  curve 400/1375 done (830s)
+  curve 434: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 425/1375 done (982s)
+  curve 455: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 450/1375 done (1125s)
+  curve 475: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 475/1375 done (1435s)
+  curve 495: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 500/1375 done (1543s)
+  curve 525/1375 done (1654s)
+  curve 552: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 553: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 554: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 555: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 556: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 561: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 550/1375 done (1674s)
+  curve 575/1375 done (1747s)
+  curve 600/1375 done (1782s)
+  curve 625/1375 done (2034s)
+  curve 658: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 650/1375 done (2170s)
+  curve 675/1375 done (2273s)
+  curve 690: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 700/1375 done (2283s)
+  curve 728: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 725/1375 done (2294s)
+  curve 750/1375 done (2305s)
+  curve 808: traced from its 2 points (0 level traces had failed): 0 arcs, 0 traces failed
+  curve 816: traced from its 2 points (0 level traces had failed): 0 arcs, 1 traces failed
+  curve 775/1375 done (2324s)
+  curve 800/1375 done (2341s)
+  curve 825/1375 done (2362s)
+  curve 850/1375 done (2385s)
+  curve 875/1375 done (2405s)
+  curve 900/1375 done (2416s)
+  curve 925/1375 done (2431s)
+  curve 950/1375 done (2442s)
+  curve 975/1375 done (2453s)
+  curve 1000/1375 done (2461s)
+  curve 1025/1375 done (2467s)
+  curve 1104: traced from its 27 points (1 level traces had failed): 25 arcs, 0 traces failed
+  curve 1050/1375 done (2473s)
+  curve 1075/1375 done (2477s)
+  curve 1100/1375 done (2482s)
+  curve 1125/1375 done (2486s)
+  curve 1150/1375 done (2491s)
+  curve 1175/1375 done (2492s)
+  curve 1200/1375 done (2493s)
+  curve 1225/1375 done (2495s)
+  curve 1250/1375 done (2496s)
+  curve 1275/1375 done (2496s)
+  curve 1300/1375 done (2498s)
+  curve 1325/1375 done (2500s)
+  curve 1350/1375 done (2501s)
+  curve 1461: traced from its 32 points (1 level traces had failed): 31 arcs, 0 traces failed
+  108043 arcs cut at an exact point they ran through
+  3623016 arcs of curves kept whole found on a further surface
+9349 arcs (121528 found twice) from 18783 level points; 36 traces failed
+    26 no arc found between its points
+    27 no arc found between its points
+    28 no arc found between its points
+    34 no arc found between its points
+    51 no arc found between its points
+    65 no arc found between its points
+    77 no arc found between its points
+    85 no arc found between its points
+    100 no arc found between its points
+    113 no arc found between its points
+    271 no arc found between its points
+    315 no arc found between its points
+    406 Newton failed
+    406 Newton failed
+    417 Newton failed
+    434 no arc found between its points
+    455 no arc found between its points
+    461 Newton failed
+    461 Newton failed
+    475 no arc found between its points

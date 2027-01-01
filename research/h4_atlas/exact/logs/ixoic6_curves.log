@@ -2523,3 +2523,73 @@ unresolved 932 [0.0, 0.203814715, -0.0]
 unresolved 1015 [8.8e-07, 0.203822982, 2.123e-06]
 unresolved 1087 [8.19e-07, 0.203822806, 1.977e-06]
   meets of curve 465: a4_fieldsolve: eigenvectors at 48 digits 1015 (n 12)
+  meets of curve 470: a4_fieldsolve: eigenvectors at 48 digits 815 (n 12)
+  meets of curve 479: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
+  meets: 475/1374 curves
+  meets of curve 505: a4_fieldsolve: unresolved 1120 [1.5261e-05, 0.203780475, 3.6841e-05]
+  meets of curve 508: a4_fieldsolve: eigenvectors at 48 digits 1319 (n 20)
+  meets of curve 502: a4_fieldsolve: unresolved 932 [0.0, 0.203822745, -0.0]
+  meets of curve 512: a4_fieldsolve: eigenvectors at 48 digits 1319 (n 20)
+  meets: 500/1374 curves
+  meets of curve 518: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
+  meets of curve 526: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 531: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets: 525/1374 curves
+  meets of curve 555: a4_fieldsolve: eigenvectors at 48 digits 794 (n 12)
+  meets of curve 557: a4_fieldsolve: eigenvectors at 48 digits 794 (n 12)
+  meets: 550/1374 curves
+  meets of curve 572: a4_fieldsolve: eigenvectors at 48 digits 940 (n 11)
+eigenvectors at 48 digits 971 (n 11)
+eigenvectors at 48 digits 1033 (n 12)
+  meets of curve 577: a4_fieldsolve: unresolved 759 [1.032e-06, 0.20381824, 2.491e-06]
+unresolved 1419 [8.15e-07, 0.203818752, 1.967e-06]
+  meets: 575/1374 curves
+  meets of curve 604: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
+  meets of curve 606: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
+  meets of curve 611: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
+  meets: 600/1374 curves
+  meets of curve 630: a4_fieldsolve: eigenvectors at 48 digits 816 (n 12)
+eigenvectors at 48 digits 942 (n 12)
+  meets of curve 632: a4_fieldsolve: unresolved 1120 [1.5261e-05, 0.203780475, 3.6841e-05]
+  meets of curve 634: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 629: a4_fieldsolve: unresolved 808 [-0.0, 0.203802259, 0.0]
+unresolved 932 [0.0, 0.203817845, -0.0]
+  meets of curve 639: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets: 625/1374 curves
+  meets of curve 642: a4_fieldsolve: unresolved 1087 [8.19e-07, 0.203822806, 1.977e-06]
+unresolved 1304 [4.192e-06, 0.20381208, 1.012e-05]
+  meets of curve 657: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 666: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 672: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 678: a4_fieldsolve: eigenvectors at 48 digits 708 (n 19)
+  meets of curve 648: a4_fieldsolve: unresolved 759 [9.651e-06, 0.203799977, 2.3299e-05]
+  meets: 650/1374 curves
+  meets: 675/1374 curves
+  meets: 700/1374 curves
+  meets: 725/1374 curves
+  meets: 750/1374 curves
+  meets: 775/1374 curves
+  meets: 800/1374 curves
+  meets: 825/1374 curves
+  meets: 850/1374 curves
+  meets: 875/1374 curves
+  meets: 900/1374 curves
+  meets: 925/1374 curves
+  meets: 950/1374 curves
+  meets: 975/1374 curves
+  meets: 1000/1374 curves
+  meets: 1025/1374 curves
+  meets: 1050/1374 curves
+  meets: 1075/1374 curves
+  meets: 1100/1374 curves
+  meets: 1125/1374 curves
+  meets: 1150/1374 curves
+  meets: 1175/1374 curves
+  meets: 1200/1374 curves
+  meets: 1225/1374 curves
+  meets: 1250/1374 curves
+  meets: 1275/1374 curves
+  meets: 1300/1374 curves
+  meets: 1325/1374 curves
+  meets: 1350/1374 curves
+1560 curves; 1375 with points in the chamber; 112681 points in all (4025s)

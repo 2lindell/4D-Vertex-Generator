@@ -23,3 +23,5 @@ ixoic9: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/i
 === sphere exit 0 Thu Dec 31 23:28:01 2026
 === round 7b Thu Dec 31 23:31:52 2026: sheet 6 with sheet 3's surfaces 66, 67 carried across b2 = 0; then sphere
 ixoic6: curves (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic6_curves.log) Thu Dec 31 23:31:53 2026
+ixoic6: arcs (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic6_arcs.log) Fri Jan  1 00:39:26 2027
+ixoic6: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic6_faces.log) Fri Jan  1 01:22:00 2027
