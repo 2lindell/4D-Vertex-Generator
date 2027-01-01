@@ -55,8 +55,8 @@ class Reader:
 
     def read(self, pts):
         keys = [tuple(np.round(np.asarray(p, float), 12)) for p in pts]
-        tried = self.cache.setdefault("__tried__" if READ_TOLS == (1e-7, 1e-8, 1e-9) else f"__tried_{READ_TOLS[-1]:g}__",
-                                      set())
+        tried = self.cache.setdefault("__tried__" if READ_TOLS == (1e-7, 1e-8, 1e-9) else
+                                      f"__tried_{READ_TOLS[-1]:g}_{READ_ROUND}__", set())
         # (a point reading nothing at the first tolerance is read again at the next ones: on ixoic's 2880-vertex hulls
         #  near-coplanar cells made 1e-7 call the hull ambiguous at ~1000 faces' points, which 1e-9 reads (the A4
         #  pipeline's own tolerance). A point read at every tolerance is listed in "__tried__" and kept as it is)
@@ -103,6 +103,10 @@ class Reader:
 
 _CLS = None
 READ_TOLS = (1e-7, 1e-8, 1e-9, 1e-10, 1e-11)
+# (a new READ_ROUND reads every point that read nothing once more: on Jan 1 2027 all 40 such points of ixoic's ten
+#  caches, tried at the five tolerances on Dec 21, read one shape at 1e-7 -- a hull that failed then (the reading takes
+#  any error as no shape) was kept as nothing for good; they were 38 faces reading nothing, 29 between two regions)
+READ_ROUND = 2
 # (1e-10 and 1e-11 added Dec 21: ixoic points 1e-3 off a chamber mirror read nothing at 1e-9 and read one shape at
 #  1e-11 and 1e-12; they made pieces "read as two shapes" and faces "read nothing". Points tried at the old three
 #  tolerances only are read again at all of them: "__tried__" is kept per tolerance list)
