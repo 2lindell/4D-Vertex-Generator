@@ -432,6 +432,26 @@ def _known(S, with_lines=False):
     return known
 
 
+def _wall_arcs(S, i):
+    """Sheet i's arcs where faces of two walls on different surfaces meet, and the points where two such arcs of
+    different surface pairs meet: the only places a line or a point shape can be. (Along any other arc the shape is
+    its region's or its one wall's: ixoic's 191681 arcs, 3 s a reading, would take some 40 hours; 6404 are such.)"""
+    P = _load_pkl(S.out("exact", "pkl"))
+    X = _exactmap(S, i)
+    F = X["faces"]
+    at = defaultdict(set)
+    for w in P["walls"]:
+        if w[0] == i:
+            for sg, _ in F[w[1]]["cycle"]:
+                at[sg].add(F[w[1]]["surface"])
+    arcs = {sg for sg, ks in at.items() if len(ks) >= 2}
+    ends = defaultdict(set)
+    for sg in arcs:
+        for v in X["segments"][sg]["ends"]:
+            ends[v].add(frozenset(X["segments"][sg]["on"]))
+    return arcs, {v for v, ons in ends.items() if len(ons) >= 2}
+
+
 def arc_reads(S, sheets=None):
     """Each sheet's arcs read once, at the traced point in the middle of each: an arc reading no region's or wall's
     shape of the map is a line's (<name>_arcs.json: sheet -> arc -> key)."""
@@ -446,9 +466,10 @@ def arc_reads(S, sheets=None):
             continue
         X = _arcs(S, i)
         R = Reader(S, i, _spec(S, i))
-        mids = [np.asarray(sg["pts"], float)[len(sg["pts"]) // 2] for sg in X["segments"]]
+        todo = sorted(_wall_arcs(S, i)[0])
+        mids = [np.asarray(X["segments"][n]["pts"], float)[len(X["segments"][n]["pts"]) // 2] for n in todo]
         keys = R.read(mids)
-        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        out[str(i)] = {str(n): k for n, k in zip(todo, keys)}
         json.dump(out, open(path, "w"), indent=0)
         print(f"sheet {i}: {len(keys)} arcs read, {len(set(keys))} shapes", flush=True)
     known = _known(S)
@@ -472,8 +493,9 @@ def point_reads(S, sheets=None):
             continue
         X = _arcs(S, i)
         R = Reader(S, i, _spec(S, i))
-        keys = R.read([np.asarray(q, float) for q in X["points"]])
-        out[str(i)] = {str(n): k for n, k in enumerate(keys)}
+        todo = sorted(_wall_arcs(S, i)[1])
+        keys = R.read([np.asarray(X["points"][n], float) for n in todo])
+        out[str(i)] = {str(n): k for n, k in zip(todo, keys)}
         json.dump(out, open(path, "w"), indent=0)
         print(f"sheet {i}: {len(keys)} points read, {len(set(keys))} shapes", flush=True)
     known = _known(S, with_lines=True)
