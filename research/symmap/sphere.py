@@ -255,8 +255,14 @@ def sheet_map(S, i):
         flat = [(p, fs, y) for p, L in by_p.items() for fs, y in L]
         rs = R.read([y for _, _, y in flat])
         nxt = len(pieces)
+        # (a part only where two sides or more read it: a pocket is a cell, with two faces at least. Run 18 split off
+        #  every other reading, and 8 parts of one side each read a wall's shape -- a side's point beside another
+        #  wall -- making volumes of wall shapes)
+        faces_of = defaultdict(set)
         for (p, fs, _), r in zip(flat, rs):
-            if r is None or r == region[p]:
+            faces_of[(p, r)].add(fs[0])
+        for (p, fs, _), r in zip(flat, rs):
+            if r is None or r == region[p] or len(faces_of[(p, r)]) < 2:
                 continue
             sub = subs.setdefault(p, {region[p]: p})
             if r not in sub:
