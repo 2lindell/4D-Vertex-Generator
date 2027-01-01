@@ -259,7 +259,16 @@ def faces_on(k, S, segs, Pts):
                 #  lay 2.8e-5 beyond its end, kept beside the 5-point copy; the walk round the outside went up one
                 #  and back down the other, and the outside cycle became a face: 3076 glued points in two faces)
                 R = np.asarray(t["pts"], float)
-                if min(poly_dist(Q[len(Q) // 2], t["pts"]), poly_dist(R[len(R) // 2], s["pts"])) < 1e-5:
+                tol = 1e-5
+                if s.get("curve") is not None and s.get("curve") == t.get("curve"):
+                    # (two traces of one curve between the same two points: the same arc unless a tenth of a step
+                    #  apart at least -- on a bending curve the polylines' chords part by more than 1e-5. ixoic sheet 2's
+                    #  curve 1391 on b1 = 0 was traced three times 697 -> 6425, 57 points each, 6e-4 apart, their
+                    #  middle points 1.5-1.8e-5 off the others' chords; kept, the slivers between them were faces,
+                    #  and a glued point of sheet 2 lay in three of sheet 3's (its curve 970, the same three times))
+                    st = max(np.linalg.norm(np.diff(Q, axis=0), axis=1).max(), np.linalg.norm(np.diff(R, axis=0), axis=1).max())
+                    tol = max(tol, 0.1 * st)
+                if min(poly_dist(Q[len(Q) // 2], t["pts"]), poly_dist(R[len(R) // 2], s["pts"])) < tol:
                     dup = True
                     break
         if not dup:
@@ -419,6 +428,14 @@ def faces_on(k, S, segs, Pts):
             Q = thin_seg(np.asarray(segs[i]["pts"], float))
             Q = Q if fw else Q[::-1]
             pts.extend(Q[:-1])
+        if len(pts) < 3:
+            # (thinned, two nearly straight arcs between the same two points keep their ends only: a face all the
+            #  same. ixoic sheet 1's line of surface 5 and curve of surface 18 on b1 = 0 ran 34 -> 410, 1e-5 apart;
+            #  the face between them was dropped, and sheet 0's glued point in it lay in no face of sheet 1)
+            pts = []
+            for i, fw in cyc:
+                Q = np.asarray(segs[i]["pts"], float)
+                pts.extend((Q if fw else Q[::-1])[:-1])
         if len(pts) < 3:
             continue
         L = np.array(pts)
