@@ -666,7 +666,10 @@ def build(S):
         b = np.asarray(b, float)
         return "(" + ", ".join(f"{t:.4f}" for t in b / b.sum()) + ")"
 
-    G = Group(E, np.eye(4))                                    # (ixitic on real points)
+    if S.name == "ixoic":                                      # (ixoic on real points: ixitic and its coset n; the
+        G = Group(H._cached("ixoic", lambda: H._closure(H._ixitic_generators("ixoic"))), np.eye(4))   # domain is
+    else:                                                      #  still ixitic's ten chambers)
+        G = Group(E, np.eye(4))                                # (ixitic on real points)
     X = pickle.load(open(S.out("exact", "pkl"), "rb"))
     SH = X["sheets"]
     specs = {i: _spec(S, i) for i in range(n)}
@@ -709,6 +712,8 @@ def build(S):
     from make_hyic_page import ixitic_name          # (one naming for the viewer and the Hyic Isogonals page)
 
     def names_of(k):
+        if S.name == "ixoic":                       # (ixoic's names are on hold: the atlas's ids)
+            return ident[k], ident[k], False
         label, full, listed, _page = ixitic_name(ident[k])
         short = label.split(" (")[0]
         nm_ = short.lower().replace(" ", "_")
@@ -1035,7 +1040,7 @@ def build(S):
         i0, b0 = bs[0]
         info = G.describe(real(i0, b0), 1e-9 if kind[key] == "region" else 1e-7)
         if info is None or info["key"] != OF.get(key, key):
-            raise ValueError(f"{ident[key]}: ixitic on the real seed reads {info and info['key']}")
+            raise ValueError(f"{ident[key]}: {S.name} on the real seed reads {info and info['key']}")
         nm, full, listed = disp[key]
         sides = sorted({ident[s_] for (_i, _f, _V, _T, sd) in walls.get(key, []) for s_ in sd if s_ in ident})
         if kind[key] == "region":
@@ -1228,7 +1233,7 @@ def build(S):
            "domain": {"verts": verts, "labels": vlabels, "edges": [list(e) for e in sorted(dedges)],
                       "faces": dfaces},
            "types": types, "walls": wall_out, "outlines": outlines_out, "open_edges": open_edges, "lines": lines_out, "points": points_out, "examples": examples,
-           "generator": "ixitic", "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
+           "generator": S.name, "edges": edges_out, "shells": {k: dict(v) for k, v in shells.items()},
            "sheets": {"inner": sorted([list(t) for t in inside]), "corners": [list(t) for t in big] if big else None},
            "unmeshed": [[int(i), int(fi), int(k), rf] for i, fi, k, rf in unmeshed],
            "repaired": [[int(i), int(fi)] for i, fi in repaired],

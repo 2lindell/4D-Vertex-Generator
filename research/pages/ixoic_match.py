@@ -113,6 +113,19 @@ def atlas():
                 e[int(k_)] += int(n_)
             A.append({"key": k, "kind": "region", "vertices": int(sg.split(":")[0]), "edges": dict(e), "signature": sg,
                       "seed": v["at"], "sheet": sub, "source": "closure"})
+    try:                                        # (shapes the exact map finds that the above lack: symmap ixoic sphere)
+        for s in json.load(open(os.path.join(HY, "ixoic_exactmap_shapes.json")))["shapes"]:
+            if s["key"] in seen:
+                continue
+            seen.add(s["key"])
+            sg = s["signature"]
+            e = Counter()
+            for n_, k_ in re.findall(r"(\d+)x(\d+)", sg.split("edges")[1]):
+                e[int(k_)] += int(n_)
+            A.append({"key": s["key"], "kind": s["kind"], "vertices": int(sg.split(":")[0]), "edges": dict(e),
+                      "signature": sg, "seed": s["seed"], "sheet": s["sheet"], "source": "exact map"})
+    except FileNotFoundError:
+        pass
     for a in A:
         a["profile"] = Counter({int(k): v * 2 // a["vertices"] for k, v in a["edges"].items()})
         a["orbits"] = Counter(int(n) for n, _ in re.findall(r"(\d+)x\[(\d+v\d+f)\]", a["signature"].split("|")[0]))
