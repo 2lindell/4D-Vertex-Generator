@@ -261,3 +261,7 @@ sheet 9: 75241 faces, 25946 pieces, 77 regions read; 156 pieces read as two shap
 === run 16 (round 7b: sheet 6 + sheet 3's surfaces 66, 67 carried across b2 = 0) Fri Jan  1 01:23:44 2027
 sheet 0: 5552 faces, 2005 pieces, 39 regions read; 3 pieces read as two shapes
 sheet 1: 1587 faces, 480 pieces, 15 regions read
+sheet 2: 34836 faces, 12322 pieces, 76 regions read; 136 pieces read as two shapes
+sheet 3: 9649 faces, 2927 pieces, 49 regions read; 3 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
+sheet 5: 45699 faces, 15678 pieces, 55 regions read; 2 pieces read as two shapes
