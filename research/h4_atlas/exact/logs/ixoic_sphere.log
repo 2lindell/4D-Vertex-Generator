@@ -295,3 +295,13 @@ sheet 1: 1590 faces, 481 pieces, 15 regions read
 === run 18 lost Fri Jan  1 07:10:51 UTC 2027: the container restarted
 
 === run 18 (restarted after the container restart: pieces of one sign reading two shapes split by reading; points read unrounded) Fri Jan  1 07:10:51 2027
+sheet 0: 5578 faces, 2009 pieces, 40 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
+=== run 18 lost Fri Jan  1 08:15:46 UTC 2027: the container restarted again (during sheet 2)
+
+=== run 18 (restarted after the container restart: pieces of one sign reading two shapes split by reading; points read unrounded) Fri Jan  1 08:15:46 2027
+sheet 0: 5578 faces, 2009 pieces, 40 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
+sheet 2: 34838 faces, 12336 pieces, 77 regions read; 137 pieces read as two shapes
+sheet 3: 9660 faces, 2930 pieces, 51 regions read; 3 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
