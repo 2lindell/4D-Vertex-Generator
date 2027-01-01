@@ -270,3 +270,10 @@ sheet 7: 5165 faces, 1753 pieces, 29 regions read; 4 pieces read as two shapes
 sheet 8: 5804 faces, 2020 pieces, 31 regions read; 5 pieces read as two shapes
 sheet 9: 75241 faces, 25946 pieces, 77 regions read; 156 pieces read as two shapes
 562 region volumes (173 shapes), 25361 wall faces (402 shapes); checks: {'faces reading nothing (sheet, face)': 38, 'faces reading nothing between two regions (sheet, face)': 29, 'glued face points in no face (or two) of the glued sheet (sheet, face, face k, sheet)': 2, 'pieces read as two shapes (sheet: count)': 8}
+
+=== run 17 (round 8: duplicate traces of one curve dropped; two-arc faces of straight arcs kept) Fri Jan  1 04:17:20 2027
+sheet 0: 5578 faces, 2009 pieces, 39 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
+sheet 2: 34838 faces, 12336 pieces, 76 regions read; 137 pieces read as two shapes
+sheet 3: 9660 faces, 2930 pieces, 49 regions read; 3 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
