@@ -1,1 +1,47 @@
 === view Fri Jan  1 17:33:07 2027
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 67, in main
+    view.build(S)
+    ~~~~~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/view.py", line 36, in build
+    sheets(S)
+    ~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sheets.py", line 749, in build
+    res = AF.tri_face(surfs[i][k], loops, planar)
+  File "/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py", line 967, in tri_face
+    parts = lobes(loops[0])
+  File "/home/user/4D-Vertex-Generator/research/a4_atlas/a4_faces.py", line 934, in lobes
+    L = L[keep]
+        ~^^^^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0
+=== view exit 1 Fri Jan  1 17:39:43 2027
+=== view Fri Jan  1 17:49:10 2027
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 67, in main
+    view.build(S)
+    ~~~~~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/view.py", line 36, in build
+    sheets(S)
+    ~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sheets.py", line 832, in build
+    for c_, f in enumerate(mirror_faces(k, (i, j), ARC, areads, all_fns)):
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sheets.py", line 454, in mirror_faces
+    ar = [abs(np.cross(Tv[t[1]] - Tv[t[0]], Tv[t[2]] - Tv[t[0]])) for t in T["triangles"]]
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/_core/numeric.py", line 1680, in cross
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but they are 2 and 2 dimensional instead.
+=== view exit 1 Fri Jan  1 18:24:53 2027

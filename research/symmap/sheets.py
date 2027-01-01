@@ -451,7 +451,9 @@ def mirror_faces(k, sides, ARC, areads, fns=None, tol=1e-5):
         if "triangles" not in T or not len(T["triangles"]):
             continue
         Tv = T["vertices"]
-        ar = [abs(np.cross(Tv[t[1]] - Tv[t[0]], Tv[t[2]] - Tv[t[0]])) for t in T["triangles"]]
+        ar = [abs((Tv[t[1]][0] - Tv[t[0]][0]) * (Tv[t[2]][1] - Tv[t[0]][1])
+                  - (Tv[t[1]][1] - Tv[t[0]][1]) * (Tv[t[2]][0] - Tv[t[0]][0])) for t in T["triangles"]]   # (2D cross:
+        #                                                  numpy 2 takes only 3-vectors in np.cross)
         inner = Tv[T["triangles"][int(np.argmax(ar))]].mean(0)
         eds, cur, lab0 = [], [cyc[0]], edges[(min(cyc[0], cyc[1]), max(cyc[0], cyc[1]))]
         for a in range(m):
