@@ -305,3 +305,15 @@ sheet 1: 1590 faces, 481 pieces, 15 regions read
 sheet 2: 34838 faces, 12336 pieces, 77 regions read; 137 pieces read as two shapes
 sheet 3: 9660 faces, 2930 pieces, 51 regions read; 3 pieces read as two shapes
 sheet 4: 1159 faces, 365 pieces, 17 regions read
+=== run 18 lost Fri Jan  1 09:05:54 UTC 2027: the container was reclaimed 6 minutes after the session went idle (08:41); restarted, the session kept busy
+
+=== run 18 (restarted after the container restart: pieces of one sign reading two shapes split by reading; points read unrounded) Fri Jan  1 09:05:54 2027
+sheet 0: 5578 faces, 2009 pieces, 40 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
+sheet 2: 34838 faces, 12336 pieces, 77 regions read; 137 pieces read as two shapes
+sheet 3: 9660 faces, 2930 pieces, 51 regions read; 3 pieces read as two shapes
+sheet 4: 1159 faces, 365 pieces, 17 regions read
+sheet 5: 45764 faces, 15693 pieces, 56 regions read; 2 pieces read as two shapes
+sheet 6: 9303 faces, 3176 pieces, 54 regions read; 3 pieces read as two shapes
+sheet 7: 5166 faces, 1754 pieces, 29 regions read; 4 pieces read as two shapes
+sheet 8: 5808 faces, 2019 pieces, 33 regions read; 5 pieces read as two shapes
