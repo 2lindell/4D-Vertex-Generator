@@ -452,3 +452,2317 @@
   pair (47, 48): kept whole
   pair (47, 49): kept whole
   pair (48, 49): kept whole
+  pair (48, 50): kept whole
+  pair (49, 50): kept whole
+  1081 distinct curves from 1275 pairs
+  surfaces on curves: 451/1081
+  surfaces on curves: 471/1081
+  surfaces on curves: 491/1081
+  surfaces on curves: 511/1081
+  surfaces on curves: 531/1081
+  surfaces on curves: 551/1081
+  surfaces on curves: 571/1081
+  surfaces on curves: 591/1081
+  surfaces on curves: 611/1081
+  surfaces on curves: 631/1081
+  surfaces on curves: 651/1081
+  surfaces on curves: 671/1081
+  surfaces on curves: 691/1081
+  surfaces on curves: 711/1081
+  surfaces on curves: 731/1081
+  surfaces on curves: 751/1081
+  surfaces on curves: 771/1081
+  surfaces on curves: 791/1081
+  surfaces on curves: 811/1081
+  surfaces on curves: 831/1081
+  surfaces on curves: 851/1081
+  surfaces on curves: 871/1081
+  surfaces on curves: 891/1081
+  surfaces on curves: 911/1081
+  surfaces on curves: 931/1081
+  surfaces on curves: 951/1081
+  surfaces on curves: 971/1081
+  surfaces on curves: 991/1081
+  surfaces on curves: 1011/1081
+  surfaces on curves: 1031/1081
+  surfaces on curves: 1051/1081
+  surfaces on curves: 1071/1081
+  surfaces on curves: 1081/1081
+  curves: 6764s
+  curve 0/1081: 25 points in the chamber
+  curve 10: a4_fieldsolve: eigenvectors at 48 digits 9 (n 8)
+eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 17 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 36 (n 32)
+  curve 11: a4_fieldsolve: eigenvectors at 48 digits 22 (n 16)
+eigenvectors at 48 digits 47 (n 28)
+  curve 13: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 35 (n 28)
+  curve 12: a4_fieldsolve: eigenvectors at 48 digits 18 (n 16)
+eigenvectors at 48 digits 22 (n 16)
+unresolved 34 [0.0, 1.331e-06, -0.0]
+  curve 14: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 35 (n 28)
+  curve 15: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 46 (n 28)
+  curve 18: a4_fieldsolve: eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 18 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 39 (n 16)
+  curve 19: a4_fieldsolve: eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 18 (n 16)
+  curve 20: a4_fieldsolve: eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+unresolved 50 [0.0, 1.331e-06, -0.0]
+  curve 20/1081: 37 points in the chamber
+  curve 26: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 46 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 27: a4_fieldsolve: eigenvectors at 48 digits 19 (n 8)
+eigenvectors at 48 digits 47 (n 16)
+  curve 31: a4_fieldsolve: eigenvectors at 48 digits 16 (n 8)
+eigenvectors at 48 digits 22 (n 8)
+eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 21: a4_fieldsolve: eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 46 (n 28)
+  curve 32: a4_fieldsolve: eigenvectors at 48 digits 17 (n 8)
+  curve 33: a4_fieldsolve: eigenvectors at 48 digits 21 (n 8)
+eigenvectors at 48 digits 47 (n 16)
+  curve 37: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 35: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+eigenvectors at 48 digits 50 (n 32)
+  curve 34: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 49 (n 28)
+eigenvectors at 48 digits 50 (n 32)
+  curve 36: a4_fieldsolve: eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 17 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+  curve 37: a4_fieldsolve: eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 17 (n 16)
+eigenvectors at 48 digits 19 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 21 (n 16)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 48 (n 16)
+  curve 40/1081: 41 points in the chamber
+  curve 41: a4_fieldsolve: eigenvectors at 48 digits 47 (n 16)
+  curve 39: a4_fieldsolve: eigenvectors at 48 digits 46 (n 32)
+  curve 38: a4_fieldsolve: eigenvectors at 48 digits 16 (n 16)
+eigenvectors at 48 digits 17 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+  curve 44: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 42: a4_fieldsolve: eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+  curve 43: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 47 (n 32)
+  curve 45: a4_fieldsolve: eigenvectors at 48 digits 49 (n 32)
+  curve 44: a4_fieldsolve: eigenvectors at 48 digits 46 (n 32)
+  curve 55: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 57: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+  curve 58: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+  curve 56: a4_fieldsolve: eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 24)
+  curve 59: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+  curve 55: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+  curve 58: a4_fieldsolve: eigenvectors at 48 digits 22 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 24)
+  curve 57: a4_fieldsolve: eigenvectors at 48 digits 22 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+  curve 60: a4_fieldsolve: eigenvectors at 48 digits 31 (n 21)
+eigenvectors at 48 digits 49 (n 31)
+  curve 60/1081: 105 points in the chamber
+  curve 59: a4_fieldsolve: eigenvectors at 48 digits 22 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 42 (n 16)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+  curve 66: a4_fieldsolve: eigenvectors at 48 digits 33 (n 15)
+eigenvectors at 48 digits 34 (n 15)
+eigenvectors at 48 digits 35 (n 15)
+eigenvectors at 48 digits 36 (n 15)
+eigenvectors at 48 digits 46 (n 15)
+  curve 67: a4_fieldsolve: eigenvectors at 48 digits 35 (n 15)
+eigenvectors at 48 digits 46 (n 15)
+  curve 62: a4_fieldsolve: eigenvectors at 48 digits 33 (n 27)
+eigenvectors at 48 digits 35 (n 31)
+eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 31)
+eigenvectors at 48 digits 46 (n 31)
+eigenvectors at 48 digits 47 (n 31)
+eigenvectors at 48 digits 50 (n 31)
+  curve 71: a4_fieldsolve: eigenvectors at 48 digits crit (n 30)
+  curve 69: a4_fieldsolve: eigenvectors at 48 digits 49 (n 16)
+  curve 72: a4_fieldsolve: eigenvectors at 48 digits crit (n 30)
+  curve 71: a4_fieldsolve: eigenvectors at 48 digits 28 (n 15)
+eigenvectors at 48 digits 33 (n 27)
+eigenvectors at 48 digits 34 (n 23)
+eigenvectors at 48 digits 43 (n 15)
+eigenvectors at 48 digits 45 (n 16)
+eigenvectors at 48 digits 49 (n 27)
+eigenvectors at 48 digits 50 (n 27)
+  curve 72: a4_fieldsolve: eigenvectors at 48 digits 35 (n 27)
+eigenvectors at 48 digits 36 (n 27)
+eigenvectors at 48 digits 46 (n 27)
+unresolved 47 [1.1994e-05, 0.999966703, 1.1994e-05]
+  curve 73: a4_fieldsolve: eigenvectors at 48 digits 44 (n 27)
+unresolved 50 [1.2935e-05, 0.999964088, 1.2935e-05]
+  curve 76: a4_fieldsolve: eigenvectors at 48 digits 46 (n 16)
+  curve 77: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 75: a4_fieldsolve: eigenvectors at 48 digits 43 (n 15)
+  curve 74: a4_fieldsolve: unresolved 47 [0.000115727, 0.99967866, 0.000115757]
+unresolved 50 [1.8216e-05, 0.999949425, 1.8217e-05]
+  curve 80/1081: 37 points in the chamber
+  curve 78: a4_fieldsolve: eigenvectors at 48 digits 43 (n 15)
+eigenvectors at 48 digits 46 (n 27)
+  curve 77: a4_fieldsolve: eigenvectors at 48 digits 19 (n 16)
+eigenvectors at 48 digits 21 (n 16)
+  curve 83: a4_fieldsolve: eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 82: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+  curve 87: a4_fieldsolve: unresolved 47 [0.443273188, 0.113431505, 0.443286146]
+  curve 88: a4_fieldsolve: unresolved 47 [0.443306025, 0.113295962, 0.443359914]
+unresolved 50 [0.443269191, 0.113448006, 0.443277165]
+  curve 89: a4_fieldsolve: unresolved 44 [0.443271584, 0.113438128, 0.443282541]
+eigenvectors at 48 digits 50 (n 12)
+  curve 91: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 90: a4_fieldsolve: unresolved 50 [0.443256233, 0.113506597, 0.44323717]
+  curve 94: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 91: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+  curve 93: a4_fieldsolve: unresolved 17 [0.443269191, 0.113448006, 0.443277165]
+unresolved 19 [0.443256233, 0.113506597, 0.44323717]
+eigenvectors at 48 digits 21 (n 16)
+unresolved 22 [0.443275811, 0.11342068, 0.443292037]
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 32)
+  curve 94: a4_fieldsolve: unresolved 16 [0.443273188, 0.113431505, 0.443286146]
+unresolved 17 [0.443306025, 0.113295962, 0.443359914]
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 21 (n 14)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 50 (n 24)
+  curve 95: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 21 (n 16)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 50 (n 24)
+  curve 100: a4_fieldsolve: eigenvectors at 48 digits 50 (n 32)
+  curve 100/1081: 69 points in the chamber
+  curve 101: a4_fieldsolve: eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+  curve 102: a4_fieldsolve: eigenvectors at 48 digits 50 (n 32)
+  curve 103: a4_fieldsolve: eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+  curve 106: a4_fieldsolve: unresolved 47 [0.443244561, 0.11349659, 0.443248205]
+  curve 107: a4_fieldsolve: eigenvectors at 48 digits 35 (n 16)
+unresolved 47 [0.443229473, 0.113522853, 0.443229472]
+unresolved 50 [0.443230406, 0.113521497, 0.443230405]
+  curve 112: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 109: a4_fieldsolve: unresolved 50 [0.443187974, 0.113583184, 0.443187968]
+  curve 114: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 115: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 112: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 32)
+  curve 113: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 44 (n 32)
+unresolved 47 [0.443331944, 0.113048805, 0.443605599]
+eigenvectors at 48 digits 50 (n 32)
+  curve 116: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 117: a4_fieldsolve: unresolved 47 [0.443213321, 0.113546337, 0.443213317]
+unresolved 50 [0.443227144, 0.113526241, 0.443227142]
+  curve 114: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 21 [0.443230406, 0.113521497, 0.443230405]
+unresolved 28 [0.443187974, 0.113583184, 0.443187968]
+eigenvectors at 48 digits 34 (n 28)
+unresolved 34 [0.389692563, 0.293924884, 0.303348751]
+eigenvectors at 48 digits 35 (n 28)
+unresolved 45 [0.443227144, 0.113526241, 0.443227142]
+eigenvectors at 48 digits 46 (n 32)
+unresolved 47 [0.443139892, 0.113623882, 0.443164461]
+eigenvectors at 
+  curve 120: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 115: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 21 [0.443229473, 0.113522853, 0.443229472]
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 36 (n 32)
+unresolved 45 [0.443213321, 0.113546337, 0.443213317]
+unresolved 46 [0.443331944, 0.113048805, 0.443605599]
+eigenvectors at 48 digits 49 (n 28)
+  curve 116: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 123: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 120: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 120/1081: 16 points in the chamber
+  curve 121: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 50 (n 28)
+  curve 122: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 124: a4_fieldsolve: eigenvectors at 48 digits 44 (n 23)
+  curve 123: a4_fieldsolve: eigenvectors at 48 digits 4 (n 8)
+eigenvectors at 48 digits 21 (n 16)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 47 (n 28)
+unresolved 50 [0.442167731, 0.115052913, 0.442178005]
+  curve 127: a4_fieldsolve: unresolved 47 [0.443246256, 0.113498455, 0.443246256]
+eigenvectors at 48 digits 50 (n 16)
+  curve 131: a4_fieldsolve: eigenvectors at 48 digits 2 (n 8)
+  curve 130: a4_fieldsolve: eigenvectors at 48 digits 36 (n 16)
+  curve 128: a4_fieldsolve: eigenvectors at 48 digits 47 (n 16)
+  curve 132: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 133: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+unresolved crit [0.324209621, 0.514503135, 0.13232124]
+eigenvectors at 48 digits sing (n 11)
+  curve 134: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+unresolved crit [0.396389883, 0.271365068, 0.320840726]
+eigenvectors at 48 digits sing (n 11)
+  curve 131: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 49 (n 28)
+  curve 135: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 132: a4_fieldsolve: eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 36 (n 24)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 136: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 133: a4_fieldsolve: unresolved 7 [0.443248236, 0.113495577, 0.443248236]
+unresolved 13 [0.443246496, 0.113498106, 0.443246496]
+eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 20 [0.401464295, 0.254271992, 0.33409401]
+eigenvectors at 48 digits 21 (n 16)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 46 (n 28)
+  curve 134: a4_fieldsolve: unresolved 7 [0.443248236, 0.113495577, 0.443248236]
+unresolved 13 [0.44325398, 0.113487226, 0.44325398]
+eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 21 [0.443246256, 0.113498455, 0.443246256]
+eigenvectors at 48 digits 28 (n 16)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 4
+  curve 137: a4_fieldsolve: unresolved 35 [0.443219788, 0.113536935, 0.443219784]
+  curve 135: a4_fieldsolve: eigenvectors at 48 digits 36 (n 27)
+eigenvectors at 48 digits 49 (n 27)
+  curve 136: a4_fieldsolve: eigenvectors at 48 digits 22 (n 16)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 44 (n 27)
+eigenvectors at 48 digits 46 (n 24)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 142: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 140: a4_fieldsolve: eigenvectors at 48 digits 49 (n 27)
+  curve 140/1081: 57 points in the chamber
+  curve 139: a4_fieldsolve: eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 33 (n 27)
+eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 44 (n 27)
+eigenvectors at 48 digits 47 (n 27)
+  curve 143: a4_fieldsolve: eigenvectors at 48 digits 46 (n 24)
+eigenvectors at 48 digits 47 (n 24)
+  curve 142: a4_fieldsolve: unresolved 7 [0.443248236, 0.113495577, 0.443248236]
+unresolved 13 [0.443248304, 0.113495478, 0.443248304]
+eigenvectors at 48 digits 33 (n 12)
+unresolved 45 [0.443219788, 0.113536935, 0.443219784]
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 27)
+eigenvectors at 48 digits 50 (n 24)
+  curve 141: a4_fieldsolve: eigenvectors at 48 digits 46 (n 32)
+unresolved 47 [0.442926506, 0.113490288, 0.443324697]
+unresolved 50 [0.443116044, 0.113481336, 0.443289806]
+  curve 144: a4_fieldsolve: eigenvectors at 48 digits 46 (n 24)
+  curve 147: a4_fieldsolve: eigenvectors at 48 digits 46 (n 16)
+  curve 148: a4_fieldsolve: unresolved 47 [0.443225321, 0.113528891, 0.443225315]
+unresolved 50 [0.443246856, 0.113497583, 0.443246855]
+  curve 151: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+  curve 150: a4_fieldsolve: unresolved 50 [0.443263087, 0.113462585, 0.443272685]
+  curve 153: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 154: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 151: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 50 (n 28)
+  curve 155: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 152: a4_fieldsolve: eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 43 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 156: a4_fieldsolve: unresolved 35 [0.443189952, 0.113580326, 0.443189917]
+unresolved 50 [0.443227247, 0.113526094, 0.443227239]
+  curve 153: a4_fieldsolve: unresolved 7 [0.443252449, 0.113489451, 0.443252449]
+eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 19 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 28 [0.443246856, 0.113497583, 0.443246855]
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 24)
+unresolved 45 [0.443227247, 0.113526094, 0.443227239]
+eigenvectors at 48 digits 47 (n 20)
+  curve 154: a4_fieldsolve: unresolved 7 [0.443252449, 0.113489451, 0.443252449]
+eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 20 (n 14)
+unresolved 28 [0.443225321, 0.113528891, 0.443225315]
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 24)
+unresolved 36 [0.443224305, 0.113530297, 0.443224358]
+  curve 155: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 34 (n 32)
+unresolved 47 [0.442986278, 0.11387275, 0.442989069]
+eigenvectors at 48 digits 49 (n 31)
+unresolved 50 [0.443026949, 0.113814708, 0.443028908]
+  curve 159: a4_fieldsolve: eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 44 (n 27)
+eigenvectors at 48 digits 46 (n 31)
+  curve 160/1081: 36 points in the chamber
+  curve 161: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 24)
+unresolved 50 [0.443261945, 0.113417995, 0.443310479]
+  curve 165: a4_fieldsolve: unresolved 50 [0.443269959, 0.113439243, 0.443290799]
+  curve 169: a4_fieldsolve: eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+  curve 162: a4_fieldsolve: unresolved 7 [0.443252449, 0.113489451, 0.443252449]
+unresolved 45 [0.443189952, 0.113580326, 0.443189917]
+  curve 171: a4_fieldsolve: unresolved 47 [0.443441125, 0.113031359, 0.443491758]
+  curve 172: a4_fieldsolve: unresolved 22 [0.443447388, 0.11301584, 0.443499757]
+unresolved 47 [0.443399433, 0.113134962, 0.4434382]
+  curve 173: a4_fieldsolve: unresolved 17 [0.443447388, 0.11301584, 0.443499757]
+eigenvectors at 48 digits 47 (n 16)
+unresolved 50 [0.443466439, 0.112968519, 0.44352421]
+  curve 177: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 177: a4_fieldsolve: unresolved 18 [0.443269959, 0.113439243, 0.443290799]
+unresolved 22 [0.443466439, 0.112968519, 0.44352421]
+eigenvectors at 48 digits 28 (n 14)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+  curve 176: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+  curve 178: a4_fieldsolve: unresolved 16 [0.443468094, 0.112964359, 0.443526388]
+eigenvectors at 48 digits 22 (n 16)
+eigenvectors at 48 digits 28 (n 16)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 24)
+  curve 179: a4_fieldsolve: unresolved 17 [0.443346593, 0.113266224, 0.443370372]
+eigenvectors at 48 digits 28 (n 16)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+  curve 180: a4_fieldsolve: eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 180/1081: 57 points in the chamber
+  curve 184: a4_fieldsolve: eigenvectors at 48 digits 35 (n 31)
+eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 44 (n 31)
+eigenvectors at 48 digits 46 (n 31)
+eigenvectors at 48 digits 47 (n 31)
+eigenvectors at 48 digits 50 (n 31)
+  curve 186: a4_fieldsolve: eigenvectors at 48 digits 50 (n 32)
+  curve 185: a4_fieldsolve: eigenvectors at 48 digits 47 (n 28)
+  curve 193: a4_fieldsolve: unresolved 3 [0.443268621, 0.113445808, 0.443285571]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 187: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 194: a4_fieldsolve: unresolved 3 [0.443268621, 0.113445808, 0.443285571]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 195: a4_fieldsolve: unresolved 3 [0.443268621, 0.113445808, 0.443285571]
+eigenvectors at 48 digits crit (n 32)
+  curve 196: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 193: a4_fieldsolve: eigenvectors at 48 digits 23 (n 14)
+unresolved 24 [0.443269959, 0.113439243, 0.443290799]
+eigenvectors at 48 digits 25 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+unresolved 46 [0.44339112, 0.112671696, 0.443911389]
+unresolved 47 [0.443231602, 0.11351235, 0.443237838]
+eigenvectors at 48 digits 49 (n 28)
+  curve 199: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+  curve 196: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 35 (n 20)
+eigenvectors at 48 digits 49 (n 28)
+  curve 194: a4_fieldsolve: unresolved 10 [0.443265082, 0.113463183, 0.443271736]
+eigenvectors at 48 digits 23 (n 14)
+eigenvectors at 48 digits 25 (n 14)
+eigenvectors at 48 digits 27 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 44 (n 24)
+unresolved 46 [0.443270267, 0.113428316, 0.44329993]
+eigenvectors at 48 digits 49 (n 28)
+  curve 200: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+  curve 201: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 199: a4_fieldsolve: eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 42 (n 14)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 200: a4_fieldsolve: eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 42 (n 14)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 200/1081: 90 points in the chamber
+  curve 204: a4_fieldsolve: eigenvectors at 48 digits 36 (n 15)
+  curve 206: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 207: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 208: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+unresolved 3 [0.443277432, 0.11340257, 0.443319998]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 209: a4_fieldsolve: unresolved 3 [0.443277432, 0.11340257, 0.443319998]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 206: a4_fieldsolve: eigenvectors at 48 digits 26 (n 16)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 49 (n 24)
+eigenvectors at 48 digits 50 (n 24)
+  curve 210: a4_fieldsolve: unresolved 3 [0.443277432, 0.11340257, 0.443319998]
+eigenvectors at 48 digits crit (n 32)
+  curve 207: a4_fieldsolve: eigenvectors at 48 digits 19 (n 16)
+eigenvectors at 48 digits 28 (n 16)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 33 (n 31)
+eigenvectors at 48 digits 34 (n 27)
+eigenvectors at 48 digits 35 (n 27)
+eigenvectors at 48 digits 36 (n 27)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 45 (n 16)
+eigenvectors at 48 digits 48 (n 15)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 211: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 208: a4_fieldsolve: eigenvectors at 48 digits 23 (n 14)
+eigenvectors at 48 digits 25 (n 14)
+eigenvectors at 48 digits 27 (n 14)
+eigenvectors at 48 digits 32 (n 24)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 34 (n 20)
+eigenvectors at 48 digits 35 (n 20)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 49 (n 28)
+  curve 209: a4_fieldsolve: unresolved 10 [0.443265259, 0.113462311, 0.443272429]
+eigenvectors at 48 digits 23 (n 14)
+eigenvectors at 48 digits 25 (n 14)
+eigenvectors at 48 digits 26 (n 16)
+eigenvectors at 48 digits 27 (n 14)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 49 (n 28)
+  curve 212: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 213: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 49 (n 23)
+  curve 211: a4_fieldsolve: eigenvectors at 48 digits 30 (n 23)
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 32 (n 24)
+eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 46 (n 31)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 210: a4_fieldsolve: eigenvectors at 48 digits 26 (n 16)
+eigenvectors at 48 digits 32 (n 20)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 24)
+eigenvectors at 48 digits 50 (n 24)
+  curve 212: a4_fieldsolve: eigenvectors at 48 digits 21 (n 16)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 31)
+eigenvectors at 48 digits 50 (n 28)
+  curve 214: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 20)
+eigenvectors at 48 digits 35 (n 20)
+eigenvectors at 48 digits 37 (n 12)
+eigenvectors at 48 digits 49 (n 24)
+  curve 218: a4_fieldsolve: unresolved 44 [0.443148289, 0.113667393, 0.443169393]
+  curve 219: a4_fieldsolve: unresolved 44 [0.44322438, 0.113539152, 0.443231461]
+unresolved 50 [0.443221529, 0.113543957, 0.443229135]
+  curve 223: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 220/1081: 92 points in the chamber
+  curve 222: a4_fieldsolve: eigenvectors at 48 digits 23 (n 16)
+eigenvectors at 48 digits 26 (n 16)
+unresolved 27 [0.443230406, 0.113521497, 0.443230405]
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+  curve 223: a4_fieldsolve: unresolved 8 [0.443243787, 0.113506445, 0.443247291]
+unresolved 22 [0.443193744, 0.113590784, 0.443206471]
+unresolved 23 [0.443246256, 0.113498455, 0.443246256]
+eigenvectors at 48 digits 26 (n 14)
+unresolved 27 [0.443229473, 0.113522853, 0.443229472]
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 50 (n 24)
+  curve 230: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 224: a4_fieldsolve: unresolved 10 [0.443283433, 0.113430249, 0.443272157]
+unresolved 17 [0.443148289, 0.113667393, 0.443169393]
+unresolved 22 [0.443242904, 0.113507933, 0.44324657]
+eigenvectors at 48 digits 26 (n 16)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 228: a4_fieldsolve: eigenvectors at 48 digits 15 (n 16)
+  curve 229: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+  curve 232: a4_fieldsolve: eigenvectors at 48 digits 34 (n 20)
+  curve 230: a4_fieldsolve: eigenvectors at 48 digits 30 (n 21)
+eigenvectors at 48 digits 50 (n 24)
+  curve 233: a4_fieldsolve: eigenvectors at 48 digits 32 (n 20)
+  curve 236: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 231: a4_fieldsolve: eigenvectors at 48 digits 27 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+  curve 238: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 239: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+unresolved sing [0.443245947, 0.113477848, 0.443263671]
+  curve 237: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 25 (n 16)
+eigenvectors at 48 digits 33 (n 23)
+eigenvectors at 48 digits 34 (n 27)
+eigenvectors at 48 digits 36 (n 23)
+eigenvectors at 48 digits 48 (n 15)
+eigenvectors at 48 digits 49 (n 27)
+eigenvectors at 48 digits 50 (n 32)
+  curve 236: a4_fieldsolve: eigenvectors at 48 digits 34 (n 26)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 49 (n 26)
+  curve 240: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 238: a4_fieldsolve: eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+unresolved 47 [0.442502753, 0.113631083, 0.443302229]
+  curve 239: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+  curve 243: a4_fieldsolve: eigenvectors at 48 digits 4 (n 4)
+  curve 241: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 20 (n 15)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 33 (n 23)
+eigenvectors at 48 digits 34 (n 27)
+eigenvectors at 48 digits 35 (n 23)
+eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 46 (n 23)
+eigenvectors at 48 digits 47 (n 32)
+eigenvectors at 48 digits 48 (n 15)
+eigenvectors at 48 digits 49 (n 27)
+eigenvectors at 48 digits 50 (n 32)
+  curve 244: a4_fieldsolve: eigenvectors at 48 digits 36 (n 15)
+eigenvectors at 48 digits 46 (n 15)
+  curve 245: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 247: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 240: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 49 (n 28)
+  curve 240/1081: 64 points in the chamber
+  curve 246: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 36 (n 23)
+eigenvectors at 48 digits 46 (n 23)
+  curve 245: a4_fieldsolve: eigenvectors at 48 digits 32 (n 26)
+eigenvectors at 48 digits 34 (n 21)
+  curve 247: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 32 (n 26)
+eigenvectors at 48 digits 36 (n 27)
+eigenvectors at 48 digits 46 (n 27)
+eigenvectors at 48 digits 49 (n 21)
+eigenvectors at 48 digits 50 (n 28)
+  curve 248: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 36 (n 23)
+  curve 249: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+  curve 252: a4_fieldsolve: unresolved 22 [0.443167976, 0.113604171, 0.44320305]
+unresolved 44 [0.443241919, 0.11350298, 0.443249641]
+  curve 253: a4_fieldsolve: unresolved 17 [0.443167976, 0.113604171, 0.44320305]
+unresolved 47 [0.443133493, 0.113651359, 0.443181322]
+unresolved 50 [0.443139151, 0.113643616, 0.443184887]
+  curve 256: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 254: a4_fieldsolve: eigenvectors at 48 digits 33 (n 32)
+  curve 255: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 45 (n 16)
+  curve 256: a4_fieldsolve: unresolved 8 [0.443215071, 0.113539722, 0.443232724]
+unresolved 16 [0.443198863, 0.113561902, 0.44322251]
+unresolved 17 [0.443241453, 0.113503618, 0.443249347]
+unresolved 22 [0.443139151, 0.113643616, 0.443184887]
+eigenvectors at 48 digits 24 (n 14)
+unresolved 25 [0.443246856, 0.113497583, 0.443246855]
+unresolved 27 [0.443187974, 0.113583184, 0.443187968]
+eigenvectors at 48 digits 31 (n 21)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 47 (n 24
+  curve 257: a4_fieldsolve: unresolved 16 [0.443138305, 0.113644775, 0.443184348]
+unresolved 17 [0.443249202, 0.113493014, 0.443254229]
+unresolved 22 [0.443133493, 0.113651359, 0.443181322]
+eigenvectors at 48 digits 23 (n 16)
+eigenvectors at 48 digits 24 (n 16)
+unresolved 25 [0.443225321, 0.113528891, 0.443225315]
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 50 (n 24)
+  curve 260: a4_fieldsolve: eigenvectors at 48 digits 46 (n 16)
+eigenvectors at 48 digits 50 (n 12)
+  curve 260/1081: 66 points in the chamber
+  curve 259: a4_fieldsolve: eigenvectors at 48 digits 49 (n 28)
+  curve 258: a4_fieldsolve: unresolved 8 [0.443241984, 0.113502891, 0.443249682]
+unresolved 10 [0.443301557, 0.113435648, 0.443225241]
+unresolved 16 [0.443198863, 0.113561902, 0.44322251]
+eigenvectors at 48 digits 24 (n 16)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 264: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 34 (n 28)
+  curve 265: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 24)
+  curve 270: a4_fieldsolve: eigenvectors at 48 digits 2 (n 4)
+  curve 271: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+eigenvectors at 48 digits crit (n 32)
+  curve 266: a4_fieldsolve: eigenvectors at 48 digits 15 (n 15)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 50 (n 24)
+  curve 273: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 274: a4_fieldsolve: unresolved sing [0.443260712, 0.113474839, 0.443262901]
+  curve 272: a4_fieldsolve: eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+eigenvectors at 48 digits 50 (n 32)
+  curve 273: a4_fieldsolve: eigenvectors at 48 digits 46 (n 32)
+  curve 274: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+unresolved 44 [0.443201466, 0.113486909, 0.443265992]
+eigenvectors at 48 digits 46 (n 32)
+unresolved 50 [0.442747684, 0.113578981, 0.443289644]
+  curve 279: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 280: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 275: a4_fieldsolve: eigenvectors at 48 digits 46 (n 32)
+  curve 276: a4_fieldsolve: eigenvectors at 48 digits 47 (n 32)
+  curve 281: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 280/1081: 34 points in the chamber
+  curve 285: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 287: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+eigenvectors at 48 digits crit (n 32)
+  curve 288: a4_fieldsolve: eigenvectors at 48 digits 1 (n 8)
+eigenvectors at 48 digits crit (n 32)
+  curve 285: a4_fieldsolve: eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 37 (n 16)
+  curve 288: a4_fieldsolve: eigenvectors at 48 digits 37 (n 16)
+  curve 287: a4_fieldsolve: unresolved 7 [8.8e-06, 0.999982401, 8.8e-06]
+eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 27)
+eigenvectors at 48 digits 50 (n 27)
+  curve 292: a4_fieldsolve: eigenvectors at 48 digits sing (n 16)
+  curve 293: a4_fieldsolve: eigenvectors at 48 digits sing (n 16)
+  curve 290: a4_fieldsolve: eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 50 (n 28)
+  curve 291: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 49 (n 31)
+  curve 292: a4_fieldsolve: unresolved 10 [0.443273197, 0.113442281, 0.443279831]
+unresolved 13 [0.443237242, 0.113512944, 0.443244606]
+unresolved 26 [0.443269191, 0.113448006, 0.443277165]
+unresolved 28 [0.443240525, 0.113504888, 0.443248762]
+eigenvectors at 48 digits 32 (n 28)
+unresolved 36 [0.44312028, 0.113424501, 0.443316489]
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 49 (n 27)
+  curve 293: a4_fieldsolve: unresolved 10 [0.44327273, 0.113443723, 0.443279066]
+unresolved 13 [0.443260514, 0.113477851, 0.443261171]
+unresolved 22 [0.443330564, 0.113314842, 0.443344642]
+unresolved 26 [0.443306025, 0.113295962, 0.443359914]
+unresolved 28 [0.443245311, 0.113498338, 0.443251778]
+unresolved 36 [0.443201079, 0.113452766, 0.443286064]
+eigenvectors at 48 digits 38 (n 16)
+unresolved 44 [0.443317974, 0.113344484, 0.443329437]
+unresolved 50 [0.443308572, 0.113366622, 0.443318082]
+  curve 299: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 294: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 49 (n 31)
+eigenvectors at 48 digits 50 (n 24)
+  curve 300: a4_fieldsolve: eigenvectors at 48 digits 47 (n 20)
+  curve 300/1081: 93 points in the chamber
+  curve 298: a4_fieldsolve: eigenvectors at 48 digits 36 (n 24)
+  curve 299: a4_fieldsolve: eigenvectors at 48 digits 44 (n 28)
+  curve 297: a4_fieldsolve: eigenvectors at 48 digits 36 (n 31)
+eigenvectors at 48 digits 46 (n 31)
+eigenvectors at 48 digits 50 (n 27)
+  curve 303: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 304: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 305: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+eigenvectors at 48 digits sing (n 16)
+  curve 306: a4_fieldsolve: eigenvectors at 48 digits 2 (n 7)
+eigenvectors at 48 digits sing (n 16)
+  curve 303: a4_fieldsolve: eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 46 (n 28)
+  curve 304: a4_fieldsolve: eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+  curve 308: a4_fieldsolve: eigenvectors at 48 digits 31 (n 12)
+eigenvectors at 48 digits 35 (n 16)
+unresolved 44 [0.44319333, 0.113557542, 0.443226015]
+unresolved 47 [0.443154893, 0.113603541, 0.443205663]
+eigenvectors at 48 digits 50 (n 16)
+  curve 305: a4_fieldsolve: unresolved 13 [0.44324372, 0.113503175, 0.443249218]
+unresolved 17 [0.443173039, 0.113631106, 0.443186404]
+unresolved 21 [0.443209456, 0.113564304, 0.443219288]
+unresolved 24 [0.443466439, 0.112968519, 0.44352421]
+unresolved 26 [0.44327916, 0.113406858, 0.443299559]
+unresolved 28 [0.443139151, 0.113643616, 0.443184887]
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 37 (n 16)
+eigenvectors at 48 digits 38 (n 14)
+eigenvectors at 48 digits 39 (n 14)
+  curve 310: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 306: a4_fieldsolve: unresolved 17 [0.44331297, 0.113356263, 0.443323396]
+eigenvectors at 48 digits 24 (n 16)
+unresolved 28 [0.443133493, 0.113651359, 0.443181322]
+eigenvectors at 48 digits 32 (n 24)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 38 (n 14)
+eigenvectors at 48 digits 39 (n 14)
+unresolved 45 [0.443154893, 0.113603541, 0.443205663]
+eigenvectors at 48 digits 49 (n 28)
+unresolved 50 [0.443278682, 0.113437002, 0.443281983]
+  curve 312: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 311: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 307: a4_fieldsolve: eigenvectors at 48 digits 23 (n 16)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 313: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 310: a4_fieldsolve: eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 312: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+  curve 311: a4_fieldsolve: eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 316: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 315: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 45 (n 12)
+  curve 313: a4_fieldsolve: eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 45 (n 16)
+eigenvectors at 48 digits 47 (n 20)
+  curve 317: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 318: a4_fieldsolve: unresolved 3 [0.443269067, 0.11344363, 0.443287304]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 11)
+  curve 319: a4_fieldsolve: unresolved 3 [0.443269067, 0.11344363, 0.443287304]
+eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 14)
+  curve 316: a4_fieldsolve: eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 50 (n 28)
+  curve 320: a4_fieldsolve: unresolved 3 [0.443269067, 0.11344363, 0.443287304]
+eigenvectors at 48 digits crit (n 32)
+  curve 317: a4_fieldsolve: eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 30 (n 21)
+eigenvectors at 48 digits 33 (n 24)
+unresolved 47 [0.443689884, 0.110830113, 0.445397146]
+eigenvectors at 48 digits 50 (n 28)
+  curve 321: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 318: a4_fieldsolve: unresolved 10 [0.443267857, 0.113449568, 0.443282576]
+eigenvectors at 48 digits 23 (n 14)
+eigenvectors at 48 digits 25 (n 14)
+unresolved 26 [0.443256233, 0.113506597, 0.44323717]
+eigenvectors at 48 digits 27 (n 14)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 47 (n 20)
+  curve 319: a4_fieldsolve: unresolved 10 [0.443269498, 0.113441515, 0.443288988]
+eigenvectors at 48 digits 23 (n 14)
+eigenvectors at 48 digits 27 (n 14)
+eigenvectors at 48 digits 30 (n 21)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 49 (n 28)
+eigenvectors at 48 digits 50 (n 20)
+  curve 321: a4_fieldsolve: eigenvectors at 48 digits 30 (n 21)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 35 (n 16)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 20)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 28)
+eigenvectors at 48 digits 50 (n 24)
+  curve 320: a4_fieldsolve: eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 33 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+  curve 320/1081: 103 points in the chamber
+  curve 327: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 325: a4_fieldsolve: eigenvectors at 48 digits 15 (n 16)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 47 (n 28)
+  curve 328: a4_fieldsolve: eigenvectors at 48 digits 32 (n 24)
+eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 49 (n 24)
+  curve 326: a4_fieldsolve: eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 47 (n 28)
+eigenvectors at 48 digits 50 (n 28)
+  curve 327: a4_fieldsolve: eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 49 (n 24)
+  curve 329: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 24)
+  curve 333: a4_fieldsolve: eigenvectors at 48 digits 0 (n 15)
+eigenvectors at 48 digits 2 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 28)
+  curve 331: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 332: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+unresolved sing [0.4428789, 0.113552713, 0.443282796]
+  curve 330: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 333: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 26)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 22 (n 26)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 26 (n 30)
+  curve 331: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 56
+  curve 330: a4_fieldsolve: eigenvectors at 48 digits 6 (n 16)
+eigenvectors at 48 digits 16 (n 30)
+eigenvectors at 48 digits 17 (n 32)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 32)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 56)
+eigenvectors at 48 digits 35 (n 56)
+eigenvectors at 48 digits 36 (n 56)
+eigenvectors at 48 digits 39 (n 30)
+eigenvectors at 48 digits 44 (n 60)
+eigenvectors at 48 digits 47 (n 60)
+eigenvectors at 48 digits 48 (n 3
+  curve 336: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 335: a4_fieldsolve: eigenvectors at 48 digits 44 (n 32)
+  curve 332: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 31 (n 45)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 56
+  curve 337: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 336: a4_fieldsolve: unresolved 47 [-0.0, 1.447e-06, 0.0]
+  curve 337: a4_fieldsolve: eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 33 (n 27)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 27)
+  curve 338: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+  curve 340: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 44)
+  curve 334: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 339: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 34)
+  curve 340: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 6 (n 16)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 11 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 14 (n 13)
+eigenvectors at 48 digits 16 (n 26)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+  curve 340/1081: 115 points in the chamber
+  curve 338: a4_fieldsolve: eigenvectors at 48 digits 5 (n 14)
+eigenvectors at 48 digits 6 (n 16)
+eigenvectors at 48 digits 8 (n 13)
+eigenvectors at 48 digits 9 (n 14)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 12 (n 12)
+eigenvectors at 48 digits 16 (n 26)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 26)
+eigenvectors at 48 digits 22 (n 26)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 25 (n 26)
+
+  curve 342: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 334: a4_fieldsolve: eigenvectors at 48 digits 15 (n 28)
+eigenvectors at 48 digits 17 (n 32)
+eigenvectors at 48 digits 19 (n 32)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 32)
+eigenvectors at 48 digits 25 (n 32)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 30 (n 42)
+eigenvectors at 48 digits 31 (n 45)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 56)
+eigenvectors at 48 digits 35 (n 56)
+eigenvectors at 48 digits 37 (n 
+  curve 343: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 339: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 11 (n 16)
+eigenvectors at 48 digits 12 (n 14)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+  curve 342: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 35 (n 40)
+eigenvectors at 48 digits 38 (n 24)
+eigenvectors at 48 digits 48 (n 24)
+eigenvectors at 48 digits 49 (n 43)
+  curve 344: a4_fieldsolve: unresolved 35 [0.443310408, 0.113401075, 0.443288517]
+  curve 343: a4_fieldsolve: eigenvectors at 48 digits 21 (n 22)
+eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 36 (n 44)
+eigenvectors at 48 digits 47 (n 44)
+eigenvectors at 48 digits 49 (n 48)
+  curve 341: a4_fieldsolve: unresolved 3 [0.443310408, 0.113401075, 0.443288517]
+eigenvectors at 48 digits crit (n 96)
+  curve 341: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 12 (n 14)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 31 (n 45)
+eigenvectors at 48 digits 33 (n 5
+  curve 348: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 43)
+  curve 345: a4_fieldsolve: eigenvectors at 48 digits 2 (n 15)
+  curve 348: a4_fieldsolve: eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 7 (n 14)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 26)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 26)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 26)
+eigenvectors at 48 digits 20 (n 29)
+eigenvectors at 48 digits 21 (n 28)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 28
+  curve 349: a4_fieldsolve: eigenvectors at 48 digits 15 (n 16)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 28 (n 16)
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 350: a4_fieldsolve: eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+  curve 351: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 351: a4_fieldsolve: eigenvectors at 48 digits 20 (n 15)
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 33 (n 27)
+eigenvectors at 48 digits 34 (n 31)
+eigenvectors at 48 digits 35 (n 27)
+eigenvectors at 48 digits 36 (n 27)
+eigenvectors at 48 digits 43 (n 15)
+eigenvectors at 48 digits 49 (n 30)
+  curve 346: a4_fieldsolve: unresolved 18 [0.443272261, 0.113416002, 0.443309853]
+unresolved 19 [0.443586158, 0.111474922, 0.444875801]
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+unresolved 27 [0.443331944, 0.113048805, 0.443605599]
+eigenvectors at 48 digits 29 (n 32)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 60)
+eigenvectors at 48 digits 35 (n 48)
+eigenvectors at 48 digits 36 (n 52)
+eigenvectors a
+  curve 345: a4_fieldsolve: eigenvectors at 48 digits 15 (n 29)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 29 (n 32)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 60)
+eigenvectors at 48 digits 36 (n 52)
+eigenvectors at 48 digits 38 (n 32)
+eigenvectors at 48 digits 39 (n 28)
+eigenvectors at 48 digits 43 (n 32)
+eigenvectors at 48 digits 44 (n 
+  curve 347: a4_fieldsolve: eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 29 (n 32)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 60)
+eigenvectors at 48 digits 36 (n 52)
+eigenvectors at 48 digits 42 (n 32)
+eigenvectors at 48 digits 47 (n 48)
+eigenvectors at 48 digits 48 (n 30)
+eigenvectors at 48 digits 49 (n 63)
+  curve 355: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+eigenvectors at 48 digits 3 (n 12)
+eigenvectors at 48 digits sing (n 43)
+  curve 354: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 21)
+  curve 353: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 24)
+  curve 355: a4_fieldsolve: eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 25)
+eigenvectors at 48 digits 16 (n 26)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 26)
+eigenvectors at 48 digits 20 (n 29)
+eigenvectors at 48 digits 21 (n 28)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 28 (n 28)
+eigenvectors at 48 digits 29 (n 3
+  curve 352: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 14)
+  curve 356: a4_fieldsolve: eigenvectors at 48 digits 18 (n 22)
+eigenvectors at 48 digits 19 (n 22)
+eigenvectors at 48 digits 23 (n 24)
+eigenvectors at 48 digits 33 (n 44)
+eigenvectors at 48 digits 36 (n 36)
+eigenvectors at 48 digits 48 (n 24)
+  curve 357: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 354: a4_fieldsolve: eigenvectors at 48 digits 4 (n 15)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 12 (n 16)
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 27)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 29)
+eigenvectors at 48 digits 21 (n 28)
+eigenvectors at 48 digits 23 (n 32)
+eigenvectors at 48 digits 25 (n 32)
+eigenvectors at 48 digits 28 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 30 (n 42
+  curve 358: a4_fieldsolve: eigenvectors at 48 digits 3 (n 10)
+  curve 353: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 11 (n 15)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 29)
+eigenvectors at 48 digits 16 (n 30)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 31)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 22 (n 32)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 24 (n 30
+  curve 357: a4_fieldsolve: eigenvectors at 48 digits 23 (n 24)
+eigenvectors at 48 digits 33 (n 48)
+unresolved 37 [0.0, 2.319e-06, 0.0]
+eigenvectors at 48 digits 49 (n 48)
+eigenvectors at 48 digits 50 (n 40)
+  curve 352: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 15)
+unresolved 7 [1.3378e-05, 0.999973245, 1.3378e-05]
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 29)
+eigenvectors at 48 digits 17 (n 31)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 31)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 25 (n 31)
+eigenvectors at 48 digits 28 (n 30)
+eigenvectors at 48 
+  curve 361: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 9)
+  curve 360: a4_fieldsolve: unresolved 8 [0.443230094, 0.113513546, 0.44324548]
+unresolved 16 [0.443230372, 0.113513214, 0.443245626]
+eigenvectors at 48 digits 22 (n 16)
+unresolved 25 [0.443227247, 0.113526094, 0.443227239]
+unresolved 27 [0.443227144, 0.113526241, 0.443227142]
+eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 47 (n 28)
+  curve 360/1081: 91 points in the chamber
+  curve 362: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 361: a4_fieldsolve: unresolved 35 [0.443114627, 0.113504614, 0.443270516]
+eigenvectors at 48 digits 36 (n 32)
+  curve 362: a4_fieldsolve: eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 46 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 27)
+  curve 358: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 5 (n 13)
+eigenvectors at 48 digits 7 (n 12)
+eigenvectors at 48 digits 8 (n 13)
+eigenvectors at 48 digits 9 (n 14)
+eigenvectors at 48 digits 10 (n 15)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 16)
+unresolved 15 [2.3208e-05, 0.999946892, 2.3208e-05]
+unresolved 17 [0.443616884, 0.112594849, 0.443717308]
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 28)
+unresolved 19 [0.407145973, 0.235133349
+  curve 359: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 365: a4_fieldsolve: unresolved 3 [0.443283437, 0.113373091, 0.443343472]
+eigenvectors at 48 digits crit (n 96)
+unresolved crit [0.39601625, 0.272623645, 0.319864876]
+eigenvectors at 48 digits sing (n 20)
+  curve 364: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+unresolved sing [0.442767791, 0.113575306, 0.443288621]
+unresolved sing [0.443264046, 0.113471705, 0.443263815]
+  curve 363: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 359: a4_fieldsolve: eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 15 (n 29)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 56)
+eigenvectors at 48 digits 42 (n 32)
+eigenvectors at 48 digits 43 (n 32)
+eigenvectors at 48 digits 44 (n 
+  curve 365: a4_fieldsolve: eigenvectors at 48 digits 8 (n 15)
+unresolved 10 [0.443270377, 0.113437199, 0.443292424]
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 26)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 24 (n 32)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 26 (n 32)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at
+  curve 367: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 366: a4_fieldsolve: eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits sing (n 32)
+  curve 364: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 34 (n 60)
+eigenvectors at 48 digits 35 (n 56)
+eigenvectors at 48 digits 36 (n 6
+  curve 363: a4_fieldsolve: eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 16 (n 29)
+eigenvectors at 48 digits 17 (n 29)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 23 (n 29)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 25 (n 29)
+eigenvectors at 48 digits 26 (n 32)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 31 (n 48
+  curve 368: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 369: a4_fieldsolve: eigenvectors at 48 digits 2 (n 15)
+eigenvectors at 48 digits 3 (n 10)
+  curve 367: a4_fieldsolve: eigenvectors at 48 digits 34 (n 44)
+eigenvectors at 48 digits 36 (n 40)
+eigenvectors at 48 digits 44 (n 40)
+  curve 368: a4_fieldsolve: eigenvectors at 48 digits 34 (n 44)
+eigenvectors at 48 digits 36 (n 40)
+eigenvectors at 48 digits 49 (n 48)
+  curve 371: a4_fieldsolve: unresolved 8 [0.443147995, 0.113611794, 0.443202014]
+unresolved 16 [0.443226888, 0.113517383, 0.443243782]
+unresolved 22 [0.443154893, 0.113603541, 0.443205663]
+unresolved 27 [0.443213321, 0.113546337, 0.443213317]
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 50 (n 28)
+  curve 372: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 9)
+  curve 372: a4_fieldsolve: unresolved 35 [0.442655519, 0.113598196, 0.443294604]
+eigenvectors at 48 digits 46 (n 32)
+  curve 373: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+unresolved sing [0.443256776, 0.113475641, 0.443263107]
+  curve 373: a4_fieldsolve: eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 38 (n 16)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 50 (n 24)
+  curve 366: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+unresolved 8 [0.443170767, 0.113493038, 0.443267672]
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 15)
+eigenvectors at 48 digits 15 (n 29)
+eigenvectors at 48 digits 16 (n 24)
+unresolved 17 [0.443218333, 0.113483446, 0.44326513]
+eigenvectors at 48 digits 21 (n 28)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 27 (n 30)
+  curve 369: a4_fieldsolve: eigenvectors at 48 digits 4 (n 15)
+eigenvectors at 48 digits 5 (n 13)
+eigenvectors at 48 digits 7 (n 12)
+eigenvectors at 48 digits 8 (n 13)
+eigenvectors at 48 digits 9 (n 14)
+eigenvectors at 48 digits 10 (n 15)
+eigenvectors at 48 digits 11 (n 15)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 16)
+eigenvectors at 48 digits 16 (n 18)
+eigenvectors at 48 digits 17 (n 18)
+eigenvectors at 48 digits 18 (n 28)
+unresolved 18 [0.430545824, 0.156311321, 0.410048777]
+eigenvectors at 48 
+  curve 370: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 376: a4_fieldsolve: unresolved 3 [0.443283437, 0.113373091, 0.443343472]
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 20)
+  curve 375: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+unresolved sing [0.443263432, 0.113473033, 0.443263314]
+  curve 370: a4_fieldsolve: eigenvectors at 48 digits 8 (n 16)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 29 (n 32)
+eigenvectors at 48 digits 30 (n 42)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 35 (n 48)
+eigenvectors at 48 digits 39 (n 2
+  curve 374: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 376: a4_fieldsolve: eigenvectors at 48 digits 8 (n 15)
+unresolved 10 [0.443267128, 0.113453144, 0.443279728]
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 32 (n 56)
+eigenvectors at 48 digits 35 (n 52)
+eigenvectors at 48 digits 37 (n 32)
+eigenvectors at 48 digits 42 (n 30)
+eigenvectors at 48 digits 44 (n 56)
+eigenvectors at 48 digits 46 (n 60)
+eigenvectors at
+  curve 377: a4_fieldsolve: eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits sing (n 32)
+  curve 378: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 378: a4_fieldsolve: eigenvectors at 48 digits 17 (n 22)
+eigenvectors at 48 digits 19 (n 22)
+eigenvectors at 48 digits 23 (n 24)
+eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 35 (n 40)
+eigenvectors at 48 digits 36 (n 40)
+  curve 375: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 26 (n 32)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 30 (n 48)
+eigenvectors at 48 digits 31 (n 4
+  curve 374: a4_fieldsolve: eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 29)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 25 (n 29)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 59)
+eigenvectors at 48 digits 35 (n 59)
+eigenvectors at 48 digits 36 (n 
+  curve 381: a4_fieldsolve: unresolved 10 [0.443278473, 0.11348936, 0.443209382]
+unresolved 16 [0.443230372, 0.113513214, 0.443245626]
+unresolved 22 [0.44319333, 0.113557542, 0.443226015]
+eigenvectors at 48 digits 30 (n 24)
+eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 47 (n 32)
+eigenvectors at 48 digits 50 (n 32)
+  curve 382: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+eigenvectors at 48 digits sing (n 8)
+  curve 379: a4_fieldsolve: eigenvectors at 48 digits 17 (n 20)
+eigenvectors at 48 digits 32 (n 44)
+eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 45 (n 24)
+eigenvectors at 48 digits 48 (n 24)
+  curve 383: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 382: a4_fieldsolve: unresolved 10 [0.443271487, 0.113471824, 0.443246752]
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 39 (n 16)
+eigenvectors at 48 digits 46 (n 32)
+  curve 383: a4_fieldsolve: unresolved 10 [0.443365843, 0.113208764, 0.443365887]
+eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 32 (n 28)
+eigenvectors at 48 digits 33 (n 24)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 47 (n 24)
+eigenvectors at 48 digits 49 (n 27)
+eigenvectors at 48 digits 50 (n 24)
+  curve 377: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 15)
+eigenvectors at 48 digits 21 (n 28)
+eigenvectors at 48 digits 23 (n 28)
+unresolved 23 [0.366795031, 0.371054855, 0.243545271]
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+unresolved 25 [0.392295942, 0.285155442, 0.310148224]
+eigenvectors at 48 digits 26 (n 32)
+eigenvectors at 48 digits 27 (n 30)
+unresolved 27 [0.384082226, 0.312
+  curve 380: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 386: a4_fieldsolve: unresolved 3 [0.443283437, 0.113373091, 0.443343472]
+eigenvectors at 48 digits crit (n 96)
+  curve 384: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 385: a4_fieldsolve: eigenvectors at 48 digits crit (n 96)
+  curve 380: a4_fieldsolve: unresolved 16 [0.44310047, 0.113417473, 0.443324026]
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 29)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 32 (n 60)
+eigenvectors at 48 digits 33 (n 60)
+eigenvectors at 48 digits 34 (n 60)
+eigenvectors at 48 digits 35 (n 52)
+eigenvectors at 48 digits 43 (n 32)
+eigenvectors at 48 digits 46 (n 52)
+eigenvectors at
+  curve 380/1081: 157 points in the chamber
+  curve 386: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 22 (n 28)
+eigenvectors at 48 digits 23 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 31 (n 45)
+eigenvectors at 48 digits 33 (n 60
+  curve 388: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 384: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+unresolved 7 [0.44328011, 0.113429778, 0.44328011]
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 16 (n 29)
+eigenvectors at 48 digits 17 (n 29)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 23 (n 29)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 25 (n 29)
+eigenvectors at 48 digits 27 (n 28)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 
+  curve 389: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 385: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 26 (n 32)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 31 (n 4
+  curve 388: a4_fieldsolve: eigenvectors at 48 digits 20 (n 21)
+eigenvectors at 48 digits 27 (n 23)
+eigenvectors at 48 digits 39 (n 22)
+eigenvectors at 48 digits 45 (n 24)
+eigenvectors at 48 digits 49 (n 47)
+eigenvectors at 48 digits 50 (n 40)
+  curve 389: a4_fieldsolve: eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 46 (n 40)
+eigenvectors at 48 digits 47 (n 36)
+eigenvectors at 48 digits 48 (n 24)
+eigenvectors at 48 digits 49 (n 48)
+  curve 390: a4_fieldsolve: eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 392: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 391: a4_fieldsolve: eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 50 (n 32)
+  curve 392: a4_fieldsolve: eigenvectors at 48 digits 32 (n 32)
+eigenvectors at 48 digits 43 (n 15)
+eigenvectors at 48 digits 46 (n 27)
+  curve 387: a4_fieldsolve: eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits sing (n 29)
+  curve 394: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 38)
+  curve 395: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 36)
+  curve 393: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 18)
+  curve 387: a4_fieldsolve: eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 7 (n 13)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 16)
+eigenvectors at 48 digits 16 (n 24)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+  curve 395: a4_fieldsolve: eigenvectors at 48 digits 4 (n 15)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 22)
+eigenvectors at 48 digits 21 (n 26)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 28)
+eigenvectors at 48 digits 25 (n 32)
+eigenvectors at 48 digits 28 (n 28)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 30 (n 42)
+eigenvectors at 48 digits 32 (n 56)
+eigenvectors at 48 digits 33 (n 44
+  curve 397: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 394: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 11 (n 15)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 14)
+eigenvectors at 48 digits 15 (n 24)
+eigenvectors at 48 digits 16 (n 26)
+eigenvectors at 48 digits 17 (n 28)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 26)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 23 (n 24)
+eigenvectors at 48 digits 24 (n 30
+  curve 398: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 396: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits 3 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 49)
+  curve 397: a4_fieldsolve: eigenvectors at 48 digits 47 (n 40)
+  curve 393: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 16 (n 31)
+eigenvectors at 48 digits 17 (n 31)
+eigenvectors at 48 digits 18 (n 30)
+eigenvectors at 48 digits 19 (n 30)
+eigenvectors at 48 digits 20 (n 30)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 23 (n 31)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 25 (n 31)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 28 (n 30)
+eigenvectors at 48 digits 29 (n 30
+  curve 400/1081: 43 points in the chamber
+  curve 398: a4_fieldsolve: eigenvectors at 48 digits 32 (n 44)
+eigenvectors at 48 digits 33 (n 48)
+  curve 401: a4_fieldsolve: eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+  curve 402: a4_fieldsolve: eigenvectors at 48 digits 34 (n 32)
+eigenvectors at 48 digits 35 (n 32)
+eigenvectors at 48 digits 36 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 405: a4_fieldsolve: eigenvectors at 48 digits 44 (n 24)
+  curve 403: a4_fieldsolve: eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 35 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 406: a4_fieldsolve: eigenvectors at 48 digits 22 (n 12)
+eigenvectors at 48 digits 47 (n 24)
+  curve 404: a4_fieldsolve: eigenvectors at 48 digits 22 (n 16)
+unresolved 23 [0.443219788, 0.113536935, 0.443219784]
+unresolved 25 [0.443189952, 0.113580326, 0.443189917]
+eigenvectors at 48 digits 33 (n 32)
+eigenvectors at 48 digits 34 (n 28)
+eigenvectors at 48 digits 36 (n 28)
+eigenvectors at 48 digits 44 (n 32)
+eigenvectors at 48 digits 46 (n 32)
+eigenvectors at 48 digits 49 (n 32)
+  curve 408: a4_fieldsolve: eigenvectors at 48 digits 18 (n 14)
+eigenvectors at 48 digits 31 (n 24)
+  curve 409: a4_fieldsolve: eigenvectors at 48 digits 18 (n 14)
+  curve 410: a4_fieldsolve: eigenvectors at 48 digits 32 (n 20)
+eigenvectors at 48 digits 33 (n 20)
+eigenvectors at 48 digits 49 (n 20)
+  curve 411: a4_fieldsolve: eigenvectors at 48 digits 2 (n 8)
+  curve 412: a4_fieldsolve: eigenvectors at 48 digits crit (n 32)
+  curve 411: a4_fieldsolve: eigenvectors at 48 digits 44 (n 28)
+unresolved 50 [-1e-09, 5.831e-06, 1e-09]
+  curve 413: a4_fieldsolve: eigenvectors at 48 digits 31 (n 24)
+eigenvectors at 48 digits 44 (n 28)
+eigenvectors at 48 digits 46 (n 31)
+  curve 412: a4_fieldsolve: eigenvectors at 48 digits 32 (n 27)
+eigenvectors at 48 digits 44 (n 27)
+eigenvectors at 48 digits 46 (n 30)
+eigenvectors at 48 digits 50 (n 27)
+  curve 396: a4_fieldsolve: eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 13 (n 13)
+eigenvectors at 48 digits 16 (n 24)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 20 (n 22)
+eigenvectors at 48 digits 21 (n 26)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 30)
+eigenvectors at 48 digits 27 (n 32)
+eigenvectors at 48 digits 28 (n 26)
+eigenvectors at 48 digits 29 (n 30)
+eigenvectors at 48 digits 30 (n 3
+  curve 414: a4_fieldsolve: eigenvectors at 48 digits 32 (n 24)
+eigenvectors at 48 digits 46 (n 24)
+  curve 415: a4_fieldsolve: eigenvectors at 48 digits 34 (n 24)
+eigenvectors at 48 digits 35 (n 24)
+eigenvectors at 48 digits 44 (n 24)
+eigenvectors at 48 digits 47 (n 24)
+  curve 418: a4_fieldsolve: eigenvectors at 48 digits crit (n 58)
+  curve 419: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 416: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 45)
+  curve 419: a4_fieldsolve: eigenvectors at 48 digits 20 (n 24)
+eigenvectors at 48 digits 32 (n 48)
+eigenvectors at 48 digits 34 (n 48)
+eigenvectors at 48 digits 42 (n 24)
+eigenvectors at 48 digits 44 (n 48)
+eigenvectors at 48 digits 46 (n 48)
+eigenvectors at 48 digits 50 (n 48)
+  curve 420/1081: 98 points in the chamber
+  curve 418: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 20 (n 23)
+eigenvectors at 48 digits 33 (n 43)
+eigenvectors at 48 digits 44 (n 47)
+  curve 417: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 26)
+  curve 421: a4_fieldsolve: eigenvectors at 48 digits 1 (n 14)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 49)
+  curve 422: a4_fieldsolve: eigenvectors at 48 digits 1 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 41)
+  curve 416: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 11 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 14 (n 14)
+eigenvectors at 48 digits 16 (n 28)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+
+  curve 423: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 421: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 5 (n 15)
+eigenvectors at 48 digits 6 (n 13)
+eigenvectors at 48 digits 8 (n 15)
+eigenvectors at 48 digits 9 (n 15)
+eigenvectors at 48 digits 10 (n 16)
+eigenvectors at 48 digits 11 (n 16)
+eigenvectors at 48 digits 12 (n 15)
+eigenvectors at 48 digits 14 (n 16)
+eigenvectors at 48 digits 17 (n 30)
+eigenvectors at 48 digits 18 (n 26)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 24)
+eigenvectors at 48 digits 21 (n 30)
+e
+  curve 423: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 20 (n 24)
+unresolved 31 [1.0717e-05, 0.000108276, 1.7003e-05]
+eigenvectors at 48 digits 32 (n 44)
+eigenvectors at 48 digits 34 (n 44)
+eigenvectors at 48 digits 35 (n 44)
+eigenvectors at 48 digits 43 (n 24)
+eigenvectors at 48 digits 46 (n 44)
+eigenvectors at 48 digits 47 (n 48)
+eigenvectors at 48 digits 49 (n 44)
+  curve 424: a4_fieldsolve: eigenvectors at 48 digits 3 (n 12)
+eigenvectors at 48 digits crit (n 60)
+  curve 417: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 16 (n 29)
+eigenvectors at 48 digits 17 (n 29)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 28)
+eigenvectors at 48 digits 20 (n 28)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 23 (n 29)
+eigenvectors at 48 digits 24 (n 31)
+eigenvectors at 48 digits 28 (n 30)
+eigenvectors at 48 digits 29 (n 28)
+eigenvectors at 48 digits 30 (n 45
+  curve 422: a4_fieldsolve: eigenvectors at 48 digits 4 (n 14)
+eigenvectors at 48 digits 6 (n 14)
+eigenvectors at 48 digits 11 (n 15)
+eigenvectors at 48 digits 16 (n 24)
+eigenvectors at 48 digits 18 (n 28)
+eigenvectors at 48 digits 19 (n 26)
+eigenvectors at 48 digits 20 (n 24)
+eigenvectors at 48 digits 21 (n 30)
+eigenvectors at 48 digits 22 (n 30)
+eigenvectors at 48 digits 24 (n 30)
+eigenvectors at 48 digits 25 (n 28)
+eigenvectors at 48 digits 27 (n 30)
+eigenvectors at 48 digits 28 (n 30)
+eigenvectors at 48 digits 29 (n 28
+  curve 426: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 427: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 425: a4_fieldsolve: eigenvectors at 48 digits 2 (n 15)
+eigenvectors at 48 digits crit (n 96)
+eigenvectors at 48 digits sing (n 44)
+  curve 424: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 20 (n 24)
+eigenvectors at 48 digits 22 (n 24)
+unresolved 30 [1.0717e-05, 0.000108276, 1.7003e-05]
+eigenvectors at 48 digits 32 (n 48)
+eigenvectors at 48 digits 34 (n 48)
+eigenvectors at 48 digits 35 (n 48)
+eigenvectors at 48 digits 36 (n 48)
+eigenvectors at 48 digits 44 (n 48)
+eigenvectors at 48 digits 46 (n 48)
+eigenvectors at 48 digits 47 (n 48)
+  curve 428: a4_fieldsolve: unresolved 44 [0.443283437, 0.113373091, 0.443343472]
+unresolved 47 [0.443283437, 0.113373091, 0.443343472]
+unresolved 50 [0.443283437, 0.113373091, 0.443343472]
+  curve 426: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 21 (n 22)
+eigenvectors at 48 digits 31 (n 32)
+eigenvectors at 48 digits 33 (n 44)
+eigenvectors at 48 digits 35 (n 40)
+eigenvectors at 48 digits 49 (n 44)
+  curve 427: a4_fieldsolve: eigenvectors at 48 digits 19 (n 24)
+eigenvectors at 48 digits 20 (n 22)
+eigenvectors at 48 digits 30 (n 32)
+eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 35 (n 44)
+eigenvectors at 48 digits 37 (n 24)
+eigenvectors at 48 digits 39 (n 22)
+eigenvectors at 48 digits 48 (n 24)
+eigenvectors at 48 digits 49 (n 48)
+eigenvectors at 48 digits 50 (n 44)
+  curve 430: a4_fieldsolve: eigenvectors at 48 digits crit (n 60)
+  curve 429: a4_fieldsolve: eigenvectors at 48 digits 19 (n 22)
+eigenvectors at 48 digits 47 (n 40)
+  curve 425: a4_fieldsolve: eigenvectors at 48 digits 4 (n 15)
+eigenvectors at 48 digits 6 (n 15)
+eigenvectors at 48 digits 18 (n 24)
+eigenvectors at 48 digits 20 (n 16)
+eigenvectors at 48 digits 21 (n 26)
+eigenvectors at 48 digits 23 (n 26)
+eigenvectors at 48 digits 28 (n 28)
+eigenvectors at 48 digits 29 (n 28)
+eigenvectors at 48 digits 30 (n 42)
+eigenvectors at 48 digits 31 (n 45)
+eigenvectors at 48 digits 32 (n 52)
+eigenvectors at 48 digits 36 (n 36)
+eigenvectors at 48 digits 37 (n 32)
+eigenvectors at 48 digits 39 (n 18
+  curve 430: a4_fieldsolve: eigenvectors at 48 digits 19 (n 22)
+eigenvectors at 48 digits 20 (n 22)
+eigenvectors at 48 digits 32 (n 44)
+eigenvectors at 48 digits 33 (n 48)
+eigenvectors at 48 digits 48 (n 24)
+  curve 435: a4_fieldsolve: unresolved 32 [0.443259215, 0.113479159, 0.4432612]
+  curve 440/1081: 61 points in the chamber
+  curve 443: a4_fieldsolve: unresolved 47 [0.443270976, 0.113449141, 0.443276194]
+  curve 449: a4_fieldsolve: unresolved 44 [0.443241984, 0.113502891, 0.443249682]
+unresolved 50 [0.443215071, 0.113539722, 0.443232724]
+  curve 445: a4_fieldsolve: eigenvectors at 48 digits 46 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 451: a4_fieldsolve: eigenvectors at 48 digits 44 (n 8)
+  curve 447: a4_fieldsolve: eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 34 (n 16)
+  curve 458: a4_fieldsolve: eigenvectors at 48 digits 43 (n 4)
+  curve 456: a4_fieldsolve: unresolved 33 [0.443259716, 0.113474095, 0.443263373]
+  curve 460/1081: 0 points in the chamber
+  curve 452: a4_fieldsolve: unresolved 47 [0.443080976, 0.113410846, 0.443331225]
+  curve 457: a4_fieldsolve: unresolved 35 [0.443208471, 0.113485546, 0.443265601]
+unresolved 48 [0.443256093, 0.113475781, 0.443263142]
+  curve 466: a4_fieldsolve: eigenvectors at 48 digits 32 (n 8)
+eigenvectors at 48 digits 33 (n 8)
+eigenvectors at 48 digits 34 (n 8)
+eigenvectors at 48 digits 35 (n 8)
+eigenvectors at 48 digits 36 (n 8)
+eigenvectors at 48 digits 44 (n 8)
+eigenvectors at 48 digits 46 (n 8)
+eigenvectors at 48 digits 47 (n 8)
+eigenvectors at 48 digits 49 (n 8)
+eigenvectors at 48 digits 50 (n 8)
+  curve 467: a4_fieldsolve: unresolved 34 [0.443261764, 0.113474131, 0.443263262]
+unresolved 50 [0.443201454, 0.113457452, 0.443290798]
+  curve 469: a4_fieldsolve: unresolved 44 [0.443277432, 0.11340257, 0.443319998]
+unresolved 47 [0.443277432, 0.11340257, 0.443319998]
+unresolved 50 [0.443277432, 0.11340257, 0.443319998]
+  curve 474: a4_fieldsolve: eigenvectors at 48 digits 32 (n 12)
+eigenvectors at 48 digits 44 (n 12)
+eigenvectors at 48 digits 46 (n 12)
+eigenvectors at 48 digits 49 (n 12)
+eigenvectors at 48 digits 50 (n 12)
+  curve 480/1081: 0 points in the chamber
+  curve 481: a4_fieldsolve: eigenvectors at 48 digits 2 (n 3)
+  curve 481: a4_fieldsolve: eigenvectors at 48 digits 16 (n 6)
+eigenvectors at 48 digits 18 (n 6)
+eigenvectors at 48 digits 33 (n 12)
+eigenvectors at 48 digits 49 (n 12)
+  curve 500/1081: 3 points in the chamber
+  curve 520/1081: 34 points in the chamber
+  curve 526: a4_fieldsolve: eigenvectors at 48 digits 49 (n 12)
+  curve 527: a4_fieldsolve: eigenvectors at 48 digits 42 (n 6)
+  curve 534: a4_fieldsolve: unresolved 44 [0.443283433, 0.113430249, 0.443272157]
+  curve 538: a4_fieldsolve: unresolved 44 [0.443396139, 0.1130625, 0.443481266]
+  curve 528: a4_fieldsolve: eigenvectors at 48 digits 49 (n 16)
+  curve 540: a4_fieldsolve: unresolved 44 [0.443274982, 0.113436769, 0.443282754]
+  curve 540/1081: 36 points in the chamber
+  curve 539: a4_fieldsolve: eigenvectors at 48 digits 33 (n 11)
+eigenvectors at 48 digits 34 (n 11)
+eigenvectors at 48 digits 36 (n 11)
+eigenvectors at 48 digits 49 (n 11)
+  curve 531: a4_fieldsolve: eigenvectors at 48 digits 22 (n 8)
+eigenvectors at 48 digits 27 (n 8)
+  curve 542: a4_fieldsolve: eigenvectors at 48 digits 32 (n 8)
+  curve 541: a4_fieldsolve: unresolved 47 [0.443233436, 0.113518682, 0.443241898]
+  curve 549: a4_fieldsolve: unresolved 32 [0.443263443, 0.113473208, 0.443263235]
+  curve 533: a4_fieldsolve: unresolved 44 [0.44328011, 0.113429778, 0.44328011]
+  curve 550: a4_fieldsolve: eigenvectors at 48 digits 22 (n 6)
+eigenvectors at 48 digits 39 (n 6)
+eigenvectors at 48 digits 47 (n 12)
+  curve 559: a4_fieldsolve: unresolved 22 [0.443258901, 0.113480283, 0.443260023]
+unresolved 44 [0.443245075, 0.113501132, 0.443250182]
+unresolved 47 [0.443260514, 0.113477851, 0.443261171]
+unresolved 50 [0.443237242, 0.113512944, 0.443244606]
+  curve 560/1081: 31 points in the chamber
+  curve 557: a4_fieldsolve: unresolved 47 [0.443265082, 0.113463183, 0.443271736]
+  curve 564: a4_fieldsolve: unresolved 44 [0.443301557, 0.113435648, 0.443225241]
+  curve 567: a4_fieldsolve: unresolved 47 [0.44319867, 0.113508206, 0.443248694]
+unresolved 50 [0.443193309, 0.113511031, 0.443247515]
+  curve 570: a4_fieldsolve: eigenvectors at 48 digits 50 (n 12)
+  curve 568: a4_fieldsolve: eigenvectors at 48 digits 20 (n 6)
+eigenvectors at 48 digits 22 (n 6)
+eigenvectors at 48 digits 39 (n 6)
+  curve 571: a4_fieldsolve: eigenvectors at 48 digits 36 (n 16)
+  curve 574: a4_fieldsolve: eigenvectors at 48 digits 19 (n 6)
+eigenvectors at 48 digits 21 (n 6)
+eigenvectors at 48 digits 22 (n 6)
+eigenvectors at 48 digits 39 (n 6)
+eigenvectors at 48 digits 44 (n 12)
+  curve 580/1081: 62 points in the chamber
+  curve 581: a4_fieldsolve: unresolved 44 [0.443271487, 0.113471824, 0.443246752]
+  curve 558: a4_fieldsolve: eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 585: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 34 (n 16)
+eigenvectors at 48 digits 49 (n 16)
+  curve 592: a4_fieldsolve: unresolved 44 [0.443247964, 0.113496776, 0.443252238]
+unresolved 50 [0.443246491, 0.113498996, 0.44325119]
+  curve 598: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 33 (n 16)
+  curve 600: a4_fieldsolve: unresolved 44 [0.443230372, 0.113513214, 0.443245626]
+unresolved 47 [0.443226888, 0.113517383, 0.443243782]
+unresolved 50 [0.443230372, 0.113513214, 0.443245626]
+  curve 600/1081: 91 points in the chamber
+  curve 602: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 33 (n 16)
+unresolved 47 [0.443267128, 0.113453144, 0.443279728]
+  curve 614: a4_fieldsolve: unresolved 47 [0.443269498, 0.113441515, 0.443288988]
+unresolved 50 [0.443267857, 0.113449568, 0.443282576]
+  curve 618: a4_fieldsolve: unresolved 33 [0.443263599, 0.113472821, 0.443263384]
+  curve 620/1081: 62 points in the chamber
+  curve 624: a4_fieldsolve: unresolved 47 [0.443441125, 0.113031359, 0.443491758]
+  curve 627: a4_fieldsolve: eigenvectors at 48 digits 22 (n 4)
+  curve 626: a4_fieldsolve: unresolved 47 [0.130559768, 0.177209581, 0.459578673]
+unresolved 50 [0.130553788, 0.177210995, 0.459579432]
+unresolved 50 [0.130559768, 0.177209581, 0.459578673]
+  curve 625: a4_fieldsolve: unresolved 35 [0.000140662, 0.999718737, 0.000140592]
+unresolved 46 [1.637e-06, 0.999996725, 1.637e-06]
+unresolved 47 [1.169e-06, 0.999997661, 1.169e-06]
+  curve 631: a4_fieldsolve: unresolved 47 [0.44327273, 0.113443723, 0.443279066]
+unresolved 50 [0.443273197, 0.113442281, 0.443279831]
+  curve 639: a4_fieldsolve: eigenvectors at 48 digits 32 (n 24)
+  curve 640/1081: 97 points in the chamber
+  curve 646: a4_fieldsolve: eigenvectors at 48 digits 2 (n 4)
+  curve 646: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 46 (n 16)
+  curve 647: a4_fieldsolve: eigenvectors at 48 digits 26 (n 4)
+  curve 645: a4_fieldsolve: unresolved 44 [0.443198863, 0.113561902, 0.44322251]
+unresolved 47 [0.443138305, 0.113644775, 0.443184348]
+unresolved 50 [0.443198863, 0.113561902, 0.44322251]
+  curve 650: a4_fieldsolve: unresolved 33 [0.443258402, 0.113480988, 0.443260505]
+unresolved 49 [0.443256189, 0.113484301, 0.443259351]
+  curve 653: a4_fieldsolve: unresolved 44 [0.443271712, 0.11343565, 0.443291399]
+  curve 657: a4_fieldsolve: eigenvectors at 48 digits 47 (n 12)
+  curve 662: a4_fieldsolve: eigenvectors at 48 digits 1 (n 4)
+  curve 660/1081: 37 points in the chamber
+  curve 662: a4_fieldsolve: eigenvectors at 48 digits 16 (n 8)
+eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 42 (n 8)
+eigenvectors at 48 digits 49 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 668: a4_fieldsolve: unresolved 34 [0.443263085, 0.113472614, 0.443264244]
+  curve 678: a4_fieldsolve: eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 34 (n 16)
+  curve 680/1081: 13 points in the chamber
+  curve 686: a4_fieldsolve: eigenvectors at 48 digits 33 (n 8)
+  curve 673: a4_fieldsolve: unresolved 35 [0.443238951, 0.113479274, 0.443264036]
+unresolved 44 [0.443250288, 0.113476964, 0.443263445]
+unresolved 47 [0.442979123, 0.113532233, 0.44327756]
+  curve 685: a4_fieldsolve: eigenvectors at 48 digits 31 (n 12)
+eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 49 (n 16)
+  curve 691: a4_fieldsolve: eigenvectors at 48 digits 32 (n 8)
+  curve 690: a4_fieldsolve: eigenvectors at 48 digits 33 (n 16)
+  curve 700/1081: 73 points in the chamber
+  curve 699: a4_fieldsolve: eigenvectors at 48 digits 44 (n 8)
+  curve 705: a4_fieldsolve: eigenvectors at 48 digits 32 (n 12)
+  curve 706: a4_fieldsolve: eigenvectors at 48 digits 34 (n 20)
+  curve 713: a4_fieldsolve: eigenvectors at 48 digits 26 (n 4)
+  curve 719: a4_fieldsolve: unresolved 33 [0.443261157, 0.113476205, 0.443262232]
+  curve 720/1081: 31 points in the chamber
+  curve 722: a4_fieldsolve: unresolved 44 [0.443278473, 0.11348936, 0.443209382]
+  curve 721: a4_fieldsolve: unresolved 44 [0.443268621, 0.113445808, 0.443285571]
+unresolved 47 [0.443268621, 0.113445808, 0.443285571]
+unresolved 50 [0.443268621, 0.113445808, 0.443285571]
+  curve 725: a4_fieldsolve: eigenvectors at 48 digits 16 (n 6)
+eigenvectors at 48 digits 33 (n 12)
+eigenvectors at 48 digits 37 (n 6)
+eigenvectors at 48 digits 49 (n 12)
+  curve 724: a4_fieldsolve: unresolved 17 [0.443258901, 0.113480283, 0.443260023]
+unresolved 50 [0.44324372, 0.113503175, 0.443249218]
+  curve 728: a4_fieldsolve: eigenvectors at 48 digits 27 (n 4)
+  curve 732: a4_fieldsolve: eigenvectors at 48 digits 21 (n 4)
+  curve 731: a4_fieldsolve: unresolved 35 [0.443248236, 0.113495577, 0.443248236]
+unresolved 47 [0.443248236, 0.113495577, 0.443248236]
+unresolved 50 [0.443248236, 0.113495577, 0.443248236]
+  curve 733: a4_fieldsolve: unresolved 44 [0.443269067, 0.11344363, 0.443287304]
+unresolved 47 [0.443269067, 0.11344363, 0.443287304]
+unresolved 50 [0.443269067, 0.11344363, 0.443287304]
+  curve 735: a4_fieldsolve: unresolved 44 [0.443365843, 0.113208764, 0.443365887]
+  curve 694: a4_fieldsolve: unresolved 17 [0.443245075, 0.113501132, 0.443250182]
+eigenvectors at 48 digits 35 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 740/1081: 32 points in the chamber
+  curve 746: a4_fieldsolve: eigenvectors at 48 digits 43 (n 4)
+  curve 750: a4_fieldsolve: eigenvectors at 48 digits 34 (n 16)
+  curve 760/1081: 11 points in the chamber
+  curve 756: a4_fieldsolve: unresolved 35 [0.443248304, 0.113495478, 0.443248304]
+unresolved 47 [0.44325398, 0.113487226, 0.44325398]
+unresolved 50 [0.443246496, 0.113498106, 0.443246496]
+  curve 761: a4_fieldsolve: eigenvectors at 48 digits 24 (n 4)
+  curve 769: a4_fieldsolve: eigenvectors at 48 digits 33 (n 8)
+eigenvectors at 48 digits 37 (n 4)
+eigenvectors at 48 digits 42 (n 4)
+eigenvectors at 48 digits 49 (n 8)
+  curve 757: a4_fieldsolve: unresolved 33 [0.443218215, 0.113483461, 0.443265136]
+unresolved 35 [0.443240308, 0.113478988, 0.44326397]
+  curve 772: a4_fieldsolve: unresolved 50 [0.443289405, 0.11339767, 0.443303182]
+  curve 767: a4_fieldsolve: unresolved 47 [0.443265259, 0.113462311, 0.443272429]
+  curve 774: a4_fieldsolve: unresolved 44 [0.44339909, 0.113053479, 0.443485982]
+  curve 780/1081: 87 points in the chamber
+  curve 798: a4_fieldsolve: eigenvectors at 48 digits 44 (n 8)
+  curve 801: a4_fieldsolve: eigenvectors at 48 digits 33 (n 12)
+  curve 800: a4_fieldsolve: unresolved 35 [0.443252449, 0.113489451, 0.443252449]
+unresolved 47 [0.443252449, 0.113489451, 0.443252449]
+unresolved 50 [0.443252449, 0.113489451, 0.443252449]
+  curve 800/1081: 64 points in the chamber
+  curve 807: a4_fieldsolve: eigenvectors at 48 digits 33 (n 12)
+eigenvectors at 48 digits 34 (n 12)
+  curve 820/1081: 15 points in the chamber
+  curve 821: a4_fieldsolve: unresolved 47 [0.443274142, 0.113388989, 0.443310887]
+  curve 828: a4_fieldsolve: unresolved 44 [6.752e-06, 0.999986497, 6.752e-06]
+  curve 840/1081: 0 points in the chamber
+  curve 860/1081: 9 points in the chamber
+  curve 857: a4_fieldsolve: unresolved 47 [0.443243787, 0.113506445, 0.443247291]
+  curve 859: a4_fieldsolve: unresolved 47 [0.443147995, 0.113611794, 0.443202014]
+unresolved 50 [0.443230094, 0.113513546, 0.44324548]
+  curve 863: a4_fieldsolve: eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 49 (n 16)
+  curve 880/1081: 23 points in the chamber
+  curve 881: a4_fieldsolve: eigenvectors at 48 digits 23 (n 4)
+  curve 884: a4_fieldsolve: unresolved 35 [3.281e-06, 0.999993439, 3.281e-06]
+unresolved 44 [7.5e-07, 0.9999985, 7.5e-07]
+unresolved 47 [7.23e-07, 0.999998554, 7.23e-07]
+  curve 900: a4_fieldsolve: unresolved 44 [0.0, 9.023e-06, 0.0]
+unresolved 46 [3.3e-08, 8.6812e-05, 9e-09]
+  curve 900/1081: 50 points in the chamber
+  curve 920/1081: 31 points in the chamber
+  curve 918: a4_fieldsolve: eigenvectors at 48 digits 17 (n 8)
+eigenvectors at 48 digits 44 (n 16)
+eigenvectors at 48 digits 47 (n 16)
+eigenvectors at 48 digits 50 (n 16)
+  curve 932: a4_fieldsolve: eigenvectors at 48 digits 35 (n 8)
+eigenvectors at 48 digits 37 (n 4)
+  curve 933: a4_fieldsolve: eigenvectors at 48 digits 44 (n 16)
+  curve 938: a4_fieldsolve: eigenvectors at 48 digits 1 (n 4)
+  curve 940/1081: 0 points in the chamber
+  curve 938: a4_fieldsolve: eigenvectors at 48 digits 18 (n 8)
+eigenvectors at 48 digits 32 (n 16)
+eigenvectors at 48 digits 33 (n 16)
+eigenvectors at 48 digits 42 (n 8)
+eigenvectors at 48 digits 49 (n 16)
+  curve 960/1081: 44 points in the chamber
+  curve 977: a4_fieldsolve: unresolved 47 [0.443264001, 0.1134724, 0.443262628]
+  curve 980/1081: 30 points in the chamber
+  curve 992: a4_fieldsolve: eigenvectors at 48 digits 32 (n 8)
+  curve 1000: a4_fieldsolve: unresolved 44 [0.443271336, 0.113472674, 0.443246027]
+  curve 1000/1081: 41 points in the chamber
+  curve 1011: a4_fieldsolve: eigenvectors at 48 digits 49 (n 16)
+  curve 1017: a4_fieldsolve: eigenvectors at 48 digits 42 (n 4)
+  curve 1020/1081: 4 points in the chamber
+  curve 1040/1081: 48 points in the chamber
+  curve 1060/1081: 63 points in the chamber
+  curve 1073: a4_fieldsolve: eigenvectors at 48 digits 33 (n 8)
+eigenvectors at 48 digits 37 (n 4)
+eigenvectors at 48 digits 42 (n 4)
+eigenvectors at 48 digits 49 (n 8)
+  curve 1080/1081: 49 points in the chamber
+  meets: 8116 of 42893 pairs to solve
+  meets of curve 11: a4_fieldsolve: unresolved 900 [3.3e-08, 8.6812e-05, 9e-09]
+  meets of curve 14: a4_fieldsolve: unresolved 900 [0.0, 9.023e-06, 0.0]
+  meets of curve 19: a4_fieldsolve: eigenvectors at 48 digits 481 (n 12)
+  meets of curve 18: a4_fieldsolve: eigenvectors at 48 digits 481 (n 12)
+  meets: 25/949 curves
+  meets: 50/949 curves
+  meets of curve 55: a4_fieldsolve: eigenvectors at 48 digits 646 (n 16)
+  meets of curve 56: a4_fieldsolve: eigenvectors at 48 digits 646 (n 16)
+  meets of curve 57: a4_fieldsolve: eigenvectors at 48 digits 568 (n 6)
+  meets of curve 58: a4_fieldsolve: eigenvectors at 48 digits 574 (n 6)
+  meets of curve 59: a4_fieldsolve: eigenvectors at 48 digits 550 (n 6)
+  meets of curve 77: a4_fieldsolve: eigenvectors at 48 digits 526 (n 12)
+  meets of curve 78: a4_fieldsolve: eigenvectors at 48 digits 807 (n 12)
+  meets: 75/949 curves
+  meets: 100/949 curves
+  meets of curve 114: a4_fieldsolve: unresolved 567 [0.443193309, 0.113511031, 0.443247515]
+  meets of curve 115: a4_fieldsolve: unresolved 567 [0.44319867, 0.113508206, 0.443248694]
+  meets: 125/949 curves
+  meets of curve 133: a4_fieldsolve: unresolved 467 [0.443201454, 0.113457452, 0.443290798]
+  meets of curve 141: a4_fieldsolve: unresolved 467 [0.443261764, 0.113474131, 0.443263262]
+  meets: 150/949 curves
+  meets of curve 178: a4_fieldsolve: unresolved 624 [0.443441125, 0.113031359, 0.443491758]
+  meets: 175/949 curves
+  meets of curve 199: a4_fieldsolve: eigenvectors at 48 digits 725 (n 12)
+  meets of curve 200: a4_fieldsolve: eigenvectors at 48 digits 725 (n 12)
+  meets: 200/949 curves
+  meets of curve 208: a4_fieldsolve: eigenvectors at 48 digits 474 (n 12)
+unresolved 567 [0.443193309, 0.113511031, 0.443247515]
+eigenvectors at 48 digits 568 (n 6)
+  meets of curve 209: a4_fieldsolve: unresolved 567 [0.44319867, 0.113508206, 0.443248694]
+eigenvectors at 48 digits 657 (n 12)
+  meets of curve 223: a4_fieldsolve: eigenvectors at 48 digits 574 (n 6)
+  meets: 225/949 curves
+  meets: 250/949 curves
+  meets of curve 256: a4_fieldsolve: eigenvectors at 48 digits 474 (n 12)
+  meets: 275/949 curves
+  meets of curve 293: a4_fieldsolve: eigenvectors at 48 digits 657 (n 12)
+  meets of curve 305: a4_fieldsolve: eigenvectors at 48 digits 568 (n 6)
+  meets: 300/949 curves
+  meets of curve 306: a4_fieldsolve: eigenvectors at 48 digits 574 (n 6)
+  meets of curve 318: a4_fieldsolve: unresolved 467 [0.443201454, 0.113457452, 0.443290798]
+  meets: 325/949 curves
+  meets of curve 340: a4_fieldsolve: eigenvectors at 48 digits 646 (n 16)
+  meets of curve 341: a4_fieldsolve: eigenvectors at 48 digits 646 (n 16)
+  meets of curve 345: a4_fieldsolve: eigenvectors at 48 digits 570 (n 12)
+  meets of curve 348: a4_fieldsolve: eigenvectors at 48 digits 539 (n 11)
+  meets of curve 352: a4_fieldsolve: eigenvectors at 48 digits 539 (n 11)
+  meets of curve 353: a4_fieldsolve: eigenvectors at 48 digits 539 (n 11)
+unresolved 650 [0.443258402, 0.113480988, 0.443260505]
+  meets of curve 354: a4_fieldsolve: eigenvectors at 48 digits 539 (n 11)
+eigenvectors at 48 digits 646 (n 16)
+  meets of curve 357: a4_fieldsolve: unresolved 900 [3.3e-08, 8.6812e-05, 9e-09]
+  meets of curve 360: a4_fieldsolve: eigenvectors at 48 digits 474 (n 12)
+  meets of curve 355: a4_fieldsolve: eigenvectors at 48 digits 539 (n 11)
+eigenvectors at 48 digits 646 (n 16)
+  meets: 350/949 curves
+  meets of curve 362: a4_fieldsolve: unresolved 457 [0.443256093, 0.113475781, 0.443263142]
+  meets of curve 358: a4_fieldsolve: unresolved 538 [0.443396139, 0.1130625, 0.443481266]
+unresolved 673 [0.443250288, 0.113476964, 0.443263445]
+  meets of curve 366: a4_fieldsolve: unresolved 457 [0.443208471, 0.113485546, 0.443265601]
+unresolved 673 [0.443238951, 0.113479274, 0.443264036]
+  meets of curve 375: a4_fieldsolve: unresolved 757 [0.443218215, 0.113483461, 0.443265136]
+  meets of curve 369: a4_fieldsolve: eigenvectors at 48 digits 550 (n 12)
+eigenvectors at 48 digits 574 (n 12)
+unresolved 624 [0.443441125, 0.113031359, 0.443491758]
+unresolved 774 [0.44339909, 0.113053479, 0.443485982]
+unresolved 821 [0.443274142, 0.113388989, 0.443310887]
+  meets of curve 377: a4_fieldsolve: unresolved 757 [0.443240308, 0.113478988, 0.44326397]
+  meets: 375/949 curves
+  meets of curve 389: a4_fieldsolve: unresolved 900 [0.0, 9.023e-06, 0.0]
+  meets of curve 394: a4_fieldsolve: unresolved 456 [0.443259716, 0.113474095, 0.443263373]
+  meets of curve 408: a4_fieldsolve: eigenvectors at 48 digits 481 (n 12)
+eigenvectors at 48 digits 725 (n 12)
+  meets of curve 409: a4_fieldsolve: eigenvectors at 48 digits 481 (n 12)
+eigenvectors at 48 digits 725 (n 12)
+eigenvectors at 48 digits 807 (n 12)
+  meets of curve 410: a4_fieldsolve: eigenvectors at 48 digits 807 (n 12)
+  meets: 400/949 curves
+  meets of curve 417: a4_fieldsolve: eigenvectors at 48 digits 526 (n 12)
+  meets of curve 421: a4_fieldsolve: eigenvectors at 48 digits 686 (n 8)
+  meets of curve 427: a4_fieldsolve: eigenvectors at 48 digits 706 (n 20)
+  meets: 425/949 curves
+  meets: 450/949 curves
+  meets: 475/949 curves
+  meets: 500/949 curves
+  meets: 525/949 curves
+  meets: 550/949 curves
+  meets: 575/949 curves
+  meets: 600/949 curves
+  meets: 625/949 curves
+  meets: 650/949 curves
+  meets: 675/949 curves
+  meets: 700/949 curves
+  meets: 725/949 curves
+  meets: 750/949 curves
+  meets: 775/949 curves
+  meets: 800/949 curves
+  meets: 825/949 curves
+  meets: 850/949 curves
+  meets: 875/949 curves
+  meets: 900/949 curves
+  meets: 925/949 curves
+1081 curves; 951 with points in the chamber; 62986 points in all (9158s)
