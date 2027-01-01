@@ -290,3 +290,5 @@ sheet 1: 1590 faces, 481 pieces, 15 regions read
 === run 18 stopped Fri Jan  1 06:08:24 UTC 2027: the Reader read rounded points (restarted with the fix)
 
 === run 18 (restarted: pieces of one sign reading two shapes split by reading; points read unrounded) Fri Jan  1 06:08:24 2027
+sheet 0: 5578 faces, 2009 pieces, 40 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
