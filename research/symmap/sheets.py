@@ -253,7 +253,8 @@ def repair_cycle(fns, sheet, fi, ARCi):
             used.add(a_)
             cur = s1 if s0 == cur else s0
         break                                           # (one loop: the face's outer boundary)
-    return cyc if len(used) == len(keep) else None
+    return cyc if cyc and len(used) == len(keep) else None   # (no arc kept: no loop, the stored cycle stays;
+    #                                                             ixoic sheet 0, face 1426 came back as [])
 
 
 def loop_of(cycle, ARCi):
