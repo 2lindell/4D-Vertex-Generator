@@ -10,3 +10,6 @@ ixoic7: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/i
 ixoic8: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic8_faces.log) Fri Jan  1 04:04:25 2027
 ixoic9: faces (log /home/user/4D-Vertex-Generator/research/h4_atlas/exact/logs/ixoic9_faces.log) Fri Jan  1 04:05:31 2027
 === faces done Fri Jan  1 04:17:20 2027
+=== sphere exit 0 Fri Jan  1 06:03:52 2027
+=== round 8b Fri Jan  1 06:04:15 2027: sphere again, pieces of one sign read as two shapes split by reading
+=== round 8b Fri Jan  1 06:08:24 2027: sphere again, pieces of one sign read as two shapes split by reading

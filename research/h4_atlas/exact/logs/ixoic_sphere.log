@@ -282,3 +282,11 @@ sheet 6: 9303 faces, 3176 pieces, 54 regions read; 3 pieces read as two shapes
 sheet 7: 5166 faces, 1754 pieces, 29 regions read; 4 pieces read as two shapes
 sheet 8: 5808 faces, 2019 pieces, 31 regions read; 5 pieces read as two shapes
 sheet 9: 75301 faces, 25968 pieces, 77 regions read; 156 pieces read as two shapes
+554 region volumes (173 shapes), 25420 wall faces (402 shapes); checks: {'faces reading nothing (sheet, face)': 38, 'faces reading nothing between two regions (sheet, face)': 29, 'glued faces reading another shape (sheet, face, sheet, face)': 1, 'pieces read as two shapes (sheet: count)': 8}
+
+=== run 18 (round 8b: pieces of one sign reading two shapes split by reading) Fri Jan  1 06:04:15 2027
+sheet 0: 5578 faces, 2009 pieces, 40 regions read; 3 pieces read as two shapes
+sheet 1: 1590 faces, 481 pieces, 15 regions read
+=== run 18 stopped Fri Jan  1 06:08:24 UTC 2027: the Reader read rounded points (restarted with the fix)
+
+=== run 18 (restarted: pieces of one sign reading two shapes split by reading; points read unrounded) Fri Jan  1 06:08:24 2027
