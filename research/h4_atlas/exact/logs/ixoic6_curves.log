@@ -2517,3 +2517,9 @@ unresolved 932 [0.0, 0.203817257, -0.0]
   meets of curve 459: a4_fieldsolve: eigenvectors at 48 digits 860 (n 12)
   meets: 450/1374 curves
   meets of curve 463: a4_fieldsolve: unresolved 815 [7.2e-07, 0.203819346, 7.27e-07]
+  meets of curve 464: a4_fieldsolve: eigenvectors at 48 digits 1040 (n 11)
+  meets of curve 462: a4_fieldsolve: eigenvectors at 48 digits 901 (n 12)
+unresolved 932 [0.0, 0.203814715, -0.0]
+unresolved 1015 [8.8e-07, 0.203822982, 2.123e-06]
+unresolved 1087 [8.19e-07, 0.203822806, 1.977e-06]
+  meets of curve 465: a4_fieldsolve: eigenvectors at 48 digits 1015 (n 12)
