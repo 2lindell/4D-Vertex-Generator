@@ -1089,7 +1089,10 @@ def build(S):
             if not check(i, b, key):
                 raise ValueError(f"a seed of {ident[key]} (sheet {i}) does not read its shape")
         i0, b0 = bs[0]
-        info = G.describe(real(i0, b0), 1e-9 if kind[key] == "region" else 1e-7)
+        for t_ in ((1e-9, 1e-8, 1e-7, 1e-10, 1e-11) if kind[key] == "region" else (1e-7, 1e-8, 1e-9, 1e-10, 1e-11)):
+            info = G.describe(real(i0, b0), t_)         # (the readers' tolerances: a thin region's hull can need
+            if info is not None:                        #  another; ixoic_region_141 read none at 1e-9)
+                break
         if info is None or info["key"] != OF.get(key, key):
             raise ValueError(f"{ident[key]}: {S.name} on the real seed reads {info and info['key']}")
         nm, full, listed = disp[key]

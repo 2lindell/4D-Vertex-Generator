@@ -68,3 +68,23 @@ Traceback (most recent call last):
     raise ValueError(f"no seed of {ident[key]} found")
 ValueError: no seed of ixoic_region_100 found
 === view exit 1 Sat Jan  2 01:26:54 2027
+=== view Sat Jan  2 01:31:51 2027
+  glued mirrors: 19857 faces read
+  glued mirrors: 3691 wall faces from both sheets' arcs; faces reading a shape off the map: none
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 81, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/__main__.py", line 67, in main
+    view.build(S)
+    ~~~~~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/view.py", line 36, in build
+    sheets(S)
+    ~~~~~~^^^
+  File "/home/user/4D-Vertex-Generator/research/symmap/sheets.py", line 1094, in build
+    raise ValueError(f"{ident[key]}: {S.name} on the real seed reads {info and info['key']}")
+ValueError: ixoic_region_141: ixoic on the real seed reads None
+=== view exit 1 Sat Jan  2 02:54:34 2027
+=== view Sat Jan  2 03:01:00 2027
