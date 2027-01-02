@@ -344,3 +344,6 @@ sheet 6: 9303 faces, 3176 pieces, 54 regions read; 3 pieces read as two shapes
 sheet 7: 5166 faces, 1754 pieces, 29 regions read; 4 pieces read as two shapes
 sheet 8: 6318 faces, 2201 pieces, 31 regions read; 5 pieces read as two shapes
 sheet 9: 75301 faces, 25968 pieces, 77 regions read; 156 pieces read as two shapes
+610 region volumes (173 shapes), 25525 wall faces (403 shapes); checks: {'faces reading nothing (sheet, face)': 7, 'faces reading nothing between two regions (sheet, face)': 2, 'pieces of one sign read as two shapes, split by reading (sheet: count)': 8}
+
+=== run 21 (a side reading its own face's shape is no region reading: it splits nothing, and a piece reading only such is unread) Sat Jan  2 06:19:16 2027

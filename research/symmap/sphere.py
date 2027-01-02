@@ -212,30 +212,33 @@ def sheet_map(S, i):
     R.read(first)
     # (then each piece reads its sides in order, one face each, until two read something: done in rounds, one
     #  side per unfinished piece per round, so the pool reads them together; the same readings as piece by piece)
+    # (a side reading its own face's shape is no region's reading: its point, 2e-6 off the face, is still on the wall
+    #  within the hull's tolerance; a piece thinner than that reads only such, and is left unread. Run 20 had 27
+    #  volumes of one or two faces each reading a wall's shape that way)
+    fr = R.read([pts[fi] for fi in sorted(pts)])
+    freads = dict(zip(sorted(pts), fr))
     queue = {}
     for s in pieces:
         q, seen_f = [], set()
         for fi, y in by_piece[s]:
             if fi not in seen_f:
                 seen_f.add(fi)
-                q.append(y)
+                q.append((fi, y))
         queue[s] = q
     live = [s for s in pieces if queue[s]]
     while live:
-        ys = [queue[s].pop(0) for s in live]
-        rs = R.read(ys)
+        fys = [queue[s].pop(0) for s in live]
+        rs = R.read([y for _fi, y in fys])
         nxt = []
-        for s, r in zip(live, rs):
-            if r is not None:
+        for s, (fi, _y), r in zip(live, fys, rs):
+            if r is not None and r != freads.get(fi):
                 preads[pid[s]].append(r)
             if len(preads[pid[s]]) < 2 and queue[s]:
                 nxt.append(s)
         live = nxt
     for s in pieces:
         preads[pid[s]]
-    fr = R.read([pts[fi] for fi in sorted(pts)])
     unread = [pid[s] for s in pieces if not preads.get(pid[s])]
-    freads = dict(zip(sorted(pts), fr))
     # (a piece none of whose sides read anything is left out here and listed unread: the loop above made it an
     #  empty entry; ixoic sheet 0 has such pieces)
     region = {p: Counter(rs).most_common(1)[0][0] for p, rs in preads.items() if rs}

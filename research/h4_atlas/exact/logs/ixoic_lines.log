@@ -61,3 +61,12 @@ point shapes (points reading no region's, wall's or line's shape): {'1813106ecd4
   awosbited: the atlas's line, the map's wall
   ixoic_region_105: the atlas's region, the map's wall
 === kinds exit 0 Fri Jan  1 17:11:41 2027
+=== lines (after sphere run 20) Sat Jan  2 06:09:58 2027
+sheet 0: 375 arcs read, 67 shapes
+sheet 1: 49 arcs read, 14 shapes
+sheet 2: 1780 arcs read, 147 shapes
+sheet 3: 170 arcs read, 55 shapes
+sheet 4: 43 arcs read, 14 shapes
+sheet 5: 1337 arcs read, 115 shapes
+sheet 6: 367 arcs read, 74 shapes
+sheet 7: 315 arcs read, 34 shapes
