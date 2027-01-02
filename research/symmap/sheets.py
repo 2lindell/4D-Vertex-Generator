@@ -995,6 +995,28 @@ def build(S):
     def check(i, b, key):
         return readers[i].read([b])[0] == OF.get(key, key)
 
+    side_of = defaultdict(list)                         # ((sheet, piece) -> [(face, side)])
+    for i in range(n):
+        for fs, p_ in SH[i]["side_piece"].items():
+            side_of[(i, p_)].append(fs)
+
+    def face_side_seed(vol, key):
+        for i, p_ in vol["pieces"]:
+            for fi, sd in side_of.get((i, p_), [])[:12]:
+                x = SH[i]["pts"].get(fi)
+                if x is None:
+                    continue
+                x = np.asarray(x, float)
+                k = SH[i]["faces"][fi]["surface"]
+                g = np.array([float(gf(x)) for gf in grads[i][k]])
+                g -= g.mean()
+                g /= np.linalg.norm(g)
+                for t in (1e-3, 3e-4, 1e-4, 3e-5, 1e-5):
+                    z = x + (1 if sd == 0 else -1) * t * g
+                    if (z >= 0).all() and check(i, z, key):
+                        return i, z
+        return None
+
     def seeds_of(key):
         """[(sheet, b)], one per piece."""
         out = []
@@ -1006,6 +1028,10 @@ def build(S):
                     if check(i, np.array(b), key):
                         out.append((i, np.array(b)))
                         break
+                else:                                   # (no sample in it -- a thin volume, or a piece split off by
+                    y = face_side_seed(vol, key)        #  reading, which no sign finds: the point sphere read beside
+                    if y is not None:                   #  one of its faces)
+                        out.append(y)
         elif kind[key] == "wall":
             for comp in wall_pieces.get(key, []):
                 i, fi = max(comp, key=lambda c: len(FLOOP[c]))
