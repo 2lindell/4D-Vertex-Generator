@@ -94,3 +94,47 @@ sheet 1: 2 points read, 1 shapes
 sheet 2: 332 points read, 71 shapes
 sheet 3: 19 points read, 11 shapes
 sheet 4: 5 points read, 3 shapes
+sheet 5: 260 points read, 55 shapes
+sheet 6: 57 points read, 20 shapes
+sheet 7: 44 points read, 13 shapes
+sheet 8: 25 points read, 13 shapes
+sheet 9: 418 points read, 87 shapes
+point shapes (points reading no region's, wall's or line's shape): {'1813106ecd49': 7, '524c547d9ed6': 4, '002f275609bc': 2, '1e8454f185ca': 1, 'e51cb5327487': 2, '9da3818312ea': 2, 'acb0ed7ba36f': 2, '8ef1c968ad64': 1, '992e194bf999': 2, '83922e6f3606': 2, '2f41ae404d62': 5, '61f042859e4c': 3, '49e9f276945d': 3, 'c591d8140f22': 2, 'f86ef4998f60': 4, '8f82404e9b10': 2}; unread points: 0
+=== kinds (after sphere run 22) Sat Jan  2 11:26:48 2027
+551 shapes on the map; atlas shapes not on it: ['ixoic_wall_172', 'ixoic_wall_207', 'ixoic_line_70', 'ixoic_line_73']; on the map, not in the atlas: none
+  ixoic_wall_01: the atlas's wall, the map's line
+  ixoic_wall_02: the atlas's wall, the map's line
+  ixoic_wall_04: the atlas's wall, the map's line
+  ixoic_wall_05: the atlas's wall, the map's line
+  gabertatid: the atlas's wall, the map's line
+  ixoic_wall_08: the atlas's wall, the map's line
+  ixoic_wall_09: the atlas's wall, the map's line
+  ixoic_wall_15: the atlas's wall, the map's line
+  ixoic_wall_18: the atlas's wall, the map's region
+  ixoic_wall_19: the atlas's wall, the map's region
+  ixoic_wall_24: the atlas's wall, the map's region
+  ixoic_wall_33: the atlas's wall, the map's region
+  ixoic_wall_34: the atlas's wall, the map's line
+  ixoic_wall_35: the atlas's wall, the map's region
+  ixoic_wall_36: the atlas's wall, the map's region
+  ixoic_wall_44: the atlas's wall, the map's line
+  ixoic_wall_45: the atlas's wall, the map's line
+  ixoic_wall_46: the atlas's wall, the map's line
+  ixoic_wall_100: the atlas's wall, the map's region
+  ixoic_wall_101: the atlas's wall, the map's region
+  ixoic_wall_102: the atlas's wall, the map's region
+  ixoic_wall_103: the atlas's wall, the map's region
+  gasbittid: the atlas's line, the map's wall
+  ixoic_wall_111: the atlas's wall, the map's line
+  ixoic_wall_194: the atlas's wall, the map's region
+  ixoic_wall_199: the atlas's wall, the map's region
+  ixoic_wall_208: the atlas's wall, the map's region
+  ixoic_line_12: the atlas's line, the map's wall
+  ixoic_line_18: the atlas's line, the map's wall
+  ixoic_line_24: the atlas's line, the map's wall
+  ixoic_line_85: the atlas's line, the map's wall
+  ixoic_line_90: the atlas's line, the map's wall
+  awosbited: the atlas's line, the map's wall
+  ixoic_region_105: the atlas's region, the map's wall
+  ixoic_region_145: the atlas's region, the map's wall
+  ixoic_region_155: the atlas's region, the map's wall

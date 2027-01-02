@@ -110,3 +110,4 @@ Traceback (most recent call last):
     raise ValueError(f"no seed of {ident[key]} found")
 ValueError: no seed of ixoic_region_145 found
 === view exit 1 Sat Jan  2 04:33:54 2027
+=== view Sat Jan  2 11:28:25 2027
