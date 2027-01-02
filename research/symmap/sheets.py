@@ -680,8 +680,15 @@ def build(S):
         return "(" + ", ".join(f"{t:.4f}" for t in b / b.sum()) + ")"
 
     if S.name == "ixoic":                                      # (ixoic on real points: ixitic and its coset n; the
-        G = Group(H._cached("ixoic", lambda: H._closure(H._ixitic_generators("ixoic"))), np.eye(4))   # domain is
-    else:                                                      #  still ixitic's ten chambers)
+        O_ = H._cached("ixoic", lambda: H._closure(H._ixitic_generators("ixoic")))   # domain is still ixitic's ten
+        gens_ = None                                           # chambers. A few generators: the classes under all
+        for n_ in range(4, 12):                                # 2880 as generators take minutes a seed)
+            pick = O_[np.random.default_rng(n_).choice(len(O_), n_, replace=False)]
+            if len(H._closure(list(pick))) == len(O_):
+                gens_ = pick
+                break
+        G = Group(O_, np.eye(4), gens=gens_)
+    else:
         G = Group(E, np.eye(4))                                # (ixitic on real points)
     X = pickle.load(open(S.out("exact", "pkl"), "rb"))
     SH = X["sheets"]
