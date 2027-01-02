@@ -76,3 +76,21 @@ sheet 1: 49 arcs read, 14 shapes
 sheet 2: 1759 arcs read, 156 shapes
 sheet 3: 189 arcs read, 59 shapes
 sheet 4: 43 arcs read, 14 shapes
+=== lines (after sphere run 22) Sat Jan  2 11:15:15 2027
+sheet 0: 362 arcs read, 66 shapes
+sheet 1: 49 arcs read, 14 shapes
+sheet 2: 1407 arcs read, 143 shapes
+sheet 3: 170 arcs read, 55 shapes
+sheet 4: 43 arcs read, 14 shapes
+sheet 5: 1337 arcs read, 115 shapes
+sheet 6: 355 arcs read, 74 shapes
+sheet 7: 277 arcs read, 34 shapes
+sheet 8: 228 arcs read, 40 shapes
+sheet 9: 2132 arcs read, 154 shapes
+line shapes (arcs reading no region's or wall's shape): {'90e4431c1ce1': 366, '7465267cd9b6': 323, '7ce9604523ae': 149, '01f5277e9331': 72, '9fd7a0032a66': 194, 'df7f7ba69f78': 18, '4ce51445012b': 10, 'ecabddbb826b': 19, '0e728f69c301': 19, 'e3eaf9caef53': 5, 'a0220742e7df': 16, '3973fccabec0': 22, '27ac0fa5cd4b': 50, 'bb71ce2b8758': 15, '345ca7ee9f13': 13, 'd36befd40531': 28, '699d75f79d77': 6, '36b0a6557c03': 38, 'e1533a634b52': 10, '35ca3a7689f0': 22, '9be131c0d31c': 39, 'b5c23e297a26': 41, 'd085e461f806': 40, '85a06f9fec4f': 36, '7880b9e5cd1a': 23, '1879a840141c': 15, 'b66b825b8426': 16, 'a028a358c5ee': 15, '1ab3bac9901a': 13, '733896648b24': 6, '2a2e40fcc14c': 16, '91a9103567a5': 6, '6f482f543449': 6, '554a8a1653b8': 13, 'c9a947702351': 8, '9192f6d479a9': 6, 'a94a277b2057': 7, '0b7ebced8279': 10, '2fd748a3e772': 4, '0b4695a7f908': 14, '8735ff41c085': 11, '782ae83140dc': 14, '54aa10ec10cd': 13, '1a4f40e50412': 4, '1259aae061f8': 7, '5e301dc42aa8': 7, 'bbfc91847c63': 7, '8149da9cc2b1': 5, '94f959132f2e': 4, 'bdfe2726b6c7': 11, '36f967a28176': 4, 'bf907d6be713': 8, 'feab799440ed': 10, 'bb4e17270fbe': 9, 'e90411f65626': 15, '0962ec32bf42': 41, '7396c092c71d': 12, '5f6dfc321d22': 21, '5aff907e2539': 11, '864fc8bacd90': 22, 'faff2dd96762': 31, 'dff2d5a81b9e': 25, 'cd59acf72300': 26, 'b938205e6326': 79, '4789e197421e': 17, '616d521dad56': 14, '515356a75c9d': 43, '917d010d38c6': 23, 'ea59ef62c02c': 16, 'b26448176bac': 5, '209a39c6fbf9': 16, 'c2790d9e856b': 30, 'eadca96625ed': 9, '6efb3e27d90a': 35, 'c9317a16a70d': 24, 'fe1161903104': 5, '1f89551dc87e': 14, '501f3549d03f': 25, '833c85c26b69': 21, '36d1290c653e': 6, 'c280cc7d3115': 17, 'ca02b44d328d': 14, 'dbd7b6a93732': 6, '8de8a95bda6b': 18, '8a1adc7c92fe': 8, '2cda66f86f50': 15, '855fbc64179e': 16, 'a9eb68364630': 5, 'b33acfd1df08': 20, 'de9db2e1b897': 13, '4a8f06eb3c0b': 6, '55291b1769ad': 31, '9fc73ba17c51': 119, '1dc61eaa1213': 8, 'd6eec719975e': 15, 'ff1511f753cf': 13, 'eaacda1d46ac': 13, '7b4c626de877': 13, 'c22b58e9c71a': 4, 'bfbc8f8b850a': 8, 'f56f268588cf': 3, '5581bf415197': 2, '951b0c04b272': 4, '4effb8c05582': 3, 'b12bcac85267': 7}; unread arcs: 4
+=== points (after sphere run 22) Sat Jan  2 11:21:02 2027
+sheet 0: 56 points read, 25 shapes
+sheet 1: 2 points read, 1 shapes
+sheet 2: 332 points read, 71 shapes
+sheet 3: 19 points read, 11 shapes
+sheet 4: 5 points read, 3 shapes
