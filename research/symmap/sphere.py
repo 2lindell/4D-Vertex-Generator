@@ -258,6 +258,10 @@ def sheet_map(S, i):
         # (a part only where two sides or more read it: a pocket is a cell, with two faces at least. Run 18 split off
         #  every other reading, and 8 parts of one side each read a wall's shape -- a side's point beside another
         #  wall -- making volumes of wall shapes)
+        # (nor where a side reads its own face's shape: its point, 2e-6 off the face, is still on the wall within the
+        #  hull's tolerance. Run 19 made 45 volumes of such readings, 4 shapes that way alone: ixoic sheet 0, face
+        #  2673 reads 6ddb431fa5d3 itself and 1e-6 off on both sides, the regions either side 3e-6 off and beyond)
+        rs = [None if r is not None and r == freads.get(fs[0]) else r for (_p, fs, _y), r in zip(flat, rs)]
         faces_of = defaultdict(set)
         for (p, fs, _), r in zip(flat, rs):
             faces_of[(p, r)].add(fs[0])
