@@ -212,11 +212,17 @@ def sheet_map(S, i):
     R.read(first)
     # (then each piece reads its sides in order, one face each, until two read something: done in rounds, one
     #  side per unfinished piece per round, so the pool reads them together; the same readings as piece by piece)
-    # (a side reading its own face's shape is no region's reading: its point, 2e-6 off the face, is still on the wall
-    #  within the hull's tolerance; a piece thinner than that reads only such, and is left unread. Run 20 had 27
-    #  volumes of one or two faces each reading a wall's shape that way)
+    # (a side point close to its face reading the face's own shape is no region's reading (leak, below); a piece
+    #  reading only such is left unread, part of the wall. Run 20 had 27 volumes of one or two faces each reading a
+    #  wall's shape that way)
     fr = R.read([pts[fi] for fi in sorted(pts)])
     freads = dict(zip(sorted(pts), fr))
+
+    def leak(fi, y, r):
+        """a side point that had to stay within 1e-5 of its face (the piece is thinner there) reading the face's own
+        shape: the wall's reading, not the piece's. (A face that is no wall reads its region's shape too: a side
+        point farther off reading it is the region's.)"""
+        return r == freads.get(fi) and np.linalg.norm(np.asarray(y, float) - pts[fi]) < 5e-6
     queue = {}
     for s in pieces:
         q, seen_f = [], set()
@@ -231,7 +237,7 @@ def sheet_map(S, i):
         rs = R.read([y for _fi, y in fys])
         nxt = []
         for s, (fi, _y), r in zip(live, fys, rs):
-            if r is not None and r != freads.get(fi):
+            if r is not None and not leak(fi, _y, r):
                 preads[pid[s]].append(r)
             if len(preads[pid[s]]) < 2 and queue[s]:
                 nxt.append(s)
@@ -264,7 +270,7 @@ def sheet_map(S, i):
         # (nor where a side reads its own face's shape: its point, 2e-6 off the face, is still on the wall within the
         #  hull's tolerance. Run 19 made 45 volumes of such readings, 4 shapes that way alone: ixoic sheet 0, face
         #  2673 reads 6ddb431fa5d3 itself and 1e-6 off on both sides, the regions either side 3e-6 off and beyond)
-        rs = [None if r is not None and r == freads.get(fs[0]) else r for (_p, fs, _y), r in zip(flat, rs)]
+        rs = [None if r is not None and leak(fs[0], _y, r) else r for (_p, fs, _y), r in zip(flat, rs)]
         faces_of = defaultdict(set)
         for (p, fs, _), r in zip(flat, rs):
             faces_of[(p, r)].add(fs[0])
