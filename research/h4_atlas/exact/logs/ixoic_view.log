@@ -47,3 +47,5 @@ ValueError: Both input arrays must be (arrays of) 3-dimensional vectors, but the
 === view exit 1 Fri Jan  1 18:24:53 2027
 === view Fri Jan  1 18:28:29 2027
 === view Fri Jan  1 19:51:47 2027
+  glued mirrors: 19857 faces read
+  glued mirrors: 3691 wall faces from both sheets' arcs; faces reading a shape off the map: none
