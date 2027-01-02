@@ -212,17 +212,19 @@ def sheet_map(S, i):
     R.read(first)
     # (then each piece reads its sides in order, one face each, until two read something: done in rounds, one
     #  side per unfinished piece per round, so the pool reads them together; the same readings as piece by piece)
-    # (a side point close to its face reading the face's own shape is no region's reading (leak, below); a piece
-    #  reading only such is left unread, part of the wall. Run 20 had 27 volumes of one or two faces each reading a
-    #  wall's shape that way)
+    # (a side point close to its face reading the face's own shape may be the wall's reading, not the piece's (near,
+    #  below): held back, and kept only where the shape is a region's, one some side point farther off reads on this
+    #  sheet. A piece reading only wall shapes that way is left unread, part of the wall. Run 20 had 27 volumes of one
+    #  or two faces each reading a wall's shape so; run 21's first try, holding back every such reading, left 700
+    #  thin pieces of genuine regions unread)
     fr = R.read([pts[fi] for fi in sorted(pts)])
     freads = dict(zip(sorted(pts), fr))
 
-    def leak(fi, y, r):
+    def near(fi, y, r):
         """a side point that had to stay within 1e-5 of its face (the piece is thinner there) reading the face's own
-        shape: the wall's reading, not the piece's. (A face that is no wall reads its region's shape too: a side
-        point farther off reading it is the region's.)"""
+        shape. (A face that is no wall reads its region's shape too.)"""
         return r == freads.get(fi) and np.linalg.norm(np.asarray(y, float) - pts[fi]) < 5e-6
+    held = defaultdict(list)
     queue = {}
     for s in pieces:
         q, seen_f = [], set()
@@ -237,11 +239,19 @@ def sheet_map(S, i):
         rs = R.read([y for _fi, y in fys])
         nxt = []
         for s, (fi, _y), r in zip(live, fys, rs):
-            if r is not None and not leak(fi, _y, r):
+            if r is not None and near(fi, _y, r):
+                held[pid[s]].append(r)
+            elif r is not None:
                 preads[pid[s]].append(r)
             if len(preads[pid[s]]) < 2 and queue[s]:
                 nxt.append(s)
         live = nxt
+    far = {r for rs in preads.values() for r in rs}         # (the region shapes read off the walls)
+    for p_, rs in held.items():
+        preads[p_].extend(r for r in rs if r in far)
+
+    def leak(fi, y, r):
+        return near(fi, y, r) and r not in far
     for s in pieces:
         preads[pid[s]]
     unread = [pid[s] for s in pieces if not preads.get(pid[s])]
